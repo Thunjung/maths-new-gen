@@ -200,3 +200,32 @@ body:not(.entrance) :is(.games-banner, .hero) {
   .account-scene .sticker-sum { bottom: 12%; right: 0; }
   .account-scene .sticker-percent { bottom: 1%; left: 10%; }
 }
+
+/* Longer account forms use less vertical space while keeping touch targets. */
+.account-scene .login-card:has(:is([data-form="signup"], [data-form="teacher"])) {
+  padding-block: clamp(.75rem, 2.4svh, 1.5rem);
+  font-size: clamp(1rem, 2svh, 1.2rem);
+}
+.account-scene .login-card:has(:is([data-form="signup"], [data-form="teacher"])) .login-logo {
+  width: min(58%, clamp(8rem, 18svh, 11rem));
+}
+.account-scene .login-card:has(:is([data-form="signup"], [data-form="teacher"])) h1 {
+  font-size: clamp(1.75rem, 4.8svh, 3rem);
+  margin-block: .15em .32em;
+}
+.account-scene :is([data-form="signup"], [data-form="teacher"]) {
+  gap: .35rem;
+}
+.account-scene :is([data-form="signup"], [data-form="teacher"]) label { margin-top: 0; }
+.account-scene :is([data-form="signup"], [data-form="teacher"]) :is(input, select, button) {
+  min-height: 44px;
+}
+.account-scene [data-form="teacher"] .secondary {
+  padding-block: .25rem;
+  font-size: .88em;
+}
+@media (min-width: 61rem) and (min-aspect-ratio: 3/2) {
+  .account-scene:has(:is([data-form="signup"], [data-form="teacher"])) {
+    padding-block: clamp(.75rem, 2svh, 1.25rem);
+  }
+}
