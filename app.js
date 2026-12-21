@@ -123,8 +123,8 @@ function welcome() {
 <a class="welcome-link" href="#login">เข้าสู่ระบบ<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   <span aria-hidden="true" class="star s1"></span><span aria-hidden="true" class="star s2"></span><span aria-hidden="true" class="star s3"></span></section>`;
 }
-function login() {
-  return `<section class="login-scene student-login-scene">
+function accountScene(title, content) {
+  return `<section class="login-scene account-scene">
     <div class="login-stickers" aria-hidden="true">
       <span class="sticker sticker-pi">π</span>
       <span class="sticker sticker-angle">△</span>
@@ -136,7 +136,13 @@ function login() {
     </div>
     <div class="login-card">
       <a class="login-logo" href="#home" aria-label="MNG. Maths New Gen · กลับหน้าแรก"><img src="logo.webp" alt=""></a>
-      <h1>เข้าสู่ระบบ</h1>
+      <h1>${title}</h1>
+      ${content}
+    </div>
+  </section>`;
+}
+function login() {
+  return accountScene("เข้าสู่ระบบ", `
       <form data-form="login">
         <label>รหัสนักเรียน
           <input name="name" value="${escape(localStorage.getItem(lastStudentKey) || '')}" placeholder="กรอกรหัสนักเรียน" autocomplete="username" maxlength="60" required>
@@ -151,15 +157,10 @@ function login() {
         <button class="login-submit">เข้าสู่ระบบ</button>
       </form>
       <a class="login-help" href="#signup">สมัครใช้งาน</a> · <a class="login-help" href="#teacher">เข้าสู่ระบบครู</a>
-      <footer>พัฒนาระบบโดย <strong>นักศึกษาชั้นปีที่ 4</strong><br>สาขาวิชาด้านการสอนคณิตศาสตร์<br>ปีการศึกษา 2569 มหาวิทยาลัยวลัยลักษณ์</footer>
-    </div>
-  </section>`;
+      <footer>พัฒนาระบบโดย <strong>นักศึกษาชั้นปีที่ 4</strong><br>สาขาวิชาด้านการสอนคณิตศาสตร์<br>ปีการศึกษา 2569 มหาวิทยาลัยวลัยลักษณ์</footer>`);
 }
 function signup() {
-  return `<section class="login-scene">
-    <div class="login-card signup-card">
-      <a class="login-logo" href="#home" aria-label="MNG. Maths New Gen · กลับหน้าแรก"><img src="logo.webp" alt=""></a>
-      <h1>สมัครใช้งาน</h1>
+  return accountScene("สมัครใช้งาน", `
       <form data-form="signup">
         <label>รหัสนักเรียน
           <input name="studentId" autocomplete="username" placeholder="กรอกรหัสนักเรียน" maxlength="24" pattern="[A-Za-z0-9](?:[A-Za-z0-9._]|-)*" title="ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข จุด ขีดกลาง หรือขีดล่าง" required>
@@ -176,9 +177,7 @@ function signup() {
         <small>เมื่อสมัครแล้ว รอครูอนุมัติก่อนเข้าคาบ</small>
         <button class="login-submit">สมัครใช้งาน</button>
       </form>
-      <a class="login-help" href="#login">กลับไปเข้าสู่ระบบ</a>
-    </div>
-  </section>`;
+      <a class="login-help" href="#login">กลับไปเข้าสู่ระบบ</a>`);
 }
 function registeredName(fullName, studentId) {
   return `${fullName} (${studentId})`;

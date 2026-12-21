@@ -176,27 +176,27 @@ body:not(.entrance) :is(.games-banner, .hero) {
 }
 
 @media (min-width: 61rem) and (min-aspect-ratio: 3/2) {
-  .student-login-scene {
+  .account-scene {
     grid-template-columns: minmax(0, min(40rem, 36vw));
     justify-content: start;
     padding-inline-start: 2.5vw;
     background-position: center, right center, center;
   }
-  .student-login-scene .login-card {
+  .account-scene .login-card {
     font-size: clamp(1.12rem, 1.45vw, 1.55rem);
   }
-  .student-login-scene .login-logo { width: min(65%, 10em); }
-  .student-login-scene h1 { font-size: clamp(2.5rem, 4vw, 4.2rem); }
-  .student-login-scene input:not([type=radio],[type=range]) { min-height: 2.8em; }
-  .student-login-scene .login-submit { font-size: 1.3em; min-height: 2.5em; }
-  .student-login-scene .login-stickers {
+  .account-scene .login-logo { width: min(65%, 10em); }
+  .account-scene h1 { font-size: clamp(2.5rem, 4vw, 4.2rem); }
+  .account-scene input:not([type=radio],[type=range]), .account-scene select { min-height: 2.8em; }
+  .account-scene .login-submit { font-size: 1.3em; min-height: 2.5em; }
+  .account-scene .login-stickers {
     inset: 3% auto 4% 1%;
     width: 34vw;
   }
-  .student-login-scene .login-stickers .sticker { font-size: clamp(1.1rem, 2vw, 2rem); }
-  .student-login-scene .sticker-pi { top: 3%; left: 4%; }
-  .student-login-scene .sticker-root { top: 54%; left: 0; }
-  .student-login-scene .sticker-angle { top: 7%; right: 2%; }
-  .student-login-scene .sticker-sum { bottom: 12%; right: 0; }
-  .student-login-scene .sticker-percent { bottom: 1%; left: 10%; }
+  .account-scene .login-stickers .sticker { font-size: clamp(1.1rem, 2vw, 2rem); }
+  .account-scene .sticker-pi { top: 3%; left: 4%; }
+  .account-scene .sticker-root { top: 54%; left: 0; }
+  .account-scene .sticker-angle { top: 7%; right: 2%; }
+  .account-scene .sticker-sum { bottom: 12%; right: 0; }
+  .account-scene .sticker-percent { bottom: 1%; left: 10%; }
 }

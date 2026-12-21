@@ -1,9 +1,7 @@
 'use strict';
 const ownerEmail='thunchanok.t.09@gmail.com';
 function teacherLogin() {
-  return `<section class="login-scene"><div class="login-card signup-card">
-    <a class="login-logo" href="#home"><img src="logo.webp" alt="MNG"></a>
-    <h1>เข้าสู่ระบบครู</h1>
+  return accountScene("เข้าสู่ระบบครู", `
     <form data-form="teacher">
       <label>อีเมลครู<input type="email" name="name" required autocomplete="username" placeholder="อีเมลเจ้าของโครงการ"></label>
       <label>รหัสผ่าน MNG<input name="code" required type="password" autocomplete="current-password" placeholder="รหัสผ่านสำหรับเว็บนี้"></label>
@@ -12,7 +10,7 @@ function teacherLogin() {
       <button class="secondary" name="action" value="verify">ส่งอีเมลยืนยันบัญชี</button>
       <small role="status">ครั้งแรก กรอกอีเมลแล้วกดตั้งรหัสผ่าน เปิดลิงก์ในกล่องจดหมายเพื่อตั้งรหัสผ่าน MNG</small>
     </form><a class="login-help" href="#login">กลับไปหน้านักเรียน</a>
-  </div></section>`;
+  `);
 }
 function authMessage(e) {
   if (!e.code) return e.message;
