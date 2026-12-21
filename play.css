@@ -1,0 +1,35 @@
+.world-page { background: #191426; color: #fff5e0; }
+.world-page .masthead { border-color: #4c3f5e; }
+.world-page .brand small, .world-title p, .key-help { color: #dccce8; }
+.world-page .mark { background: #e5f794; color: #201631; }
+.world-page main { max-width: 58rem; padding-block: 1.2rem 2rem; }
+.world-title { margin-bottom: 1rem; }
+.world-title h1 { letter-spacing: -.025em; }
+.world-title p { margin-top: .35rem; }
+.world { position: relative; border: 3px solid #746184; border-radius: .95rem; overflow: hidden; background: #527e54; }
+#map { width: 100%; display: block; aspect-ratio: 800 / 568; }
+.house-label { position: absolute; top: 13%; transform: translateX(-50%); background: #281939; color: #fff4d5; padding: .12rem .55rem; border-radius: .35rem; font-size: clamp(.8rem, 2vw, 1.12rem); font-weight: 850; pointer-events: none; white-space: nowrap; }
+.house-label.crepe { left: 27%; }
+.house-label.graph { left: 73%; }
+.world-controls { display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.2rem; padding-top: .9rem; }
+.dpad { display: grid; grid-template-columns: repeat(3, 2.75rem); gap: .2rem; touch-action: none; user-select: none; }
+.dpad button { width: 100%; padding: 0; background: #423451; border: 1px solid #756286; font-size: 1.2rem; }
+.dpad button:active { background: #674f7e; }
+.dpad [data-dir=up] { grid-column: 2; }
+.dpad [data-dir=left] { grid-column: 1; }
+.door-controls { flex: 1; text-align: center; }
+.door-controls p { margin-bottom: .35rem; }
+#enter { background: #e5f794; color: #201631; }
+.key-help { font-size: .875rem; }
+#graph-game { width: min(29rem, calc(100% - 2rem)); max-height: 90dvh; padding: 1.25rem; border: 1px solid #d2c1e4; border-radius: 1rem; background: #fff9ed; color: #24143b; }
+#graph-game::backdrop { background: #1b1024be; }
+#graph-game h2 { margin-block: .6rem .4rem; }
+#graph-game svg { display: block; width: min(100%, 19rem); margin: .5rem auto; }
+#star-result:not(:empty) { margin-top: .65rem; font-weight: 750; }
+@media (max-width: 38rem) { .key-help { display: none; } .door-controls { text-align: right; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .world { animation: mng-arrive 360ms var(--motion-ease) both; }
+  #enter:enabled { animation: mng-arrive 220ms var(--motion-ease) both; }
+  #graph-game[open] { animation: mng-arrive 250ms var(--motion-ease) both; }
+}

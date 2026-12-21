@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>นักสืบข้อมูล · MNG.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stats-walk.css">
+  <script defer src="vendor/firebase-app-compat.js"></script>
+  <script defer src="vendor/firebase-auth-compat.js"></script>
+  <script defer src="vendor/firebase-firestore-compat.js"></script>
+  <script defer src="firebase.js"></script>
+  <script defer src="stats-walk.js"></script>
+  <link rel="stylesheet" href="mng-theme.css">
+</head>
+<body class="stats-walk">
+  <header class="masthead">
+    <a class="brand" href="play.html"><img src="logo.webp" width="150" height="43" alt="MNG. Maths New Gen"></a>
+    <a class="button secondary" href="play.html">กลับลานเกม</a>
+  </header>
+  <main>
+    <header class="walk-heading">
+      <div><h1>นักสืบข้อมูล</h1><p>เดินสำรวจสวนข้อมูล แล้วไขโจทย์สถิติทั้ง 6 จุด</p></div>
+      <p class="walk-count">เก็บตราแล้ว <strong id="walk-count">0 / 6</strong></p>
+    </header>
+    <div class="walk-map" id="walk-map" tabindex="0" role="group" aria-label="แผนที่สวนข้อมูล" aria-describedby="walk-help" aria-description="แผนที่มี 5 แถวและ 7 ช่อง จุดโจทย์อยู่ที่ช่อง 2, 4 และ 6 ของแถว 2 และแถว 4">
+      <div class="walk-park" aria-hidden="true"></div>
+      <div class="walk-player" id="walk-player" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="walk-console">
+      <div class="walk-pad" role="group" aria-label="ปุ่มเดิน">
+        <button type="button" data-move="ArrowUp" aria-label="เดินขึ้น">↑</button>
+        <button type="button" data-move="ArrowLeft" aria-label="เดินซ้าย">←</button>
+        <button type="button" data-move="ArrowDown" aria-label="เดินลง">↓</button>
+        <button type="button" data-move="ArrowRight" aria-label="เดินขวา">→</button>
+      </div>
+      <div class="walk-interact">
+        <p id="walk-location" role="status"></p>
+        <button type="button" id="walk-open" disabled>เปิดโจทย์</button>
+      </div>
+    </div>
+    <p id="walk-help">ใช้ปุ่มบนจอหรือปุ่มลูกศรเพื่อเดินไปยืนบนหมายเลข แล้วกด <strong>เปิดโจทย์</strong> หรือกด E</p>
+    <section class="walk-finish panel" id="walk-finish" hidden>
+      <h2>เก็บตราครบแล้ว!</h2>
+      <p>คุณไขคดีทั้ง 6 จุดในสวนข้อมูลสำเร็จ</p>
+      <button type="button" id="walk-reset">เริ่มเดินใหม่</button>
+    </section>
+  </main>
+  <dialog class="walk-dialog" id="walk-dialog" aria-labelledby="walk-question">
+    <form method="dialog"><button class="secondary">กลับแผนที่</button></form>
+    <p class="walk-station-label" id="walk-station-label"></p>
+    <h2 id="walk-question" tabindex="-1"></h2>
+    <div id="walk-clue"></div>
+    <div class="walk-options" id="walk-options"></div>
+    <p class="walk-feedback" id="walk-feedback" role="status"></p>
+  </dialog>
+</body>
+</html>

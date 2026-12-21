@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนที่หอกราฟ · MNG.</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="play.css">
+  <script defer src="vendor/firebase-app-compat.js"></script>
+  <script defer src="vendor/firebase-auth-compat.js"></script>
+  <script defer src="vendor/firebase-firestore-compat.js"></script>
+  <script defer src="firebase.js"></script>
+  <script defer src="play.js"></script>
+  <link rel="stylesheet" href="mng-theme.css">
+</head>
+<body class="world-page">
+<header class="masthead"><a class="brand" href="./"><span class="mark">M.</span><span>MNG.<small>Math New Gen</small></span></a><a href="play.html">ลานเกมคณิต</a></header>
+<main>
+<header class="world-title"><h1>แผนที่หอกราฟ</h1><p>เดินไปที่ประตูบ้าน แล้วกดเข้าเล่น</p></header>
+<section class="world" aria-label="ลานเดินเลือกเกม">
+  <canvas id="map" width="800" height="568" aria-label="แผนที่ลานเกม บ้านร้านเครปอยู่ซ้าย บ้านหอกราฟอยู่ขวา"></canvas>
+  <div class="house-label crepe">ร้านเครป</div><div class="house-label graph">หอกราฟ</div>
+</section>
+<div class="world-controls">
+  <div class="dpad" role="group" aria-label="ปุ่มเดิน">
+    <button data-dir="up" aria-label="เดินขึ้น">↑</button><button data-dir="left" aria-label="เดินซ้าย">←</button><button data-dir="down" aria-label="เดินลง">↓</button><button data-dir="right" aria-label="เดินขวา">→</button>
+  </div>
+  <div class="door-controls">
+    <p id="location" role="status">เลือกบ้านได้จากลาน</p>
+    <button id="enter" disabled>เข้าบ้าน</button>
+  </div>
+  <p class="key-help">ปุ่มลูกศร / WASD สำหรับเดิน<br> Enter สำหรับเข้าบ้าน</p>
+</div>
+<dialog id="graph-game" aria-labelledby="challenge-title">
+  <form method="dialog"><button class="secondary close" value="close">กลับลาน</button></form>
+  <h2 id="challenge-title">ภารกิจหอกราฟ</h2>
+  <p>ไฟในหอจะติดเมื่อใส่จำนวนดาวถูกต้อง กราฟแสดงดาวที่เก็บได้ในแต่ละนาที</p>
+  <svg viewBox="0 0 300 164" role="img" aria-label="นาทีที่หนึ่งเก็บได้สองดาว นาทีที่สองสี่ดาว นาทีที่สามหกดาว นาทีที่สี่แปดดาว">
+    <path d="M42 18v114h235M42 108h235M42 84h235M42 60h235M42 36h235" fill="none" stroke="#bca8d5"/>
+    <path d="M42 132L98 108 154 84 210 60 266 36" fill="none" stroke="#5831ad" stroke-width="4"/>
+    <g fill="#5831ad"><circle cx="98" cy="108" r="5"/><circle cx="154" cy="84" r="5"/><circle cx="210" cy="60" r="5"/><circle cx="266" cy="36" r="5"/></g>
+    <g text-anchor="end"><text x="33" y="112">2</text><text x="33" y="88">4</text><text x="33" y="64">6</text><text x="33" y="40">8</text></g>
+    <g text-anchor="middle"><text x="98" y="151">1</text><text x="154" y="151">2</text><text x="210" y="151">3</text><text x="266" y="151">4</text></g>
+  </svg>
+  <form id="star-form"><label>นาทีที่ 3 เก็บดาวได้กี่ดวง<input id="stars" type="number" min="0" step="1" required></label><button>ส่งคำตอบ</button></form>
+  <p id="star-result" role="status"></p>
+</dialog>
+</main>
+</body>
+</html>

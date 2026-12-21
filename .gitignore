@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+.env*
+/bridge.html
+/discovery.html
+/notebooks.html
+/paper.html
+/pastel.html
+/sky.html
+/welcome*.png
+/mng-bridge.png
+/login-left.webp
+/login-right.webp
+/welcome.webp
+/welcome-mobile.webp

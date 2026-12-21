@@ -1,0 +1,202 @@
+:root {
+  --mng-text: #181547;
+  --mng-accent: #5223b7;
+  --mng-surface: #fffcff;
+  --mng-border: #dcd1f3;
+  --mng-pastel: radial-gradient(ellipse at top left, #ffcee9, transparent 52%),
+    radial-gradient(ellipse at top right, #d0e5ff, transparent 60%),
+    linear-gradient(145deg, #fff7fc, #eee7ff 62%, #e0ebff);
+  --mng-action: linear-gradient(112deg, #ad127b, #6922cd 52%, #3051cf);
+}
+
+body:not(.entrance) {
+  --ink: var(--mng-text);
+  --purple: var(--mng-accent);
+  --line: var(--mng-border);
+  --light: #f2e9ff;
+  background: var(--mng-pastel) fixed;
+}
+body:not(.entrance) :is(.panel:not(.shop), .dash-card, .curriculum-chapter) {
+  background-color: var(--mng-surface);
+  border-color: var(--mng-border);
+}
+:is(.teacher-layout, .student-layout) :is(button, .button):not(.secondary, .quiet, [aria-pressed], .dash-shortcut, .dash-cta) {
+  background-image: var(--mng-action);
+}
+body:not(.entrance) :is(.games-banner, .hero) {
+  background: linear-gradient(115deg, #46108d, #6630ce 54%, #3959ce);
+}
+.dash-hero { background: #35116f; }
+.dash-hero-art {
+  background: linear-gradient(90deg, #35116f 6%, #35116fee 39%, #35116f00 78%),
+    url("mng-notebooks.png") right 55% / cover no-repeat;
+}
+
+.login-scene {
+  grid-template-columns: minmax(0, 29rem);
+  justify-content: center;
+  padding: clamp(1.1rem, 4vw, 5rem);
+  background:
+    linear-gradient(115deg, #ffe1f16b, #eee4ff25 54%, #deeaff36),
+    url("mng-notebooks.png") center center / cover no-repeat,
+    var(--mng-pastel);
+}
+.login-scene::before,
+.login-scene::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.login-scene::before {
+  inset: 10% auto auto 3%;
+  width: min(28vw, 26rem);
+  height: 70%;
+  background:
+    linear-gradient(#8f65db30 1px, transparent 1px),
+    linear-gradient(90deg, #8f65db30 1px, transparent 1px);
+  background-size: 1.85rem 1.85rem;
+  mask-image: radial-gradient(ellipse, black 25%, transparent 73%);
+}
+.login-scene::after {
+  inset: 22% auto auto 7%;
+  width: min(20vw, 18rem);
+  aspect-ratio: 1;
+  border: 1px dashed #7c4bc85c;
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(.65);
+  background: radial-gradient(circle at 50% 50%, #eaa7fc66, transparent 66%);
+  box-shadow: 0 0 0 1.4rem #f3caff25, 0 0 0 3rem #d7c0ff21;
+}
+.login-card::before,
+.login-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 1.9rem;
+  aspect-ratio: 1;
+  background: #fff6ff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.login-card::before { top: 13%; left: -3rem; }
+.login-card::after { right: -2.25rem; bottom: 14%; width: 1.35rem; background: #ffd8fa; }
+.login-card {
+  position: relative;
+  width: 100%;
+  padding: clamp(1.2rem, 3vw, 2.4rem);
+  border: 1px solid #ffffff9c;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  background: #fffcffbb;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  box-shadow: 0 1.1rem 3.4rem #27104446;
+  color: var(--mng-text);
+  font-size: 1rem;
+}
+.login-card h1 {
+  color: var(--mng-accent);
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  margin: .45em 0 .6em;
+}
+.login-card input:not([type=radio],[type=range]), .login-card select {
+  border: 1px solid #a595ca;
+  background: #faf7ff;
+  min-height: 2.85rem;
+}
+.login-card .login-submit {
+  min-height: 3rem;
+  border: 3px solid transparent;
+  border-radius: 2rem;
+  background: linear-gradient(#ffffff53, transparent 43%) padding-box,
+    var(--mng-action) padding-box,
+    linear-gradient(155deg, #ef9fdc, #fff 32%, #b1a4ed 57%, #f5faff) border-box;
+  box-shadow: 0 .2rem 0 #785bd1, 0 .45rem 1rem #7030bb32;
+  font-size: 1.24rem;
+}
+.login-help { color: #5426ad; }
+.login-card footer {
+  border-color: var(--mng-border);
+  font-size: .84rem;
+  color: #584b72;
+}
+
+@media (max-width: 50rem) {
+  .login-scene { background-position: center, 74% center, center; }
+  .login-card::before { left: .35rem; top: .35rem; width: 1rem; }
+  .login-card::after { right: .4rem; bottom: .4rem; width: .85rem; }
+}
+@media (max-width: 39rem) {
+  .dash-hero-art {
+    background: url("mng-notebooks.png") right 57% / cover no-repeat;
+    mask-image: linear-gradient(transparent, black 45%);
+  }
+}
+
+.login-stickers {
+  position: absolute;
+  inset: 7% auto 10% 3%;
+  width: max(0px, min(29vw, calc((100% - 31rem) / 2 - 4vw)));
+  pointer-events: none;
+  font-family: system-ui, sans-serif;
+}
+.login-stickers .sticker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border: 2px solid #ffffffe0;
+  border-radius: .52em;
+  background: linear-gradient(160deg, #fff9, transparent 58%), var(--sticker-tint);
+  box-shadow: inset 0 -4px 7px #5c31951c, 0 .14em 0 var(--sticker-edge), 0 .27em .55em #6b39b02b;
+  color: var(--sticker-ink);
+  font-size: clamp(1.5rem, 4.1vw, 5rem);
+  font-weight: 750;
+  line-height: 1;
+  text-shadow: 0 1px white;
+}
+.sticker-pi { top: 8%; left: 11%; rotate: -14deg; --sticker-tint: #efb2fa; --sticker-edge: #ca81e1; --sticker-ink: #6c208f; }
+.sticker-angle { top: 24%; right: 5%; rotate: 16deg; --sticker-tint: #a6d8fc; --sticker-edge: #76abed; --sticker-ink: #304cab; }
+.sticker-root { top: 45%; left: 3%; rotate: -8deg; --sticker-tint: #b5f1e7; --sticker-edge: #78d4c3; --sticker-ink: #176156; }
+.sticker-sum { bottom: 21%; right: 11%; rotate: 13deg; --sticker-tint: #ffc4e3; --sticker-edge: #e58dbf; --sticker-ink: #9a235f; }
+.sticker-percent { bottom: 1%; left: 14%; rotate: -16deg; --sticker-tint: #c6b9ff; --sticker-edge: #a99bed; --sticker-ink: #452589; }
+.login-stickers .sticker-spark {
+  width: auto;
+  font-size: clamp(1.3rem, 2.5vw, 2.7rem);
+  color: #a452de;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.sticker-spark-top { top: 6%; right: 16%; }
+.sticker-spark-bottom { bottom: 5%; right: 23%; }
+
+@media (max-width: 60rem), (max-height: 32rem) {
+  .login-stickers { display: none; }
+}
+
+@media (min-width: 61rem) and (min-aspect-ratio: 3/2) {
+  .student-login-scene {
+    grid-template-columns: minmax(0, min(40rem, 36vw));
+    justify-content: start;
+    padding-inline-start: 2.5vw;
+    background-position: center, right center, center;
+  }
+  .student-login-scene .login-card {
+    font-size: clamp(1.12rem, 1.45vw, 1.55rem);
+  }
+  .student-login-scene .login-logo { width: min(65%, 10em); }
+  .student-login-scene h1 { font-size: clamp(2.5rem, 4vw, 4.2rem); }
+  .student-login-scene input:not([type=radio],[type=range]) { min-height: 2.8em; }
+  .student-login-scene .login-submit { font-size: 1.3em; min-height: 2.5em; }
+  .student-login-scene .login-stickers {
+    inset: 3% auto 4% 1%;
+    width: 34vw;
+  }
+  .student-login-scene .login-stickers .sticker { font-size: clamp(1.1rem, 2vw, 2rem); }
+  .student-login-scene .sticker-pi { top: 3%; left: 4%; }
+  .student-login-scene .sticker-root { top: 54%; left: 0; }
+  .student-login-scene .sticker-angle { top: 7%; right: 2%; }
+  .student-login-scene .sticker-sum { bottom: 12%; right: 0; }
+  .student-login-scene .sticker-percent { bottom: 1%; left: 10%; }
+}

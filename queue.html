@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แก้คิวก่อนหมดพัก · MNG.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="queue.css">
+  <script defer src="queue.js"></script>
+  <link rel="stylesheet" href="mng-theme.css">
+</head>
+<body class="queue-page">
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark">M.</span><span>MNG.<small>Math New Gen</small></span></a>
+    <a class="back" href="world.html">กลับแผนที่</a>
+  </header>
+  <main class="queue-game">
+    <header class="page-title">
+      <h1>แก้คิวก่อนหมดพัก</h1>
+      <p>เลือกเวลาเปิดโต๊ะเสริม แล้วดูว่าจะลดคิวร้านเครปได้กี่คน</p><span class="break-time">พักเที่ยง <b>10</b> นาที</span>
+    </header>
+    <div class="game-board">
+      <section class="shop" aria-labelledby="shop-title">
+        <div class="shop-header"><h2 id="shop-title">ร้านเครป</h2><div id="queue-reading" class="queue-reading" aria-live="polite"></div></div>
+        <div class="shop-scene" aria-hidden="true">
+          <div class="stall"><div class="stall-sign">เครป<span>ทำสด</span></div><div class="awning"></div><div class="serving"><span class="cook"></span><i></i></div><div class="counter"></div></div>
+          <div id="extra-stall" class="extra-stall">โต๊ะเสริม<span id="stall-state">ปิด</span></div>
+          <div id="customers" class="customers"></div>
+        </div>
+        <div id="view-switch" class="view-switch" role="group" aria-label="คิวที่แสดง" hidden>
+          <button type="button" data-view="before" aria-pressed="false">ก่อนทดลอง</button>
+          <button type="button" data-view="after" aria-pressed="true">หลังทดลอง</button>
+        </div>
+      </section>
+      <section class="chart-panel" aria-labelledby="chart-title">
+        <h2 id="chart-title">จำนวนคนรอ</h2>
+        <p class="muted">แตะจุดบนกราฟเพื่อดูคิวในนาทีนั้น</p>
+        <svg id="queue-chart" viewBox="0 0 460 250" role="img" aria-label="กราฟจำนวนคนรอในแต่ละนาที"></svg>
+        <div class="chart-controls">
+          <div class="legend"><span>คิวเดิม</span><span id="after-key" hidden>คิวหลังเปิดโต๊ะเสริม</span></div>
+          <label for="inspect-minute">ดูคิวนาทีที่ <output id="minute-value" for="inspect-minute">0</output></label>
+          <input type="range" id="inspect-minute" min="0" max="10" value="0">
+        </div>
+      </section>
+    </div>
+    <section class="experiment" aria-labelledby="experiment-title">
+      <div><h2 id="experiment-title">เปิดโต๊ะเสริม</h2><p>โต๊ะเสริมช่วยทำเครปเพิ่มได้ 2 คนต่อนาที</p></div>
+      <form id="experiment-form">
+        <label for="open-minute">เริ่มเปิดโต๊ะ
+          <select id="open-minute"></select>
+        </label>
+        <button type="submit">ทดลอง</button>
+      </form>
+      <p id="experiment-result" aria-live="polite" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

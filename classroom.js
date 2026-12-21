@@ -1,0 +1,242 @@
+'use strict';
+// The UI uses names; all persisted joins, answers and marks use Firebase UIDs.
+const classroom=(()=>{
+  let rows={}, stops=[], roomStops=new Map(), profile={}, saving=false, generation=0;
+  let state={plans:{},rooms:{},runs:{}};
+  const all=k=>Object.values(rows[k]||{});
+  const links=id=>all('members').filter(m=>m.uid===id);
+  const nameFor=id=>{
+    const student=rows.students?.[id];
+    return student?registeredName(student.fullName,decodeId(student.email)||id):id;
+  };
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const accounts=()=>Object.fromEntries(Object.entries(rows.students||{}).map(([id,s])=>[decodeId(s.email)||id,{...s,uid:id}]));
+  function stop() {
+    generation++;closingRun=null;
+    stops.splice(0).forEach(fn=>fn());
+    roomStops.forEach(fn=>fn());
+    roomStops.clear();
+    rows={}; profile={}; state={rooms:{},runs:{},plans:{}};
+  }
+  function rebuild() {
+    const runs={};
+    for (const record of all('runs')) {
+      const run=runs[record.id]={...structuredClone(record),attendance:{},answers:{},reviews:{},grades:{}};
+      const keys=rows.keys?.[run.id]?.correct;
+      if (keys) run.plan.slides.forEach((q,i)=>q.correct=keys[i]);
+    }
+    for (const check of all('checks')) {
+      const r=runs[check.run];
+      if (r) r.attendance[check.manualName||nameFor(check.uid)]={at:check.at?.toMillis()||Date.now(),manual:!!check.manualName};
+    }
+    for (const a of all('answers')) {
+      const r=runs[a.run];
+      if (!r) continue;
+      const name=nameFor(a.uid);
+      (r.answers[a.index]||={})[name]=a.history;
+      if (a.review) (r.reviews[a.index]||={})[name]=a.review;
+    }
+    for (const g of all('grades')) if (runs[g.run]) runs[g.run].grades[nameFor(g.uid)]=g.scores;
+    state={plans:rows.plans||{},rooms:rows.rooms||{},runs};
+  }
+  let closingRun;
+  function refresh(kind,before) {
+    if (!session || saving) return;
+    const page=route()[0];
+    if (page==='new' && kind!=='rooms') return;
+    if (['edit','preview'].includes(page) && kind!=='plans') return;
+    if (page==='edit' && app.querySelector('[data-form="plan"]')) return;
+    if (page==='profile' || (page==='revise' && app.querySelector('[data-form="revision"]'))) return;
+    if (page==='review' && app.querySelector('details[open]')) return;
+    if (page==='lessons' && Array.from(app.querySelectorAll('form input')).some(input=>input.value)) return;
+    if (page==='teach' && app.querySelector('[data-form="attendance"] input')?.value) return;
+    const after=currentRun(state);
+    if (page==='live' && before && !after) closingRun=before.id;
+    if (page==='live' && before && !after && state.runs[before.id]?.ended) return go('summary/'+before.id);
+    if (page==='live' && !after && !before && kind==='runs') {
+      const latest=Object.values(state.runs).filter(r=>r.room===room && r.ended && r.attendance[session.name])
+        .sort((a,b)=>b.ended-a.ended)[0];
+      if (latest && latest.id===closingRun) return go('summary/'+latest.id);
+    }
+    if (page==='live' && before && after && before.id===after.id && before.index===after.index &&
+        before.open===after.open && before.reveal===after.reveal && kind!=='answers' && kind!=='checks') return;
+    if (app.querySelector('form input:focus,form textarea:focus') && page!=='live') return;
+    render();
+  }
+  function watch(kind,query,code) {
+    const token=generation;
+    const off=query.onSnapshot(snapshot=>{
+      if (token!==generation || (code && !roomStops.has(code))) return;
+      const before=currentRun(state);
+      if (code) {
+        for (const [id,r] of Object.entries(rows.runs||{})) if (r.room===code) delete rows.runs[id];
+      } else rows[kind]={};
+      for (const d of snapshot.docs) (rows[kind]||={})[d.id]=d.data();
+      if (kind==='members' && session.role==='student') {
+        session.rooms=links(session.cloudUid).filter(m=>m.approved).map(m=>m.room);
+        if (!session.rooms.includes(room)) selectRoom(session.rooms[0]||'MNG1');
+        for (const [key,cancel] of roomStops) if (!session.rooms.includes(key)) {
+          cancel();roomStops.delete(key);
+          for (const [id,r] of Object.entries(rows.runs||{})) if (r.room===key) delete rows.runs[id];
+        }
+        for (const key of session.rooms) if (!roomStops.has(key))
+          watch('runs',mngDB.collection('runs').where('room','==',key),key);
+      }
+      if (kind==='rooms' && session?.role==='teacher' && rows.rooms.MNG1 && !rows.rooms[room]) selectRoom('MNG1');
+      rebuild();
+      if (!session && kind==='rooms') {
+        const select=app.querySelector('form[data-form="signup"] select');
+        if (select) select.innerHTML='<option value="">'+(snapshot.empty?'รอครูเปิดห้องเรียน':'เลือกห้องเรียน')+'</option>'+roomOptions(state,select.value);
+      } else refresh(kind,before);
+    },err=>{
+      if (generation!==token) return;
+      if (code) {
+        roomStops.delete(code);
+        for (const [id,r] of Object.entries(rows.runs||{})) if (r.room===code) delete rows.runs[id];
+        rebuild();render();
+      }
+      message('โหลดข้อมูลไม่สำเร็จ · '+err.code+' กรุณาเปิดหน้าใหม่');
+    });
+    if (code) roomStops.set(code,off); else stops.push(off);
+  }
+  function directory(){watch('rooms',mngDB.collection('rooms'));}
+  async function join(code,user=mngAuth.currentUser) {
+    const id=user.uid+'_'+code;
+    if (rows.members?.[id]) return;
+    await ref('members',id).set({uid:user.uid,room:code,approved:false});
+  }
+  async function start(user,registration) {
+    const id=decodeId(user.email);
+    const teacher=!id && user.emailVerified && user.email==='thunchanok.t.09@gmail.com';
+    if (!teacher && !id) throw Error('บัญชีนี้ไม่มีสิทธิ์ครู');
+    const account=ref('students',user.uid);
+    let s;
+    if (teacher) {
+      const base=ref('rooms','MNG1');
+      await mngDB.runTransaction(async tx=>{
+        if (!(await tx.get(base)).exists) tx.set(base,{name:'ม.1 ห้องทดลอง',active:null});
+      });
+    } else {
+      s=(await account.get({source:'server'})).data();
+      if (!s) {
+        if (!registration) throw Error('กรุณาสมัครซ้ำด้วยรหัสเดิมเพื่อบันทึกข้อมูลให้ครบ');
+        s={...registration,email:user.email};
+        await account.set(s);
+      } else if (!s.email) {
+        await account.update({email:user.email});s.email=user.email;
+      }
+      const mine=await mngDB.collection('members').where('uid','==',user.uid).get({source:'server'});
+      if (!mine.docs.some(d=>d.data().room===s.room) && (await ref('rooms',s.room).get()).exists)
+        await join(s.room,user);
+    }
+    const p=(await ref('profiles',user.uid).get({source:'server'})).data();
+    stop();profile=p||{};
+    session={cloudUid:user.uid,studentId:id,role:teacher?'teacher':'student',rooms:[],
+      name:teacher?'ครูกี้':registeredName(s.fullName,id)};
+    if (s) rows.students={[user.uid]:s};
+    directory();
+    if (teacher) for (const k of ['students','plans','runs','keys']) watch(k,mngDB.collection(k));
+    for (const k of ['members','answers','checks','grades','practice']) {
+      const col=mngDB.collection(k);
+      watch(k,teacher?col:col.where('uid','==',user.uid));
+    }
+  }
+  async function membership(id) {
+    const item=rows.members[id];
+    if (item) await ref('members',id).update({approved:!item.approved});
+  }
+  async function saveProfile(value) {
+    await ref('profiles',session.cloudUid).set(value); profile=value;
+  }
+  function person(name) { return Object.keys(rows.students||{}).find(id=>nameFor(id)===name); }
+  function checkWrites(batch,r,old) {
+    for (const name of Object.keys(r.attendance)) {
+      if (old?.attendance[name]) continue;
+      const id=person(name);
+      if (!id) throw Error('ไม่พบบัญชีนักเรียนที่เช็กชื่อ');
+      const record={run:r.id,uid:id,at:serverTime()};
+      batch.set(ref('checks',record.uid+'_'+r.id),record);
+    }
+    for (const name of Object.keys(old?.attendance||{})) if (!r.attendance[name]) {
+      const check=all('checks').find(c=>c.run===r.id && (c.manualName||nameFor(c.uid))===name);
+      if (check) batch.delete(ref('checks',check.uid+'_'+r.id));
+    }
+  }
+  function answerWrites(batch,r,old) {
+    for (const [i,answers] of Object.entries(r.answers)) for (const [name,history] of Object.entries(answers)) {
+      const id=person(name);
+      const key=id+'_'+r.id+'_'+i;
+      const review=r.reviews[i]?.[name];
+      const a=ref('answers',key);
+      if (!same(history,old?.answers[i]?.[name])) {
+        const d={uid:id,run:r.id,index:Number(i),history,submittedAt:serverTime()};
+        if (review) d.review=review;
+        batch.set(a,d);
+      } else if (!same(review,old?.reviews[i]?.[name])) batch.update(a,{review});
+    }
+  }
+  function runFields(r) {
+    if (!r) return null;
+    const {attendance,answers,reviews,grades,...lesson}=r;
+    return structuredClone(lesson);
+  }
+  async function publishScores(r) {
+    // Read again after the close commits to include answers arriving at the deadline.
+    const [checks,answers]=await Promise.all(['checks','answers'].map(k=>
+      mngDB.collection(k).where('run','==',r.id).get({source:'server'})));
+    const data={...r,answers:{},grades:{}};
+    for (const doc of answers.docs) {
+      const a=doc.data();
+      (data.answers[a.index]||={})[a.uid]=a.history;
+    }
+    let batch=mngDB.batch(), count=0;
+    for (const doc of checks.docs) {
+      const c=doc.data();
+      if (c.manualName) continue;
+      const {scores}=scoreFor(data,c.uid);
+      batch.set(ref('grades',doc.id),{run:r.id,uid:c.uid,scores});
+      if (++count%400===0) {await batch.commit();batch=mngDB.batch();}
+    }
+    if (count%400) await batch.commit();
+  }
+  async function save(change) {
+    if (saving || !session) return false;
+    const old=state, next=structuredClone(old), previousRoom=room;
+    saving=true;
+    try {
+      change(next);
+      const batch=mngDB.batch();
+      let closed;
+      for (const k of ['rooms','plans']) for (const [id,value] of Object.entries(next[k])) {
+        if (!same(value,old[k][id])) {
+          if (k==='plans' && new Blob([JSON.stringify(value)]).size>990000) throw Error('คาบใหญ่เกินไป กรุณาลดขนาดรูปหรือแบ่งเป็นสองคาบ');
+          batch.set(ref(k,id),value);
+        }
+      }
+      for (const [id,r] of Object.entries(next.runs)) {
+        const prev=old.runs[id];
+        if (same(r,prev)) continue;
+        const lesson=runFields(r);
+        if (!same(lesson,runFields(prev))) {
+          if (prev && !prev.ended && !rows.keys?.[id]) throw Error('กรุณารอโหลดเฉลยก่อนควบคุมคาบ');
+          if (!prev) batch.set(ref('keys',id),{correct:r.plan.slides.map(q=>q.correct??0)});
+          if (!r.ended) lesson.plan.slides.forEach(q=>delete q.correct);
+          else if (!prev?.ended) closed=r;
+          batch.set(ref('runs',id),lesson);
+        }
+        checkWrites(batch,r,prev);answerWrites(batch,r,prev);
+      }
+      await batch.commit();
+      if (closed) {
+        try {await publishScores(closed);}
+        catch {message('จบคาบแล้ว กดบันทึกคะแนนอีกครั้งในรายงาน');}
+      }
+      return true;
+    } catch(e) {
+      selectRoom(previousRoom);
+      message(e.code?'บันทึกไม่ได้ · '+e.code+' ตรวจสิทธิ์ ขนาดคาบ และการเชื่อมต่อ':e.message);
+      return false;
+    } finally {saving=false;}
+  }
+  return {read:()=>state,profile:()=>profile,all,links,accounts,nameFor,stop,start,directory,join,membership,save,saveProfile,publishScores};
+})();
