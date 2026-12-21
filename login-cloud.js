@@ -1,14 +1,15 @@
 'use strict';
 const ownerEmail='thunchanok.t.09@gmail.com';
+const teacherLoginName='123';
 function teacherLogin() {
   return accountScene("เข้าสู่ระบบครู", `
     <form data-form="teacher">
-      <label>อีเมลครู<input type="email" name="name" required autocomplete="username" placeholder="อีเมลเจ้าของโครงการ"></label>
+      <label>ชื่อเข้าระบบครู<input type="text" name="name" required autocomplete="username" autocapitalize="none" placeholder="123 หรืออีเมลครู"></label>
       <label>รหัสผ่าน MNG<input name="code" required type="password" autocomplete="current-password" placeholder="รหัสผ่านสำหรับเว็บนี้"></label>
       <button class="login-submit">เข้าสู่ระบบครู</button>
       <button class="secondary" name="action" value="reset" formnovalidate>ตั้งรหัสผ่านครั้งแรก / ลืมรหัสผ่าน</button>
       <button class="secondary" name="action" value="verify">ส่งอีเมลยืนยันบัญชี</button>
-      <small role="status">ครั้งแรก กรอกอีเมลแล้วกดตั้งรหัสผ่าน เปิดลิงก์ในกล่องจดหมายเพื่อตั้งรหัสผ่าน MNG</small>
+      <small role="status">ครั้งแรก กรอก 123 หรืออีเมลครู แล้วกดตั้งรหัสผ่าน เปิดลิงก์ในกล่องจดหมายเพื่อตั้งรหัสผ่าน MNG</small>
     </form><a class="login-help" href="#login">กลับไปหน้านักเรียน</a>
   `);
 }
@@ -38,7 +39,8 @@ async function authenticate(form,values) {
     const password=String(values.get(kind==='signup'?'password':'code')||'');
     let registration,user;
     if (kind==='teacher') {
-      if (name.toLowerCase()!==ownerEmail) throw Error('กรุณากรอกอีเมลครูที่ลงทะเบียนไว้');
+      const email=name===teacherLoginName ? ownerEmail : name.toLowerCase();
+      if (email!==ownerEmail) throw Error('กรุณากรอก 123 หรืออีเมลครูที่ลงทะเบียนไว้');
       if (action==='reset') {
         // Only the mailbox owner can set a usable initial password.
         const secret=Array.from(crypto.getRandomValues(new Uint8Array(32))).join('-');
