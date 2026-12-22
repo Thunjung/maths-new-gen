@@ -680,7 +680,7 @@ async function render() {
   const logout = button('ออกจากระบบ','logout','secondary');
   nav.innerHTML = teacher
     ? profileLink + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
-      '<a href="learning.html#roadmap">แผนพัฒนา</a>' + logout
+      logout
     : `<span class="student-menu-title">กิจกรรมเรียนด้วยตนเอง</span>
       ${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}
       <div class="student-menu-account">${profileLink}${logout}</div>`;
