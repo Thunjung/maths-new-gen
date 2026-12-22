@@ -157,7 +157,7 @@ function login() {
         <button class="login-submit">เข้าสู่ระบบ</button>
       </form>
       <a class="login-help" href="#signup">สมัครใช้งาน</a> · <a class="login-help" href="#teacher">เข้าสู่ระบบครู</a>
-      <footer>พัฒนาระบบโดย <strong>นักศึกษาชั้นปีที่ 4</strong><br>สาขาวิชาด้านการสอนคณิตศาสตร์<br>ปีการศึกษา 2569 มหาวิทยาลัยวลัยลักษณ์</footer>`);
+      <footer><a href="learning.html#about">เกี่ยวกับ MNG</a><br>พัฒนาระบบโดย <strong>นักศึกษาชั้นปีที่ 4</strong><br>สาขาวิชาด้านการสอนคณิตศาสตร์<br>ปีการศึกษา 2569 มหาวิทยาลัยวลัยลักษณ์</footer>`);
 }
 function signup() {
   return accountScene("สมัครใช้งาน", `
@@ -533,6 +533,37 @@ function practiceList(teacher=false) {
   return `<section class="panel stack"><h2>ผลฝึกเกม</h2><small>บันทึกจากเครื่องผู้เล่น แยกจากคะแนนสอบ</small>
     ${results.map(p=>`<div class="row"><span>${teacher?escape(classroom.nameFor(p.uid))+' · ':''}${gameTitle(p.game)} · ${p.at?.toDate().toLocaleString('th-TH')||'กำลังบันทึก'}</span><strong>${p.points} / ${gameTotal(p.game)}</strong></div>`).join('')||'<p>ยังไม่มีผลฝึก</p>'}</section>`;
 }
+function studentRecords(data, compare = false) {
+  const records = Object.values(data.runs)
+    .filter(run => session.rooms.includes(run.room) && Object.hasOwn(run.attendance, session.name))
+    .sort((a, b) => b.attendance[session.name].at - a.attendance[session.name].at);
+  const heading = compare ? 'วิเคราะห์ผลการเรียน' : 'งานของฉัน';
+  const description = compare ? 'เปรียบเทียบคะแนนก่อนและหลังเรียนจากคาบจริง' : 'งาน คะแนน และประวัติการเช็กชื่อ';
+  const scoreText = ([points, total]) => total ? points + ' / ' + total : 'ยังไม่มีคะแนน';
+  return title(heading, description) + '<div class="stack">' +
+    (compare ? '' : link('ดูงานที่ต้องส่ง', 'home/work', 'secondary')) +
+    (records.map(run => {
+      const grades = run.ended ? run.grades?.[session.name] : null;
+      let content;
+      if (compare) {
+        if (!grades) content = '<p>รอครูบันทึกคะแนน</p>';
+        else {
+          const [pre, preTotal] = grades.pre;
+          const [post, postTotal] = grades.post;
+          const delta = preTotal && postTotal ? Math.round(100 * (post / postTotal - pre / preTotal)) : null;
+          content = `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>
+            ${delta === null ? '' : `<p>ผลต่าง ${delta > 0 ? '+' : ''}${delta} จุดเปอร์เซ็นต์</p>`}`;
+        }
+      } else {
+        const at = new Date(run.attendance[session.name].at);
+        const work = run.plan.slides.flatMap((item, index) => item.type === 'work'
+          ? [`<li>${escape(item.title || 'งานส่ง')} · ${run.answers[index]?.[session.name]?.length ? 'ส่งแล้ว' : 'ยังไม่ส่ง'}</li>`] : []);
+        content = `<p>เช็กชื่อ ${at.toLocaleString('th-TH')}</p>${work.length ? '<ul>'+work.join('')+'</ul>' : ''}
+          ${grades ? `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>` : ''}`;
+      }
+      return `<section class="panel stack"><h2>${planName(run.plan)}</h2>${content}</section>`;
+    }).join('') || '<section class="panel">ยังไม่มีประวัติการเข้าเรียน</section>') + '</div>';
+}
 function reports(data) {
   const reports = Object.values(data.runs).filter(run=>run.room===room);
   return title('รายงานผลการเรียน', 'คะแนน Pre-test และ Post-test ของนักเรียนในห้องที่เลือก') +
@@ -638,17 +669,18 @@ async function render() {
   const displayName = profile.displayName || (teacher ? session.name : session.name.replace(/ \([A-Z0-9._-]+\)$/, ''));
   const profileLink = `<a class="profile-link" href="#profile" ${page === 'profile' ? 'aria-current="page"' : ''}>
     ${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span></a>`;
-  const studentSections = {'home/work': 'แบบฝึกทักษะ', 'home/tests': 'แบบทดสอบ', 'home/results': 'ผลการเรียน'};
+  const studentSections = {'home/work': 'แบบฝึกทักษะ', 'home/tests': 'แบบทดสอบ', 'home/results': 'ผลการเรียน', tasks:'งานของฉัน', analytics:'วิเคราะห์ผล'};
   const activeRoute = id && page === 'home' ? page + '/' + id : page;
   nav.innerHTML = (teacher ? profileLink : '') +
     Object.entries(teacher ? navItems : {...navItems, ...studentSections}).map(([key,label])=>`<a href="#${key}" ${key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
-    (teacher ? '' : '<a href="play.html">ลานเกมคณิต</a>' + profileLink) + button('ออกจากระบบ','logout','secondary');
+    (teacher ? '<a href="learning.html#roadmap">แผนพัฒนา</a>' : '<a href="learning.html#lessons">เรียนด้วยตนเอง</a><a href="learning.html#resources">สื่อเพิ่มเติม</a><a href="play.html">ลานเกมคณิต</a>' + profileLink) + button('ออกจากระบบ','logout','secondary');
   if (page === 'profile') {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
   const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>editor(data,id),preview:()=>preview(data,id,Number(index)||0),teach:()=>teach(data),review:()=>reviews(data),reports:()=>reports(data)} :
     {home:()=>id === 'lessons' ? studentCurriculum() : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
+      tasks:()=>studentRecords(data), analytics:()=>studentRecords(data,true),
       exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${experience(data).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}</section>${practiceList()}`};
   if (teacher && page==='new') {
     if (!data.rooms[room]) {app.innerHTML='<p>กำลังโหลดห้องเรียน…</p>';return;}
