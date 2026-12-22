@@ -102,8 +102,13 @@ const classroom=(()=>{
   function directory(){watch('rooms',mngDB.collection('rooms'));}
   async function join(code,user=mngAuth.currentUser) {
     const id=user.uid+'_'+code;
-    if (rows.members?.[id]) return;
-    await ref('members',id).set({uid:user.uid,room:code,approved:false});
+    const membership = ref('members',id);
+    return mngDB.runTransaction(async transaction => {
+      const existing = await transaction.get(membership);
+      if (existing.exists) return existing.data().approved === true;
+      transaction.set(membership,{uid:user.uid,room:code,approved:true});
+      return true;
+    });
   }
   async function start(user,registration) {
     const id=decodeId(user.email);

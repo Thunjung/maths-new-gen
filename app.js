@@ -174,7 +174,7 @@ function signup() {
         <label>รหัสผ่านเข้าสู่ระบบ
           <input name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านอย่างน้อย 8 ตัวอักษร" minlength="8" maxlength="128" required>
         </label>
-        <small>เมื่อสมัครแล้ว รอครูอนุมัติก่อนเข้าคาบ</small>
+        <small>สมัครแล้วเข้าใช้งานและเข้าห้องที่เลือกได้ทันที</small>
         <button class="login-submit">สมัครใช้งาน</button>
       </form>
       <a class="login-help" href="#login">กลับไปเข้าสู่ระบบ</a>`);
@@ -470,8 +470,8 @@ function studentHome(data) {
       <section class="dash-card dash-rooms" aria-labelledby="dash-room-title">
         <h2 id="dash-room-title" tabindex="-1">${dashboardIcon('classroom')}ห้องเรียน</h2>
         ${Object.keys(classrooms).length ? `<label>ห้องที่เข้าร่วม<select id="room-select">${roomOptions({rooms: classrooms}, room)}</select></label>` : ''}
-        ${classroom.links(session.cloudUid).filter(m=>!m.approved).map(m=>`<p class="pill">รอครูอนุมัติ · ${escape(m.room)}</p>`).join('')}
-        <form data-form="join"><label>รหัสห้องเรียน<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>ขอเข้าห้อง</button></form>
+        ${classroom.links(session.cloudUid).filter(m=>!m.approved).map(m=>`<p class="pill">ติดต่อครูเพื่อเปิดสิทธิ์ · ${escape(m.room)}</p>`).join('')}
+        <form data-form="join"><label>รหัสห้องเรียน<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
       </section>
       <section class="dash-card dash-exp">
         <h2>${dashboardIcon('bolt')}EXP ส่วนตัว</h2>
@@ -905,8 +905,9 @@ app.addEventListener('submit',async event=>{
   if (kind==='join' && session.role==='student') {
     if (!Object.hasOwn(read().rooms,code)) {message('ไม่พบรหัสห้องเรียนนี้');return;}
     try {
-      await classroom.join(code);
-      message(session.rooms.includes(code)?'เข้าร่วมแล้ว':'รอครูอนุมัติห้อง '+code);
+      const joined = await classroom.join(code);
+      if (joined) selectRoom(code);
+      message(joined?'เข้าห้อง '+code+' แล้ว':'ติดต่อครูเพื่อเปิดสิทธิ์ห้อง '+code);
       render();
     } catch(e) {message(authMessage(e));}
     return;
