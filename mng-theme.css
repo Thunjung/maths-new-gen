@@ -26,9 +26,9 @@ body:not(.entrance) :is(.panel:not(.shop), .dash-card, .curriculum-chapter) {
 body:not(.entrance) :is(.games-banner, .hero) {
   background: linear-gradient(115deg, #46108d, #6630ce 54%, #3959ce);
 }
-.dash-hero { background: #35116f; }
+.dash-hero { background: #ead9ff; }
 .dash-hero-art {
-  background: linear-gradient(90deg, #35116f 6%, #35116fee 39%, #35116f00 78%),
+  background: linear-gradient(90deg, #ead9ff 24%, #ead9ffd9 42%, #ead9ff00 66%),
     url("mng-notebooks.png") right 55% / cover no-repeat;
 }
 

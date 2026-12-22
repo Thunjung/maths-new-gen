@@ -193,6 +193,24 @@ const classroom=(()=>{
     const {attendance,answers,reviews,grades,...lesson}=r;
     return structuredClone(lesson);
   }
+  // Save the room's top three on its newest finished lesson, where approved members may read it.
+  async function publishTop(r,latestAnswers) {
+    const lessons=[...Object.values(state.runs).filter(x=>x.room===r.room && x.ended && x.id!==r.id),r];
+    const slides=Object.fromEntries(lessons.map(x=>[x.id,x.plan.slides]));
+    const total=lessons.reduce((sum,x)=>sum+x.plan.slides.filter(canAnswer).length,0);
+    const approved=new Set(all('members').filter(m=>m.room===r.room && m.approved).map(m=>m.uid));
+    const sent={};
+    for (const a of [...all('answers').filter(a=>a.run!==r.id),...latestAnswers]) {
+      if (!approved.has(a.uid) || !canAnswer(slides[a.run]?.[a.index])) continue;
+      const entry=sent[a.uid]||={uid:a.uid,count:0,last:0};
+      entry.count++;entry.last=Math.max(entry.last,a.history[0].at);
+    }
+    // Equal shares are ordered by who finished sending first.
+    const top=Object.values(sent).sort((a,b)=>b.count-a.count || a.last-b.last).slice(0,3)
+      .map(({uid,count})=>({uid,percent:Math.round(100*count/total)}));
+    const newest=lessons.reduce((a,b)=>b.ended>a.ended?b:a);
+    await ref('runs',newest.id).update({top});
+  }
   async function publishScores(r) {
     // Read again after the close commits to include answers arriving at the deadline.
     const [checks,answers]=await Promise.all(['checks','answers'].map(k=>
@@ -211,6 +229,7 @@ const classroom=(()=>{
       if (++count%400===0) {await batch.commit();batch=mngDB.batch();}
     }
     if (count%400) await batch.commit();
+    await publishTop(data,answers.docs.map(doc=>doc.data()));
   }
   async function save(change) {
     if (saving || !session) return false;

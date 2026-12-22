@@ -3,46 +3,90 @@
 const lastStudentKey = 'mng-last-student-id';
 const kinds = { warmup:'เปิดคาบ', pre:'Pre-test', explain:'อธิบาย', activity:'กิจกรรมโต้ตอบ', work:'ส่งงาน', post:'Post-test' };
 const curriculum = [
-  {title: 'สมการเชิงเส้นตัวแปรเดียว', units: [
-    ['เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 1', '20:39'],
-    ['เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 2', '12:09'],
-    ['สมการและคำตอบของสมการ', '20:50'],
-    ['การแก้สมการเชิงเส้นตัวแปรเดียว ตอนที่ 1', '21:07'],
-    ['การแก้สมการเชิงเส้นตัวแปรเดียว ตอนที่ 2', '12:29'],
-    ['โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 1', '26:31'],
-    ['โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 2', '24:34'],
+  {title: 'สมการเชิงเส้นตัวแปรเดียว', ready: true, units: [
+    ['เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 1'],
+    ['เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 2'],
+    ['สมการและคำตอบของสมการ'],
+    ['การแก้สมการเชิงเส้นตัวแปรเดียว ตอนที่ 1'],
+    ['การแก้สมการเชิงเส้นตัวแปรเดียว ตอนที่ 2'],
+    ['โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 1'],
+    ['โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 2'],
   ]},
-  {title: 'อัตราส่วน สัดส่วน และร้อยละ', units: [
-    ['อัตราส่วน', '27:04'],
-    ['อัตราส่วนของจำนวนหลาย ๆ จำนวน', '22:53'],
-    ['สัดส่วน', '19:34'],
-    ['สัดส่วนตรง', '24:21'],
-    ['สัดส่วนผกผัน', '22:34'],
-    ['โจทย์ปัญหาเกี่ยวกับสัดส่วน', '16:48'],
-    ['ร้อยละ', '16:21'],
-    ['โจทย์ปัญหาร้อยละ', '14:22'],
+  {title: 'อัตราส่วน สัดส่วน และร้อยละ', ready: true, units: [
+    ['อัตราส่วน'],
+    ['อัตราส่วนของจำนวนหลาย ๆ จำนวน', {title: 'เล่นเกมซุ้มน้ำมอนสเตอร์', file: '2-2-game'}],
+    ['สัดส่วน'],
+    ['สัดส่วนตรง'],
+    ['สัดส่วนผกผัน'],
+    ['โจทย์ปัญหาเกี่ยวกับสัดส่วน'],
+    ['ร้อยละ'],
+    ['โจทย์ปัญหาร้อยละ'],
   ]},
-  {title: 'กราฟและความสัมพันธ์เชิงเส้น', units: [
-    ['กราฟ ตอนที่ 1', '17:05'],
-    ['กราฟ ตอนที่ 2', '22:05'],
-    ['กราฟ ตอนที่ 3', '17:12'],
-    ['กราฟ ตอนที่ 4', '20:10'],
-    ['กราฟ ตอนที่ 5', '15:58'],
-    ['ความสัมพันธ์เชิงเส้น', '20:35'],
-    ['สรุปบทเรียน', '20:40'],
+  {title: 'กราฟและความสัมพันธ์เชิงเส้น', ready: true, units: [
+    ['กราฟ ตอนที่ 1'],
+    ['กราฟ ตอนที่ 2'],
+    ['กราฟ ตอนที่ 3'],
+    ['กราฟ ตอนที่ 4'],
+    ['กราฟ ตอนที่ 5'],
+    ['ความสัมพันธ์เชิงเส้น'],
+    ['สรุปบทเรียน'],
   ]},
-  {title: 'สถิติ (1)', units: [
-    ['ข้อมูลและประเภทของข้อมูล', '13:08'],
-    ['คำถามทางสถิติ', '11:26'],
-    ['การเก็บรวบรวมข้อมูล', '15:41'],
-    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปภาพ ตอนที่ 1', '15:55'],
-    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปภาพ ตอนที่ 2', '17:20'],
-    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิแท่ง ตอนที่ 1', '10:12'],
-    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิแท่ง ตอนที่ 2', '20:19'],
-    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : กราฟเส้น ตอนที่ 1', '14:08'],
-    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปวงกลม ตอนที่ 1', '11:52'],
-    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปวงกลม ตอนที่ 2', '16:55'],
-    ['สรุปบทเรียน', '12:00'],
+  {title: 'สถิติ (1)', ready: true, page: '4-statistics', topics: ['1', '2', '3', '4', '4-5', '5', '5-5', '6', '7', '7-5', '8'], units: [
+    ['ข้อมูลและประเภทของข้อมูล'],
+    ['คำถามทางสถิติ'],
+    ['การเก็บรวบรวมข้อมูล'],
+    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปภาพ ตอนที่ 1'],
+    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปภาพ ตอนที่ 2'],
+    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิแท่ง ตอนที่ 1'],
+    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิแท่ง ตอนที่ 2'],
+    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : กราฟเส้น ตอนที่ 1'],
+    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปวงกลม ตอนที่ 1'],
+    ['การนำเสนอข้อมูลและการแปลความหมายข้อมูล : แผนภูมิรูปวงกลม ตอนที่ 2'],
+    ['สรุปบทเรียน'],
+  ]},
+];
+// Games page tiles: labs from inside the lessons (#lab) and full games.
+const labs = [
+  {chapter: 1, style: 'game-equations', items: [
+    ['1-1.html#lab', '🪑', 'หากฎของแบบรูป', 'ต่อโต๊ะ ไม้ขีด กระเบื้อง'],
+    ['1-2.html#lab', '🤖', 'เครื่องจักรตัวเลข', 'ใส่จำนวน แล้วดูผลลัพธ์'],
+    ['1-3.html#lab', '⚖️', 'ตาชั่งหาคำตอบ', 'ลองค่า x ให้ตาชั่งสมดุล'],
+    ['1-4.html#lab', '🧮', 'ตาชั่งแก้สมการ', 'ทำทีละขั้นทั้งสองข้าง'],
+    ['1-5.html#lab', '🔧', 'เครื่องแก้สมการ', 'สมการที่มี x สองข้าง'],
+    ['1-6.html#lab', '🐷', 'เหรียญในกระปุก', 'ลองแทนค่า แล้วเขียนสมการ'],
+    ['1-7.html#lab', '🥕', 'ล้อมรั้วแปลงผัก', 'ปรับความกว้างให้รั้วพอดี'],
+  ]},
+  {chapter: 2, style: 'game-ratios', items: [
+    ['2-1.html#lab', '🥤', 'ผสมน้ำแดงโซดา', 'อัตราส่วน'],
+    ['2-2.html#lab', '🍋', 'ต่อสูตรน้ำผสม', 'อัตราส่วนหลายจำนวน'],
+    ['2-3.html#lab', '🔍', 'หาค่า x ในสัดส่วน', 'สัดส่วน'],
+    ['2-4.html#lab', '🚰', 'เปิดก๊อกเติมน้ำ', 'สัดส่วนตรง'],
+    ['2-5.html#lab', '💺', 'จัดแถวเก้าอี้', 'สัดส่วนผกผัน'],
+    ['2-6.html#lab', '📝', 'สร้างโจทย์เอง', 'โจทย์ปัญหาสัดส่วน'],
+    ['2-7.html#lab', '💯', 'แถบร้อยละ', 'ร้อยละ'],
+    ['2-8.html#lab', '🛍️', 'เปิดร้านขายของ', 'กำไร ขาดทุน และส่วนลด'],
+    ['2-dino-game.html', '🦖', 'เกมไดโนข้ามเกาะ', 'สัดส่วนตรง สัดส่วนผกผัน และโจทย์ปัญหา'],
+    ['2-robot-game.html', '🛠️', 'เกมอู่หุ่นยนต์ 100%', 'ร้อยละ ลดราคา กำไร และขาดทุน'],
+  ]},
+  {chapter: 3, style: 'game-graphs', items: [
+    ['3-1.html#lab', '🍊', 'ร้านน้ำส้มและเก็บส้ม', 'คู่อันดับและกราฟ'],
+    ['3-2.html#lab', '🌧️', 'สถานีวัดฝน', 'พิกัดและการอ่านกราฟ'],
+    ['3-3.html#lab', '🗺️', 'ขุดสมบัติตามพิกัด', 'ระบบพิกัดฉาก'],
+    ['3-4.html#lab', '⛵', 'เรือสองลำ', 'อ่านเรื่องราวจากกราฟ'],
+    ['3-5.html#lab', '💧', 'เติมน้ำในภาชนะ', 'แนวโน้มของกราฟ'],
+    ['3-6.html#lab', '⭐', 'ยิงเส้นให้โดนดาว', 'ความสัมพันธ์เชิงเส้น'],
+    ['3-7.html#lab', '🎬', 'โรงภาพยนตร์และจับผิดกราฟ', 'สรุปบทเรียน'],
+  ]},
+  {chapter: 4, style: 'game-stats', items: [
+    ['4-statistics.html#lab-1', '🗂️', 'คัดบัตรข้อมูล', 'ประเภทของข้อมูล'],
+    ['4-statistics.html#lab-2', '🕵️', 'นักสืบคำถาม', 'คำถามทางสถิติ'],
+    ['4-statistics.html#lab-3', '🙋', 'เก็บคำตอบทีละคน', 'การเก็บรวบรวมข้อมูล'],
+    ['4-statistics.html#lab-4', '🍛', 'เปลี่ยนค่าต่อรูป', 'แผนภูมิรูปภาพ'],
+    ['4-statistics.html#lab-5', '📊', 'เทียบผลโหวต', 'แผนภูมิแท่ง'],
+    ['4-statistics.html#lab-6', '📈', 'ขยับจุดบนกราฟ', 'กราฟเส้น'],
+    ['4-statistics.html#lab-7', '🍕', 'สัดส่วนในวงกลม', 'แผนภูมิรูปวงกลม'],
+    ['4-statistics.html#lab-8', '🎯', 'เลือกแผนภูมิให้ตรง', 'สรุปบทเรียน'],
+    ['4-statistics.html#lab-all', '🧪', 'ห้องทดลองรวม ผลสำรวจโรงอาหาร', 'เก็บข้อมูลจริง แล้วสร้างแผนภูมิได้ทุกแบบ'],
   ]},
 ];
 const chapters = curriculum.map(chapter => chapter.title);
@@ -253,7 +297,8 @@ function editor(data, id) {
         <input type="hidden" name="image-${i}" value="${escape(item.image || '')}">
         <p class="muted" data-image-status="${i}" role="status">${item.image ? 'มีรูปประกอบแล้ว' : 'เลือกรูปจากเครื่องได้'}</p>
         ${button('นำรูปออก','remove-image/'+i,'secondary')}
-        ${isTest(item) ? `<label>ตัวเลือก A<input name="a-${i}" value="${escape(item.options[0])}"></label><label>ตัวเลือก B<input name="b-${i}" value="${escape(item.options[1])}"></label><label>เฉลย<select name="correct-${i}"><option value="0">A</option><option value="1" ${item.correct===1?'selected':''}>B</option></select></label>` : ''}
+        ${isTest(item) ? `<label>ตัวเลือก A<input name="a-${i}" value="${escape(item.options[0])}"></label><label>ตัวเลือก B<input name="b-${i}" value="${escape(item.options[1])}"></label><label>เฉลย<select name="correct-${i}"><option value="0">A</option><option value="1" ${item.correct===1?'selected':''}>B</option></select></label>
+          <label>หัวข้อของข้อนี้ (ใช้วิเคราะห์ว่านักเรียนเก่งหรือควรฝึกเรื่องไหน)<select name="topic-${i}">${topicOptions(item.topic)}</select></label>` : ''}
         ${item.type==='activity' ? `<label><span><input type="checkbox" name="graph-${i}" ${item.graph?'checked':''}> เพิ่มกราฟที่ปรับความเร็วได้</span></label>` : ''}
         <div class="actions">${i ? button('เลื่อนขึ้น','move/'+i+'/up','secondary') : ''}${i+1<plan.slides.length ? button('เลื่อนลง','move/'+i+'/down','secondary') : ''}${button('นำออก','remove/'+i,'secondary')}</div></fieldset>`).join('')}
       <label>เพิ่มบล็อก<select name="block">${Object.entries(kinds).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}</select></label>
@@ -274,6 +319,7 @@ function syncEditor(data, form) {
     if (isTest(item)) {
       item.options = [values.get('a-'+index).trim(), values.get('b-'+index).trim()];
       item.correct = Number(values.get('correct-'+index));
+      item.topic = values.get('topic-'+index) || '';
     }
     item.graph = values.has('graph-'+index);
   });
@@ -339,8 +385,9 @@ function dashboardIcon(kind) {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
     tasks: '<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="#ede4ff"/><path d="m9 14 2 2 4-4"/>',
     history: '<path d="M5 20v-6m7 6V9m7 11V4"/>',
-    classroom: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/>',
-    bolt: '<path d="m13 2-8 12h6l-1 8 9-12h-6l1-8z"/>',
+    progress: '<path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+    trophy: '<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v1a4 4 0 0 0 4 4m10-5h4v1a4 4 0 0 1-4 4m-5 4v5m-4 0h8"/>',
+    book: '<path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zm0 0v14"/>',
   };
   return `<span class="dash-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[kind]}</svg></span>`;
 }
@@ -369,19 +416,65 @@ function studentGradePicker() {
 }
 
 function studentCurriculum() {
-  return title('บทเรียน ม.1 เทอม 2', 'เลือกบทเพื่อดูหน่วยย่อยและเวลา') +
-    `<div class="grade-back">${link('← กลับไปเลือกชั้นเรียน', 'home/lessons', 'secondary')}</div>` +
-    `<div class="curriculum">${curriculum.map(({title, units}, index) =>
-      `<details class="curriculum-chapter" ${index === 0 ? 'open' : ''}>
+  const styles = ['game-equations', 'game-ratios', 'game-graphs', 'game-stats'];
+  return `<div class="curriculum-page">
+    <header class="curriculum-banner">
+      <h1>บทเรียน ม.1 เทอม 2</h1>
+      <p>เลือกบท แล้วกดชื่อหน่วยเพื่อเข้าเรียน</p>
+      ${link('← กลับไปเลือกชั้นเรียน', 'home/lessons', 'secondary')}
+    </header>
+    ${curriculum.map(({title, ready, page, topics, units}, index) =>
+      `<details class="curriculum-chapter ${styles[index] || ''}" ${index === 0 ? 'open' : ''}>
         <summary><span class="curriculum-number" aria-hidden="true">${index + 1}</span>
-          <span><strong>บทที่ ${index + 1} ${escape(title)}</strong><small>${units.length} หน่วยย่อย</small></span>
+          <span><strong>บทที่ ${index + 1} ${escape(title)}</strong><small>${units.length} หน่วยย่อย${ready ? ' · เข้าเรียนได้แล้ว' : ' · กำลังเตรียมบทเรียน'}</small></span>
+          <img src="chapter-art-${index + 1}.svg" alt="" width="220" height="120">
         </summary>
-        <ol>${units.map(([name, duration]) => {
-          const [minutes, seconds] = duration.split(':').map(Number);
-          return `<li><span>${escape(name)}</span><time datetime="PT${minutes}M${seconds}S"
-            aria-label="${minutes} นาที ${seconds} วินาที">${duration}</time></li>`;
-        }).join('')}</ol>
+        <ol>${units.map(([name, game], unit) => {
+          const file = page ? `${page}.html#${topics[unit]}` : `${index + 1}-${unit + 1}.html`;
+          const label = ready ? `<a class="unit-link" href="lessons/${file}">${escape(name)}</a>` : `<span>${escape(name)}</span>`;
+          return `<li><span class="unit-number" aria-hidden="true">${unit + 1}</span><div>${label}${game ? `<a class="unit-game" href="lessons/${game.file}.html">${escape(game.title)}</a>` : ''}</div></li>`;
+        }).join('')}
+          <li class="unit-labs"><span class="unit-number" aria-hidden="true">★</span><div><a class="unit-link" href="#games">ไปห้องทดลอง</a><small>ลองปรับค่า แล้วดูว่าเกิดอะไรขึ้น</small></div></li>
+        </ol>
       </details>`).join('')}</div>`;
+}
+
+// The teacher's browser saves this list on a finished lesson; students cannot read classmates' answers.
+function topThree(data) {
+  const latest = session.rooms.includes(room) ? Object.values(data.runs)
+    .filter(run => run.room === room && run.ended && run.top)
+    .sort((a, b) => b.ended - a.ended)[0] : null;
+  if (!latest?.top.length) return '<p class="muted">อันดับจะแสดงเมื่อคุณครูจบคาบและมีเพื่อนส่งกิจกรรมแล้ว</p>';
+  return `<ol class="top-list">${latest.top.map(({uid, percent}, i) => `<li>
+    <span>อันดับ ${i + 1}</span>
+    <svg class="top-face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M14 16v2m12-2v2M12 24q8 8 16 0"/></svg>
+    ${uid === session.cloudUid ? '<span class="pill">คุณ</span>' : ''}<strong>${percent}%</strong></li>`).join('')}</ol>
+    <p class="muted">สัดส่วนกิจกรรมที่ส่ง นับถึงคาบล่าสุดที่จบ</p>`;
+}
+
+function studentRoom(data) {
+  const classrooms = Object.fromEntries(session.rooms.filter(code => Object.hasOwn(data.rooms, code))
+    .map(code => [code, data.rooms[code]]));
+  const run = Object.hasOwn(classrooms, room) ? currentRun(data) : null;
+  return title('ห้องเรียน', 'เลือกห้องที่เข้าร่วม หรือกรอกรหัสห้องใหม่จากครู') + `<section class="panel stack room-panel">
+    <div class="dash-lesson-status"><span class="dash-state ${run ? 'is-live' : ''}">${run ? 'เปิดคาบแล้ว' : 'ยังไม่เปิดคาบ'}</span>
+      ${run ? `<strong>${planName(run.plan)}</strong>` : ''}</div>
+    ${Object.keys(classrooms).length ? `<label>ห้องที่เข้าร่วม<select id="room-select">${roomOptions({rooms: classrooms}, room)}</select></label>` : ''}
+    ${classroom.links(session.cloudUid).filter(m=>!m.approved).map(m=>`<p class="pill">ติดต่อครูเพื่อเปิดสิทธิ์ · ${escape(m.room)}</p>`).join('')}
+    <form data-form="join"><label>รหัสห้องเรียน<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
+    ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>`;
+}
+
+function studentTests(data) {
+  const joined = session.rooms.includes(room);
+  const run = joined ? currentRun(data) : null;
+  const tests = joined ? Object.entries(data.runs).filter(([, record]) => record.room === room && record.ended &&
+    Object.hasOwn(record.attendance, session.name) && record.plan.slides.some(isTest))
+    .sort(([, a], [, b]) => b.ended - a.ended) : [];
+  return title('แบบทดสอบ', 'แบบทดสอบก่อนเรียนและหลังเรียน') + `<section class="panel stack">
+    <p class="muted">${run && isTest(run.plan.slides[run.index]) ? 'แบบทดสอบอยู่ในคาบปัจจุบัน' : 'ทำแบบทดสอบได้เมื่อคุณครูเปิดในคาบ'}</p>
+    ${tests.map(([id, record]) => `<div class="row"><p>${planName(record.plan)}</p>${link('ดูคะแนน', 'summary/'+id, 'secondary')}</div>`).join('')}
+    ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>`;
 }
 
 function studentHome(data) {
@@ -395,17 +488,15 @@ function studentHome(data) {
     record.room === room && record.ended && Object.hasOwn(record.attendance, session.name)) : [];
   const waiting = past.flatMap(([id, record]) =>
     record.plan.slides.flatMap((item, i) => item.type === 'work' && !record.answers[i]?.[session.name] ? [{id,i,item}] : []));
-  const xp = experience(data).reduce((sum, entry) => sum + entry.points, 0);
   const name = readProfile().displayName || session.name.replace(/ \([A-Z0-9._-]+\)$/, '');
   const joinLesson = run ? (checkedIn ? link('เรียนต่อ', 'live', 'dash-cta') : button('เข้าคาบและเช็กชื่อ', 'checkin', 'dash-cta')) :
-    button('เข้าห้องเรียน', 'focus-classroom', 'dash-cta');
+    link('เข้าห้องเรียน', 'home/room', 'dash-cta');
   const recent = [...past].sort(([,a], [,b]) => b.ended - a.ended);
   const roomActivity = joined ? Object.values(data.runs).filter(record => record.room === room && record.ended)
     .flatMap(record => record.plan.slides.flatMap((item, i) => canAnswer(item) ?
       [{answers: record.answers[i] || {}, attendance: record.attendance}] : [])) : [];
   const submitted = roomActivity.filter(({answers}) => Object.hasOwn(answers, session.name)).length;
-  const practice=classroom.all('practice').sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
-  const percent = count => roomActivity.length ? Math.round(100 * count / roomActivity.length) : 0;
+  const percent = roomActivity.length ? Math.round(100 * submitted / roomActivity.length) : 0;
   const shortcut = (icon, heading, description, action) => `<button type="button" class="dash-shortcut" data-action="${action}">
     ${dashboardIcon(icon)}<span><strong>${heading}</strong><small>${description}</small></span></button>`;
 
@@ -427,41 +518,13 @@ function studentHome(data) {
       ${shortcut('tasks', 'ทำแบบฝึกทักษะ', 'ดูงานที่ต้องทำและงานแก้', 'dashboard-work')}
       ${shortcut('history', 'ทำแบบทดสอบ', 'ดูกิจกรรมก่อนเรียนและหลังเรียน', 'dashboard-test')}
     </div>
-    <div class="dash-overview">
-      <section class="dash-card dash-recent">
-        <h2>บทเรียนล่าสุด</h2>
-        ${recent.length ? `<ul>${recent.slice(0, 6).map(([id, record]) => {
-          const indexes = record.plan.slides.flatMap((item, index) => canAnswer(item) ? [index] : []);
-          const done = indexes.filter(index => Object.hasOwn(record.answers[index] || {}, session.name)).length;
-          const value = indexes.length ? Math.round(100 * done / indexes.length) : 0;
-          return `<li><a href="#summary/${id}">${planName(record.plan)}</a>${indexes.length ?
-            `<progress max="100" value="${value}" aria-label="สัดส่วนกิจกรรมที่ส่ง"></progress><strong>${value}%</strong>` :
-            '<small>ไม่มีกิจกรรมให้ส่ง</small>'}</li>`;
-        }).join('')}</ul>` : '<p class="muted">คาบที่เรียนจบจะแสดงที่นี่</p>'}
-      </section>
-      <section class="dash-card dash-personal">
-        <h2>ความก้าวหน้าของฉัน</h2>
-        ${roomActivity.length ? `<p class="dash-progress-total">${percent(submitted)}%</p>
-          <progress max="100" value="${percent(submitted)}" aria-label="ความก้าวหน้าของฉัน"></progress>
-          <p class="muted">ส่งแล้ว ${submitted} จาก ${roomActivity.length} กิจกรรมในคาบที่จบแล้ว</p>` :
-          '<p class="muted">ความก้าวหน้าจะเริ่มแสดงเมื่อห้องมีคาบที่จบแล้วและมีกิจกรรมให้ส่ง</p>'}
-        <p class="dash-tip">ลองฝึกวันละนิด แล้วกลับมาดูว่าคุณทำได้เพิ่มขึ้นเท่าไร</p>
-      </section>
-      <section class="dash-card dash-leaders">
-        <h2>ผลฝึกเกมล่าสุด</h2>
-        ${practice.length?`<ol>${practice.slice(0,4).map(p=>`<li><span>${gameTitle(p.game)}</span><strong>${p.points} / ${gameTotal(p.game)}</strong></li>`).join('')}</ol>`:'<p class="muted">เล่นเกมจบรอบแล้ว ผลฝึกจะแสดงที่นี่</p>'}
-        ${link('ดูประวัติ EXP และเกม','exp','secondary')}
-      </section>
-    </div>
     <div class="dash-grid">
-      <div class="dash-column">
-      <section class="dash-card dash-current">
-        <h2>${dashboardIcon('calendar')}คาบปัจจุบัน</h2>
-        <div class="dash-lesson-status">
-          <span class="dash-state ${run ? 'is-live' : ''}">${run ? (checkedIn ? 'เช็กชื่อแล้ว' : 'เปิดคาบแล้ว') : 'ยังไม่เปิดคาบ'}</span>
-          ${joined ? `<strong>${escape(classrooms[room].name)} · ${escape(room)}</strong>` : ''}
-        </div>
-        ${run ? `<p class="dash-lesson-name">${planName(run.plan)}</p>` : ''}
+      <section class="dash-card dash-personal">
+        <h2>${dashboardIcon('progress')}ความก้าวหน้าของฉัน</h2>
+        <p class="muted">${roomActivity.length ? `ส่งแล้ว ${submitted} จาก ${roomActivity.length} กิจกรรมในคาบที่จบแล้ว` :
+          'ความก้าวหน้าจะเริ่มแสดงเมื่อห้องมีคาบที่จบแล้วและมีกิจกรรมให้ส่ง'}</p>
+        <div class="dash-progress"><progress max="100" value="${percent}" aria-label="ความก้าวหน้าของฉัน"></progress><strong>${percent}%</strong></div>
+        <p class="dash-tip">ลองฝึกวันละนิด แล้วกลับมาดูว่าคุณทำได้เพิ่มขึ้นเท่าไร</p>
       </section>
       <section class="dash-card dash-work">
         <h2>${dashboardIcon('tasks')}งานของฉัน</h2>
@@ -476,35 +539,21 @@ function studentHome(data) {
           </details>
         </div>
       </section>
-      <details class="dash-card dash-history" id="dash-tests">
-        <summary>${dashboardIcon('tasks')}<span><strong>แบบทดสอบ</strong><small>แบบทดสอบก่อนเรียนและหลังเรียน</small></span></summary>
-        <div class="dash-detail">
-          <p class="muted">${run && isTest(run.plan.slides[run.index]) ? 'แบบทดสอบอยู่ในคาบปัจจุบัน' : 'ทำแบบทดสอบได้เมื่อคุณครูเปิดในคาบ'}</p>
-          ${recent.filter(([, record]) => record.plan.slides.some(isTest)).map(([id,record]) =>
-            `<div class="row"><p>${planName(record.plan)}</p>${link('ดูคะแนน', 'summary/'+id, 'secondary')}</div>`).join('')}
-        </div>
-      </details>
-      <details class="dash-card dash-history" id="dash-history">
-        <summary>${dashboardIcon('history')}<span><strong>ผลการเรียนย้อนหลัง</strong><small>ดูผลก่อน–หลังเรียนเมื่อจบคาบ</small></span></summary>
-        <div class="dash-detail">${past.map(([id, record]) =>
-          `<div class="row"><p>${planName(record.plan)}</p>${link('ดูผล', 'summary/'+id, 'secondary')}</div>`).join('') || '<p class="muted">เมื่อจบคาบ ผลก่อน–หลังจะอยู่ที่นี่</p>'}</div>
-      </details>
-      </div>
-      <div class="dash-column">
-      <section class="dash-card dash-rooms" aria-labelledby="dash-room-title">
-        <h2 id="dash-room-title" tabindex="-1">${dashboardIcon('classroom')}ห้องเรียน</h2>
-        ${Object.keys(classrooms).length ? `<label>ห้องที่เข้าร่วม<select id="room-select">${roomOptions({rooms: classrooms}, room)}</select></label>` : ''}
-        ${classroom.links(session.cloudUid).filter(m=>!m.approved).map(m=>`<p class="pill">ติดต่อครูเพื่อเปิดสิทธิ์ · ${escape(m.room)}</p>`).join('')}
-        <form data-form="join"><label>รหัสห้องเรียน<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
+      <section class="dash-card dash-recent">
+        <h2>${dashboardIcon('book')}บทเรียนล่าสุด</h2>
+        ${recent.length ? `<ul>${recent.map(([id, record]) => {
+          const indexes = record.plan.slides.flatMap((item, index) => canAnswer(item) ? [index] : []);
+          const done = indexes.filter(index => Object.hasOwn(record.answers[index] || {}, session.name)).length;
+          const value = indexes.length ? Math.round(100 * done / indexes.length) : 0;
+          return `<li><a href="#summary/${id}">${planName(record.plan)}</a>${indexes.length ?
+            `<progress max="100" value="${value}" aria-label="สัดส่วนกิจกรรมที่ส่ง"></progress><strong>${value}%</strong>` :
+            '<small>ไม่มีกิจกรรมให้ส่ง</small>'}</li>`;
+        }).join('')}</ul>` : '<p class="muted">คาบที่เรียนจบจะแสดงที่นี่</p>'}
       </section>
-      <section class="dash-card dash-exp">
-        <h2>${dashboardIcon('bolt')}EXP ส่วนตัว</h2>
-        <div class="dash-exp-body">
-          <div class="dash-star" aria-hidden="true"><div class="dash-star-shape"></div><span></span></div>
-          <div><p class="dash-exp-total">${xp} EXP</p>${link('ดูประวัติ EXP', 'exp', 'secondary')}</div>
-        </div>
+      <section class="dash-card dash-top">
+        <h2>${dashboardIcon('trophy')}Top ห้อง</h2>
+        ${topThree(data)}
       </section>
-      </div>
     </div>
   </div>`;
 }
@@ -558,55 +607,29 @@ function practiceList(teacher=false) {
     ${results.map(p=>`<div class="row"><span>${teacher?escape(classroom.nameFor(p.uid))+' · ':''}${gameTitle(p.game)} · ${p.at?.toDate().toLocaleString('th-TH')||'กำลังบันทึก'}</span><strong>${p.points} / ${gameTotal(p.game)}</strong></div>`).join('')||'<p>ยังไม่มีผลฝึก</p>'}</section>`;
 }
 function studentGames() {
-  return title('เกมคณิตศาสตร์', 'เลือกบทที่อยากฝึก แล้วเริ่มเล่นได้เลย') +
-    `<div class="games-grid">
-      <a class="game-tile game-equations" href="chapter-game.html?chapter=1">
-        <span class="game-tile-art" aria-hidden="true">x = ?</span>
-        <span class="game-tile-copy"><small>บทที่ 1</small><strong>สมการเชิงเส้นตัวแปรเดียว</strong><span>ถอดรหัสสมการ</span></span>
-      </a>
-      <a class="game-tile game-ratios" href="chapter-game.html?chapter=2">
-        <span class="game-tile-art" aria-hidden="true">2 : 3</span>
-        <span class="game-tile-copy"><small>บทที่ 2</small><strong>อัตราส่วน สัดส่วน และร้อยละ</strong><span>ร้านน้ำผลไม้</span></span>
-      </a>
-      <a class="game-tile game-graphs" href="chapter-game.html?chapter=3">
-        <span class="game-tile-art" aria-hidden="true">↗</span>
-        <span class="game-tile-copy"><small>บทที่ 3</small><strong>กราฟและความสัมพันธ์เชิงเส้น</strong><span>ภารกิจเก็บดาว</span></span>
-      </a>
-      <a class="game-tile game-stats" href="stats-walk.html">
-        <span class="game-tile-art" aria-hidden="true">▂▅▇</span>
-        <span class="game-tile-copy"><small>บทที่ 4</small><strong>สถิติ (1)</strong><span>นักสืบข้อมูล · เดินสำรวจ</span></span>
-      </a>
-    </div>`;
+  return title('เกมคณิตศาสตร์', 'เลือกเกมหรือห้องทดลอง คาดการณ์ ปรับค่า แล้วดูว่าเกิดอะไรขึ้น') +
+    `<p class="games-history">${link('ดูประวัติ EXP และเกม', 'exp', 'secondary')}</p>
+    ${labs.map(({chapter, style, items}) => `<section class="lab-group ${style}">
+      <h2><small>บทที่ ${chapter}</small> ${escape(chapters[chapter - 1])}</h2>
+      <ul>${items.map(([file, icon, name, topic]) => `<li><a class="lab-tile" href="lessons/${file}">
+        <span class="lab-icon" aria-hidden="true">${icon}</span>
+        <span><strong>${name}</strong><small>${topic}</small></span></a></li>`).join('')}</ul>
+    </section>`).join('')}`;
 }
-function studentRecords(data, compare = false) {
+function studentRecords(data) {
   const records = Object.values(data.runs)
     .filter(run => session.rooms.includes(run.room) && Object.hasOwn(run.attendance, session.name))
     .sort((a, b) => b.attendance[session.name].at - a.attendance[session.name].at);
-  const heading = compare ? 'วิเคราะห์ผลการเรียน' : 'งานของฉัน';
-  const description = compare ? 'เปรียบเทียบคะแนนก่อนและหลังเรียนจากคาบจริง' : 'งาน คะแนน และประวัติการเช็กชื่อ';
   const scoreText = ([points, total]) => total ? points + ' / ' + total : 'ยังไม่มีคะแนน';
-  return title(heading, description) + '<div class="stack">' +
-    (compare ? '' : link('ดูงานที่ต้องส่ง', 'home/work', 'secondary')) +
+  return title('งานของฉัน', 'งาน คะแนน และประวัติการเช็กชื่อ') + '<div class="stack">' +
+    link('ดูงานที่ต้องส่ง', 'home/work', 'secondary') +
     (records.map(run => {
       const grades = run.ended ? run.grades?.[session.name] : null;
-      let content;
-      if (compare) {
-        if (!grades) content = '<p>รอครูบันทึกคะแนน</p>';
-        else {
-          const [pre, preTotal] = grades.pre;
-          const [post, postTotal] = grades.post;
-          const delta = preTotal && postTotal ? Math.round(100 * (post / postTotal - pre / preTotal)) : null;
-          content = `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>
-            ${delta === null ? '' : `<p>ผลต่าง ${delta > 0 ? '+' : ''}${delta} จุดเปอร์เซ็นต์</p>`}`;
-        }
-      } else {
-        const at = new Date(run.attendance[session.name].at);
-        const work = run.plan.slides.flatMap((item, index) => item.type === 'work'
-          ? [`<li>${escape(item.title || 'งานส่ง')} · ${run.answers[index]?.[session.name]?.length ? 'ส่งแล้ว' : 'ยังไม่ส่ง'}</li>`] : []);
-        content = `<p>เช็กชื่อ ${at.toLocaleString('th-TH')}</p>${work.length ? '<ul>'+work.join('')+'</ul>' : ''}
-          ${grades ? `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>` : ''}`;
-      }
-      return `<section class="panel stack"><h2>${planName(run.plan)}</h2>${content}</section>`;
+      const at = new Date(run.attendance[session.name].at);
+      const work = run.plan.slides.flatMap((item, index) => item.type === 'work'
+        ? [`<li>${escape(item.title || 'งานส่ง')} · ${run.answers[index]?.[session.name]?.length ? 'ส่งแล้ว' : 'ยังไม่ส่ง'}</li>`] : []);
+      return `<section class="panel stack"><h2>${planName(run.plan)}</h2><p>เช็กชื่อ ${at.toLocaleString('th-TH')}</p>${work.length ? '<ul>'+work.join('')+'</ul>' : ''}
+          ${grades ? `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>` : ''}</section>`;
     }).join('') || '<section class="panel">ยังไม่มีประวัติการเข้าเรียน</section>') + '</div>';
 }
 function reports(data) {
@@ -709,7 +732,7 @@ async function render() {
     return;
   }
   const teacher = session.role === 'teacher';
-  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',review:'ตรวจงาน',reports:'รายงานผลการเรียน'};
+  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
   const displayName = profile.displayName || (teacher ? session.name : session.name.replace(/ \([A-Z0-9._-]+\)$/, ''));
   const profileLink = `<a class="profile-link" href="#profile" ${page === 'profile' ? 'aria-current="page"' : ''}>
@@ -726,16 +749,16 @@ async function render() {
   nav.innerHTML = teacher
     ? profileLink + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
       logout
-    : `<span class="student-menu-title">กิจกรรมเรียนด้วยตนเอง</span>
-      ${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}
+    : `<span class="student-menu-title">นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</span>
+      <div class="student-menu-links">${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>
       <div class="student-menu-account">${profileLink}${logout}</div>`;
   if (page === 'profile') {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
-  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>editor(data,id),preview:()=>preview(data,id,Number(index)||0),teach:()=>teach(data),review:()=>reviews(data),reports:()=>reports(data)} :
-    {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
-      games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentRecords(data,true),
+  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>editor(data,id),preview:()=>preview(data,id,Number(index)||0),teach:()=>teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
+    {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
+      games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:()=>title('สื่อเพิ่มเติม','สื่อคณิตศาสตร์สำหรับทบทวน')+
         '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="#home/lessons" class="button secondary">ดูบทเรียนใน MNG</a></section>',
       about:()=>title('เกี่ยวกับ MNG.','Maths New Gen')+
@@ -755,12 +778,10 @@ async function render() {
     document.getElementById(id)?.setAttribute('open', '');
   }
   if (!teacher && page === 'home' && app.hasAttribute('data-view-enter')) {
-    const sections = {work: 'dash-work-pending', tests: 'dash-tests', results: 'dash-history'};
-    if (Object.hasOwn(sections, id)) {
-      const section = document.getElementById(sections[id]);
-      if (!section) return;
-      if (section.matches('details')) section.open = true;
-      section.querySelector('summary, h2').focus();
+    if (id === 'work') {
+      const section = document.getElementById('dash-work-pending');
+      section.open = true;
+      section.querySelector('summary').focus();
     }
   }
 }
@@ -817,15 +838,10 @@ document.addEventListener('click',async event=>{
       app.querySelector('.dash-cta')?.click();
       return;
     }
-    const section = document.getElementById(action === 'dashboard-work' ? 'dash-work-pending' : 'dash-tests');
-    if (section) {
-      section.open = true;
-      section.querySelector('summary').focus();
-    }
-    return;
-  }
-  if (action === 'focus-classroom') {
-    document.querySelector('#dash-room-title')?.focus();
+    if (action === 'dashboard-test') return go('home/tests');
+    const section = document.getElementById('dash-work-pending');
+    section.open = true;
+    section.querySelector('summary').focus();
     return;
   }
   if (action==='logout') {
@@ -932,7 +948,7 @@ app.addEventListener('submit',async event=>{
       const joined = await classroom.join(code);
       if (joined) selectRoom(code);
       message(joined?'เข้าห้อง '+code+' แล้ว':'ติดต่อครูเพื่อเปิดสิทธิ์ห้อง '+code);
-      render();
+      if (joined) go('home'); else render();
     } catch(e) {message(authMessage(e));}
     return;
   }
