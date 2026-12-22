@@ -166,13 +166,13 @@ function signup() {
           <input name="studentId" autocomplete="username" placeholder="กรอกรหัสนักเรียน" maxlength="24" pattern="[A-Za-z0-9](?:[A-Za-z0-9._]|-)*" title="ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข จุด ขีดกลาง หรือขีดล่าง" required>
         </label>
         <label>ชื่อนักเรียน
-          <input name="name" autocomplete="name" placeholder="กรอกชื่อ–นามสกุล" maxlength="100" required>
+          <input name="name" autocomplete="name" placeholder="กรอกชื่อหรือชื่อเล่น" maxlength="100" required>
         </label>
         <label>ห้องเรียน
           <select name="room" required><option value="">${Object.keys(read().rooms).length?"เลือกห้องเรียน":"รอครูเปิดห้องเรียน"}</option>${roomOptions(read(), '')}</select>
         </label>
         <label>รหัสผ่านเข้าสู่ระบบ
-          <input name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านอย่างน้อย 8 ตัวอักษร" minlength="8" maxlength="128" required>
+          <input name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" minlength="6" maxlength="128" required>
         </label>
         <small>สมัครแล้วเข้าใช้งานและเข้าห้องที่เลือกได้ทันที</small>
         <button class="login-submit">สมัครใช้งาน</button>

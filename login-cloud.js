@@ -65,8 +65,9 @@ async function authenticate(form,values) {
       if (kind==='signup') {
         const fullName=name.replace(/\s+/g,' ');
         const code=String(values.get('room'));
-        if (!/^\S+ \S/.test(fullName)||!Object.hasOwn(read().rooms,code)||password.length<8||!password.trim())
-          throw Error('กรอกชื่อและนามสกุล เลือกห้อง และตั้งรหัสผ่านอย่างน้อย 8 ตัวอักษร');
+        if (!fullName) throw Error('กรอกชื่อหรือชื่อเล่น');
+        if (!Object.hasOwn(read().rooms,code)) throw Error('เลือกห้องเรียน');
+        if (password.length < 6) throw Error('ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร');
         registration={fullName,room:code};
         try {user=(await mngAuth.createUserWithEmailAndPassword(email,password)).user;}
         catch(e) {if (e.code!=='auth/email-already-in-use') throw e;}
