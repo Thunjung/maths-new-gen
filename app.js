@@ -157,7 +157,7 @@ function login() {
         <button class="login-submit">เข้าสู่ระบบ</button>
       </form>
       <a class="login-help" href="#signup">สมัครใช้งาน</a> · <a class="login-help" href="#teacher">เข้าสู่ระบบครู</a>
-      <footer><a href="learning.html#about">เกี่ยวกับ MNG</a><br>พัฒนาระบบโดย <strong>นักศึกษาชั้นปีที่ 4</strong><br>สาขาวิชาด้านการสอนคณิตศาสตร์<br>ปีการศึกษา 2569 มหาวิทยาลัยวลัยลักษณ์</footer>`);
+      <footer>พัฒนาระบบโดย <strong>นักศึกษาชั้นปีที่ 4</strong><br>สาขาวิชาด้านการสอนคณิตศาสตร์<br>ปีการศึกษา 2569 มหาวิทยาลัยวลัยลักษณ์</footer>`);
 }
 function signup() {
   return accountScene("สมัครใช้งาน", `
@@ -533,6 +533,27 @@ function practiceList(teacher=false) {
   return `<section class="panel stack"><h2>ผลฝึกเกม</h2><small>บันทึกจากเครื่องผู้เล่น แยกจากคะแนนสอบ</small>
     ${results.map(p=>`<div class="row"><span>${teacher?escape(classroom.nameFor(p.uid))+' · ':''}${gameTitle(p.game)} · ${p.at?.toDate().toLocaleString('th-TH')||'กำลังบันทึก'}</span><strong>${p.points} / ${gameTotal(p.game)}</strong></div>`).join('')||'<p>ยังไม่มีผลฝึก</p>'}</section>`;
 }
+function studentGames() {
+  return title('เกมคณิตศาสตร์', 'เลือกบทที่อยากฝึก แล้วเริ่มเล่นได้เลย') +
+    `<div class="games-grid">
+      <a class="game-tile game-equations" href="chapter-game.html?chapter=1">
+        <span class="game-tile-art" aria-hidden="true">x = ?</span>
+        <span class="game-tile-copy"><small>บทที่ 1</small><strong>สมการเชิงเส้นตัวแปรเดียว</strong><span>ถอดรหัสสมการ</span></span>
+      </a>
+      <a class="game-tile game-ratios" href="chapter-game.html?chapter=2">
+        <span class="game-tile-art" aria-hidden="true">2 : 3</span>
+        <span class="game-tile-copy"><small>บทที่ 2</small><strong>อัตราส่วน สัดส่วน และร้อยละ</strong><span>ร้านน้ำผลไม้</span></span>
+      </a>
+      <a class="game-tile game-graphs" href="chapter-game.html?chapter=3">
+        <span class="game-tile-art" aria-hidden="true">↗</span>
+        <span class="game-tile-copy"><small>บทที่ 3</small><strong>กราฟและความสัมพันธ์เชิงเส้น</strong><span>ภารกิจเก็บดาว</span></span>
+      </a>
+      <a class="game-tile game-stats" href="stats-walk.html">
+        <span class="game-tile-art" aria-hidden="true">▂▅▇</span>
+        <span class="game-tile-copy"><small>บทที่ 4</small><strong>สถิติ (1)</strong><span>นักสืบข้อมูล · เดินสำรวจ</span></span>
+      </a>
+    </div>`;
+}
 function studentRecords(data, compare = false) {
   const records = Object.values(data.runs)
     .filter(run => session.rooms.includes(run.room) && Object.hasOwn(run.attendance, session.name))
@@ -672,7 +693,7 @@ async function render() {
   const studentMenu = [
     ['#home', '⌂', 'หน้าหลัก'], ['#home/lessons', '▣', 'บทเรียน'],
     ['#home/work', '✎', 'แบบฝึกทักษะ'], ['#home/tests', '✓', 'แบบทดสอบ'],
-    ['#tasks', '▤', 'งานของฉัน'], ['play.html', '♧', 'เกมคณิตศาสตร์'],
+    ['#tasks', '▤', 'งานของฉัน'], ['#games', '♧', 'เกมคณิตศาสตร์'],
     ['#analytics', '▥', 'วิเคราะห์ผู้เรียน'], ['#resources', '▧', 'สื่อเพิ่มเติม'],
     ['#about', 'ⓘ', 'เกี่ยวกับ MNG.']
   ];
@@ -690,9 +711,9 @@ async function render() {
   }
   const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>editor(data,id),preview:()=>preview(data,id,Number(index)||0),teach:()=>teach(data),review:()=>reviews(data),reports:()=>reports(data)} :
     {home:()=>id === 'lessons' ? studentCurriculum() : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
-      tasks:()=>studentRecords(data), analytics:()=>studentRecords(data,true),
+      games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentRecords(data,true),
       resources:()=>title('สื่อเพิ่มเติม','สื่อคณิตศาสตร์สำหรับทบทวน')+
-        '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="learning.html#lessons" class="button secondary">เปิดกิจกรรมเรียนด้วยตนเอง</a></section>',
+        '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="#home/lessons" class="button secondary">ดูบทเรียนใน MNG</a></section>',
       about:()=>title('เกี่ยวกับ MNG.','Maths New Gen')+
         '<section class="panel stack"><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ มหาวิทยาลัยวลัยลักษณ์ ปีการศึกษา 2569</p></section>',
       exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${experience(data).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}</section>${practiceList()}`};
