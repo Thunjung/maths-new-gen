@@ -369,28 +369,72 @@
   .student-layout .masthead .profile-link { margin-inline-start: 0; }
 }
 
+.student-layout #app:has(.learning-journey) {
+  max-width: none;
+  margin-block: 0;
+  padding: clamp(1rem, 3vw, 3.25rem);
+}
+.learning-journey { display: grid; gap: clamp(1.25rem, 3vw, 2.75rem); }
+.journey-banner {
+  min-height: clamp(15rem, 25vw, 26rem);
+  display: grid;
+  align-items: center;
+  border: 1px solid #fff9;
+  border-radius: clamp(1.1rem, 2vw, 1.85rem);
+  background:
+    linear-gradient(90deg, #eee6ff 5%, #eee6ff 34%, #eee6ff00 72%),
+    #eee6ff url("mng-notebooks.png") right 47% / cover no-repeat;
+  box-shadow: 0 1rem 2.8rem #5929a21a;
+}
+.journey-intro { width: min(58%, 39rem); padding: clamp(1.25rem, 4vw, 4rem); }
+.journey-intro h1 {
+  font-size: clamp(2.3rem, 4.8vw, 5rem);
+  line-height: 1.05;
+  text-wrap: balance;
+  color: #24104e;
+}
+.journey-intro p { margin-top: .85rem; font-size: clamp(1rem, 1.4vw, 1.3rem); color: #4f396d; }
+.journey-section { display: grid; gap: 1rem; }
 .grade-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.5rem);
 }
 .grade-card {
   display: grid;
   align-content: start;
-  gap: .7rem;
-  padding: clamp(1rem, 2.5vw, 1.55rem);
-  border: 1px solid #571e871a;
-  border-radius: 1.15rem;
-  background: #eee9ff;
+  grid-template-rows: auto 1fr auto;
+  gap: .85rem;
+  min-height: clamp(10.5rem, 15vw, 15rem);
+  padding: clamp(1rem, 2vw, 1.7rem);
+  border: 1px solid #9f79d24f;
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #faf6ff, #e6d8ff);
+  box-shadow: 0 .55rem 1.5rem #3f207314;
 }
-.grade-card:nth-child(2) { background: #ddf5ef; }
-.grade-card:nth-child(3) { background: #fff0d9; }
-.grade-card h2 { font-size: clamp(1.1rem, 1.65vw, 1.4rem); }
+.grade-card:nth-child(2) { background: linear-gradient(145deg, #f1fffb, #d7f2eb); }
+.grade-card:nth-child(3) { background: linear-gradient(145deg, #fffaf0, #ffebce); }
+.grade-card h3 { display: flex; align-items: center; gap: .65rem; font-size: 1.12rem; }
+.grade-level {
+  flex: none;
+  padding: .42em .58em;
+  background: #fff9;
+  color: #5426a5;
+  border-radius: .7em;
+}
 .grade-card p { color: #534873; }
-.grade-terms { display: flex; flex-wrap: wrap; gap: .45rem; }
-.grade-terms button:disabled {
-  color: #55486b;
-  background: #ffffff7d;
-  opacity: 1;
+.grade-terms { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.grade-terms button:disabled { color: #55486b; background: #ffffff7d; opacity: 1; }
+.student-menu-account .profile-link { color: #f1eaff; }
+@media (max-width: 38rem) {
+  .journey-banner {
+    align-items: start;
+    min-height: 21rem;
+    background:
+      linear-gradient(#eee6ff 18%, #eee6ff00 63%),
+      #eee6ff url("mng-notebooks.png") right bottom / auto 77% no-repeat;
+  }
+  .journey-intro { width: 100%; padding: 1.25rem; }
 }
+
 .grade-back { margin-bottom: 1rem; }

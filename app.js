@@ -346,16 +346,26 @@ function dashboardIcon(kind) {
 }
 
 function studentGradePicker() {
-  return title('Learning Journey', 'เลือกชั้นเรียน ภาคเรียน บท และหัวข้อย่อย') +
-    `<div class="grade-grid">${[1, 2, 3].map(grade => `
-      <section class="grade-card">
-        <h2>มัธยมศึกษาปีที่ ${grade}</h2>
-        <p>GRADE ${grade + 6}</p>
-        <div class="grade-terms">
-          <button type="button" class="secondary" disabled>เทอม 1</button>
-          ${grade === 1 ? link('เทอม 2', 'home/lessons/1-2') : '<button type="button" class="secondary" disabled>เทอม 2</button>'}
-        </div>
-      </section>`).join('')}</div>`;
+  return `<section class="learning-journey">
+    <header class="journey-banner">
+      <div class="journey-intro">
+        <h1>Learning Journey</h1>
+        <p>คณิตศาสตร์ระดับมัธยมศึกษาตอนต้น</p>
+      </div>
+    </header>
+    <div class="journey-section">
+      <h2>เลือกชั้นเรียนและภาคเรียน</h2>
+      <div class="grade-grid">${[1, 2, 3].map(grade => `
+        <section class="grade-card">
+          <h3><span class="grade-level">ม.${grade}</span> มัธยมศึกษาปีที่ ${grade}</h3>
+          <p>${grade === 1 ? curriculum.length + ' บทเรียนในเทอม 2' : 'ยังไม่เปิดบทเรียน'}</p>
+          <div class="grade-terms">
+            <button type="button" class="secondary" disabled aria-label="เทอม 1 ยังไม่เปิด">เทอม 1</button>
+            ${grade === 1 ? link('เข้าเรียนเทอม 2 →', 'home/lessons/1-2') : '<button type="button" class="secondary" disabled aria-label="เทอม 2 ยังไม่เปิด">เทอม 2</button>'}
+          </div>
+        </section>`).join('')}</div>
+    </div>
+  </section>`;
 }
 
 function studentCurriculum() {
