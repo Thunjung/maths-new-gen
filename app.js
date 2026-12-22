@@ -664,16 +664,26 @@ async function render() {
     return;
   }
   const teacher = session.role === 'teacher';
-  const navItems = teacher ? {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',review:'ตรวจงาน',reports:'รายงานผลการเรียน'} : {home:'หน้าหลัก','home/lessons':'บทเรียน',exp:'ประวัติ EXP'};
+  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',review:'ตรวจงาน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
   const displayName = profile.displayName || (teacher ? session.name : session.name.replace(/ \([A-Z0-9._-]+\)$/, ''));
   const profileLink = `<a class="profile-link" href="#profile" ${page === 'profile' ? 'aria-current="page"' : ''}>
     ${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span></a>`;
-  const studentSections = {'home/work': 'แบบฝึกทักษะ', 'home/tests': 'แบบทดสอบ', 'home/results': 'ผลการเรียน', tasks:'งานของฉัน', analytics:'วิเคราะห์ผล'};
-  const activeRoute = id && page === 'home' ? page + '/' + id : page;
-  nav.innerHTML = (teacher ? profileLink : '') +
-    Object.entries(teacher ? navItems : {...navItems, ...studentSections}).map(([key,label])=>`<a href="#${key}" ${key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
-    (teacher ? '<a href="learning.html#roadmap">แผนพัฒนา</a>' : '<a href="learning.html#lessons">เรียนด้วยตนเอง</a><a href="learning.html#resources">สื่อเพิ่มเติม</a><a href="play.html">ลานเกมคณิต</a>' + profileLink) + button('ออกจากระบบ','logout','secondary');
+  const studentMenu = [
+    ['#home', '⌂', 'หน้าหลัก'], ['#home/lessons', '▣', 'บทเรียน'],
+    ['#home/work', '✎', 'แบบฝึกทักษะ'], ['#home/tests', '✓', 'แบบทดสอบ'],
+    ['#tasks', '▤', 'งานของฉัน'], ['play.html', '♧', 'เกมคณิตศาสตร์'],
+    ['#analytics', '▥', 'วิเคราะห์ผู้เรียน'], ['#resources', '▧', 'สื่อเพิ่มเติม'],
+    ['#about', 'ⓘ', 'เกี่ยวกับ MNG.']
+  ];
+  const activeRoute = '#' + (id && page === 'home' ? page + '/' + id : page);
+  const logout = button('ออกจากระบบ','logout','secondary');
+  nav.innerHTML = teacher
+    ? profileLink + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
+      '<a href="learning.html#roadmap">แผนพัฒนา</a>' + logout
+    : `<span class="student-menu-title">กิจกรรมเรียนด้วยตนเอง</span>
+      ${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}
+      <div class="student-menu-account">${profileLink}${logout}</div>`;
   if (page === 'profile') {
     app.innerHTML = profileView(profile, displayName);
     return;
@@ -681,6 +691,10 @@ async function render() {
   const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>editor(data,id),preview:()=>preview(data,id,Number(index)||0),teach:()=>teach(data),review:()=>reviews(data),reports:()=>reports(data)} :
     {home:()=>id === 'lessons' ? studentCurriculum() : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
       tasks:()=>studentRecords(data), analytics:()=>studentRecords(data,true),
+      resources:()=>title('สื่อเพิ่มเติม','สื่อคณิตศาสตร์สำหรับทบทวน')+
+        '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="learning.html#lessons" class="button secondary">เปิดกิจกรรมเรียนด้วยตนเอง</a></section>',
+      about:()=>title('เกี่ยวกับ MNG.','Maths New Gen')+
+        '<section class="panel stack"><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ มหาวิทยาลัยวลัยลักษณ์ ปีการศึกษา 2569</p></section>',
       exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${experience(data).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}</section>${practiceList()}`};
   if (teacher && page==='new') {
     if (!data.rooms[room]) {app.innerHTML='<p>กำลังโหลดห้องเรียน…</p>';return;}
