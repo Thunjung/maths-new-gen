@@ -345,8 +345,22 @@ function dashboardIcon(kind) {
   return `<span class="dash-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[kind]}</svg></span>`;
 }
 
+function studentGradePicker() {
+  return title('Learning Journey', 'เลือกชั้นเรียน ภาคเรียน บท และหัวข้อย่อย') +
+    `<div class="grade-grid">${[1, 2, 3].map(grade => `
+      <section class="grade-card">
+        <h2>มัธยมศึกษาปีที่ ${grade}</h2>
+        <p>GRADE ${grade + 6}</p>
+        <div class="grade-terms">
+          <button type="button" class="secondary" disabled>เทอม 1</button>
+          ${grade === 1 ? link('เทอม 2', 'home/lessons/1-2') : '<button type="button" class="secondary" disabled>เทอม 2</button>'}
+        </div>
+      </section>`).join('')}</div>`;
+}
+
 function studentCurriculum() {
-  return title('บทเรียน', 'คณิตศาสตร์ ม.1 เทอม 2 · เลือกบทเพื่อดูหน่วยย่อยและเวลา') +
+  return title('บทเรียน ม.1 เทอม 2', 'เลือกบทเพื่อดูหน่วยย่อยและเวลา') +
+    `<div class="grade-back">${link('← กลับไปเลือกชั้นเรียน', 'home/lessons', 'secondary')}</div>` +
     `<div class="curriculum">${curriculum.map(({title, units}, index) =>
       `<details class="curriculum-chapter" ${index === 0 ? 'open' : ''}>
         <summary><span class="curriculum-number" aria-hidden="true">${index + 1}</span>
@@ -710,7 +724,7 @@ async function render() {
     return;
   }
   const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>editor(data,id),preview:()=>preview(data,id,Number(index)||0),teach:()=>teach(data),review:()=>reviews(data),reports:()=>reports(data)} :
-    {home:()=>id === 'lessons' ? studentCurriculum() : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
+    {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentRecords(data,true),
       resources:()=>title('สื่อเพิ่มเติม','สื่อคณิตศาสตร์สำหรับทบทวน')+
         '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="#home/lessons" class="button secondary">ดูบทเรียนใน MNG</a></section>',

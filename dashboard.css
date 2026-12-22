@@ -368,3 +368,29 @@
   .student-menu-account { margin-top: .65rem; }
   .student-layout .masthead .profile-link { margin-inline-start: 0; }
 }
+
+.grade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.grade-card {
+  display: grid;
+  align-content: start;
+  gap: .7rem;
+  padding: clamp(1rem, 2.5vw, 1.55rem);
+  border: 1px solid #571e871a;
+  border-radius: 1.15rem;
+  background: #eee9ff;
+}
+.grade-card:nth-child(2) { background: #ddf5ef; }
+.grade-card:nth-child(3) { background: #fff0d9; }
+.grade-card h2 { font-size: clamp(1.1rem, 1.65vw, 1.4rem); }
+.grade-card p { color: #534873; }
+.grade-terms { display: flex; flex-wrap: wrap; gap: .45rem; }
+.grade-terms button:disabled {
+  color: #55486b;
+  background: #ffffff7d;
+  opacity: 1;
+}
+.grade-back { margin-bottom: 1rem; }
