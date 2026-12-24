@@ -180,8 +180,9 @@ function studentAnalysis(data) {
     .sort((a, b) => b.percent - a.percent || b.total - a.total)[0];
   const summary = best ? `เรื่องที่ทำได้ดีที่สุดตอนนี้คือ ${escape(best.name)}` : 'ดูว่าพัฒนาขึ้นแค่ไหน และควรฝึกอะไรต่อ';
   return `<div class="analysis-page">${analysisHeader('วิเคราะห์ผลการเรียนของฉัน', summary)}
+    ${masteryBoard(data, session.cloudUid)}
     ${studentTerm(data)}
-    ${result.lessons.length ? learnerReport(result) :
+    ${result.lessons.length ? `<details class="mastery-more"><summary>ดูรายละเอียดทั้งหมด</summary><div>${learnerReport(result)}</div></details>` :
       `<section class="panel stack"><h2>ยังไม่มีผลให้วิเคราะห์</h2><p class="muted">ผลจะแสดงหลังจากเข้าเรียนและคุณครูจบคาบแล้ว ระหว่างนี้ฝึกจากบทเรียนหรือห้องทดลองได้เลย</p>
         <div class="actions">${link('ไปบทเรียน', 'home/lessons/1-2')}${link('ไปห้องทดลอง', 'games', 'secondary')}</div></section>`}</div>`;
 }
@@ -203,7 +204,7 @@ function teacherAnalysis(data, uid) {
     return `<div class="analysis-page">${analysisHeader(escape(chosen.name),
       `รหัส ${escape(chosen.id)} · ความตั้งใจ ${percentText(chosen.result.effort)} ${status}`,
       link('← กลับไปดูทั้งห้อง', 'analytics', 'secondary'))}
-      ${learnerReport(chosen.result, true)}${teacherTerm(data, chosen.uid)}</div>`;
+      ${masteryBoard(data, chosen.uid, true)}<details class="mastery-more"><summary>ดูรายละเอียดทั้งหมด</summary><div>${learnerReport(chosen.result, true)}</div></details>${teacherTerm(data, chosen.uid)}</div>`;
   }
   const topics = new Map();
   for (const {result} of learners) for (const entry of result.topicCounts.values())
