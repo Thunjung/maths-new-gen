@@ -432,7 +432,8 @@ function studentCurriculum() {
         <ol>${units.map(([name, game], unit) => {
           const file = page ? `${page}.html#${topics[unit]}` : `${index + 1}-${unit + 1}.html`;
           const label = ready ? `<a class="unit-link" href="lessons/${file}">${escape(name)}</a>` : `<span>${escape(name)}</span>`;
-          return `<li><span class="unit-number" aria-hidden="true">${unit + 1}</span><div>${label}${game ? `<a class="unit-game" href="lessons/${game.file}.html">${escape(game.title)}</a>` : ''}</div></li>`;
+          const done = classroom.profile().finished?.[`${index + 1}-${unit + 1}`] ? '<span class="unit-done">✓ เรียนจบแล้ว</span>' : '';
+          return `<li><span class="unit-number" aria-hidden="true">${unit + 1}</span><div>${label}${done}${game ? `<a class="unit-game" href="lessons/${game.file}.html">${escape(game.title)}</a>` : ''}</div></li>`;
         }).join('')}
           <li class="unit-labs"><span class="unit-number" aria-hidden="true">★</span><div><a class="unit-link" href="#games">ไปห้องทดลอง</a><small>ลองปรับค่า แล้วดูว่าเกิดอะไรขึ้น</small></div></li>
         </ol>
@@ -461,7 +462,7 @@ function studentRoom(data) {
       ${run ? `<strong>${planName(run.plan)}</strong>` : ''}</div>
     ${Object.keys(classrooms).length ? `<label>ห้องที่เข้าร่วม<select id="room-select">${roomOptions({rooms: classrooms}, room)}</select></label>` : ''}
     ${classroom.links(session.cloudUid).filter(m=>!m.approved).map(m=>`<p class="pill">ติดต่อครูเพื่อเปิดสิทธิ์ · ${escape(m.room)}</p>`).join('')}
-    <form data-form="join"><label>รหัสห้องเรียน<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
+    <form data-form="join"><label>รหัสห้องเรียน หรือรหัส Idea Live 6 หลัก<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
     ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>`;
 }
 
@@ -525,6 +526,7 @@ function studentHome(data) {
           'ความก้าวหน้าจะเริ่มแสดงเมื่อห้องมีคาบที่จบแล้วและมีกิจกรรมให้ส่ง'}</p>
         <div class="dash-progress"><progress max="100" value="${percent}" aria-label="ความก้าวหน้าของฉัน"></progress><strong>${percent}%</strong></div>
         <p class="dash-tip">ลองฝึกวันละนิด แล้วกลับมาดูว่าคุณทำได้เพิ่มขึ้นเท่าไร</p>
+        <div class="actions">${link('เส้นทางและเหรียญของฉัน', 'progress', 'secondary')}${link('ผลวิเคราะห์ของฉัน', 'analytics', 'secondary')}</div>
       </section>
       <section class="dash-card dash-work">
         <h2>${dashboardIcon('tasks')}งานของฉัน</h2>
@@ -633,9 +635,9 @@ function studentRecords(data) {
     }).join('') || '<section class="panel">ยังไม่มีประวัติการเข้าเรียน</section>') + '</div>';
 }
 function reports(data) {
-  const reports = Object.values(data.runs).filter(run=>run.room===room);
+  const reports = Object.values(data.runs).filter(run=>run.room===room && !isIdea(run));
   return title('รายงานผลการเรียน', 'คะแนน Pre-test และ Post-test ของนักเรียนในห้องที่เลือก') +
-    `<div class="stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>${practiceList(true)}${reports.map(run=>`<section class="panel stack"><h2>${planName(run.plan)}</h2>
+    `<div class="stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>${reportCenter(data)}${MNGBackup.panel()}${practiceList(true)}${reports.map(run=>`<section class="panel stack"><h2>${planName(run.plan)}</h2>
       ${run.ended?button('บันทึกคะแนนอีกครั้ง','rescore/'+run.id,'secondary'):''}
       ${Object.keys(run.attendance).map(name=>{
         const {scores}=scoreFor(run,name);
@@ -725,6 +727,7 @@ async function render() {
   document.body.classList.toggle('entrance', !session);
   document.body.classList.toggle('teacher-layout', session?.role === 'teacher');
   document.body.classList.toggle('student-layout', session?.role === 'student');
+  applyTheme();
   if (!session) {
     nav.innerHTML = '';
     const entranceViews = {login, signup,teacher:teacherLogin};
@@ -732,11 +735,13 @@ async function render() {
     return;
   }
   const teacher = session.role === 'teacher';
-  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',reports:'รายงานผลการเรียน'};
+  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',idea:'Idea Live',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
   const displayName = profile.displayName || (teacher ? session.name : session.name.replace(/ \([A-Z0-9._-]+\)$/, ''));
-  const profileLink = `<a class="profile-link" href="#profile" ${page === 'profile' ? 'aria-current="page"' : ''}>
-    ${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span></a>`;
+  const profileLabel = `${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span>`;
+  const profileLink = teacher
+    ? `<a class="profile-link" href="#profile" ${page === 'profile' ? 'aria-current="page"' : ''}>${profileLabel}</a>`
+    : profileMenu(profileLabel, nav.querySelector('.profile-menu')?.open);
   const studentMenu = [
     ['#home', '⌂', 'หน้าหลัก'], ['#home/lessons', '▣', 'บทเรียน'],
     ['#home/work', '✎', 'แบบฝึกทักษะ'], ['#home/tests', '✓', 'แบบทดสอบ'],
@@ -756,14 +761,14 @@ async function render() {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
-  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>editor(data,id),preview:()=>preview(data,id,Number(index)||0),teach:()=>teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
-    {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : studentHome(data),live:()=>studentLive(data),summary:()=>summary(data,id),revise:()=>revise(data,id,Number(index)),
+  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),idea:()=>ideaHome(data,id,index),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
+    {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:()=>title('สื่อเพิ่มเติม','สื่อคณิตศาสตร์สำหรับทบทวน')+
         '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="#home/lessons" class="button secondary">ดูบทเรียนใน MNG</a></section>',
       about:()=>title('เกี่ยวกับ MNG.','Maths New Gen')+
         '<section class="panel stack"><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ มหาวิทยาลัยวลัยลักษณ์ ปีการศึกษา 2569</p></section>',
-      exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${experience(data).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}</section>${practiceList()}`};
+      exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${expLog(data,ownRecord(data)).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}</section>${practiceList()}`};
   if (teacher && page==='new') {
     if (!data.rooms[room]) {app.innerHTML='<p>กำลังโหลดห้องเรียน…</p>';return;}
     const id=uid();
@@ -774,6 +779,7 @@ async function render() {
   const openDashboardSections = app.hasAttribute('data-view-enter') ? [] :
     Array.from(app.querySelectorAll('.student-dashboard details[open]'), details => details.id);
   app.innerHTML = (Object.hasOwn(views,page) ? views[page] : views.home)();
+  ideaLive.mount();ideaEditor.mount();sendProgress();
   for (const id of openDashboardSections) {
     document.getElementById(id)?.setAttribute('open', '');
   }
@@ -931,7 +937,7 @@ app.addEventListener('submit',async event=>{
       const photo = removePhoto ? '' : file?.size ? await prepareProfilePhoto(file) : null;
       if (!form.isConnected || !session || key !== session.cloudUid) return;
       const previous = readProfile();
-      await classroom.saveProfile({displayName,photo:photo ?? previous.photo ?? ''});
+      await classroom.saveProfile({displayName,photo:photo ?? previous.photo ?? '',theme:currentTheme()});
       render();
       app.querySelector('[data-form="profile"] button')?.focus();
       message(removePhoto ? 'นำรูปโปรไฟล์ออกแล้ว' : 'บันทึกโปรไฟล์แล้ว');
@@ -943,6 +949,7 @@ app.addEventListener('submit',async event=>{
     return;
   }
   if (kind==='join' && session.role==='student') {
+    if (/^\d{6}$/.test(code) && await joinIdea(code)) return;
     if (!Object.hasOwn(read().rooms,code)) {message('ไม่พบรหัสห้องเรียนนี้');return;}
     try {
       const joined = await classroom.join(code);

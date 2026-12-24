@@ -84,6 +84,10 @@ function analyseLearner(runs, name) {
         taken[item.type] = true;
         if (topicInfo(item.topic)) countTopic(topics, item.topic, item.type, correct);
         else untagged++;
+      } else if (isIdea(run) && hasAnswer(item)) {
+        if (!history.length || !topicInfo(item.topic)) return;
+        countTopic(topics, item.topic, 'post', markIdea(item, history[0].value) ? 1 : 0);
+        topics.get(item.topic).live = (topics.get(item.topic).live || 0) + 1;
       } else if (item.type === 'work') {
         const again = run.reviews[i]?.[name]?.status === 'revise';
         if (!history.length || again) waiting++;
@@ -103,7 +107,7 @@ function analyseLearner(runs, name) {
   const attendance = [attended.length, ended.length];
   const rates = [share(attendance), share(sent)].filter(value => value !== null);
   const effort = rates.length ? Math.round(rates.reduce((sum, value) => sum + value, 0) / rates.length) : null;
-  const result = {lessons, topics: rankTopics(topics), topicCounts: topics, untagged, waiting, attendance, sent, revised,
+  const result = {name, lessons, topics: rankTopics(topics), topicCounts: topics, untagged, waiting, attendance, sent, revised,
     effort, post: share(posts), growth: growthScore(paired.pre, paired.post)};
   return {...result, group: learnerGroup(result)};
 }
@@ -123,10 +127,10 @@ const analysisTile = (label, value, note) =>
   `<div class="analysis-tile"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
 
 function topicList(topics) {
-  return `<ul class="analysis-topics">${topics.map(topic => `<li class="is-${topic.level}">
-    <div><strong>${escape(topic.name)}</strong><span class="analysis-tag">${topicLevels[topic.level].label}</span></div>
+  return `<ul class="analysis-topics">${topics.map(topic => `<li class="is-${topic.thin ? 'thin' : topic.level}">
+    <div><strong>${escape(topic.name)}</strong><span class="analysis-tag">${topic.label || topicLevels[topic.level].label}</span></div>
     <div class="analysis-bar"><span style="width:${topic.percent}%"></span></div>
-    <small>${topic.type === 'post' ? 'หลังเรียน' : 'ก่อนเรียน'}ตอบถูก ${topic.correct} จาก ${topic.total} คำตอบ (${topic.percent}%)${topic.total < 3 ? ' · ข้อมูลยังน้อย' : ''}</small></li>`).join('')}</ul>`;
+    <small>${answerSource(topic)}ตอบถูก ${topic.correct} จาก ${topic.total} คำตอบ (${topic.percent}%)${topic.total < 3 ? ' · ข้อมูลยังน้อย' : ''}</small></li>`).join('')}</ul>`;
 }
 function lessonGrowthList(lessons) {
   const row = (label, score, style) => `<div class="analysis-score"><span>${label}</span>
@@ -158,10 +162,12 @@ function learnerReport(result, teacher = false) {
       ${analysisTile('ส่งกิจกรรม', percentText(share(sent)), sent[1] ? `${sent[0]} จาก ${sent[1]} กิจกรรมในคาบที่เข้า` : 'ยังไม่มีกิจกรรมให้ส่ง')}
       ${analysisTile('แก้งานตามคำแนะนำ', percentText(share(revised)), revised[1] ? `${revised[0]} จาก ${revised[1]} ชิ้น` : 'ไม่มีงานที่ถูกส่งกลับ')}
     </section>
+    ${learnerSummary(result, teacher)}
     <section class="panel stack"><h2>ควรทำอะไรต่อ</h2>${nextSteps(result, teacher)}</section>
     <section class="panel stack"><h2>เก่งและควรฝึกเรื่องไหน</h2>
-        ${topics.length ? topicList(topics) : '<p class="muted">ยังไม่มีผลสอบแยกตามหัวข้อ</p>'}
+        ${topics.length ? topicList(judgedTopics(result)) : '<p class="muted">ยังไม่มีผลสอบแยกตามหัวข้อ</p>'}
         ${teacher && untagged ? `<p class="muted">อีก ${untagged} คำตอบมาจากข้อสอบที่ยังไม่ได้เลือกหัวข้อ จึงไม่ได้นับในส่วนนี้</p>` : ''}</section>
+    ${learnerCharts(result)}
     <section class="panel stack"><h2>พัฒนาการแต่ละคาบ</h2>
         ${tested.length ? lessonGrowthList(tested) : '<p class="muted">ยังไม่มีคาบที่ทำแบบทดสอบ</p>'}</section>
     <p class="muted analysis-note">พัฒนาการ = คะแนนที่เพิ่มขึ้น เทียบกับคะแนนที่ยังเพิ่มได้ เช่น เต็ม 10 ก่อนเรียนได้ 4 หลังเรียนได้ 7 คือเพิ่มได้ 3 จาก 6 เท่ากับ 50%</p>`;
@@ -170,10 +176,11 @@ function learnerReport(result, teacher = false) {
 function studentAnalysis(data) {
   const runs = Object.values(data.runs).filter(run => session.rooms.includes(run.room));
   const result = analyseLearner(runs, session.name);
-  const best = result.topics.filter(topic => topic.level === 'strong')
+  const best = judgedTopics(result).filter(topic => !topic.thin && topic.level === 'strong')
     .sort((a, b) => b.percent - a.percent || b.total - a.total)[0];
   const summary = best ? `เรื่องที่ทำได้ดีที่สุดตอนนี้คือ ${escape(best.name)}` : 'ดูว่าพัฒนาขึ้นแค่ไหน และควรฝึกอะไรต่อ';
   return `<div class="analysis-page">${analysisHeader('วิเคราะห์ผลการเรียนของฉัน', summary)}
+    ${studentTerm(data)}
     ${result.lessons.length ? learnerReport(result) :
       `<section class="panel stack"><h2>ยังไม่มีผลให้วิเคราะห์</h2><p class="muted">ผลจะแสดงหลังจากเข้าเรียนและคุณครูจบคาบแล้ว ระหว่างนี้ฝึกจากบทเรียนหรือห้องทดลองได้เลย</p>
         <div class="actions">${link('ไปบทเรียน', 'home/lessons/1-2')}${link('ไปห้องทดลอง', 'games', 'secondary')}</div></section>`}</div>`;
@@ -196,11 +203,14 @@ function teacherAnalysis(data, uid) {
     return `<div class="analysis-page">${analysisHeader(escape(chosen.name),
       `รหัส ${escape(chosen.id)} · ความตั้งใจ ${percentText(chosen.result.effort)} ${status}`,
       link('← กลับไปดูทั้งห้อง', 'analytics', 'secondary'))}
-      ${learnerReport(chosen.result, true)}</div>`;
+      ${learnerReport(chosen.result, true)}${teacherTerm(data, chosen.uid)}</div>`;
   }
   const topics = new Map();
   for (const {result} of learners) for (const entry of result.topicCounts.values())
+    {
     for (const type of ['pre', 'post']) countTopic(topics, entry.key, type, ...entry[type]);
+    topics.get(entry.key).live = (topics.get(entry.key).live || 0) + (entry.live || 0);
+  }
   const roomTopics = rankTopics(topics);
   const untagged = learners.some(({result}) => result.untagged);
   const person = ({uid, name, id, result}) => `<li><a href="#analytics/${encodeURIComponent(uid)}">
@@ -208,6 +218,7 @@ function teacherAnalysis(data, uid) {
   const pending = learners.filter(({result}) => !result.group);
   return `<div class="analysis-page">${analysisHeader('วิเคราะห์ผู้เรียน', 'กดชื่อนักเรียนเพื่อดูผลรายคน',
       `<label>ห้องเรียน<select id="room-select">${roomOptions(data, room)}</select></label>`)}
+    ${roomSummary(learners)}
     <div class="analysis-groups">${Object.entries(learnerGroups).map(([group, [label, rule]]) => {
       const members = learners.filter(({result}) => result.group === group);
       return `<section class="analysis-group is-${group}"><h2>${label} <span>${members.length} คน</span></h2><p>${rule}</p>
@@ -215,6 +226,7 @@ function teacherAnalysis(data, uid) {
     }).join('')}</div>
     ${pending.length || !learners.length ? `<section class="analysis-group"><h2>ยังจัดกลุ่มไม่ได้ <span>${pending.length} คน</span></h2>
       <p>${learners.length ? 'รอคะแนนหลังเรียนจากคาบที่จบแล้ว' : 'ยังไม่มีนักเรียนในห้องนี้'}</p>${pending.length ? `<ul class="is-wide">${pending.map(person).join('')}</ul>` : ''}</section>` : ''}
+    ${roomInsights(learners)}
     <section class="panel stack"><h2>หัวข้อที่ทั้งห้องควรทบทวน</h2>
       ${roomTopics.length ? topicList(roomTopics) : '<p class="muted">ยังไม่มีผลสอบแยกตามหัวข้อ</p>'}
       ${untagged || !roomTopics.length ? `<p class="muted">เลือกหัวข้อให้ข้อสอบแต่ละข้อได้ตอนแก้ไขคาบ ก่อนกดเปิดคาบ</p><div class="actions">${link('ไปที่คาบและห้องเรียน', 'lessons', 'secondary')}</div>` : ''}</section>

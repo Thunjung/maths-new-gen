@@ -5,7 +5,8 @@ firebase.initializeApp({
   appId:'1:525152203786:web:64d3150a35d84372f6dbf3'
 });
 const mngAuth=firebase.auth();
-const mngDB=firebase.firestore();
+// Lesson pages sign in only to send results (MNGBackup), so they do not load Firestore.
+const mngDB=firebase.firestore?.();
 const authReady=mngAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
   .then(()=>new Promise(resolve=>{
     const stop=mngAuth.onAuthStateChanged(user=>{stop();resolve(user);});

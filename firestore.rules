@@ -96,6 +96,23 @@ service cloud.firestore {
       allow read: if teacher() || mine();
       allow write: if teacher();
     }
+    // Idea Live slide pictures, term progress, special-mission EXP and the teacher's care notes.
+    match /pages/{id} {
+      allow get: if teacher() || student();
+      allow list, write: if teacher();
+    }
+    match /progress/{uid} {
+      allow read: if self(uid) || teacher();
+      allow create, update: if self(uid) && student()
+        && request.resource.data.keys().hasOnly(['uid','finished','at'])
+        && request.resource.data.uid == uid && request.resource.data.at == request.time
+        && request.resource.data.finished is map && request.resource.data.finished.size() <= 60;
+    }
+    match /awards/{id} {
+      allow read: if teacher() || mine();
+      allow write: if teacher();
+    }
+    match /care/{id} { allow read, write: if teacher(); }
     match /practice/{id} {
       allow read: if teacher() || mine();
       allow create: if student() && self(request.resource.data.uid)

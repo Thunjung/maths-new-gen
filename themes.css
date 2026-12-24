@@ -1,0 +1,216 @@
+/* Colour themes for students. Names and saving are in themes.js.
+   Page styles use var(--t-…, original colour), so the lavender default sets nothing here. */
+body.student-layout[data-theme="pink"] {
+  --t-deep: #a3235f;
+  --t-deep-hover: #a14469;
+  --t-soft: #ffd3e6;
+  --t-soft-mid: #ffd3e6d9;
+  --t-soft-clear: #ffd3e600;
+  --t-accent: #b01f68;
+  --t-ink: #3d1826;
+  --t-ink-soft: #683f4d;
+  --t-line: #faccda;
+  --t-tint: #ffe7ee;
+  --t-hover: #fff3f7;
+  --t-bar: #de7a9e;
+  --t-bar-pale: #fdbcd1;
+  --t-ring: #b34471;
+  --t-field: #c898a7;
+  --t-art: url("theme-pink.webp");
+  --mng-text: #3d1826;
+  --mng-accent: #b01f68;
+  --mng-surface: #fffefd;
+  --mng-border: #faccda;
+  --mng-action: linear-gradient(112deg, #d02a7c, #a82a8f);
+  --mng-pastel: radial-gradient(ellipse at top left, #ffc4de, transparent 52%),
+    radial-gradient(ellipse at top right, #ffe3d6, transparent 60%), #fff3f8;
+  --light: #ffe7ee;
+  --muted: #683f4d;
+}
+body.student-layout[data-theme="peach"] {
+  --t-deep: #a5431b;
+  --t-deep-hover: #a44c1d;
+  --t-soft: #ffdac2;
+  --t-soft-mid: #ffdac2d9;
+  --t-soft-clear: #ffdac200;
+  --t-accent: #a8431a;
+  --t-ink: #3e1b0b;
+  --t-ink-soft: #684231;
+  --t-line: #fbd0bd;
+  --t-tint: #ffeae0;
+  --t-hover: #fff4f0;
+  --t-bar: #e08256;
+  --t-bar-pale: #fec1a6;
+  --t-ring: #b64e10;
+  --t-field: #c99c89;
+  --t-art: url("theme-peach.webp");
+  --mng-text: #3e1b0b;
+  --mng-accent: #a8431a;
+  --mng-surface: #fffefd;
+  --mng-border: #fbd0bd;
+  --mng-action: linear-gradient(112deg, #cf4a2c, #a8431a);
+  --mng-pastel: radial-gradient(ellipse at top left, #ffd0b5, transparent 52%),
+    radial-gradient(ellipse at top right, #fff0bf, transparent 60%), #fff6ef;
+  --light: #ffeae0;
+  --muted: #684231;
+}
+body.student-layout[data-theme="lemon"] {
+  --t-deep: #8a5200;
+  --t-deep-hover: #886108;
+  --t-soft: #ffefab;
+  --t-soft-mid: #ffefabd9;
+  --t-soft-clear: #ffefab00;
+  --t-accent: #8a5200;
+  --t-ink: #342301;
+  --t-ink-soft: #5e4925;
+  --t-line: #eed7b2;
+  --t-tint: #fdecd1;
+  --t-hover: #fff6e7;
+  --t-bar: #c8942d;
+  --t-bar-pale: #edcc95;
+  --t-ring: #93690b;
+  --t-field: #bca47d;
+  --t-art: url("theme-lemon.webp");
+  --mng-text: #342301;
+  --mng-accent: #8a5200;
+  --mng-surface: #fffefd;
+  --mng-border: #eed7b2;
+  --mng-action: linear-gradient(112deg, #a05f00, #855000);
+  --mng-pastel: radial-gradient(ellipse at top left, #ffeb99, transparent 52%),
+    radial-gradient(ellipse at top right, #e6f7c8, transparent 60%), #fffceb;
+  --light: #fdecd1;
+  --muted: #5e4925;
+}
+body.student-layout[data-theme="mint"] {
+  --t-deep: #14665a;
+  --t-deep-hover: #047b60;
+  --t-soft: #c2f3e2;
+  --t-soft-mid: #c2f3e2d9;
+  --t-soft-clear: #c2f3e200;
+  --t-accent: #12695b;
+  --t-ink: #002f22;
+  --t-ink-soft: #265848;
+  --t-line: #b8e7d5;
+  --t-tint: #d5f8ea;
+  --t-hover: #e9fcf4;
+  --t-bar: #27b892;
+  --t-bar-pale: #9be3c9;
+  --t-ring: #088568;
+  --t-field: #82b4a2;
+  --t-art: url("theme-mint.webp");
+  --mng-text: #002f22;
+  --mng-accent: #12695b;
+  --mng-surface: #fffefd;
+  --mng-border: #b8e7d5;
+  --mng-action: linear-gradient(112deg, #12766a, #17607c);
+  --mng-pastel: radial-gradient(ellipse at top left, #b9f2dc, transparent 52%),
+    radial-gradient(ellipse at top right, #d3ecff, transparent 60%), #f1fdf8;
+  --light: #d5f8ea;
+  --muted: #265848;
+}
+body.student-layout[data-theme="sky"] {
+  --t-deep: #1e4e97;
+  --t-deep-hover: #256bb1;
+  --t-soft: #cae5ff;
+  --t-soft-mid: #cae5ffd9;
+  --t-soft-clear: #cae5ff00;
+  --t-accent: #1f55ad;
+  --t-ink: #0e2743;
+  --t-ink-soft: #344f6d;
+  --t-line: #c1deff;
+  --t-tint: #e3f0ff;
+  --t-hover: #f1f8ff;
+  --t-bar: #5ea2ed;
+  --t-bar-pale: #b0d5ff;
+  --t-ring: #1c73c5;
+  --t-field: #8dabcd;
+  --t-art: url("theme-sky.webp");
+  --mng-text: #0e2743;
+  --mng-accent: #1f55ad;
+  --mng-surface: #fffefd;
+  --mng-border: #c1deff;
+  --mng-action: linear-gradient(112deg, #1c6cc4, #4a4fc4);
+  --mng-pastel: radial-gradient(ellipse at top left, #bfe0ff, transparent 52%),
+    radial-gradient(ellipse at top right, #dcdcff, transparent 60%), #f2f9ff;
+  --light: #e3f0ff;
+  --muted: #344f6d;
+}
+
+/* The profile button opens this menu. */
+.profile-menu { position: relative; }
+.profile-menu summary { padding: .44rem .65rem; border-radius: .55rem; font-weight: 700; cursor: pointer; list-style: none; }
+.profile-menu summary::-webkit-details-marker { display: none; }
+.profile-menu summary::after {
+  content: "";
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  margin-top: -.25rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.profile-menu summary:focus-visible { outline: 3px solid #fff; outline-offset: -2px; }
+.profile-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + .5rem);
+  right: 0;
+  display: grid;
+  gap: .8rem;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 .8rem 2rem #2410402e;
+}
+.profile-panel fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: 0; padding: 0; border: 0; }
+.profile-panel legend { margin-bottom: .5rem; }
+.profile-panel label {
+  position: relative;
+  justify-items: center;
+  gap: .3rem;
+  padding: .6rem .2rem .45rem;
+  border: 2px solid transparent;
+  border-radius: .8rem;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.profile-panel label:hover { background: var(--light); }
+.profile-panel label:has(:checked) { border-color: var(--purple); background: var(--light); }
+.profile-panel label:has(:focus-visible) { outline: 3px solid var(--t-ring, #7454ce); outline-offset: 2px; }
+.profile-panel input { position: absolute; opacity: 0; }
+/* Top half is the logo row, bottom half the menu row. */
+.profile-panel label span {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(var(--swatch-deep) 34%, var(--swatch-soft) 34%);
+}
+.profile-panel :checked + span::after {
+  content: "";
+  width: .55rem;
+  height: 1rem;
+  margin-top: .45rem;
+  border: solid var(--swatch-deep);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+[data-swatch=""] { --swatch-deep: #45208c; --swatch-soft: #ead9ff; }
+[data-swatch="pink"] { --swatch-deep: #a3235f; --swatch-soft: #ffd3e6; }
+[data-swatch="peach"] { --swatch-deep: #a5431b; --swatch-soft: #ffdac2; }
+[data-swatch="lemon"] { --swatch-deep: #8a5200; --swatch-soft: #ffefab; }
+[data-swatch="mint"] { --swatch-deep: #14665a; --swatch-soft: #c2f3e2; }
+[data-swatch="sky"] { --swatch-deep: #1e4e97; --swatch-soft: #cae5ff; }
+.profile-panel a { justify-self: stretch; padding: .6rem; border: 1px solid var(--line); text-align: center; color: var(--purple); }
+
+@media (max-width: 39rem) {
+  /* Measured from the whole account row, so the panel stays on the screen. */
+  .student-menu-account { position: relative; }
+  .profile-menu { position: static; }
+}

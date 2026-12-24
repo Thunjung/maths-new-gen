@@ -13,6 +13,7 @@ const classroom=(()=>{
   const accounts=()=>Object.fromEntries(Object.entries(rows.students||{}).map(([id,s])=>[decodeId(s.email)||id,{...s,uid:id}]));
   function stop() {
     generation++;closingRun=null;
+    MNGBackup.signedOut();
     stops.splice(0).forEach(fn=>fn());
     roomStops.forEach(fn=>fn());
     roomStops.clear();
@@ -43,6 +44,7 @@ const classroom=(()=>{
   function refresh(kind,before) {
     if (!session || saving) return;
     const page=route()[0];
+    if (ideaLive.refresh(page,before)) return;
     if (page==='new' && kind!=='rooms') return;
     if (['edit','preview'].includes(page) && kind!=='plans') return;
     if (page==='edit' && app.querySelector('[data-form="plan"]')) return;
@@ -84,6 +86,7 @@ const classroom=(()=>{
       }
       if (kind==='rooms' && session?.role==='teacher' && rows.rooms.MNG1 && !rows.rooms[room]) selectRoom('MNG1');
       rebuild();
+      MNGBackup.changed();
       if (!session && kind==='rooms') {
         const select=app.querySelector('form[data-form="signup"] select');
         if (select) select.innerHTML='<option value="">'+(snapshot.empty?'รอครูเปิดห้องเรียน':'เลือกห้องเรียน')+'</option>'+roomOptions(state,select.value);
@@ -95,6 +98,8 @@ const classroom=(()=>{
         for (const [id,r] of Object.entries(rows.runs||{})) if (r.room===code) delete rows.runs[id];
         rebuild();render();
       }
+      // These arrived with a newer firestore.rules; the rest of the site works without them.
+      if (['progress','awards','care'].includes(kind)) return;
       message('โหลดข้อมูลไม่สำเร็จ · '+err.code+' กรุณาเปิดหน้าใหม่');
     });
     if (code) roomStops.set(code,off); else stops.push(off);
@@ -147,9 +152,10 @@ const classroom=(()=>{
     session={cloudUid:user.uid,studentId:id,role:teacher?'teacher':'student',rooms:[],
       name:teacher?'ครูกี้':registeredName(s.fullName,id)};
     if (s) rows.students={[user.uid]:s};
+    MNGBackup.signedIn(user,session.name,s?.room||'');
     directory();
-    if (teacher) for (const k of ['students','plans','runs','keys']) watch(k,mngDB.collection(k));
-    for (const k of ['members','answers','checks','grades','practice']) {
+    if (teacher) for (const k of ['students','plans','runs','keys','progress','care']) watch(k,mngDB.collection(k));
+    for (const k of ['members','answers','checks','grades','practice','awards']) {
       const col=mngDB.collection(k);
       watch(k,teacher?col:col.where('uid','==',user.uid));
     }
@@ -159,7 +165,7 @@ const classroom=(()=>{
     if (item) await ref('members',id).update({approved:!item.approved});
   }
   async function saveProfile(value) {
-    await ref('profiles',session.cloudUid).set(value); profile=value;
+    await ref('profiles',session.cloudUid).set(value,{merge:true}); profile={...profile,...value};
   }
   function person(name) { return Object.keys(rows.students||{}).find(id=>nameFor(id)===name); }
   function checkWrites(batch,r,old) {
@@ -270,5 +276,5 @@ const classroom=(()=>{
       return false;
     } finally {saving=false;}
   }
-  return {read:()=>state,profile:()=>profile,all,links,accounts,nameFor,stop,start,directory,join,membership,save,saveProfile,publishScores};
+  return {raw:()=>rows,read:()=>state,profile:()=>profile,all,links,accounts,nameFor,stop,start,directory,join,membership,save,saveProfile,publishScores};
 })();

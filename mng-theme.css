@@ -24,12 +24,12 @@ body:not(.entrance) :is(.panel:not(.shop), .dash-card, .curriculum-chapter) {
   background-image: var(--mng-action);
 }
 body:not(.entrance) :is(.games-banner, .hero) {
-  background: linear-gradient(115deg, #46108d, #6630ce 54%, #3959ce);
+  background: var(--t-deep, linear-gradient(115deg, #46108d, #6630ce 54%, #3959ce));
 }
-.dash-hero { background: #ead9ff; }
+.dash-hero { background: var(--t-soft, #ead9ff); }
 .dash-hero-art {
-  background: linear-gradient(90deg, #ead9ff 24%, #ead9ffd9 42%, #ead9ff00 66%),
-    url("mng-notebooks.png") right 55% / cover no-repeat;
+  background: linear-gradient(90deg, var(--t-soft, #ead9ff) 24%, var(--t-soft-mid, #ead9ffd9) 42%, var(--t-soft-clear, #ead9ff00) 66%),
+    var(--t-art, url("mng-notebooks.png")) right 55% / cover no-repeat;
 }
 
 .login-scene {
@@ -127,7 +127,7 @@ body:not(.entrance) :is(.games-banner, .hero) {
 }
 @media (max-width: 39rem) {
   .dash-hero-art {
-    background: url("mng-notebooks.png") right 57% / cover no-repeat;
+    background: var(--t-art, url("mng-notebooks.png")) right 57% / cover no-repeat;
     mask-image: linear-gradient(transparent, black 45%);
   }
 }

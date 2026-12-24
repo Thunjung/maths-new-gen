@@ -1,0 +1,41 @@
+/* Term progress, badges, learning journey and care. Colours follow the student's theme (themes.css). */
+.term-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+.term-bar > div { height: 1.6rem; border-radius: 1rem; background: var(--t-tint, #f0e8fb); overflow: hidden; }
+.term-bar span { display: block; height: 100%; border-radius: inherit; background: var(--t-bar, #8f6bdc); }
+.term-bar strong { font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--t-accent, #4e16ce); font-variant-numeric: tabular-nums; }
+.term-chapters { display: grid; gap: .6rem; }
+.term-chapters li { display: grid; grid-template-columns: minmax(8rem, 17rem) minmax(0, 1fr) 3.5rem; align-items: center; gap: .8rem; }
+.term-chapters small { text-align: end; font-variant-numeric: tabular-nums; }
+.exp-total { margin: 0 !important; color: var(--t-ink, #2f1d5c) !important; }
+.exp-total strong { font-size: 2.2rem; }
+.badge-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
+.badge-list li { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; gap: .35rem; padding: 1rem .8rem; border-radius: .9rem; background: #f3f1f6; text-align: center; }
+.badge-list span { font-size: 2.2rem; line-height: 1.2; filter: grayscale(1); opacity: .55; }
+.badge-list strong { line-height: 1.4; }
+.badge-list small { color: var(--muted); font-size: .9rem; }
+.badge-list .is-won { background: #fff0c4; }
+.badge-list .is-won span { filter: none; opacity: 1; }
+.journey-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: 1rem; border-radius: .9rem; background: var(--t-tint, #f4ecff); }
+.journey-path { display: grid; gap: .6rem; }
+.journey-path ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.journey-path a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); align-items: center; gap: .7rem; height: 100%; padding: .6rem .7rem; border-radius: .8rem; background: #f5f3f8; line-height: 1.4; }
+.journey-path b { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #fff; }
+.journey-path small { display: block; color: var(--muted); }
+.journey-path :is(.is-done, .is-passed) a { background: var(--good); }
+.journey-path .is-review a { background: var(--mid); }
+.journey-path .is-now a { background: var(--t-soft, #ead9ff); outline: 2px solid var(--t-accent, #4e16ce); outline-offset: -2px; }
+.journey-path li:not(.is-todo) small { color: inherit; }
+.growth-settings summary { cursor: pointer; font-weight: 700; }
+.growth-settings form { margin-top: 1rem; }
+.growth-settings fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .8rem; margin: 0; padding: 0; border: 0; align-items: end; }
+.growth-settings small { grid-column: 1 / -1; }
+.care-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.care-card h2 { margin: 0; font-size: 1.3rem; }
+.care-card ul { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.care-card li { display: grid; gap: .15rem; padding: .8rem 1rem; border-radius: .8rem; background: #fff5dc; }
+.care-card small { font-size: .92rem; color: #5d4a1c; }
+.care-card small a { text-decoration: underline; }
+.care-note { padding: .7rem 1rem; border-radius: .8rem; background: #eef8ea; }
+.care-note small { color: #35593a; }
+@media (max-width: 65rem) { .care-grid { grid-template-columns: minmax(0, 1fr); } .badge-list { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); } }
+@media (max-width: 39rem) { .term-chapters li { grid-template-columns: minmax(0, 1fr) 3rem; } .term-chapters .analysis-bar { grid-column: 1 / -1; grid-row: 2; } }

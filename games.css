@@ -29,12 +29,12 @@
   gap: clamp(.75rem, 2vw, 1.2rem);
   min-height: 7rem;
   padding: 1rem;
-  border: 1px solid #e0d1f4;
+  border: 1px solid var(--t-line, #e0d1f4);
   border-radius: 1rem;
   background: #fff;
   transition: border-color .16s ease, background-color .16s ease;
 }
-.game-tile:hover { border-color: var(--game-ink); background: #fdfaff; }
+.game-tile:hover { border-color: var(--game-ink); background: var(--t-hover, #fdfaff); }
 .game-tile-art {
   display: grid;
   flex: none;
@@ -105,12 +105,12 @@
   gap: .8rem;
   height: 100%;
   padding: .8rem;
-  border: 1px solid #e0d1f4;
+  border: 1px solid var(--t-line, #e0d1f4);
   border-radius: 1rem;
   background: #fff;
   transition: border-color .16s ease, background-color .16s ease;
 }
-.lab-tile:hover { border-color: var(--game-ink); background: #fdfaff; }
+.lab-tile:hover { border-color: var(--game-ink); background: var(--t-hover, #fdfaff); }
 .lab-icon {
   display: grid;
   flex: none;

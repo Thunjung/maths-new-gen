@@ -386,6 +386,11 @@ h1,h2,h3,.ck-q,.btn,.nb,.chip,.bin-h,.modes button,.mcard b,.scard{font-family:v
 @media(max-width:480px){.nav{padding-left:10px;padding-right:10px}.nb{min-width:44px;padding:6px 8px}.nb.next{min-width:88px;padding:6px 10px}.counter{font-size:13px;min-width:0}}
 body.lab-only{--nb:0px}body.lab-only :is(.nav,.prog){display:none}
 </style>
+<script defer src="../vendor/firebase-app-compat.js"></script>
+<script defer src="../vendor/firebase-auth-compat.js"></script>
+<script defer src="../firebase.js"></script>
+<script defer src="../backup.js"></script>
+<script src="../finish.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -471,11 +476,11 @@ function mountCheck(el,cfg,onOk){
   if(cfg.type==='num')h+=`<div class="row"><input class="num" inputmode="decimal" autocomplete="off" aria-label="คำตอบ"><span>${cfg.unit||''}</span><button class="btn btn-p ck-go">ตรวจคำตอบ</button></div>`;
   else h+=`<div class="opts ${cfg.cols||''}">${cfg.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${KEYS[i]}</span><span>${o}</span></button>`).join('')}</div>`;
   h+=`<div class="fb" aria-live="polite" hidden></div>`;el.innerHTML=h;const fb=$('.fb',el);
-  const show=(ok,msg)=>{fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>✓ ถูกต้อง</b>':'<b>✗ ยังไม่ถูก ลองใหม่อีกครั้ง</b>')+msg;if(ok&&onOk)onOk();};
+  const show=(ok,msg,given)=>{window.MNGBackup?.answer({part:cfg.label||'คำถามคั่น',item:cfg.q,answer:given,ok});fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>✓ ถูกต้อง</b>':'<b>✗ ยังไม่ถูก ลองใหม่อีกครั้ง</b>')+msg;if(ok&&onOk)onOk();};
   if(cfg.type==='num'){const inp=$('input',el),btn=$('.ck-go',el);const check=()=>{const v=parseNum(inp.value);if(isNaN(v)){fb.hidden=false;fb.className='fb warn';fb.innerHTML='<b>พิมพ์คำตอบเป็นตัวเลขก่อนนะ</b>(ถ้าเป็นจำนวนลบ พิมพ์เครื่องหมาย - นำหน้า)';return;}
-      if(Math.abs(v-cfg.ans)<1e-9){inp.disabled=true;btn.disabled=true;show(true,' '+cfg.ok);}else show(false,' '+(cfg.hint?cfg.hint(v):''));};
+      if(Math.abs(v-cfg.ans)<1e-9){inp.disabled=true;btn.disabled=true;show(true,' '+cfg.ok,v);}else show(false,' '+(cfg.hint?cfg.hint(v):''),v);};
     btn.addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});}
-  else $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(i===cfg.ans){b.classList.add('right');$$('.opt',el).forEach(x=>x.disabled=true);show(true,' '+cfg.why[i]);}else{b.classList.add('wrong');show(false,' '+cfg.why[i]);}}));
+  else $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(i===cfg.ans){b.classList.add('right');$$('.opt',el).forEach(x=>x.disabled=true);show(true,' '+cfg.why[i],cfg.opts[i]);}else{b.classList.add('wrong');show(false,' '+cfg.why[i],cfg.opts[i]);}}));
 }
 /* รายชื่อบทเรียนทั้งบท (ใช้ทำลิงก์) */
 /* ข้อมูลประจำบท: ทำบทใหม่ให้คัดลอกโฟลเดอร์ _source/บทที่1 แล้วแก้ไฟล์นี้กับ lessons/*.js */
@@ -886,7 +891,7 @@ renderAllAct();renderAllTest();
 
 function mountPredict(el,key){const cfg=L.preds[key];
   el.innerHTML=`<span class="ck-h">ลองคาดการณ์</span><p class="ck-q">${cfg.q}</p><div class="opts ${cfg.cols||'two'}">${cfg.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false"><span class="k">${KEYS[i]}</span><span>${o}</span></button>`).join('')}</div><div class="fb info" aria-live="polite" hidden></div>`;
-  $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;CTX.pred[key]=i;$$('.opt',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const fb=$('.fb',el);fb.hidden=false;fb.innerHTML=`<b>บันทึกการคาดการณ์แล้ว: ${cfg.opts[i]}</b>${cfg.after||'เก็บคำตอบนี้ไว้ก่อน แล้วเราจะกลับมาตรวจกัน (เปลี่ยนคำตอบได้)'}`;markDone('hook');CTX.emit('pred',key);}));}
+  $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;CTX.pred[key]=i;window.MNGBackup?.answer({part:'ลองคาดการณ์',item:cfg.q,answer:cfg.opts[i]});$$('.opt',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const fb=$('.fb',el);fb.hidden=false;fb.innerHTML=`<b>บันทึกการคาดการณ์แล้ว: ${cfg.opts[i]}</b>${cfg.after||'เก็บคำตอบนี้ไว้ก่อน แล้วเราจะกลับมาตรวจกัน (เปลี่ยนคำตอบได้)'}`;markDone('hook');CTX.emit('pred',key);}));}
 function checkContent(){const keys=[];SL.forEach(s=>{if(s.sec==='content')$$('.check[data-check]',s.el).forEach(c=>keys.push(c.dataset.check));});if(keys.length&&keys.every(k=>S.solved.has(k)))markDone('content');updateChrome();}
 function markDone(p){S.done.add(p);const d={};if(p==='act')d.act=A.res.filter(r=>r&&r.ok).length;else if(p==='test')d.test=T.score;else d[p]=true;saveProg(L.id,d);updateChrome();renderCover();}
 CTX.done=sec=>markDone(sec);
@@ -926,7 +931,7 @@ function renderAct(si){const s=SL[si],q=L.act[s.i],r=A.res[s.i],el=s.el;
     if(!r)h+=`<div class="row" style="margin-top:.6em"><button class="btn btn-p a-sort" ${pl.every(x=>x!==null)?'':'disabled'}>ตรวจคำตอบ</button><span class="muted">${pl.filter(x=>x!==null).length}/${q.items.length} ใบ</span></div>`;}
   if(r)h+=`<div class="fb ${r.ok?'ok':'bad'}" aria-live="polite"><b>${r.ok?'✓ ถูกต้อง':'✗ ยังไม่ถูก'}${q.type==='num'&&!r.ok?` (คำตอบที่ถูกคือ ${fmtNum(q.ans)} ${q.unit||''})`:''}</b>${q.exp}</div>`;
   el.innerHTML=h;dress(s);
-  const answer=rec=>{A.res[s.i]=rec;A.sort[s.i]=null;if(L.act.every((_,i)=>A.res[i]))markDone('act');renderAct(si);renderActSum(si+(L.act.length-s.i));updateChrome();};
+  const answer=rec=>{A.res[s.i]=rec;A.sort[s.i]=null;window.MNGBackup?.answer({part:'กิจกรรมท้ายคาบ ข้อ '+(s.i+1),item:q.q,ok:rec.ok,answer:rec.place?q.items.map((it,i)=>it.t+' → '+q.bins.find(b=>b.id===rec.place[i])?.label).join(', '):q.type==='mc'?q.opts[rec.given]:rec.given});if(L.act.every((_,i)=>A.res[i])){markDone('act');window.MNGBackup?.result({part:'สรุปกิจกรรมท้ายคาบ',score:A.res.filter(r=>r.ok).length,total:L.act.length});}renderAct(si);renderActSum(si+(L.act.length-s.i));updateChrome();};
   if(r)return;
   if(q.type==='mc')$$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;answer({given:i,ok:i===q.ans});}));
   if(q.type==='num'){const inp=$('.num',el),go_=()=>{const v=parseNum(inp.value);if(isNaN(v)){const w=$('.a-warn',el);w.hidden=false;w.innerHTML='<b>พิมพ์คำตอบเป็นตัวเลขก่อนนะ</b>';return;}answer({given:v,ok:Math.abs(v-q.ans)<1e-9});};$('.a-go',el).addEventListener('click',go_);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go_();});}
@@ -961,14 +966,14 @@ function renderTestSum(si){const s=SL[si],el=s.el,n=L.test.length,ans=T.sel.filt
   else{h+=`<div class="score"><div class="bigs">${T.score}/${n}</div><div><b>${T.score===n?'เยี่ยมมาก!':T.score>=3?'ผ่านแล้ว อ่านเหตุผลของข้อที่ผิดด้านล่าง':'ลองทบทวนเนื้อหาแล้วทำใหม่อีกครั้ง'}</b></div><span class="spacer"></span><button class="btn btn-s t-redo">↺ ทำแบบทดสอบใหม่</button></div>
     <div class="opts" style="margin-top:.6em">${L.test.map((q,i)=>{const ok=T.sel[i]===q.ans;return `<div class="fb ${ok?'ok':'bad'}" style="margin:0"><b>ข้อ ${i+1} ${ok?'✓ ถูก':'✗ ผิด'} · เฉลย ${KEYS[q.ans]}. ${q.opts[q.ans]}</b>${q.why}</div>`;}).join('')}</div>`;}
   el.innerHTML=h;dress(s);$$('[data-q]',el).forEach(b=>b.addEventListener('click',()=>go(first+ +b.dataset.q,0)));
-  const g=$('.t-go',el);if(g)g.addEventListener('click',()=>{T.submitted=true;T.score=L.test.filter((q,i)=>T.sel[i]===q.ans).length;markDone('test');renderAllTest();show();});
+  const g=$('.t-go',el);if(g)g.addEventListener('click',()=>{T.submitted=true;T.score=L.test.filter((q,i)=>T.sel[i]===q.ans).length;markDone('test');L.test.forEach((q,i)=>window.MNGBackup?.answer({part:'แบบทดสอบท้ายหน่วย ข้อ '+(i+1),item:q.q,answer:KEYS[T.sel[i]]+'. '+q.opts[T.sel[i]],ok:T.sel[i]===q.ans}));window.MNGBackup?.result({part:'คะแนนแบบทดสอบท้ายหน่วย',score:T.score,total:L.test.length});renderAllTest();show();});
   const rd=$('.t-redo',el);if(rd)rd.addEventListener('click',()=>{T.sel=L.test.map(()=>null);T.submitted=false;T.score=0;S.done.delete('test');renderAllTest();go(first,0);updateChrome();});}
 
 /* ----- navigation ----- */
 /* #lab = เปิดเฉพาะห้องทดลองจากหน้าเกมคณิตศาสตร์ */
 const LAB_ONLY=location.hash==='#lab';
 function applySteps(){const s=SL[S.cur];$$('[data-s]',s.el).forEach(e=>{const h=!S.all&&+e.dataset.s>S.step;e.classList.toggle('hide',h);if(h)e.setAttribute('aria-hidden','true');else e.removeAttribute('aria-hidden');});}
-function show(){SL.forEach((s,i)=>{s.el.hidden=i!==S.cur;});applySteps();updateChrome();fit();if(LAB_ONLY)return;try{history.replaceState(null,'','#s'+(S.cur+1));}catch(e){}saveProg(L.id,{slide:S.cur});}
+function show(){window.MNGBackup?.screen(S.cur+1,SL.length,SL[S.cur].title);window.MNGFinish?.screen(S.cur===SL.length-1);SL.forEach((s,i)=>{s.el.hidden=i!==S.cur;});applySteps();updateChrome();fit();if(LAB_ONLY)return;try{history.replaceState(null,'','#s'+(S.cur+1));}catch(e){}saveProg(L.id,{slide:S.cur});}
 function go(i,step){i=Math.max(0,Math.min(SL.length-1,i));const changed=i!==S.cur;S.cur=i;S.step=Math.min(Math.max(step||0,1),SL[i].max);S.warned=-1;show();if(changed){const s=SL[i];s.el.scrollTop=0;if(window.matchMedia('(max-width:820px),(max-aspect-ratio:4/5)').matches)window.scrollTo(0,0);const h=$('h1,h2',s.el);if(h)h.focus({preventScroll:true});}if(!$('#drawer').hidden)renderToc();}
 function unsolvedChecks(i){return $$('.check[data-check]',SL[i].el).filter(c=>!S.solved.has(c.dataset.check)).length+$$('.predict[data-pred]',SL[i].el).filter(c=>CTX.pred[c.dataset.pred]==null).length;}
 function next(){const s=SL[S.cur];if(!S.all&&S.step<s.max){S.step++;applySteps();updateChrome();return;}
