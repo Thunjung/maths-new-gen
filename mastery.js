@@ -45,13 +45,16 @@ function masteryMap(topics, pick) {
       ${waiting ? '' : `<polygon class="area" points="${shape(i => topics[i].percent)}"/>`}
       ${[25, 50, 75, 100].map(value => `<text x="320" y="${305 - value * 2}" text-anchor="middle">${value}</text>`).join('')}
       ${waiting ? '' : topics.map((topic, i) => {const [x, y] = point(i, topic.percent); return `<circle class="band-${masteryBand(topic.percent)}" cx="${x}" cy="${y}" r="9"/>`;}).join('')}</svg>`;
-  const bubbles = topics.map((topic, i) => {
+  const bubble = (topic, i) => `<button type="button" class="mastery-bubble hue-${i}" data-mastery="pick/${topic.key}" aria-pressed="${topic.key === pick}" title="${escape(topic.name)}">
+      <b aria-hidden="true">${masteryIcon(topic.key)}</b><span><em>${escape(masteryName(topic))}</em><strong class="band-${masteryBand(topic.percent)}">${topic.percent}%</strong></span></button>`;
+  // Too few topics for a map yet: a short card with a small empty map, so no large blank area is left.
+  if (waiting) return `<div class="mastery-wait">${map}<div><p><strong>${count ? `อีก ${3 - count} หัวข้อ แผนที่ทักษะจะเปิดให้ดู` : 'แผนที่ทักษะจะเปิดเมื่อมีผลครบ 3 หัวข้อ'}</strong></p>
+      <i class="mastery-dots" aria-hidden="true">${[0, 1, 2].map(n => `<i class="${n < count ? 'is-on' : ''}"></i>`).join('')}</i><p class="muted">แต่ละหัวข้อนับเมื่อตอบอย่างน้อย ${insightRules.answers} ข้อ จากการสอบอย่างน้อย ${insightRules.sittings} ครั้ง</p>${topics.map(bubble).join('')}</div></div>`;
+  const spots = topics.map((topic, i) => {
     const x = Math.max(-37, Math.min(37, 44 * Math.cos(turn(i)))), y = 42.5 * Math.sin(turn(i));
-    return `<li style="--x:${x.toFixed(1)};--y:${y.toFixed(1)}"><button type="button" class="mastery-bubble hue-${i}" data-mastery="pick/${topic.key}" aria-pressed="${topic.key === pick}" title="${escape(topic.name)}">
-      <b aria-hidden="true">${masteryIcon(topic.key)}</b><span><em>${escape(masteryName(topic))}</em><strong class="band-${masteryBand(topic.percent)}">${topic.percent}%</strong></span></button></li>`;
+    return `<li style="--x:${x.toFixed(1)};--y:${y.toFixed(1)}">${bubble(topic, i)}</li>`;
   }).join('');
-  return `<div class="mastery-map ${waiting ? 'is-waiting' : ''}">${map}<ul aria-label="ความเข้าใจแต่ละหัวข้อ เลือกเพื่อดูรายละเอียด">${bubbles}</ul>
-    ${waiting ? `<p>${count ? `อีก ${3 - count} หัวข้อ แผนที่ทักษะจะเปิดให้ดู` : 'แผนที่ทักษะจะค่อย ๆ เปิดเมื่อทำแบบทดสอบในคาบ'}</p>` : ''}</div>`;
+  return `<div class="mastery-map">${map}<ul aria-label="ความเข้าใจแต่ละหัวข้อ เลือกเพื่อดูรายละเอียด">${spots}</ul></div>`;
 }
 const masteryKey = `<ul class="mastery-key" aria-label="ความหมายของสี">${insightLevels.map(([from, label], i) =>
   `<li><i class="band-${4 - i}"></i>${label} <span>${i ? (from ? `${from} – ${insightLevels[i - 1][0] - 1}` : `ต่ำกว่า ${insightLevels[i - 1][0]}`) : `${from} – 100`}</span></li>`).join('')}</ul>`;
@@ -88,7 +91,7 @@ function masteryPractice(record, topics, teacher) {
 }
 function masteryTrend(result) {
   const rows = result.lessons.filter(({scores}) => scores.post[1]).slice(0, masteryRules.lessons).reverse().map(({run, scores}) => ({label: lessonDate(run), name: run.plan.title || 'คาบยังไม่มีชื่อ', value: share(scores.post)}));
-  if (!rows.length) return '<section class="mastery-card"><h2>แนวโน้มคะแนน</h2><p class="muted">กราฟจะขึ้นหลังทำแบบทดสอบหลังเรียนคาบแรก</p></section>';
+  if (!rows.length) return '<section class="mastery-card is-short"><h2>แนวโน้มคะแนน</h2><p class="muted">กราฟจะขึ้นหลังทำแบบทดสอบหลังเรียนคาบแรก</p></section>';
   const x = i => rows.length === 1 ? 230 : 58 + i * 344 / (rows.length - 1), y = value => 152 - value * 1.2;
   const line = rows.map((row, i) => `${x(i).toFixed(1)},${y(row.value)}`).join(' ');
   return `<section class="mastery-card"><h2>แนวโน้ม ${rows.length} คาบล่าสุด</h2><p class="muted">คะแนนหลังเรียนของแต่ละคาบ (%)</p>
@@ -109,7 +112,7 @@ function masteryRadar() {
   if (!shown.some(topic => topic.key === masteryView.pick)) masteryView.pick = [...shown].sort((a, b) => a.percent - b.percent)[0]?.key;
   const tab = (value, label) => `<button type="button" data-mastery="group/${value}" aria-pressed="${group === value}">${label}</button>`;
   return `<section class="mastery-card mastery-main"><div class="mastery-top"><h2>แผนที่ทักษะ</h2>${chapters.length > 1 ? `<div class="mastery-tabs" role="group" aria-label="เลือกบท">${tab(0, 'ทุกบท')}${chapters.map(chapter => tab(chapter, 'บทที่ ' + chapter)).join('')}</div>` : ''}</div>
-      ${masteryMap(shown, masteryView.pick)}${masteryKey}${total > shown.length ? `<p class="muted">แสดง ${shown.length} จาก ${total} หัวข้อที่มีคำตอบมากที่สุด</p>` : ''}</section>
+      ${masteryMap(shown, masteryView.pick)}${shown.length ? masteryKey : ''}${total > shown.length ? `<p class="muted">แสดง ${shown.length} จาก ${total} หัวข้อที่มีคำตอบมากที่สุด</p>` : ''}</section>
     <div class="mastery-side"><section class="mastery-card mastery-panel" aria-live="polite">${masteryPanel(shown, masteryView.pick)}</section>${masteryView.stats}</div>`;
 }
 function masteryBoard(data, uid, teacher = false) {
