@@ -226,6 +226,7 @@ function signup() {
           <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" minlength="6" maxlength="128" required>
           ${passwordEye}
         </div>
+        ${passwordDesk.notice()}
         <small>สมัครแล้วเข้าใช้งานและเข้าห้องที่เลือกได้ทันที</small>
         <button class="login-submit">สมัครใช้งาน</button>
       </form>
@@ -261,7 +262,7 @@ function teacherRoster(data) {
       <td>${links.map(m=>m.approved?'เข้าห้องได้':'รออนุมัติ').join(' · ')||'ยังไม่ขอเข้าห้อง'}</td>
       <td>${percent === null ? '<span class="muted">ยังไม่มีกิจกรรม</span>' :
         `<div class="roster-progress"><progress max="100" value="${percent}" aria-label="ความคืบหน้าของ ${escape(name)}"></progress><strong>${percent}%</strong></div>`}</td>
-      <td>${links.filter(m=>!rosterRoom||m.room===rosterRoom).map(m=>button((m.approved?'ระงับ ':'อนุมัติ ')+escape(m.room),'membership/'+encodeURIComponent(account.uid+'_'+m.room),'secondary')).join(' ')}</td>
+      <td>${links.filter(m=>!rosterRoom||m.room===rosterRoom).map(m=>button((m.approved?'ระงับ ':'อนุมัติ ')+escape(m.room),'membership/'+encodeURIComponent(account.uid+'_'+m.room),'secondary')).join(' ')} ${passwordDesk.button(id, account)}</td>
     </tr>`;
   }).filter(Boolean);
 

@@ -762,7 +762,7 @@ function bind(){const root=$('#labRoot');
   const busy=()=>{if(status().done){say('info','<b>แก้สมการเสร็จแล้ว</b>กด “เริ่มใหม่” หรือเลือกสมการอื่น');upd();return true;}return false;};
   $('#opX').addEventListener('click',()=>{if(busy())return;const t=lab.t;if(t===0){say('warn','<b>บวกด้วย 0x ไม่เปลี่ยนอะไร</b>เลือกจำนวนอื่น');return upd();}lab.e[0]+=t;lab.e[2]+=t;step(`สมบัติการบวก: บวกด้วย ${side(t,0)} ทั้งสองข้าง`);say('ok',`<b>บวกด้วย ${side(t,0)} ทั้งสองข้างแล้ว</b>${lab.e[0]===0||lab.e[2]===0?'ตอนนี้พจน์ที่มี x อยู่ข้างเดียวแล้ว':'ยังมีพจน์ x ทั้งสองข้าง'}`);upd();});
   $('#opC').addEventListener('click',()=>{if(busy())return;const k=lab.k;if(k===0){say('warn','<b>บวกด้วย 0 ไม่เปลี่ยนอะไร</b>');return upd();}lab.e[1]+=k;lab.e[3]+=k;step(`สมบัติการบวก: บวกด้วย ${fmtNum(k)} ทั้งสองข้าง`);say('ok',`<b>บวกด้วย ${fmtNum(k)} ทั้งสองข้างแล้ว</b>`);upd();});
-  $('#opD').addEventListener('click',()=>{if(busy())return;const m=lab.m;if(lab.e.some(v=>v%m)){say('warn',`<b>คูณด้วย 1/${m} แล้วจะได้เศษส่วน</b>ทุกพจน์ (${lab.e.map(fmtNum).join(', ')}) ต้องหารด้วย ${m} ลงตัว ลองรวมพจน์ x ไว้ข้างเดียวและกำจัดค่าคงตัวก่อน`);return upd();}lab.e=lab.e.map(v=>v/m||0);step(`สมบัติการคูณ: คูณด้วย 1/${m} ทั้งสองข้าง`);say('ok',`<b>คูณด้วย 1/${m} ทั้งสองข้างแล้ว</b>`);upd();});
+  $('#opD').addEventListener('click',()=>{if(busy())return;const m=lab.m;if(lab.e.some(v=>v%m)){say('warn',`<b>คูณด้วย ${FR(1,m)} แล้วจะได้เศษส่วน</b>ทุกพจน์ (${lab.e.map(fmtNum).join(', ')}) ต้องหารด้วย ${m} ลงตัว ลองรวมพจน์ x ไว้ข้างเดียวและกำจัดค่าคงตัวก่อน`);return upd();}lab.e=lab.e.map(v=>v/m||0);step(`สมบัติการคูณ: คูณด้วย 1/${m} ทั้งสองข้าง`);say('ok',`<b>คูณด้วย 1/${m} ทั้งสองข้างแล้ว</b>`);upd();});
   $('#opN').addEventListener('click',()=>{if(busy())return;lab.e=lab.e.map(v=>-v||0);step(`สมบัติการคูณ: คูณด้วย ${MINUS}1 ทั้งสองข้าง`);say('ok',`<b>คูณด้วย ${MINUS}1 ทั้งสองข้างแล้ว</b>เครื่องหมายของทุกพจน์เปลี่ยน`);upd();});}
 function upd(){const st=status(),[a,b,c,d]=lab.e,o=lab.orig;
   let now=eqS(a,b,c,d);if(st.done)now+=typeof st.v==='string'?(st.v==='all'?' ✓ เป็นจริงเสมอ':' ✗ เป็นเท็จเสมอ'):' ✓';
@@ -1043,5 +1043,6 @@ else{const m=/^#s(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0,0);}
 window.MNG={S,SL,A,T,L,go,next,prev,CTX};
 })();
 </script>
+<script src="../math-type.js"></script>
 </body>
 </html>

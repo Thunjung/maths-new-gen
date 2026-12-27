@@ -238,4 +238,5 @@ function finish(st){window.MNGBackup?.result({part:(G.all?'เล่นทุก
 addEventListener('keydown',e=>{if(!G||G.lock||!$('#ov').hidden||e.ctrlKey||e.metaKey)return;const k=e.key;if(/^\d$/.test(k))key(k);else if(k==='ArrowUp'||k==='ArrowRight'||k==='ArrowDown'||k==='ArrowLeft'){e.preventDefault();set(G.v+(/Up|Right/.test(k)?1:-1))}else if(k==='Backspace')key('del');else if(k==='Enter'&&e.target.tagName!=='BUTTON')go()});
 home();window.MNGG={get G(){return G},deck,why,tell,hintOf,set sp(x){SPD=x}};
 }
-</script></body></html>
+</script><script src="../math-type.js"></script>
+</body></html>

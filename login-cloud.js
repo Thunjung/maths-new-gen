@@ -78,6 +78,7 @@ async function authenticate(form,values) {
     }
     if (!form.isConnected) {await mngAuth.signOut();return;}
     await classroom.start(user,registration);
+    if (registration) passwordDesk.signedUp(user,password,registration);
     go('home');
   } catch(e) {
     if (!session) await mngAuth.signOut().catch(()=>{});

@@ -273,6 +273,7 @@ const ideaLive = (() => {
     screen.document.write(`<!doctype html><html lang="th"><head><meta charset="utf-8"><title>MNG. Idea Live</title>${styles}</head>
       <body class="idea-screen"><section class="idea-stage"><div class="idea-clock" data-slot="clock"></div><div data-slot="stage"></div><footer data-slot="footer"></footer></section></body></html>`);
     screen.document.close();
+    window.MNGMath?.watch(screen.document);
     screen.document.addEventListener('click', () => {if (!screen.document.fullscreenElement) screen.document.documentElement.requestFullscreen?.();});
     screen.document.addEventListener('keydown', keys);
     paint();
