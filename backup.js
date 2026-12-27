@@ -8,7 +8,7 @@ window.MNGBackup=(()=>{
   const inLesson=/\/lessons\//.test(location.pathname);
   const teacherMail='thunchanok.t.09@gmail.com';
   const batchRows=40, queueLimit=3000;
-  let user=null, token='', sending=false, again=false, timer, failures=0;
+  let user=null, token='', sending=false, again=false, timer, failures=0, left=0;
 
   /* ---------- small helpers ---------- */
   const newId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -54,7 +54,11 @@ window.MNGBackup=(()=>{
     if (!mine.length) return;
     const rows={};
     for (const {tab,key,row} of mine) (rows[tab]||=[]).push([key,...row]);
-    if (leaving) {if (token) post(rows,true,token).catch(()=>{});return;}
+    if (leaving) {
+      // Leaving a page raises two events; one message is enough.
+      if (token && Date.now()-left>3000) {left=Date.now();post(rows,true,token).catch(()=>{});}
+      return;
+    }
     sending=true;
     try {
       token=await user.getIdToken();
@@ -133,7 +137,7 @@ window.MNGBackup=(()=>{
     const person=id=>{const s=rows.students[id];return [s?decodeId(s.email)||'':'',s?.fullName||''];};
     const planTitle=plan=>plan?.title||'คาบยังไม่มีชื่อ';
     const lesson=id=>{const r=rows.runs[id];return r?[planTitle(r.plan),r.room]:['(ไม่พบคาบ)',''];};
-    const picture=q=>q.image?'มีรูป':'';
+    const picture=q=>q.image||(q.page&&q.type!=='quiz')?'มีรูป':'';
     const key=(run,i)=>{const q=run.plan.slides[i];return rows.keys[run.id]?.correct?.[i]??q.correct;};
     const slideRows=(tab,id,plan,correct)=>plan.slides.forEach((q,i)=>add(tab,id+'_'+i,planTitle(plan),plan.chapter||'',plan.room||'',i+1,
       kinds[q.type]||'Idea Live',q.title,q.body,isTest(q)?q.options[0]:'',isTest(q)?q.options[1]:'',isTest(q)?labelling(Number(correct(i)||0)):'',q.topic||'',picture(q)));

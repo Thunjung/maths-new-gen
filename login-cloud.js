@@ -24,8 +24,21 @@ function authMessage(e) {
     'auth/user-not-found':'ยังไม่พบบัญชีนี้ กรุณาสมัครใช้งาน',
     'auth/email-already-in-use':'มีบัญชีนี้แล้ว กรุณาเข้าสู่ระบบ',
     'auth/network-request-failed':'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ต',
-    'permission-denied':'ไม่มีสิทธิ์เข้าถึงข้อมูลนี้'
+    'permission-denied':'ไม่มีสิทธิ์เข้าถึงข้อมูลนี้',
+    'unavailable':'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',
+    'deadline-exceeded':'อินเทอร์เน็ตช้า กรุณาลองอีกครั้ง',
+    'resource-exhausted':'วันนี้ระบบใช้งานเต็มโควตาแล้ว กรุณาแจ้งคุณครู'
   })[e.code]||'ดำเนินการไม่สำเร็จ · '+e.code;
+}
+// Fifty phones on one school Wi-Fi: a short break in the connection is tried again, a few seconds apart.
+const passing=e=>['unavailable','deadline-exceeded','aborted','cancelled','auth/network-request-failed'].includes(e?.code);
+async function patiently(action) {
+  for (const wait of [800,2000,4000]) {
+    try {return await action();}
+    catch(e) {if (!passing(e)) throw e;}
+    await new Promise(resolve=>setTimeout(resolve,wait*(.6+Math.random()*.8)));
+  }
+  return action();
 }
 async function authenticate(form,values) {
   if (form.dataset.busy || session) return;
@@ -51,7 +64,7 @@ async function authenticate(form,values) {
         await mngAuth.sendPasswordResetEmail(ownerEmail);
         throw Error('ส่งลิงก์ตั้งรหัสผ่าน MNG แล้ว กรุณาเปิดอีเมลและตรวจโฟลเดอร์สแปมด้วย');
       }
-      user=(await mngAuth.signInWithEmailAndPassword(ownerEmail,password)).user;
+      user=(await patiently(()=>mngAuth.signInWithEmailAndPassword(ownerEmail,password))).user;
       if (!user.emailVerified) {
         if (action==='verify') {
           await user.sendEmailVerification();
@@ -70,14 +83,14 @@ async function authenticate(form,values) {
         if (!Object.hasOwn(read().rooms,code)) throw Error('เลือกห้องเรียน');
         if (password.length < 6) throw Error('ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร');
         registration={fullName,room:code};
-        try {user=(await mngAuth.createUserWithEmailAndPassword(email,password)).user;}
+        try {user=(await patiently(()=>mngAuth.createUserWithEmailAndPassword(email,password))).user;}
         catch(e) {if (e.code!=='auth/email-already-in-use') throw e;}
       }
-      if (!user) user=(await mngAuth.signInWithEmailAndPassword(email,password)).user;
+      if (!user) user=(await patiently(()=>mngAuth.signInWithEmailAndPassword(email,password))).user;
       localStorage.setItem(lastStudentKey,id);
     }
     if (!form.isConnected) {await mngAuth.signOut();return;}
-    await classroom.start(user,registration);
+    await patiently(()=>classroom.start(user,registration));
     if (registration) passwordDesk.signedUp(user,password,registration);
     go('home');
   } catch(e) {
@@ -90,13 +103,32 @@ async function authenticate(form,values) {
     buttons.forEach(b=>b.disabled=false);
   }
 }
+// The next student on the same computer must not find this student's copy.
+let keptCopy=false;
+async function forgetCopy() {
+  if (!keptCopy) return false;
+  try {await mngDB.terminate();await mngDB.clearPersistence();} catch(e) {console.warn('cache',e.code);}
+  return true;
+}
 async function begin() {
   sessionStorage.removeItem('mng-session-v1');
   try {
     const user=await authReady;
-    if (user) {await classroom.start(user); if (['teacher','signup','login'].includes(route()[0])) history.replaceState(null,'','#home');}
+    if (user) {
+      // Coming back from a lesson reads the saved copy first and asks Firebase only for what changed.
+      // Students only: the teacher's data (answer keys, care notes) is never kept on a computer.
+      if (decodeId(user.email)) {
+        await mngDB.enablePersistence({synchronizeTabs:true}).then(()=>{keptCopy=true;}).catch(e=>console.warn('cache',e.code));
+      }
+      app.innerHTML='<p class="muted" role="status">กำลังเชื่อมต่อ…</p>';
+      await patiently(()=>classroom.start(user)); if (['teacher','signup','login'].includes(route()[0])) history.replaceState(null,'','#home');}
     else classroom.directory();
   } catch(e) {
+    if (passing(e) || e.code==='resource-exhausted') {
+      // Still signed in: a weak connection must not send the student back to the login page.
+      app.innerHTML=`<section class="panel stack"><h1>ยังเชื่อมต่อไม่ได้</h1><p>${escape(authMessage(e))}</p><div class="actions"><button type="button" onclick="location.reload()">ลองอีกครั้ง</button></div></section>`;
+      return;
+    }
     await mngAuth.signOut().catch(()=>{});
     classroom.directory();
     message(authMessage(e));

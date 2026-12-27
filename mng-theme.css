@@ -29,7 +29,7 @@ body:not(.entrance) :is(.games-banner, .hero) {
 .dash-hero { background: var(--t-soft, #ead9ff); }
 .dash-hero-art {
   background: linear-gradient(90deg, var(--t-soft, #ead9ff) 24%, var(--t-soft-mid, #ead9ffd9) 42%, var(--t-soft-clear, #ead9ff00) 66%),
-    var(--t-art, url("mng-notebooks.png")) right 55% / cover no-repeat;
+    var(--t-art, url("mng-notebooks.webp")) right 55% / cover no-repeat;
 }
 
 .login-scene {
@@ -38,7 +38,7 @@ body:not(.entrance) :is(.games-banner, .hero) {
   padding: clamp(1.1rem, 4vw, 5rem);
   background:
     linear-gradient(115deg, #ffe1f16b, #eee4ff25 54%, #deeaff36),
-    url("mng-notebooks.png") center center / cover no-repeat,
+    url("mng-notebooks.webp") center center / cover no-repeat,
     var(--mng-pastel);
 }
 .login-scene::before,
@@ -127,7 +127,7 @@ body:not(.entrance) :is(.games-banner, .hero) {
 }
 @media (max-width: 39rem) {
   .dash-hero-art {
-    background: var(--t-art, url("mng-notebooks.png")) right 57% / cover no-repeat;
+    background: var(--t-art, url("mng-notebooks.webp")) right 57% / cover no-repeat;
     mask-image: linear-gradient(transparent, black 45%);
   }
 }

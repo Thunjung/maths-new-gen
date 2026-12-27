@@ -13,6 +13,7 @@ const classroom=(()=>{
   const accounts=()=>Object.fromEntries(Object.entries(rows.students||{}).map(([id,s])=>[decodeId(s.email)||id,{...s,uid:id}]));
   function stop() {
     generation++;closingRun=null;
+    waiting.clear();clearTimeout(drawTimer);drawTimer=0;drawSoon.kinds?.clear();
     MNGBackup.signedOut();
     stops.splice(0).forEach(fn=>fn());
     roomStops.forEach(fn=>fn());
@@ -40,6 +41,30 @@ const classroom=(()=>{
     for (const g of all('grades')) if (runs[g.run]) runs[g.run].grades[nameFor(g.uid)]=g.scores;
     state={plans:rows.plans||{},rooms:rows.rooms||{},runs};
   }
+  // A whole class sends almost at the same moment. The teacher's page collects the updates and draws once.
+  const waiting=new Map();
+  let drawTimer, pressed=false, pressedAt=0;
+  function settle() {
+    if (!waiting.size) return;
+    for (const [kind,docs] of waiting) rows[kind]=Object.fromEntries(docs.map(d=>[d.id,d.data()]));
+    waiting.clear();rebuild();
+  }
+  function drawSoon(kind,before) {
+    drawSoon.kinds||=new Map();
+    if (!drawSoon.kinds.has(kind)) drawSoon.kinds.set(kind,before);
+    if (drawTimer) return;
+    const token=generation;
+    drawTimer=setTimeout(function draw() {
+      if (token!==generation) return;
+      // Drawing between press and release would swallow the click, so wait for the release.
+      if (pressed && Date.now()-pressedAt<3000) {drawTimer=setTimeout(draw,60);return;}
+      drawTimer=0;settle();MNGBackup.changed();
+      const kinds=[...drawSoon.kinds];drawSoon.kinds.clear();
+      for (const [name,start] of kinds) refresh(name,start);
+    },250);
+  }
+  addEventListener('pointerdown',()=>{pressed=true;pressedAt=Date.now();},true);
+  for (const name of ['pointerup','pointercancel']) addEventListener(name,()=>{setTimeout(()=>{pressed=false;},30);},true);
   let closingRun;
   function refresh(kind,before) {
     if (!session || saving) return;
@@ -62,6 +87,9 @@ const classroom=(()=>{
     }
     if (page==='live' && before && after && before.id===after.id && before.index===after.index &&
         before.open===after.open && before.reveal===after.reveal && kind!=='answers' && kind!=='checks') return;
+    // The teacher showed or hid the class result: keep what this student is still typing or choosing.
+    if (page==='live' && kind==='runs' && before && after && before.id===after.id && before.index===after.index &&
+        before.open && after.open && app.querySelector('[data-form="answer"]')) return;
     if (app.querySelector('form input:focus,form textarea:focus') && page!=='live') return;
     render();
   }
@@ -70,6 +98,10 @@ const classroom=(()=>{
     const off=query.onSnapshot(snapshot=>{
       if (token!==generation || (code && !roomStops.has(code))) return;
       const before=currentRun(state);
+      if (session?.role==='teacher' && rows[kind] && ['answers','checks','grades','progress','practice','awards','members','students'].includes(kind)) {
+        waiting.set(kind,snapshot.docs);drawSoon(kind,before);return;
+      }
+      settle();
       if (code) {
         for (const [id,r] of Object.entries(rows.runs||{})) if (r.room===code) delete rows.runs[id];
       } else rows[kind]={};
@@ -237,8 +269,10 @@ const classroom=(()=>{
     if (count%400) await batch.commit();
     await publishTop(data,answers.docs.map(doc=>doc.data()));
   }
-  async function save(change) {
+  async function save(change,quiet=false) {
+    if (saving && session && !quiet) message('กำลังบันทึกรายการก่อนหน้า รอสักครู่แล้วกดอีกครั้ง');
     if (saving || !session) return false;
+    settle();
     const old=state, next=structuredClone(old), previousRoom=room;
     saving=true;
     try {
@@ -276,5 +310,5 @@ const classroom=(()=>{
       return false;
     } finally {saving=false;}
   }
-  return {raw:()=>rows,read:()=>state,profile:()=>profile,all,links,accounts,nameFor,stop,start,directory,join,membership,save,saveProfile,publishScores};
+  return {raw:()=>{settle();return rows;},read:()=>{settle();return state;},profile:()=>profile,all,links,accounts,nameFor,stop,start,directory,join,membership,save,saveProfile,publishScores};
 })();

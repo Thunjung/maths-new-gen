@@ -135,7 +135,7 @@ const tabBanner = (tab, heading, text) => `<header class="tab-banner" data-tab="
 const labelling = index => String.fromCharCode(65 + index);
 function welcome() {
   return `<section class="welcome">
-<img class="art" fetchpriority="high" src="mng-notebooks.png" alt="นักเรียนสองคนนั่งเขียนสมุดด้วยกันหน้ากระดานคณิตศาสตร์">
+<img class="art" fetchpriority="high" src="mng-notebooks.webp" alt="นักเรียนสองคนนั่งเขียนสมุดด้วยกันหน้ากระดานคณิตศาสตร์">
 <svg class="math-sky" viewBox="0 0 680 350" aria-hidden="true" fill="none">
   <defs>
     <pattern id="grid" width="31" height="31" patternUnits="userSpaceOnUse">
@@ -344,7 +344,7 @@ function simulation() {
 }
 function material(item) {
   return `<div class="lesson-body stack"><p class="pill">${kinds[item.type]}</p><h2>${escape(item.title || kinds[item.type])}</h2>
-    ${item.body ? `<p class="prose">${escape(item.body)}</p>` : ''}${/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(item.image || '') ? `<img class="slide-image" src="${item.image}" alt="รูปประกอบสไลด์">` : ''}${item.graph ? simulation() : ''}</div>`;
+    ${item.body ? `<p class="prose">${escape(item.body)}</p>` : ''}${/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(item.image || '') ? `<img class="slide-image" src="${item.image}" alt="รูปประกอบสไลด์">` : item.page ? `<img class="slide-image" ${ideaPages.ready(item.page) ? `src="${ideaPages.ready(item.page)}"` : `data-page="${escape(item.page)}"`} alt="รูปประกอบสไลด์">` : ''}${item.graph ? simulation() : ''}</div>`;
 }
 function preview(data, id, index) {
   const plan = data.plans[id];
@@ -872,8 +872,7 @@ async function render() {
   const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),idea:()=>ideaHome(data,id,index),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
     {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : id === 'work' ? studentWork(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
-      resources:()=>title('สื่อเพิ่มเติม','สื่อคณิตศาสตร์สำหรับทบทวน')+
-        '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="#home/lessons" class="button secondary">ดูบทเรียนใน MNG</a></section>',
+      resources:studentResources,
       about:()=>title('เกี่ยวกับ MNG.','Maths New Gen')+
         '<section class="panel stack"><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ มหาวิทยาลัยวลัยลักษณ์ ปีการศึกษา 2569</p></section>',
       exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${expLog(data,ownRecord(data)).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}${link('กลับไปเส้นทางของฉัน','progress','secondary')}</section>${practiceList()}`};
@@ -893,7 +892,7 @@ async function render() {
   const backToWork = !teacher && page === 'home' && id === 'work' && curriculum[index - 1] && app.hasAttribute('data-view-enter');
   if (backToWork) sessionStorage.setItem(chapterKey, index - 1);
   app.innerHTML = (Object.hasOwn(views,page) ? views[page] : views.home)();
-  ideaLive.mount();ideaEditor.mount();sendProgress();
+  ideaPages.fill(app);ideaLive.mount();ideaEditor.mount();sendProgress();
   for (const id of openDashboardSections) {
     document.getElementById(id)?.setAttribute('open', '');
   }
@@ -920,7 +919,7 @@ async function saveDraft() {
   return draftSaving = (async () => {
     for (let tries = 0; tries < 4; tries++) {
       if (!session) return;
-      if (await mutate(db => {db.plans[key] = copy;})) return draftNote(draftDirty ? 'กำลังบันทึก…' : 'บันทึกแล้ว');
+      if (await mutate(db => {db.plans[key] = copy;}, true)) return draftNote(draftDirty ? 'กำลังบันทึก…' : 'บันทึกแล้ว');
       if (draftDirty) return;
       await new Promise(resolve => {setTimeout(resolve, 700);});
     }
@@ -941,6 +940,14 @@ async function saveEditorAction(action, arg, direction) {
   const typed = draftDirty;
   draftDirty = false;
   let next = '';
+  // Pictures are stored once, beside the lesson. Otherwise every slide change sends all of them to every student again.
+  const pictures = {};
+  if (action === 'start') {
+    const inputs = [...form.elements].filter(input => /^image-\d+$/.test(input.name) && /^data:image\//.test(input.value));
+    try {await Promise.all(inputs.map(async input => {pictures[input.name.slice(6)] = await ideaPages.keep(input.value);}));}
+    catch {message('เปิดคาบไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'); if (typed) draftChanged(); return;}
+    if (!form.isConnected) return;
+  }
   if (await mutate(db=>{
     const plan = syncEditor(db,form);
     const i = Number(arg);
@@ -972,6 +979,7 @@ async function saveEditorAction(action, arg, direction) {
       if (db.rooms[plan.room].active) throw Error('ห้องนี้มีคาบเปิดอยู่ กรุณาจบคาบเดิมก่อน');
       const id=uid();
       db.runs[id]={id,room:plan.room,plan:structuredClone(plan),index:0,open:false,reveal:false,attendance:{},answers:{},reviews:{}};
+      db.runs[id].plan.slides.forEach((item,i)=>{if (pictures[i]) {item.image='';item.page=pictures[i];}});
       db.rooms[plan.room].active=id;
       selectRoom(plan.room);
       message('เปิดคาบแล้ว');
@@ -1016,6 +1024,7 @@ document.addEventListener('click',async event=>{
     rosterRoom=''; classroom.stop(); session=null;
     app.replaceChildren(); nav.replaceChildren();
     try {await mngAuth.signOut();} catch {message('ออกจากระบบไม่สำเร็จ กรุณาปิดแท็บนี้');return;}
+    if (await forgetCopy()) {history.replaceState(null,'','#home');location.reload();return;}
     classroom.directory();go('home');return;
   }
   if (session.role==='teacher' && ['add','remove','move','template','preview','start'].includes(action)) {

@@ -71,12 +71,13 @@ const secondsText = value => value === null ? '–' : value.toFixed(1) + ' ว�
 
 /* ---------- slide pictures ---------- */
 const ideaPages = (() => {
-  const known = new Map();
+  const known = new Map(), loaded = new Map(), kept = new Map();
   const valid = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
   function load(id) {
     if (!known.has(id)) known.set(id, ref('pages', id).get().then(doc => {
       const {data} = doc.data() || {};
       if (!valid.test(data || '')) throw Error('ไม่พบรูปสไลด์');
+      loaded.set(id, data);
       return data;
     }).catch(error => {known.delete(id); throw error;}));
     return known.get(id);
@@ -100,8 +101,13 @@ const ideaPages = (() => {
   async function add(data) {
     const id = uid();
     await ref('pages', id).set({data, at: serverTime()});
-    known.set(id, Promise.resolve(data));
+    known.set(id, Promise.resolve(data)); loaded.set(id, data);
     return id;
+  }
+  // The same picture is stored once, also when opening the lesson has to be tried again.
+  async function keep(data) {
+    if (!kept.has(data)) kept.set(data, await add(data));
+    return kept.get(data);
   }
   async function addImage(file) {
     const image = new Image(), url = URL.createObjectURL(file);
@@ -126,7 +132,7 @@ const ideaPages = (() => {
       return ids;
     } finally {pdf.destroy();}
   }
-  return {load, fill, addImage, addPdf};
+  return {load, fill, keep, ready: id => loaded.get(id), addImage, addPdf};
 })();
 const ideaError = error => error.code === 'permission-denied'
   ? 'ยังเก็บรูปสไลด์ไม่ได้ ต้องอัปเดตสิทธิ์ในฐานข้อมูลก่อน' : error.code ? 'บันทึกไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง' : error.name === 'PasswordException'
@@ -332,8 +338,8 @@ const ideaLive = (() => {
     if (!student && screen && !screen.closed) roots.push(screen.document);
     const answered = student && run.answers[run.index]?.[session.name];
     for (const root of roots) ideaSlot(root, 'clock', answered ? '' : clock(run));
-    // One extra second lets answers that are already on their way arrive.
-    if (!student && !busy && remaining(run) === 0 && Date.now() - seen.at > current(run).limit * 1000 + 1000) patch({open: false});
+    // Three extra seconds let answers that are already on their way arrive, also when a whole class shares the Wi-Fi.
+    if (!student && !busy && remaining(run) === 0 && Date.now() - seen.at > current(run).limit * 1000 + 3000) patch({open: false});
   }
 
   async function send(value) {

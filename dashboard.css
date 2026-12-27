@@ -213,7 +213,7 @@
   padding: clamp(1.25rem, 3vw, 2.8rem);
   border-radius: 1.2rem;
   background: linear-gradient(90deg, var(--t-soft, #ead9ff) 30%, var(--t-soft-mid, #ead9ffd9) 46%, var(--t-soft-clear, #ead9ff00) 68%),
-    var(--t-soft, #ead9ff) var(--t-art, url("mng-notebooks.png")) right 40% / 72% no-repeat;
+    var(--t-soft, #ead9ff) var(--t-art, url("mng-notebooks.webp")) right 40% / 72% no-repeat;
   color: var(--t-ink, #2f1d5c);
 }
 .curriculum-banner h1 { font-size: clamp(2rem, 3.7vw, 3.4rem); letter-spacing: -.025em; }
@@ -318,7 +318,7 @@
   .curriculum-banner {
     align-content: start;
     min-height: 25rem;
-    background: linear-gradient(var(--t-soft, #ead9ff) 42%, var(--t-soft-clear, #ead9ff00) 56%), var(--t-soft, #ead9ff) var(--t-art, url("mng-notebooks.png")) right bottom / 125% no-repeat;
+    background: linear-gradient(var(--t-soft, #ead9ff) 42%, var(--t-soft-clear, #ead9ff00) 56%), var(--t-soft, #ead9ff) var(--t-art, url("mng-notebooks.webp")) right bottom / 125% no-repeat;
   }
   .curriculum-chapter summary { grid-template-columns: 2.6rem minmax(0, 1fr) auto; column-gap: .75rem; row-gap: 0; padding: .9rem .9rem 0; }
   .curriculum-chapter summary img { grid-row: 2; grid-column: 1 / -1; justify-self: end; width: 8.5rem; }
@@ -405,7 +405,7 @@
   border-radius: clamp(1.1rem, 2vw, 1.85rem);
   background:
     linear-gradient(90deg, var(--t-soft, #eee6ff) 5%, var(--t-soft, #eee6ff) 34%, var(--t-soft-clear, #eee6ff00) 72%),
-    var(--t-soft, #eee6ff) var(--t-art, url("mng-notebooks.png")) right 47% / cover no-repeat;
+    var(--t-soft, #eee6ff) var(--t-art, url("mng-notebooks.webp")) right 47% / cover no-repeat;
   box-shadow: 0 1rem 2.8rem #5929a21a;
 }
 .journey-intro { width: min(58%, 39rem); padding: clamp(1.25rem, 4vw, 4rem); }
@@ -453,7 +453,7 @@
     min-height: 21rem;
     background:
       linear-gradient(var(--t-soft, #eee6ff) 18%, var(--t-soft-clear, #eee6ff00) 63%),
-      var(--t-soft, #eee6ff) var(--t-art, url("mng-notebooks.png")) right bottom / auto 77% no-repeat;
+      var(--t-soft, #eee6ff) var(--t-art, url("mng-notebooks.webp")) right bottom / auto 77% no-repeat;
   }
   .journey-intro { width: 100%; padding: 1.25rem; }
 }

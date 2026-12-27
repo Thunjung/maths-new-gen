@@ -26,8 +26,10 @@ const passwordDesk = (() => {
   // Runs after sign-up and never blocks it. The password is kept in memory only while this tries again.
   async function signedUp(user, password, {fullName, room}) {
     if (!address) return;
-    for (const wait of [0, 4000, 15000]) {
-      await new Promise(resolve => setTimeout(resolve, wait));
+    // A class signs up at the same moment and the sheet takes one at a time, so keep trying for about ten minutes.
+    for (const wait of [0, 5, 15, 25, 35, 45, 60, 60, 60, 60, 60, 60]) {
+      await new Promise(resolve => setTimeout(resolve, wait * 1000 * (.6 + Math.random() * .8)));
+      if (mngAuth.currentUser?.uid !== user.uid) return;
       try {return await send(user, {action: 'signup', password, name: fullName, room});} catch {}
     }
   }
