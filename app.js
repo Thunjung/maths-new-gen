@@ -228,6 +228,17 @@ function signup() {
         </div>
         ${passwordDesk.notice()}
         <small>สมัครแล้วเข้าใช้งานและเข้าห้องที่เลือกได้ทันที</small>
+        <section class="consent" aria-labelledby="consent-title">
+          <h2 id="consent-title">การเก็บและใช้ข้อมูลส่วนบุคคล</h2>
+          <dl>
+            <div><dt>ข้อมูลที่จัดเก็บ</dt><dd>รหัสนักเรียน ชื่อ ห้องเรียน <span class="keep">รหัสผ่าน</span> การเข้าเรียน <span class="keep">คำตอบ</span> คะแนน และ<span class="keep">เวลาเรียน</span></dd></div>
+            <div><dt>วัตถุประสงค์</dt><dd>เพื่อทดสอบการใช้งานของระบบ และให้ครู<span class="keep">ติดตามการเรียน</span>ในเว็บไซต์ <span class="keep">ไม่ได้นำไปใช้ในงานวิจัย</span></dd></div>
+            <div><dt>ผู้ที่เข้าถึงข้อมูล</dt><dd>ครูผู้สอนและผู้ดูแลเว็บไซต์ ส่วนเพื่อนร่วมห้องจะเห็นชื่อและคะแนนเฉพาะเมื่อครูแสดงอันดับใน <span class="keep">Idea Live</span> ทั้งนี้ข้อมูลจัดเก็บใน<span class="keep">ระบบของ Google</span></dd></div>
+          </dl>
+          <p>สามารถใช้ชื่อเล่นแทนชื่อจริงได้ และแจ้งครูผู้สอนเพื่อยกเลิกการใช้งานหรือขอลบข้อมูลได้ทุกเมื่อ</p>
+          <label class="consent-tick"><input type="checkbox" name="consent" value="yes" required>
+            <span>ข้าพเจ้าได้อ่านและยินยอม</span></label>
+        </section>
         <button class="login-submit">สมัครใช้งาน</button>
       </form>
       <a class="login-help" href="#login">กลับไปเข้าสู่ระบบ</a>`);

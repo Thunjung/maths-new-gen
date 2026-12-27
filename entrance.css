@@ -387,3 +387,15 @@
 @keyframes mng-orbit {
   to { transform: rotate(1turn); }
 }
+
+/* Consent note on the sign-up page */
+.consent{margin-top:.3rem;padding:.8rem 1rem;border:1px solid #cbb7ed;border-radius:1rem;background:#f5efff;color:#2f2350;font-size:.92rem;line-height:1.55}
+.consent h2{margin:0 0 .4rem;font-size:1.05rem;color:#4b2caf}
+.consent dl{display:grid;gap:.45rem;margin:0}
+.consent dl div{display:grid}
+.consent dt{font-weight:700;color:#5426ad}
+.consent dd{margin:0}
+.consent p{margin:.45rem 0 .7rem}
+.consent .keep{white-space:nowrap}
+.login-card .consent-tick{display:flex;align-items:center;gap:.7rem;min-height:44px;margin-top:.7rem;padding:.5rem .7rem;border-radius:.7rem;background:#fff;font-weight:700;cursor:pointer}
+.login-card .consent-tick input:not([type=radio],[type=range]){flex:none;width:1.4rem;height:1.4rem;min-height:0;margin:0;padding:0;accent-color:#5426ad}
