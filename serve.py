@@ -10,8 +10,8 @@ class Site(SimpleHTTPRequestHandler):
     def send_head(self):
         path=unquote(urlsplit(self.path).path).lstrip('/') or 'index.html'
         file=(ROOT/path).resolve()
-        if file.parent not in (ROOT,ROOT/'vendor',ROOT/'fonts') or file.suffix not in {
-            '.html','.css','.js','.webp','.png','.jpg','.ttf','.woff2'
+        if file.parent not in (ROOT,ROOT/'vendor',ROOT/'fonts',ROOT/'lessons') or file.suffix not in {
+            '.html','.css','.js','.svg','.webp','.png','.jpg','.ttf','.woff2'
         }:
             return self.send_error(404)
         self.path_on_disk=str(file)

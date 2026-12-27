@@ -1,0 +1,60 @@
+/* Pictures at the top of the student tabs. Each tab has its own picture, in the colour the student chose.
+   To change one tab, replace its banner-*.webp files (3:1, with the left third left empty for the heading). */
+.tab-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  gap: .4rem;
+  min-height: clamp(12rem, 22vw, 18rem);
+  margin-bottom: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.8rem);
+  border-radius: 1.2rem;
+  background: var(--t-soft, #ead9ff);
+  color: var(--t-ink, #2f1d5c);
+}
+.tab-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  height: 100%;
+  aspect-ratio: 3;
+  background: var(--tab-art) right center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 30%);
+  mask-image: linear-gradient(90deg, transparent, black 30%);
+}
+.tab-banner > * { max-width: min(42%, 26rem); }
+.tab-banner h1 { font-size: clamp(1.7rem, 3.2vw, 2.9rem); line-height: 1.25; letter-spacing: -.025em; text-wrap: balance; }
+.tab-banner p { color: var(--t-ink-soft, #57477a); font-size: clamp(1rem, 1.4vw, 1.15rem); text-wrap: pretty; }
+@media (max-width: 45rem) {
+  .tab-banner { align-content: start; padding-bottom: 52vw; }
+  .tab-banner > * { max-width: none; }
+  .tab-banner::before {
+    inset: auto 0 0 auto;
+    width: 138%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(transparent, black 14%);
+    mask-image: linear-gradient(transparent, black 14%);
+  }
+}
+
+.tab-banner[data-tab="work"] { --tab-art: url("banner-work.webp"); }
+[data-theme="pink"] .tab-banner[data-tab="work"] { --tab-art: url("banner-work-pink.webp"); }
+[data-theme="peach"] .tab-banner[data-tab="work"] { --tab-art: url("banner-work-peach.webp"); }
+[data-theme="lemon"] .tab-banner[data-tab="work"] { --tab-art: url("banner-work-lemon.webp"); }
+[data-theme="mint"] .tab-banner[data-tab="work"] { --tab-art: url("banner-work-mint.webp"); }
+[data-theme="sky"] .tab-banner[data-tab="work"] { --tab-art: url("banner-work-sky.webp"); }
+.tab-banner[data-tab="tests"] { --tab-art: url("banner-tests.webp"); }
+[data-theme="pink"] .tab-banner[data-tab="tests"] { --tab-art: url("banner-tests-pink.webp"); }
+[data-theme="peach"] .tab-banner[data-tab="tests"] { --tab-art: url("banner-tests-peach.webp"); }
+[data-theme="lemon"] .tab-banner[data-tab="tests"] { --tab-art: url("banner-tests-lemon.webp"); }
+[data-theme="mint"] .tab-banner[data-tab="tests"] { --tab-art: url("banner-tests-mint.webp"); }
+[data-theme="sky"] .tab-banner[data-tab="tests"] { --tab-art: url("banner-tests-sky.webp"); }
+.tab-banner[data-tab="games"] { --tab-art: url("banner-games.webp"); }
+[data-theme="pink"] .tab-banner[data-tab="games"] { --tab-art: url("banner-games-pink.webp"); }
+[data-theme="peach"] .tab-banner[data-tab="games"] { --tab-art: url("banner-games-peach.webp"); }
+[data-theme="lemon"] .tab-banner[data-tab="games"] { --tab-art: url("banner-games-lemon.webp"); }
+[data-theme="mint"] .tab-banner[data-tab="games"] { --tab-art: url("banner-games-mint.webp"); }
+[data-theme="sky"] .tab-banner[data-tab="games"] { --tab-art: url("banner-games-sky.webp"); }

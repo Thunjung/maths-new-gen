@@ -7,6 +7,8 @@ const expRules = {
 };
 const progressParts = {lesson: ['หน่วยที่เรียนจบ', 100], activity: ['กิจกรรมในคาบ', 0], test: ['แบบทดสอบ', 0], game: ['เกมที่ผ่าน', 0]};
 const gamePass = 70; // ผ่านเกมเมื่อได้กี่ %
+// เกมประจำบทแบบเก่าไม่ได้อยู่ในหน้าเกมแล้ว จึงไม่นับในความก้าวหน้า ถ้านำเกมกลับมา เปลี่ยนเป็น true
+const gamesOpen = false;
 const termGames = ['1', '2', '3', '4', 'walk', 'stars'];
 const roomRules = (data, code) => Object.fromEntries(Object.entries(expRules).map(([key, [, points]]) => [key, data.rooms[code]?.exp?.[key] ?? points]));
 const termUnits = () => curriculum.flatMap((chapter, c) => chapter.units.map((_, u) => `${c + 1}-${u + 1}`));
@@ -56,7 +58,7 @@ const expTotal = log => log.reduce((sum, entry) => sum + entry.points, 0);
 /* ---------- term progress ---------- */
 function termProgress(data, record) {
   const code = session.role === 'teacher' ? room : record.runs[0]?.room || room, weights = data.rooms[code]?.weights || {};
-  const parts = {lesson: [record.finished.size, termUnits().length], activity: [0, 0], test: [0, 0], game: [record.games.size, termGames.length]};
+  const parts = {lesson: [record.finished.size, termUnits().length], activity: [0, 0], test: [0, 0], game: [record.games.size, gamesOpen ? termGames.length : 0]};
   for (const run of record.ended) {
     run.plan.slides.forEach((item, i) => {if (canAnswer(item) && !isTest(item)) {parts.activity[1]++; if (run.answers[i]?.[record.name]?.length) parts.activity[0]++;}});
     for (const type of ['pre', 'post']) {
@@ -82,7 +84,7 @@ function progressPanel(data, record, extra = '') {
     <div class="term-bar"><div role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="ความก้าวหน้าทั้งเทอม"><span style="width:${percent}%"></span></div><strong>${percent}%</strong></div>
     <p>เรียนจบ ${done} จาก ${total} หน่วย เหลืออีก ${total - done} หน่วย</p>
     <ul class="term-chapters">${chapters.map((chapter, i) => `<li><span>บทที่ ${i + 1} ${escape(chapter.title)}</span><div class="analysis-bar"><span style="width:${100 * chapter.done / chapter.total}%"></span></div><small>${chapter.done} / ${chapter.total}</small></li>`).join('')}</ul>
-    <p class="muted">กิจกรรมในคาบ ${parts.activity.join(' / ')} · แบบทดสอบ ${parts.test.join(' / ')} · เกมที่ผ่าน ${parts.game.join(' / ')}</p>${extra}</section>`;
+    <p class="muted">กิจกรรมในคาบ ${parts.activity.join(' / ')} · แบบทดสอบ ${parts.test.join(' / ')}${gamesOpen ? ` · เกมที่ผ่าน ${parts.game.join(' / ')}` : ''}</p>${extra}</section>`;
 }
 
 /* ---------- badges ---------- */
@@ -149,7 +151,7 @@ function teacherTerm(data, uid) {
       <form data-growth="award" data-uid="${escape(uid)}"><div class="idea-row"><label>ให้ EXP ภารกิจพิเศษ<input name="title" required maxlength="80" placeholder="เช่น ช่วยอธิบายเพื่อน"></label><label>คะแนน<input name="points" type="number" min="1" max="100" value="20" required></label></div><button class="secondary">ให้คะแนน</button></form></section>`;
 }
 function growthSettings(data) {
-  const entry = data.rooms[room], fields = (group, source, saved, unit) => Object.entries(source).map(([key, [label, value]]) =>
+  const entry = data.rooms[room], fields = (group, source, saved, unit) => Object.entries(source).filter(([key]) => gamesOpen || key !== 'game').map(([key, [label, value]]) =>
     `<label>${label}<input type="number" name="${group}-${key}" min="0" max="100" value="${saved?.[key] ?? value}" required aria-describedby="growth-${group}"></label>`).join('') + `<small id="growth-${group}">${unit}</small>`;
   if (!entry) return '';
   return `<details class="panel growth-settings"><summary>ตั้งค่า EXP และความก้าวหน้าของห้องนี้</summary><form data-growth="settings">
@@ -172,7 +174,8 @@ document.addEventListener('submit', async event => {
       const exp = {}, weights = {};
       for (const [name, value] of values) {const [group, key] = name.split('-'); (group === 'exp' ? exp : weights)[key] = Number(value);}
       if (!Object.values(weights).some(Boolean)) throw Error('ใส่น้ำหนักอย่างน้อยหนึ่งส่วน');
-      await ref('rooms', room).update({exp, weights});
+      const saved = read().rooms[room];
+      await ref('rooms', room).update({exp: {...saved?.exp, ...exp}, weights: {...saved?.weights, ...weights}});
       message('บันทึกค่าแล้ว');
     }
     render();

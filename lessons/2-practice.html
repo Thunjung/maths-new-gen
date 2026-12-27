@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>อัตราส่วน สัดส่วน และร้อยละ · แบบฝึกทักษะและแบบทดสอบ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#232b27;font:16px/1.55 system-ui,sans-serif}main{width:min(1120px,calc(100% - 32px));margin:auto}button,a{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #886ac2;outline-offset:3px}[hidden]{display:none!important}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:16px 0}header strong{color:#254330}nav{padding:14px 0}nav button,.btn{border:1px solid #d3dbc8;border-radius:12px;padding:9px 16px;background:white;font-weight:700}nav [aria-pressed=true],.primary{background:#254330;color:#fff;border-color:#254330}.hero{background:#e0edba;border:1px solid #ccdfa3;border-radius:28px;padding:clamp(22px,4vw,45px);display:grid;grid-template-columns:1fr auto;align-items:center;overflow:hidden}.hero p{margin:0}.hero h1{font-size:clamp(40px,8vw,90px);line-height:1.03;letter-spacing:-.065em;margin:7px 0 13px;color:#213c2c}.hero small{font-weight:750;color:#385844}.hero-art{display:flex;align-items:end;gap:6px;padding:0 12px}.buddy{position:relative;display:inline-grid;place-items:center;background:var(--color,#c0abf3);border:3px solid #263529;border-radius:17px;box-shadow:inset -5px -5px #0001;min-width:42px;width:clamp(44px,7vw,80px);height:var(--h,76px);transform:rotate(var(--tilt,0deg));font-weight:950;font-size:20px}.buddy.pie{border-radius:50%;height:clamp(44px,7vw,80px);background:conic-gradient(#c9b5f6 25%,#ffda80 0)}.buddy:after{content:"";position:absolute;width:8px;height:4px;border-bottom:2px solid #263529;border-radius:50%;top:55%;left:calc(50% - 4px)}.heading{justify-content:space-between;margin:18px 0 10px}h2,h3,p{margin-top:0}.heading h2,.heading p{margin:0}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.unit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:12px;background:#fff;border:1px solid #dce2d1;border-radius:17px;padding:14px;min-height:92px}.unit:hover,.choice:hover,.chip:hover{border-color:#47694c}.tile{width:42px;height:42px;border-radius:12px;background:var(--tint,#ede3ff);display:grid;place-items:center;font-size:23px}.unit strong,.unit small{display:block}.unit small{color:#536258}.unit b{color:#3a6348}.stage{background:#fff;border:1px solid #dce2d1;border-radius:22px;padding:clamp(16px,4vw,30px)}.stage-head{display:flex;gap:15px;align-items:center;margin-bottom:16px}.stage-head h2,.stage-head p{margin:0}.stage-head .buddy{width:57px;height:62px;flex:none}.stage .row{margin-top:12px}.prompt{font-weight:700}.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip,.choice{background:#fff;border:1px solid #b8c7b6;border-radius:12px;padding:9px 13px}.chip[aria-pressed=true],.choice[aria-pressed=true]{background:#e7dafb;border-color:#775ca5}.slot{display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;background:#f4f7ed;border:2px dashed #8da487;border-radius:12px;padding:10px;color:#334e3a}.feedback{padding:12px;border-radius:12px;background:#eaf4da;margin-top:12px}.feedback.retry{background:#fff0d2}.plot{padding:14px;background:#f7f6fa;border-radius:14px;margin:10px 0}.plot p{margin:0 0 6px}.plot svg{width:100%;max-width:520px;display:block}.plots-row{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.slice{width:120px;height:120px;border-radius:50%;border:2px solid #29372f;flex:none}.pictures{letter-spacing:.15em}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.choice{display:flex;gap:10px;text-align:left;align-items:center}.choice b{background:#e9efdf;padding:3px 9px;border-radius:8px}.pager{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pager button{min-width:37px;border:1px solid #cbd6c4;background:#fff;border-radius:9px;padding:5px}.pager .filled{background:#e0edba}.pager [aria-current=true]{background:#254330;color:white}.review{padding-left:24px}.review li{margin:10px 0}footer{padding:25px 0;color:#556357;font-size:14px}input[type=range]{max-width:100%;accent-color:#37644a}@media(max-width:760px){.map{grid-template-columns:repeat(2,1fr)}}@media(max-width:490px){.map,.answers{grid-template-columns:1fr}.hero-art .buddy:first-child{display:none}.hero-art{padding:0}.hero{gap:8px}.hero-art .buddy{max-height:82px}.unit{min-height:70px}}
+
+body{background:radial-gradient(ellipse at 8% 0%,#ffebf2 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#e6e2ff 0,transparent 40%),#faf8f1}
+.hero{background:radial-gradient(circle at 88% 28%,#f9e8ab 0,transparent 32%),linear-gradient(120deg,#deefb2,#e9f4d2 55%,#e9dcff);box-shadow:0 8px 0 #d7e5c0}
+.unit{background:linear-gradient(135deg,var(--tint),#fff 68%);border-color:var(--edge);box-shadow:0 3px 0 var(--edge)}
+.unit:nth-child(4n+1){--tint:#fce0eb;--edge:#ead0dc}.unit:nth-child(4n+2){--tint:#eadfff;--edge:#ddcfeb}.unit:nth-child(4n+3){--tint:#dceefd;--edge:#c9e0ec}.unit:nth-child(4n+4){--tint:#fff0c9;--edge:#eadfba}
+.stage-head{padding:12px;border-radius:16px;background:linear-gradient(110deg,#eee3ff,#f7effe 55%,#e5f4dc)}.stage-head p{color:#4e4361}.plot{background:#f1edff;border:1px solid #ded3f2}.plot small{color:#4d435e}
+.prompt{font-size:clamp(18px,2.4vw,23px);line-height:1.45;margin-bottom:12px}.choice:nth-child(1) b{background:#fbe0eb}.choice:nth-child(2) b{background:#e8dbfb}.choice:nth-child(3) b{background:#d9effa}.choice:nth-child(4) b{background:#feeab7}.choice[aria-pressed=true]{background:#e9d9fc;border-color:#65449b;box-shadow:inset 0 0 0 1px #65449b}
+.figure-row{display:grid;grid-template-columns:minmax(92px,auto) 1fr;align-items:center;gap:8px;margin:5px 0}.marks{display:flex;gap:5px;flex-wrap:wrap}.mark{display:inline-grid;place-items:center;min-width:29px;min-height:28px;border-radius:8px;background:#f8dff2}.mark.green{background:#d9edbe}.keyline{margin-top:8px!important;color:#4d435e}.chart-caption{margin-top:5px!important;font-size:.9em}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:4px;background:var(--swatch);border:1px solid #52445b}
+
+body{color:#2f214b;background:linear-gradient(130deg,#fff0f5,#eee9ff 52%,#e4f3ff)}
+.hero{background:radial-gradient(ellipse at 82% 55%,#fff2c5 0,transparent 36%),linear-gradient(120deg,#e1f1c9,#edf5da 55%,#e7d8ff);position:relative;overflow:hidden}
+.hero h1{color:#3b5831;letter-spacing:-.035em}.hero-art{width:clamp(100px,24vw,275px);padding:0}.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 6px 0 #65527a15)}
+nav [aria-pressed=true],.primary,.pager [aria-current=true]{background:#51328a;border-color:#51328a;color:white}
+.exercise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}.question-box>small{color:#655080;font-weight:700}.activity-art .plot{margin:0}.exercise-source{font-size:14px;color:#5b4870;margin-top:16px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;padding:20px}.tiles span{padding:12px;border-radius:14px;background:#f7ddeb;border:1px solid #edc8de}.tiles span:nth-child(even){background:#dcf0dd;border-color:#c8e2c9}
+.reveal{background:#fff;border:1px solid #ab94bf;border-radius:10px;padding:4px 9px}.reveal[aria-pressed=true]{outline:2px solid #75569f;outline-offset:1px}.oil-year{border-top:1px solid #dbcaed;margin-top:10px;padding-top:8px}.oil{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:linear-gradient(90deg,var(--oil) var(--fill),#fff var(--fill));border:1px solid #887a9e;color:#4d4068}
+.measure{display:grid;grid-template-columns:3rem minmax(40px,1fr) 6rem;align-items:center;width:100%;gap:6px;padding:3px 5px;margin:2px 0;background:#fff9;border:1px solid transparent;border-radius:8px;text-align:left}.measure i{display:block;width:var(--width);height:16px;border-radius:8px;background:#bd9de4}.measure:nth-of-type(even) i{background:#a5d6b5}.measure:hover,.measure[aria-pressed=true]{border-color:#9575bc}.measure output{font-size:.8em}.plot b{color:#48306b}
+@media(max-width:700px){.exercise{grid-template-columns:1fr}.activity-art{grid-row:1}.hero-art{width:min(30vw,150px)}}
+.scene img{width:100%;max-height:230px;object-fit:cover;display:block;border-radius:18px;margin-bottom:10px}.scene{overflow:hidden}.cartoon-scene{border:2px solid #23345b;border-radius:18px;overflow:hidden;margin:0 0 12px;background:#fff4df;box-shadow:4px 5px 0 #27305717}.cartoon-scene svg{display:block;width:100%;height:auto}.quiz-illustration{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.quiz-illustration .plot{margin:0}.quiz-illustration .cartoon-scene{margin:0}.activity-art .cartoon-scene{max-width:100%}@media(max-width:640px){.quiz-illustration{grid-template-columns:1fr}.quiz-illustration .cartoon-scene{width:min(100%,330px);justify-self:center}.activity-art .cartoon-scene{max-width:350px;margin-inline:auto}}.data{border-collapse:collapse;margin-top:8px;max-width:100%;background:#fff;border-radius:10px;overflow:hidden}.data th,.data td{border:1px solid #cdbfe6;padding:7px 11px;text-align:center;color:#48306b}.data th{background:#ece2fb;text-align:left}
+</style>
+<link rel="stylesheet" href="practice-fit.css">
+<script defer src="../vendor/firebase-app-compat.js"></script>
+<script defer src="../vendor/firebase-auth-compat.js"></script>
+<script defer src="../firebase.js"></script>
+<script defer src="../backup.js"></script>
+</head>
+<body><main>
+<header><a id="siteBack" href="../index.html#home/work" hidden>← กลับหน้าแบบฝึกทักษะ</a><a id="lessonBack" href="../index.html#home/lessons">← บทเรียน</a><a href="https://pubhtml5.com/zdig/udsc/" target="_blank" rel="noopener">คู่มือครู สสวท. ↗</a></header>
+<section class="hero"><div><small>บทที่ 2</small><h1 style="font-size:clamp(32px,6vw,64px);line-height:1.15">อัตราส่วน สัดส่วน และร้อยละ</h1><p>ฝึกหน่วยละ 10 ข้อ แล้วลองทำแบบทดสอบประจำบท</p></div><div class="hero-art" aria-hidden="true"><img src="../chapter-art-2.svg" alt="" style="width:100%"></div></section>
+<nav aria-label="เลือกกิจกรรม"><button id="practiceTab" aria-pressed="true">แบบฝึกทักษะ · 8 หน่วย</button><button id="quizTab" aria-pressed="false">แบบทดสอบ · 20 ข้อ</button></nav>
+<section id="practice"></section><section id="quiz" hidden></section>
+<footer>โครงหน่วยตามบทเรียน MNG · แต่งโจทย์ขึ้นใหม่ตามเนื้อหาบทที่ 2 · ความคืบหน้าบันทึกในเบราว์เซอร์นี้</footer>
+</main>
+<script>
+const charts = [
+ "<div class=\"plot\"><b>ลูกปัดในกล่อง</b><svg viewBox=\"0 0 400 96\" role=\"img\" aria-label=\"สีชมพู 4 ส่วน สีฟ้า 7 ส่วน\"><text x=\"4\" y=\"28\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">สีชมพู</text><rect x=\"112\" y=\"8\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"150.57142857142856\" y=\"8\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"189.14285714285714\" y=\"8\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"227.71428571428572\" y=\"8\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"74\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">สีฟ้า</text><rect x=\"112\" y=\"54\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"150.57142857142856\" y=\"54\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"189.14285714285714\" y=\"54\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"227.71428571428572\" y=\"54\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"266.2857142857143\" y=\"54\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"304.85714285714283\" y=\"54\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"343.42857142857144\" y=\"54\" width=\"35.57142857142857\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div>",
+ "<div class=\"plot\"><b>ส่วนผสมแต่ละถ้วย</b><svg viewBox=\"0 0 400 188\" role=\"img\" aria-label=\"ก น้ำเชื่อม 1 ส่วน ก น้ำ 4 ส่วน ข น้ำเชื่อม 2 ส่วน ข น้ำ 6 ส่วน\"><text x=\"4\" y=\"28\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ก น้ำเชื่อม</text><rect x=\"112\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"74\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ก น้ำ</text><rect x=\"112\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ข น้ำเชื่อม</text><rect x=\"112\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"166\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ข น้ำ</text><rect x=\"112\" y=\"146\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"146\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"146\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"146\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"146\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"312\" y=\"146\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div>",
+ "<div class=\"plot\"><b>ลูกแก้วสามกอง</b><svg viewBox=\"0 0 400 142\" role=\"img\" aria-label=\"กองที่ 1 2 ส่วน กองที่ 2 3 ส่วน กองที่ 3 4 ส่วน\"><text x=\"4\" y=\"28\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">กองที่ 1</text><rect x=\"112\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"74\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">กองที่ 2</text><rect x=\"112\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">กองที่ 3</text><rect x=\"112\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div>",
+ "<div class=\"plot\"><b>ส่วนผสมดินปลูก</b><svg viewBox=\"0 0 400 142\" role=\"img\" aria-label=\"ดิน 6 ส่วน ปุ๋ย 1 ส่วน แกลบ 3 ส่วน\"><text x=\"4\" y=\"28\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ดิน</text><rect x=\"112\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"312\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"74\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ปุ๋ย</text><rect x=\"112\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">แกลบ</text><rect x=\"112\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"100\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div>",
+ "<div class=\"plot\"><b>ค่าของ x และ y</b><table class=\"data\"><tr><th scope=\"row\">x</th><td>2</td><td>4</td><td>6</td></tr><tr><th scope=\"row\">y</th><td>7</td><td>14</td><td>21</td></tr></table></div>",
+ "<div class=\"plot\"><b>ค่าของ x และ y</b><table class=\"data\"><tr><th scope=\"row\">x</th><td>2</td><td>3</td><td>4</td><td>6</td></tr><tr><th scope=\"row\">y</th><td>18</td><td>12</td><td>?</td><td>6</td></tr></table></div>",
+ "<div class=\"plot\"><b>ริบบิ้นในกล่อง</b><svg viewBox=\"0 0 400 96\" role=\"img\" aria-label=\"สีแดง 3 ส่วน สีน้ำเงิน 5 ส่วน\"><text x=\"4\" y=\"28\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">สีแดง</text><rect x=\"112\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"8\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><text x=\"4\" y=\"74\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">สีน้ำเงิน</text><rect x=\"112\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"54\" width=\"37\" height=\"32\" rx=\"6\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div>",
+ "<div class=\"plot\"><b>ตาราง 100 ช่อง</b><svg viewBox=\"0 0 230 230\" role=\"img\" aria-label=\"ตาราง 100 ช่อง ระบายสี 64 ช่อง\"><rect x=\"5\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"5\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"27\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"49\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"71\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"93\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"115\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#bd9de4\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"137\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"159\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"181\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"5\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"27\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"49\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"71\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"93\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"115\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"137\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"159\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"181\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/><rect x=\"203\" y=\"203\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#a99bc4\"/></svg></div>"
+];
+const units = [
+  ["อัตราส่วน","นับลูกปัดเทียบกัน","🧿"],
+  ["อัตราส่วนของจำนวนหลาย ๆ จำนวน","สูตรขนมหลายอย่าง","🧁"],
+  ["สัดส่วน","ตามหาจำนวนที่หายไป","🔎"],
+  ["สัดส่วนตรง","เพิ่มแล้วเพิ่มตาม","📈"],
+  ["สัดส่วนผกผัน","ยิ่งช่วยกันยิ่งเสร็จไว","🤝"],
+  ["โจทย์ปัญหาเกี่ยวกับสัดส่วน","เลือกข้อมูลให้ถูก","🧠"],
+  ["ร้อยละ","เทียบกับหนึ่งร้อย","💯"],
+  ["โจทย์ปัญหาร้อยละ","ผู้จัดการร้านค้า","🛍️"]
+];
+const quiz = [
+ [0,"ในบ่อมีเป็ด 6 ตัว ห่าน 4 ตัว และไก่ข้างบ่อ 10 ตัว อัตราส่วนของเป็ดต่อสัตว์ทั้งหมดเป็นเท่าไร",["3 : 10","3 : 5","3 : 7","10 : 3"],0,"ทั้งหมด 20 ตัว จึงได้ 6 : 20 หรือ 3 : 10",null],
+ [0,"อัตราส่วนของน้ำ 250 มิลลิลิตรต่อ 2 ลิตร เป็นอัตราส่วนอย่างต่ำเท่าไร",["125 : 1","1 : 4","1 : 8","8 : 1"],2,"2 ลิตรคือ 2,000 มิลลิลิตร จึงได้ 250 : 2,000",null],
+ [0,"ยาสีฟันขนาดเดียวกัน แบบ 3 หลอดราคา 96 บาท แบบ 5 หลอดราคา 150 บาท แบบใดถูกกว่าต่อหลอด",["แบบ 3 หลอด เพราะจ่ายเงินรวมน้อยกว่า","แบบ 5 หลอด เพราะตกหลอดละ 30 บาท","แบบ 3 หลอด เพราะตกหลอดละ 30 บาท","ถูกเท่ากันทั้งสองแบบ"],1,"แบบ 3 หลอดตกหลอดละ 32 บาท แบบ 5 หลอดตกหลอดละ 30 บาท",null],
+ [1,"ถ้า a : b = 5 : 6 และ b : c = 4 : 7 แล้ว a : b : c เป็นเท่าไร",["10 : 12 : 21","5 : 6 : 7","5 : 4 : 7","10 : 12 : 7"],0,"ทำค่าของ b ให้เป็น 12 ได้ 10 : 12 และ 12 : 21",null],
+ [1,"แบ่งเงิน 2,400 บาทให้สามคนในอัตราส่วน 3 : 4 : 5 คนที่ได้น้อยที่สุดได้กี่บาท",["800","480","600","1,000"],2,"2400 ÷ 12 = 200 แล้ว 3 × 200 = 600",null],
+ [2,"หาค่า x จากสัดส่วน x/14 = 15/35",["10","6","5","33"],1,"x = 14 × 15 ÷ 35 = 6",null],
+ [2,"หาค่า x จากสัดส่วน (x − 2)/9 = 4/6",["6","4","11","8"],3,"x − 2 = 9 × 4 ÷ 6 = 6 จึงได้ x = 8",null],
+ [2,"ข้อใดเป็นสัดส่วนที่ถูกต้อง",["3 : 4 = 4 : 5","2 : 7 = 7 : 2","4 : 10 = 6 : 15","5 : 8 = 10 : 18"],2,"คูณไขว้ได้ 4 × 15 = 60 และ 10 × 6 = 60",null],
+ [3,"หมึก 5 ตลับพิมพ์ได้ 2,250 แผ่น หมึกแบบเดียวกัน 8 ตลับพิมพ์ได้กี่แผ่น",["2,253","3,600","3,150","4,500"],1,"2250 ÷ 5 = 450 แล้ว 450 × 8 = 3600",null],
+ [3,"y แปรผันตรงกับ x เมื่อ x = 8 จะได้ y = 36 ถ้า y = 63 แล้ว x เป็นเท่าไร",["35","16","12","14"],3,"36 ÷ 8 = 4.5 แล้ว 63 ÷ 4.5 = 14",null],
+ [4,"อ่านหนังสือวันละ 16 หน้าจบใน 15 วัน ถ้าอ่านวันละ 20 หน้าจะจบในกี่วัน",["12","19","10","18"],0,"16 × 15 = 240 แล้ว 240 ÷ 20 = 12",null],
+ [4,"คู่ของ x และ y ชุดใดเป็นสัดส่วนผกผัน",["(2, 4), (5, 10), (10, 20)","(2, 30), (5, 12), (10, 6)","(2, 30), (5, 27), (10, 22)","(2, 10), (5, 12), (10, 14)"],1,"x คูณ y ได้ 60 ทุกคู่",null],
+ [5,"สี 4 ลิตรราคา 900 บาท ทาผนังได้ 30 ตารางเมตร ถ้าจะทาผนัง 75 ตารางเมตร ต้องจ่ายค่าสีกี่บาท",["1,800","1,350","9,000","2,250"],3,"900 ÷ 30 = 30 แล้ว 30 × 75 = 2250",null],
+ [5,"เครื่องจักร 6 เครื่องผลิตงานเสร็จใน 10 ชั่วโมง ถ้าเสียไป 2 เครื่อง เครื่องที่เหลือใช้กี่ชั่วโมง",["15","12","8","20"],0,"เหลือ 4 เครื่อง จึงได้ 6 × 10 ÷ 4 = 15",null],
+ [6,"เขียน 3/8 เป็นร้อยละได้เท่าไร",["38%","3.8%","37.5%","12.5%"],2,"3 ÷ 8 × 100 = 37.5",null],
+ [6,"36 เป็น 45% ของจำนวนใด",["16.2","81","72","80"],3,"36 ÷ 45 × 100 = 80",null],
+ [6,"โรงเรียนหนึ่งมีนักเรียน 650 คน เป็นนักเรียนหญิง 52% มีนักเรียนชายกี่คน",["312","338","48","302"],0,"นักเรียนชาย 48% จึงได้ 650 × 48 ÷ 100 = 312",null],
+ [7,"ต้นทุน 160 บาท ต้องการกำไร 35% ของราคาทุน ต้องขายกี่บาท",["195","56","216","246"],2,"160 × 135 ÷ 100 = 216",null],
+ [7,"ร้านติดป้ายลด 30% แล้วจ่ายจริง 490 บาท ราคาเต็มกี่บาท",["637","700","343","520"],1,"490 ÷ 70 × 100 = 700",null],
+ [7,"ราคาสินค้าขึ้น 10% แล้วลดลง 10% จากราคาใหม่ เมื่อเทียบกับราคาแรกเป็นอย่างไร",["ลดลง 1%","เท่าเดิม","เพิ่มขึ้น 1%","ลดลง 10%"],0,"ให้ราคาแรก 100 จะได้ 100 × 1.1 × 0.9 = 99",null]
+];
+const sceneArt = (() => {
+const K='#0f2350',SK='#ffdcc0',LI='#cdb9f6',YE='#ffd028',PK='#ff9dc2',HP='#f0307c',BL='#12b5ea',CY='#7fe3ff',MI='#a9f0c6',GR='#4fbf7f',WH='#fff',OR='#ffb057';
+const FC=[BL,HP,YE];
+const g=(x,y,s,b,extra='')=>'<g transform="translate('+x+' '+y+') scale('+s+')'+extra+'">'+b+'</g>';
+const R=(x,y,w,h,f,r=8,st=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"'+(st?' stroke="'+K+'" stroke-width="'+st+'"':'')+'/>';
+const C=(x,y,r,f,st=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(st?' stroke="'+K+'" stroke-width="'+st+'"':'')+'/>';
+const P=(d,f='none',st=3,c=K,e='')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+st+'" stroke-linecap="round" stroke-linejoin="round" '+e+'/>';
+const T=(x,y,t,s=20,c=K,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="font:500 '+s+'px Mitr,Sarabun,sans-serif;fill:'+c+'">'+t+'</text>';
+const n=v=>String(v).replace('-','−');
+/* ฉากหลัง */
+const bg={
+ canteen:()=>R(0,0,560,420,'#fff3da',0,0)+R(0,310,560,110,'#ffdfae',0,0)+Array.from({length:10},(_,i)=>P('M'+(i*56)+' 0h56v34a28 22 0 0 1-56 0z',i%2?WH:PK,2.5)).join(''),
+ room:()=>R(0,0,560,420,'#e9f8ff',0,0)+R(0,330,560,90,'#ffe6bf',0,0)+P('M0 330H560','none',3,'#e2bd86'),
+ library:()=>R(0,0,560,420,'#fdeedd',0,0)+R(0,340,560,80,'#f1cfa4',0,0)+[0,1].map(r=>R(0,18+r*78,560,70,'#e3b27c',0,0)+Array.from({length:22},(_,i)=>R(6+i*25.4,26+r*78+(i*7+r*5)%4*5,19,62-(i*7+r*5)%4*5,[CY,PK,YE,MI,LI][(i*3+r)%5],3,2)).join('')).join(''),
+ out:()=>R(0,0,560,420,'#d5f2ff',0,0)+P('M0 330Q140 280 290 322T560 300V420H0z',MI,0)+cloud(80,60,1)+cloud(430,44,.8)+C(500,96,26,YE,0),
+ mint:()=>R(0,0,560,420,'#e5faee',0,0)+dots('#c5f0d7'),pink:()=>R(0,0,560,420,'#ffeef5',0,0)+dots('#ffd3e4'),lilac:()=>R(0,0,560,420,'#f2ecff',0,0)+dots('#ddd0fb'),sun:()=>R(0,0,560,420,'#fff8dc',0,0)+dots('#ffeaa0'),
+};
+const dots=c=>Array.from({length:24},(_,i)=>C(40+(i%6)*96+(Math.floor(i/6)%2)*46,40+Math.floor(i/6)*112,9,c,0)).join('');
+const cloud=(x,y,s)=>g(x,y,s,P('M-44 16a18 18 0 0 1 8-34 26 26 0 0 1 48-6 20 20 0 0 1 28 22 10 10 0 0 1-2 18z',WH,0));
+/* เด็กนักเรียน: จุดอ้างอิงอยู่ที่เท้า สูงประมาณ 230 */
+const hairs={
+ g:c=>[P('M-56-160Q-62-226 0-228T56-160Q62-110 50-92L-50-92Q-62-110-56-160z',c),P('M-51-160Q-50-214 0-216T51-160Q34-172 26-192Q-4-166-51-160z',c)],
+ b:c=>['',P('M-53-158Q-64-224-6-228Q56-230 53-156Q46-166 42-182L30-172L18-188L2-172L-14-188L-28-170L-40-180Q-46-168-53-158z',c)],
+ t:c=>[P('M-48-176Q-96-196-92-130Q-74-120-54-150z',c)+P('M48-176Q96-196 92-130Q74-120 54-150z',c),P('M-52-158Q-54-218 0-220T52-158Q40-184 0-186Q-40-184-52-158z',c)+C(-54,-168,8,HP,2)+C(54,-168,8,HP,2)],
+ u:c=>[C(0,-228,22,c),P('M-52-158Q-54-218 0-220T52-158Q30-168 16-194Q-14-170-52-158z',c)],
+ h:c=>['',P('M-54-164Q-56-226 0-228T54-164Q0-184-54-164z',WH)+P('M-50-176Q-74-262-24-248Q0-276 24-248Q74-262 50-176Q0-192-50-176z',WH)],
+};
+const poses={down:[[-44,-40],[44,-40]],wave:[[-44,-40],[72,-138]],point:[[-44,-40],[88,-92]],up:[[-70,-140],[70,-140]],think:[[-44,-40],[24,-104]],hold:[[-24,-58],[24,-58]],both:[[-82,-88],[82,-88]],pl:[[-88,-92],[44,-40]]};
+/* คอ เชื่อมหัวกับตัว */
+const NECK=R(-13,-116,26,34,SK,0,3);
+function kid(x,y,o={}){
+ const {h='g',s=1,pose='down',flip=0,mood='smile',shirt=LI,hair=h==='b'?'#35343f':'#5a3a35',boy=h==='b'}=o;
+ const [L,Q]=poses[pose],[back,front]=hairs[h](hair);
+ const arm=(sx,[ex,ey])=>{const mx=(sx+ex)/2+(ex<sx?-9:9),my=Math.max(-80,(ey-80)/2)+7,d='M'+sx+'-82Q'+mx+' '+my+' '+ex+' '+ey;
+  return P(d,'none',21)+P(d,'none',15,SK)+P('M'+sx+'-82Q'+(sx+(mx-sx)*.5)+' '+(-82+(my+82)*.5)+' '+(sx+(ex-sx)*.36)+' '+(-82+(ey+82)*.3+4),'none',23)+P('M'+sx+'-82Q'+(sx+(mx-sx)*.5)+' '+(-82+(my+82)*.5)+' '+(sx+(ex-sx)*.36)+' '+(-82+(ey+82)*.3+4),'none',17,shirt)+C(ex,ey,10,SK,3)};
+ const eye=mood==='happy'?P('M-29-146q9-11 18 0M11-146q9-11 18 0','none',4):[-20,20].map(e=>'<ellipse cx="'+e+'" cy="-146" rx="7" ry="10" fill="'+K+'"/>'+C(e+2.5,-150,3,WH,0)).join('');
+ const mouth={smile:P('M-9-126q9 9 18 0','none',3.5),happy:P('M-11-129h22q-2 16-11 16t-11-16z',HP,3),oh:C(0,-123,6,HP,3),hmm:P('M-8-123q8-6 16 0','none',3.5)}[mood];
+ const b=back+NECK+P('M-13-30V-6M13-30V-6','none',17)+P('M-13-30V-8M13-30V-8','none',11,SK)+P('M-25 0q0-12 12-12t11 12zM2 0q0-12 11-12t12 12z',K,2)+
+  (boy?P('M-28-44H28L30-20H4L0-30L-4-20H-30z','#3b5aa8'):P('M-26-46H26L38-18Q0-10-38-18z','#3b5aa8'))+
+  P('M-22-94Q0-88 22-94Q34-88 32-42H-32Q-34-88-22-94z',shirt)+(h==='h'?P('M-18-78H18V-34H-18z',WH):P('M-19-94L0-74L19-94L12-96L0-84L-12-96z',WH,2.5)+P('M0-78l-6 8 6 10 6-10z',boy?'#3b5aa8':HP,2))+
+  C(-53,-146,9,SK)+C(53,-146,9,SK)+'<ellipse cx="0" cy="-152" rx="52" ry="47" fill="'+SK+'" stroke="'+K+'" stroke-width="3"/>'+
+  '<ellipse cx="-33" cy="-131" rx="9" ry="6" fill="#ffb0ae"/><ellipse cx="33" cy="-131" rx="9" ry="6" fill="#ffb0ae"/>'+eye+mouth+front+arm(-24,L)+arm(24,Q);
+ return g(x,y,s,flip?'<g transform="scale(-1 1)">'+b+'</g>':b);
+}
+const food=[
+ (x,y,s=1)=>g(x,y,s,'<ellipse cx="0" cy="14" rx="46" ry="16" fill="#fff" stroke="'+K+'" stroke-width="3"/>'+P('M-32 10Q-28-24 0-24T32 10Q0 22-32 10z','#ffd277')+[[-16,-2],[4,-12],[14,2],[-4,6]].map(([a,b],i)=>C(a,b,4,[GR,'#ff7d5c',GR,'#ff7d5c'][i],0)).join('')+P('M20-6q14-12 22 2q-8 10-22-2z','#8ddc8a',2)),
+ (x,y,s=1)=>g(x,y,s,P('M-14-22q-6-9 0-17M6-22q-6-9 0-17','none',3,'#9bb4c9')+'<ellipse cx="0" cy="-8" rx="42" ry="13" fill="#ffe9b0" stroke="'+K+'" stroke-width="3"/>'+P('M-26-8q8-8 14 0t14 0 14 0M-20-3q8-6 14 0t14 0','none',3,'#e0a030')+C(12,-11,5,'#ff8f8f',2)+P('M-42-8Q-38 28 0 28T42-8Q0 10-42-8z','#ff7d5c')),
+ (x,y,s=1)=>g(x,y,s,'<ellipse cx="0" cy="14" rx="46" ry="16" fill="#fff" stroke="'+K+'" stroke-width="3"/>'+P('M-30 10Q-26-18 0-18T30 10Q0 20-30 10z','#fffaf0')+[0,1,2,3].map(i=>P('M'+(-24+i*12)+'-6q6-14 13-6v12q-7 3-13 0z','#ffcf9e',2.5)).join('')+C(30,8,6,'#8ddc8a',2)),
+];
+
+const clock=(x,y,s,hh=12,mm=0)=>g(x,y,s,C(0,0,34,WH,4)+[0,90,180,270].map(a=>'<path d="M0-28v6" stroke="'+K+'" stroke-width="3" transform="rotate('+a+')"/>').join('')+'<path d="M0 0V-14" stroke="'+K+'" stroke-width="5" stroke-linecap="round" transform="rotate('+(hh%12*30+mm/2)+')"/><path d="M0 0V-22" stroke="'+HP+'" stroke-width="4" stroke-linecap="round" transform="rotate('+mm*6+')"/>'+C(0,0,3.5,K,0));
+const bub=(x,y,w,h,b,tx=0,ty=0,f=WH)=>(tx||ty?P('M'+(x-12)+' '+(y+(ty>y?h/2-3:3-h/2))+'L'+tx+' '+ty+'L'+(x+12)+' '+(y+(ty>y?h/2-3:3-h/2))+'z',f):'')+R(x-w/2,y-h/2,w,h,f,18)+(tx||ty?P('M'+(x-10)+' '+(y+(ty>y?h/2:-h/2))+'h20','none',5,f):'')+b;
+const clip=(x,y,s,b,w=130,h=160)=>g(x,y,s,R(-w/2,-h/2,w,h,'#d9a05f',12)+R(-w/2+10,-h/2+16,w-20,h-28,WH,6,2)+R(-22,-h/2-8,44,20,'#9fb3c8',6)+b);
+const lines=(k,y0=-40,gap=34,w=60)=>Array.from({length:k},(_,i)=>R(-46,y0+i*gap-9,18,18,MI,5,2)+P('M-42 '+(y0+i*gap)+'l5 5 8-10','none',3,'#0a7d4b')+P('M-18 '+(y0+i*gap)+'h'+w,'none',5,'#b9d9ea')).join('');
+const glass=(x,y,s)=>g(x,y,s,P('M22 22L48 50','none',14)+P('M22 22L48 50','none',8,OR)+C(0,0,30,'#e6f8ffaa',5)+P('M-16-6q4-12 14-14','none',4,WH));
+const bus=(x,y,s,f=YE)=>g(x,y,s,R(-70,-44,140,66,f,14)+[-58,-24,10].map(a=>R(a,-34,28,24,'#d9f4ff',5,2.5)).join('')+R(44,-34,18,40,'#d9f4ff',4,2.5)+C(-38,24,14,K,0)+C(-38,24,6,WH,0)+C(36,24,14,K,0)+C(36,24,6,WH,0));
+const book=(x,y,s,f=CY)=>g(x,y,s,P('M0-22Q-26-34-50-24V22Q-26 12 0 24Q26 12 50 22V-24Q26-34 0-22z',WH)+P('M0-22V24','none',3)+P('M-40-12q16-5 30 0M-40 0q16-5 30 0M10-12q16-5 30 0M10 0q16-5 30 0','none',3,f));
+const bottle=(x,y,s=1)=>g(x,y,s,R(-6,-34,12,10,HP,2,2)+P('M-7-24h14q8 10 8 20v26q0 6-6 6h-18q-6 0-6-6v-26q0-10 8-20z','#bdeaff',2.5)+R(-15,-2,30,14,WH,0,2));
+const bulb=(x,y,s)=>g(x,y,s,C(0,-6,26,YE)+R(-10,18,20,16,'#9fb3c8',4)+P('M-8 2q8 8 16 0M0-44v-12M34-30l9-8M-34-30l-9-8','none',3));
+
+ const props = {
+  grow:()=>[[-34,1],[-8,2],[24,3]].map(([x,k])=>Array.from({length:k},(_,i)=>R(x-9,18-i*20,19,19,[PK,CY,MI][i],3,2.5)).join('')).join(''),
+  box:()=>R(-28,-25,56,50,YE)+T(0,11,'x',32),
+  scale:()=>P('M0-28V28M-18 29h36M-34-20h68','none',4)+P('M-47 6l13-26 13 26zM21 6l13-26 13 26z',CY,3),
+  coins:()=>[[-20,10,PK],[20,10,MI],[0,-14,YE]].map(([x,y,f])=>C(x,y,20,f)+T(x,y+7,'฿',20)).join(''),
+  cup:()=>P('M-24-26h48l-7 54h-34z','#e6f8ff')+P('M-21-6h42l-4 34h-34z',PK,2)+P('M6-26l8-14','none',4),
+  percent:()=>C(0,0,33,PK)+T(0,12,'%',36),
+  shape:()=>R(-34,-20,68,40,MI,2)+P('M-34 31h68M-34 26v10M34 26v10','none',3),
+  grid:()=>P('M-34-20h68M-34 20h68M-20-34v68M20-34v68','none',1.5,'#a99bc4')+P('M-38 0h76M0-36v72','none',4)+C(20,-20,6,HP,2),
+  travel:()=>bus(0,5,.83,YE),
+  time:()=>clock(0,0,1,12,15),
+  books:()=>book(0,0,.9),
+  food:()=>food[0](0,0,.9),
+  eggs:()=>R(-43,9,86,18,'#efa980',8)+[-25,0,25].map(x=>'<ellipse cx="'+x+'" cy="0" rx="11" ry="17" fill="#fff5dc" stroke="'+K+'" stroke-width="3"/>').join(''),
+  survey:()=>clip(0,0,.46,lines(3)),
+  detective:()=>glass(-4,-4,.8),
+  lab:()=>[bottle(-21,0,.92),bottle(19,0,.78)].join(''),
+  oil:()=>R(-27,-33,54,67,'#bdaceb',9)+P('M-28-17h56M-28 17h56','none',3)+P('M0-12q-17 22 0 25q17-3 0-25z','#ffe19a',2),
+  bars:()=>P('M-37-29V30H40','none',4)+[-23,0,23].map((x,i)=>R(x,14-i*16,15,16+i*16,[PK,CY,MI][i],3,2)).join(''),
+  trend:()=>P('M-38-30V30H41','none',4)+P('M-30 16L-11-2L9 6L32-22','none',4,'#8760bc')+[[-30,16],[-11,-2],[9,6],[32,-22]].map(([x,y])=>C(x,y,4,YE,2)).join(''),
+  pie:()=>C(0,0,34,'#ffdb85')+P('M0 0V-34A34 34 0 0 1 34 0z','#cdb6f5'),
+  people:()=>[-26,0,26].map(x=>C(x,-14,8,PK,2)+R(x-10,0,20,25,LI,7,2)).join(''),
+  ideas:()=>bulb(0,0,.82)
+ };
+ const themes = [['lilac','cup','people'],['canteen','cup','food'],['mint','scale','box'],['sun','trend','travel'],['pink','people','time'],['room','detective','ideas'],['lilac','percent','pie'],['canteen','percent','coins']];
+ function contextualProp(text,fallback){
+  const subjects=[[/ลด|%|ร้อยละ|กำไร|ขาดทุน/,'percent'],[/บาท|เงิน|เยน/,'coins'],[/รถ|แผนที่/,'travel'],[/ชั่วโมง|นาที|เวลา|วัน/,'time'],[/ไข่/,'eggs'],[/ขนม|คุกกี้|แป้ง|ข้าว/,'food'],[/น้ำ|นม/,'cup'],[/หน้า|หนังสือ|พิมพ์/,'books'],[/คน|นักเรียน/,'people'],[/เมตร|มุม/,'shape']];
+  return subjects.find(([pattern])=>pattern.test(text))?.[1]||fallback;
+ }
+ return (unit,index,prompt)=>{
+  const [background,left,right]=themes[unit];
+  const prop=contextualProp(prompt,left);
+  const hair=['g','t','u'][Math.floor((index+unit)/2)%3];
+  const poses=['point','think','wave','both'];
+  const first=poses[(index+unit)%poses.length];
+  const second=poses[(index+unit+1)%poses.length];
+  const colors=[LI,'#b5d8f7','#bee6c2','#ffd1e4'];
+  const side=prop===right?left:right;
+  const scene=bg[background]()+kid(152,373,{h:hair,s:1.09,pose:first,mood:index%3===0?'happy':'smile',shirt:colors[unit%4]})+
+   kid(409,373,{h:'b',s:1.09,flip:1,pose:second,mood:index%3===1?'hmm':'smile',shirt:colors[(unit+1)%4]})+
+   bub(134,84,119,87,g(134,84,1,props[prop]()),154,140)+
+   bub(426,84,119,87,g(426,84,1,props[side]()),402,140)+
+   P('M271 174v24m-12-12h24M288 237v16m-8-8h16','none',4,'#a482c7');
+  return '<div class="cartoon-scene" aria-hidden="true"><svg viewBox="0 0 560 390" focusable="false">'+scene+'</svg></div>';
+ };
+})();
+
+const pack = (prompt, options, correct, why, chart, page) => ({prompt,options,correct,why,chart,page});
+const practiceSets = [
+ [
+  pack("จากภาพ อัตราส่วนของลูกปัดสีชมพูต่อสีฟ้าเป็นเท่าไร",["7 : 4","4 : 7","4 : 11","7 : 11"],1,"โจทย์พูดถึงสีชมพูก่อน จึงเขียน 4 ไว้ข้างหน้า",charts[0],'2-1'),
+  pack("จากภาพ อัตราส่วนของลูกปัดสีฟ้าต่อลูกปัดทั้งหมดเป็นเท่าไร",["4 : 11","7 : 4","11 : 7","7 : 11"],3,"ทั้งหมดมี 4 + 7 = 11 ส่วน",charts[0],'2-1'),
+  pack("บนแผนที่ ระยะ 2 เซนติเมตรแทนระยะจริง 5 กิโลเมตร มาตราส่วนเป็นเท่าไร",["1 : 250,000","1 : 25,000","2 : 5","1 : 2,500,000"],0,"5 กิโลเมตรคือ 500,000 เซนติเมตร และ 500000 ÷ 2 = 250000",null,'2-1'),
+  pack("อัตราส่วนของเวลา 45 นาทีต่อ 2 ชั่วโมง เขียนเป็นอัตราส่วนอย่างต่ำได้เท่าไร",["45 : 2","8 : 3","3 : 8","9 : 20"],2,"2 ชั่วโมงคือ 120 นาที แล้ว 45 : 120 หารด้วย 15 ทั้งคู่ได้ 3 : 8",null,'2-1'),
+  pack("อัตราส่วนใดเท่ากับ 4 : 6",["6 : 8","8 : 14","6 : 4","10 : 15"],3,"ทั้งสองอัตราส่วนทำให้เป็นอย่างต่ำได้ 2 : 3",null,'2-1'),
+  pack("อัตราส่วนอย่างต่ำของ 18 : 24 คือข้อใด",["3 : 4","9 : 12","4 : 3","2 : 3"],0,"หารทั้งสองจำนวนด้วย 6",null,'2-1'),
+  pack("พิมพ์ข้อความได้ 240 คำในเวลา 6 นาที คิดเป็นกี่คำต่อ 1 นาที",["24","60","40","1,440"],2,"240 ÷ 6 = 40",null,'2-1'),
+  pack("ในห้องหนึ่งมีจำนวนนักเรียนชายต่อหญิงเป็น 5 : 4 ข้อใดถูกต้อง",["ห้องนี้ต้องมีนักเรียนชาย 5 คนพอดี","ถ้ามีนักเรียนชาย 15 คน จะมีนักเรียนหญิง 12 คน","ห้องนี้มีนักเรียนหญิงมากกว่าชาย","ถ้าเพิ่มชายและหญิงอย่างละ 1 คน อัตราส่วนจะเท่าเดิม"],1,"คูณทั้งสองจำนวนด้วย 3 ได้ 15 : 12",null,'2-1'),
+  pack("ถ้า 2 : 3 เท่ากับ x : 21 แล้ว x เป็นเท่าไร",["14","20","18","31.5"],0,"21 ÷ 3 = 7 จึงได้ x = 2 × 7 = 14",null,'2-1'),
+  pack("น้ำผลไม้ถ้วย ก ใช้น้ำเชื่อมต่อน้ำ 1 : 4 ถ้วย ข ใช้ 2 : 6 ถ้วยใดหวานกว่า",["ถ้วย ก เพราะใช้น้ำน้อยกว่า","หวานเท่ากัน เพราะเพิ่มทั้งน้ำเชื่อมและน้ำ","ถ้วย ข เพราะทำให้เป็นอย่างต่ำได้ 1 : 3","บอกไม่ได้ เพราะไม่รู้ว่าทำกี่ถ้วย"],2,"เมื่อน้ำเชื่อม 1 ส่วนเท่ากัน ถ้วย ข มีน้ำน้อยกว่าจึงหวานกว่า",charts[1],'2-1')
+ ],
+ [
+  pack("ขนมใช้ไข่ 2 ถ้วย แป้ง 6 ถ้วย และนม 4 ถ้วย อัตราส่วนอย่างต่ำของไข่ต่อแป้งต่อนมเป็นเท่าไร",["2 : 6 : 4","1 : 3 : 2","1 : 2 : 3","3 : 1 : 2"],1,"หารทั้งสามจำนวนด้วย 2 และเรียงตามลำดับที่โจทย์บอก",null,'2-2'),
+  pack("ถ้า a : b = 2 : 3 และ b : c = 3 : 5 แล้ว a : b : c เป็นเท่าไร",["2 : 6 : 5","5 : 3 : 2","2 : 3 : 8","2 : 3 : 5"],3,"ค่าของ b เท่ากับ 3 ทั้งสองอัตราส่วน จึงต่อกันได้เลย",null,'2-2'),
+  pack("ถ้า a : b = 3 : 4 และ b : c = 6 : 5 แล้ว a : b : c เป็นเท่าไร",["3 : 4 : 5","9 : 12 : 5","9 : 12 : 10","3 : 10 : 5"],2,"ทำค่าของ b ให้เป็น 12 ได้ 9 : 12 และ 12 : 10",null,'2-2'),
+  pack("ถ้า a : b = 1 : 2 และ b : c = 5 : 3 แล้ว a : b : c เป็นเท่าไร",["1 : 2 : 3","5 : 10 : 6","5 : 10 : 3","1 : 10 : 3"],1,"ทำค่าของ b ให้เป็น 10 ได้ 5 : 10 และ 10 : 6",null,'2-2'),
+  pack("แบ่งลูกแก้ว 360 ลูกเป็นสามกองในอัตราส่วน 2 : 3 : 4 กองที่มากที่สุดมีกี่ลูก",["120","90","80","160"],3,"360 ÷ 9 = 40 แล้ว 4 × 40 = 160",charts[2],'2-2'),
+  pack("มุมภายในของรูปสามเหลี่ยมเป็นอัตราส่วน 2 : 3 : 5 มุมที่ใหญ่ที่สุดมีขนาดกี่องศา",["90","100","50","54"],0,"180 ÷ 10 = 18 แล้ว 5 × 18 = 90",null,'2-2'),
+  pack("เชือกสามเส้นยาวเป็นอัตราส่วน 4 : 5 : 7 เส้นที่สองยาว 35 เซนติเมตร เส้นที่สามยาวกี่เซนติเมตร",["37","49","28","42"],1,"35 ÷ 5 = 7 แล้ว 7 × 7 = 49",null,'2-2'),
+  pack("สติกเกอร์สามแบบมีจำนวนเป็นอัตราส่วน 4 : 5 : 7 แบบแรกมี 28 แผ่น มีสติกเกอร์รวมกี่แผ่น",["84","44","448","112"],3,"28 ÷ 4 = 7 แล้ว (4 + 5 + 7) × 7 = 112",null,'2-2'),
+  pack("ผสมดิน ปุ๋ย และแกลบในอัตราส่วน 6 : 1 : 3 ใช้ดินมากกว่าแกลบ 12 กิโลกรัม ต้องใช้ปุ๋ยกี่กิโลกรัม",["4","12","2","24"],0,"ดินมากกว่าแกลบ 3 ส่วน จึงได้ส่วนละ 12 ÷ 3 = 4",charts[3],'2-2'),
+  pack("อัตราส่วนใดเท่ากับ 4 : 6 : 10",["5 : 7 : 11","8 : 12 : 18","6 : 9 : 15","2 : 3 : 4"],2,"ทั้งคู่ทำเป็นอย่างต่ำได้ 2 : 3 : 5",null,'2-2')
+ ],
+ [
+  pack("6/9 กับ 10/15",["เท่ากัน เป็นสัดส่วน","ไม่เท่ากัน ไม่เป็นสัดส่วน"],0,"คูณไขว้ได้ 6 × 15 = 90 และ 9 × 10 = 90",null,'2-3'),
+  pack("8 : 12 กับ 10 : 16",["เท่ากัน เป็นสัดส่วน","ไม่เท่ากัน ไม่เป็นสัดส่วน"],1,"คูณไขว้ได้ 8 × 16 = 128 แต่ 12 × 10 = 120",null,'2-3'),
+  pack("2.5 : 4 กับ 5 : 8",["เท่ากัน เป็นสัดส่วน","ไม่เท่ากัน ไม่เป็นสัดส่วน"],0,"คูณไขว้ได้ 2.5 × 8 = 20 และ 4 × 5 = 20",null,'2-3'),
+  pack("หาค่า x จากสัดส่วน x/12 = 5/4",["9.6","15","13","20"],1,"x = 12 × 5 ÷ 4 = 15",null,'2-3'),
+  pack("หาค่า x จากสัดส่วน 7/x = 21/36",["12","22","108","14"],0,"21x = 7 × 36 = 252 จึงได้ x = 12",null,'2-3'),
+  pack("หาค่า x จากสัดส่วน 4/x = 10/25",["19","40","10","1.6"],2,"10x = 4 × 25 = 100 จึงได้ x = 10",null,'2-3'),
+  pack("หาค่า x จากสัดส่วน (x + 3)/8 = 3/4",["6","3","9","2"],1,"x + 3 = 8 × 3 ÷ 4 = 6 จึงได้ x = 3",null,'2-3'),
+  pack("หาค่า x จากสัดส่วน 0.6/1.5 = x/10",["25","2.5","6","4"],3,"1.5x = 0.6 × 10 = 6 จึงได้ x = 4",null,'2-3'),
+  pack("จากสัดส่วน 9/x = 15/20 เมื่อคูณไขว้แล้วได้สมการใด",["9x = 300","20x = 135","15x = 180","15x = 29"],2,"คูณไขว้ได้ 9 × 20 = 15x",null,'2-3'),
+  pack("ส้ม 3 กิโลกรัม ราคา 84 บาท ให้ส้ม 5 กิโลกรัมราคา x บาท เขียนสัดส่วนได้อย่างไร",["3/84 = x/5","3/84 = 5/x","3/x = 5/84","3/5 = x/84"],1,"วางน้ำหนักไว้ข้างบน ราคาไว้ข้างล่างเหมือนกันทั้งสองอัตราส่วน",null,'2-3')
+ ],
+ [
+  pack("จำนวนขวดน้ำราคาเท่ากันทุกขวด กับเงินที่ต้องจ่าย",["เป็นสัดส่วนตรง","ไม่เป็นสัดส่วนตรง"],0,"ซื้อเพิ่มกี่เท่า ก็จ่ายเพิ่มเท่านั้นเท่า",null,'2-4'),
+  pack("อายุของคนหนึ่งคน กับส่วนสูงของคนนั้น",["เป็นสัดส่วนตรง","ไม่เป็นสัดส่วนตรง"],1,"อายุเพิ่มเป็นสองเท่า ส่วนสูงไม่ได้เพิ่มเป็นสองเท่า",null,'2-4'),
+  pack("เวลาเปิดก๊อกที่น้ำไหลคงที่ กับปริมาณน้ำที่ไหลออกมา",["เป็นสัดส่วนตรง","ไม่เป็นสัดส่วนตรง"],0,"เปิดนานกี่เท่า น้ำก็ออกมาเท่านั้นเท่า",null,'2-4'),
+  pack("จากตาราง y หารด้วย x ได้ค่าคงตัวเท่าไร",["5","7","14","3.5"],3,"7 ÷ 2 = 3.5 และคู่อื่นก็ได้ 3.5 เหมือนกัน",charts[4],'2-4'),
+  pack("ผ้า 4 เมตร ราคา 340 บาท ผ้าแบบเดียวกัน 7 เมตร ราคากี่บาท",["595","343","680","510"],0,"340 ÷ 4 = 85 แล้ว 85 × 7 = 595",null,'2-4'),
+  pack("รถใช้น้ำมัน 15 ลิตร แล่นได้ 210 กิโลเมตร ถ้าใช้น้ำมัน 9 ลิตรจะแล่นได้กี่กิโลเมตร",["204","350","126","140"],2,"210 ÷ 15 = 14 แล้ว 14 × 9 = 126",null,'2-4'),
+  pack("y แปรผันตรงกับ x เมื่อ x = 6 จะได้ y = 48 ถ้า x เปลี่ยนเป็น 11 แล้ว y เป็นเท่าไร",["53","96","66","88"],3,"48 ÷ 6 = 8 แล้ว 8 × 11 = 88",null,'2-4'),
+  pack("คู่ของ x และ y ชุดใดเป็นสัดส่วนตรง",["(1, 3), (2, 6), (5, 15)","(1, 4), (2, 5), (3, 6)","(1, 12), (2, 6), (3, 4)","(1, 2), (2, 5), (3, 8)"],0,"y หารด้วย x ได้ 3 ทุกคู่",null,'2-4'),
+  pack("ค่ารถเริ่มต้น 35 บาท แล้วคิดเพิ่มกิโลเมตรละ 6 บาท ระยะทางกับค่ารถเป็นสัดส่วนตรงหรือไม่",["เป็น เพราะไปไกลขึ้นก็จ่ายมากขึ้น","เป็น เพราะค่ารถเพิ่มกิโลเมตรละเท่ากัน","ไม่เป็น เพราะไปไกลเป็นสองเท่าแล้วค่ารถไม่เป็นสองเท่า","ไม่เป็น เพราะไปไกลขึ้นแต่จ่ายน้อยลง"],2,"10 กิโลเมตรจ่าย 95 บาท แต่ 20 กิโลเมตรจ่าย 155 บาท ไม่ใช่ 190 บาท",null,'2-4'),
+  pack("เสาสูง 2 เมตรมีเงายาว 1.5 เมตร ในเวลาเดียวกันต้นไม้มีเงายาว 6 เมตร ต้นไม้สูงกี่เมตร",["4.5","8","6.5","12"],1,"6 ÷ 1.5 = 4 แล้ว 2 × 4 = 8",null,'2-4')
+ ],
+ [
+  pack("จำนวนคนทาสีที่ทำงานเร็วเท่ากัน กับเวลาที่ทาผนังเดิมเสร็จ",["สัดส่วนตรง","สัดส่วนผกผัน","ไม่ใช่ทั้งสองแบบ"],1,"คนเพิ่มเป็นสองเท่า เวลาลดเหลือครึ่งหนึ่ง",null,'2-5'),
+  pack("จำนวนกล่องที่บรรจุดินสอเท่ากัน กับจำนวนดินสอทั้งหมด",["สัดส่วนตรง","สัดส่วนผกผัน","ไม่ใช่ทั้งสองแบบ"],0,"กล่องเพิ่มกี่เท่า ดินสอก็เพิ่มเท่านั้นเท่า",null,'2-5'),
+  pack("จำนวนหน้าที่อ่านแล้ว กับจำนวนหน้าที่เหลือของหนังสือเล่มเดียว",["สัดส่วนตรง","สัดส่วนผกผัน","ไม่ใช่ทั้งสองแบบ"],2,"ผลบวกคงที่ แต่ผลคูณและผลหารไม่คงที่",null,'2-5'),
+  pack("คน 6 คนทำงานเสร็จใน 10 วัน ถ้ามี 4 คนที่ทำงานเร็วเท่ากัน จะเสร็จในกี่วัน",["12","8","20","15"],3,"6 × 10 = 60 แล้ว 60 ÷ 4 = 15",null,'2-5'),
+  pack("ขับรถเร็ว 60 กิโลเมตรต่อชั่วโมงใช้เวลา 4 ชั่วโมง ถ้าขับเร็ว 80 กิโลเมตรต่อชั่วโมงบนทางเดิม ใช้กี่ชั่วโมง",["6","2","3","5"],2,"60 × 4 = 240 แล้ว 240 ÷ 80 = 3",null,'2-5'),
+  pack("จากตาราง x กับ y เป็นสัดส่วนผกผัน จำนวนที่หายไปคือจำนวนใด",["15","9","12","8"],1,"ผลคูณคงที่ 2 × 18 = 36 แล้ว 36 ÷ 4 = 9",charts[5],'2-5'),
+  pack("y แปรผกผันกับ x เมื่อ x = 8 จะได้ y = 15 ถ้า y = 20 แล้ว x เป็นเท่าไร",["13","10","3","6"],3,"8 × 15 = 120 แล้ว 120 ÷ 20 = 6",null,'2-5'),
+  pack("อาหารปลาถุงหนึ่งเลี้ยงปลา 12 ตัวได้ 15 วัน ถ้าเลี้ยง 18 ตัวที่กินเท่ากัน จะอยู่ได้กี่วัน",["10","22.5","9","12"],0,"12 × 15 = 180 แล้ว 180 ÷ 18 = 10",null,'2-5'),
+  pack("แปลงดอกไม้ยาว 24 เมตร กว้าง 5 เมตร ถ้าทำแปลงใหม่พื้นที่เท่าเดิมแต่ยาว 15 เมตร ต้องกว้างกี่เมตร",["14","8","3","6"],1,"24 × 5 = 120 แล้ว 120 ÷ 15 = 8",null,'2-5'),
+  pack("คน 8 คนจัดของเสร็จใน 9 วัน ถ้าต้องการให้เสร็จใน 6 วัน ต้องเพิ่มคนอีกกี่คน",["12","3","5","4"],3,"8 × 9 ÷ 6 = 12 จึงต้องเพิ่ม 12 − 8 = 4",null,'2-5')
+ ],
+ [
+  pack("คุกกี้ 24 ชิ้นใช้แป้ง 300 กรัม และน้ำตาล 120 กรัม ถ้าทำ 40 ชิ้นต้องใช้แป้งกี่กรัม",["500","316","200","420"],0,"300 ÷ 24 = 12.5 แล้ว 12.5 × 40 = 500 ส่วนน้ำตาลเป็นข้อมูลที่ไม่ต้องใช้",null,'2-6'),
+  pack("คุกกี้ 24 ชิ้นใช้แป้ง 300 กรัม และน้ำตาล 120 กรัม ถ้าทำ 30 ชิ้นต้องใช้น้ำตาลกี่กรัม",["126","180","150","375"],2,"120 ÷ 24 = 5 แล้ว 5 × 30 = 150",null,'2-6'),
+  pack("เครื่องสูบน้ำ 3 เครื่องสูบน้ำหมดบ่อใน 8 ชั่วโมง ถ้าใช้ 4 เครื่องที่แรงเท่ากัน ใช้กี่ชั่วโมง",["7","9","5","6"],3,"เครื่องมากขึ้นเวลาน้อยลง 3 × 8 ÷ 4 = 6",null,'2-6'),
+  pack("แผนที่มีมาตราส่วน 1 : 50,000 วัดระยะบนแผนที่ได้ 6 เซนติเมตร ระยะจริงกี่กิโลเมตร",["3","30","0.3","12"],0,"6 × 50000 = 300000 เซนติเมตร ซึ่งเท่ากับ 3 กิโลเมตร",null,'2-6'),
+  pack("ลวด 6 เส้นหนัก 2.4 กิโลกรัม ลวดแบบเดียวกันหนักรวม 8 กิโลกรัมมีกี่เส้น",["14","12","20","24"],2,"2.4 ÷ 6 = 0.4 แล้ว 8 ÷ 0.4 = 20",null,'2-6'),
+  pack("ข้าวสารพอสำหรับ 30 คนกินได้ 14 วัน มีคนมาจริง 35 คน ข้าวจะพอกี่วัน",["16","12","9","13"],1,"คนมากขึ้นวันน้อยลง 30 × 14 ÷ 35 = 12",null,'2-6'),
+  pack("จัดเก้าอี้แถวละ 8 ตัวได้ 15 แถว ถ้าจัดแถวละ 10 ตัวจะได้ x แถว เขียนสมการได้อย่างไร",["8 × 15 = 10x","8x = 10 × 15","8 ÷ 15 = 10 ÷ x","8 + 15 = 10 + x"],0,"จำนวนเก้าอี้ทั้งหมดเท่าเดิม ผลคูณจึงคงที่",null,'2-6'),
+  pack("นาฬิกาเดินช้าไป 4 นาทีทุก 10 ชั่วโมง ครบ 3 วันจะเดินช้าไปกี่นาที",["12","40","28.8","24"],2,"3 วันคือ 72 ชั่วโมง แล้ว 72 ÷ 10 × 4 = 28.8",null,'2-6'),
+  pack("คนงาน 5 คนทำงาน 3 วันได้ค่าแรงรวม 6,000 บาท ถ้าค่าแรงต่อวันเท่ากันทุกคน 8 คนทำงาน 2 วันได้รวมกี่บาท",["9,600","6,400","4,000","6,000"],1,"6000 ÷ (5 × 3) = 400 แล้ว 400 × 8 × 2 = 6400",null,'2-6'),
+  pack("สมมติว่าเงิน 100 เยนแลกได้ 23 บาท เงิน 1,150 บาทแลกได้กี่เยน",["264.5","2,645","500","5,000"],3,"1150 ÷ 23 = 50 แล้ว 50 × 100 = 5000",null,'2-6')
+ ],
+ [
+  pack("เขียน 7/20 เป็นร้อยละได้เท่าไร",["7%","20%","35%","28%"],2,"คูณทั้งเศษและส่วนด้วย 5 ได้ 35/100",null,'2-7'),
+  pack("เขียน 45% เป็นเศษส่วนอย่างต่ำได้เท่าไร",["45/10","9/20","4/5","9/25"],1,"45/100 หารทั้งเศษและส่วนด้วย 5 ได้ 9/20",null,'2-7'),
+  pack("เขียน 0.06 เป็นร้อยละได้เท่าไร",["60%","0.6%","0.06%","6%"],3,"0.06 × 100 = 6",null,'2-7'),
+  pack("จากภาพ ริบบิ้นสีแดงคิดเป็นร้อยละเท่าไรของริบบิ้นทั้งหมด",["37.5","60","35","62.5"],0,"ทั้งหมดมี 8 ส่วน จึงได้ 3 ÷ 8 × 100 = 37.5",charts[6],'2-7'),
+  pack("30% ของ 250 เท่ากับเท่าไร",["30","75","220","83"],1,"30 ÷ 100 × 250 = 75",null,'2-7'),
+  pack("18 คิดเป็นร้อยละเท่าไรของ 72",["18","54","40","25"],3,"18 ÷ 72 × 100 = 25",null,'2-7'),
+  pack("40% ของจำนวนหนึ่งเท่ากับ 34 จำนวนนั้นคือจำนวนใด",["85","13.6","74","94"],0,"34 ÷ 40 × 100 = 85",null,'2-7'),
+  pack("จากภาพ ช่องที่ยังไม่ได้ระบายสีคิดเป็นร้อยละเท่าไร",["64","46","36","3.6"],2,"100 − 64 = 36",charts[7],'2-7'),
+  pack("วิชาหนึ่งได้ 18 คะแนนจาก 25 อีกวิชาหนึ่งได้ 28 คะแนนจาก 40 วิชาใดได้คะแนนคิดเป็นร้อยละสูงกว่า",["วิชาที่สอง เพราะได้คะแนน 28 ซึ่งมากกว่า","วิชาที่สอง เพราะคะแนนเต็มมากกว่า","เท่ากัน เพราะได้เกินครึ่งทั้งสองวิชา","วิชาแรก เพราะได้ 72%"],3,"18 ÷ 25 × 100 = 72 ส่วน 28 ÷ 40 × 100 = 70",null,'2-7'),
+  pack("จำนวนใหม่เป็น 125% ของจำนวนเดิม หมายความว่าอย่างไร",["จำนวนใหม่มากกว่าเดิมอยู่ 1 ใน 4 ของจำนวนเดิม","จำนวนใหม่น้อยกว่าเดิม 25%","เป็นไปไม่ได้ เพราะร้อยละห้ามเกิน 100","จำนวนใหม่มากกว่าเดิมอยู่ 125%"],0,"ส่วนที่เพิ่มคือ 125 − 100 = 25 และ 25% คือ 1 ใน 4",null,'2-7')
+ ],
+ [
+  pack("รองเท้าราคา 800 บาท ลด 15% ต้องจ่ายกี่บาท",["785","120","680","920"],2,"800 × 85 ÷ 100 = 680",null,'2-8'),
+  pack("ซื้อหมวกมา 240 บาท ขายไป 300 บาท ได้กำไรร้อยละเท่าไรของราคาทุน",["20","25","60","80"],1,"(300 − 240) ÷ 240 × 100 = 25",null,'2-8'),
+  pack("ซื้อโคมไฟมา 500 บาท ขายไป 430 บาท ขาดทุนร้อยละเท่าไรของราคาทุน",["14","16","70","86"],0,"(500 − 430) ÷ 500 × 100 = 14",null,'2-8'),
+  pack("ขายกระเป๋า 345 บาทได้กำไร 15% ของราคาทุน ราคาทุนกี่บาท",["330","293.25","300","396.75"],2,"345 ÷ 115 × 100 = 300",null,'2-8'),
+  pack("ของชิ้นหนึ่งราคา 500 บาท ขึ้นราคา 20% แล้วลดราคาใหม่ลง 20% สุดท้ายราคากี่บาท",["500","480","520","460"],1,"500 × 1.2 × 0.8 = 480 เพราะส่วนลดคิดจากราคา 600 บาท",null,'2-8'),
+  pack("ร้านลดราคา 10% แล้วลดจากราคาที่เหลืออีก 20% รวมแล้วลดจากราคาเดิมร้อยละเท่าไร",["30","15","26","28"],3,"ให้ราคาเดิม 100 เหลือ 100 × 0.9 × 0.8 = 72 จึงลดไป 28",null,'2-8'),
+  pack("เสื้อลด 25% แล้วจ่าย 540 บาท ราคาก่อนลดกี่บาท",["675","565","720","405"],2,"540 ÷ 75 × 100 = 720",null,'2-8'),
+  pack("ค่าบริการ 1,200 บาท ยังไม่รวมภาษีมูลค่าเพิ่ม 7% ต้องจ่ายรวมภาษีกี่บาท",["1,207","1,284","84","1,116"],1,"1200 × 107 ÷ 100 = 1284",null,'2-8'),
+  pack("คนเข้าชมงานเพิ่มจาก 160 คนเป็น 208 คน เพิ่มขึ้นร้อยละเท่าไร",["48","23","130","30"],3,"(208 − 160) ÷ 160 × 100 = 30",null,'2-8'),
+  pack("ฝากเงิน 5,000 บาท ได้ดอกเบี้ยปีละ 2% ของเงินต้นเดิมทุกปี ครบ 3 ปีได้ดอกเบี้ยรวมกี่บาท",["300","100","5,300","600"],0,"5000 × 2 ÷ 100 × 3 = 300",null,'2-8')
+ ]
+];
+
+const $ = id => document.getElementById(id);
+// แยกผลตามบัญชีนักเรียน เพราะเครื่องเดียวกันอาจใช้หลายคน (mng-learner มาจาก backup.js)
+let learner = '';
+try { learner = JSON.parse(sessionStorage.getItem('mng-learner'))?.uid || ''; } catch {}
+const key = 'chapter-2-practice-v1' + (learner ? '-' + learner : '');
+let state = { stars:{}, answers:{}, submitted:false };
+try { state = {...state,...JSON.parse(localStorage.getItem(key))}; } catch {}
+function save(){try {localStorage.setItem(key,JSON.stringify(state));} catch {}}
+let unit = null;
+let practiceIndex = 0;
+let question = 0;
+const letters = ['ก','ข','ค','ง'];
+const back = '<button class="btn" id="back">← เลือกหน่วย</button>';
+function renderPractice(focus=false){
+ const root = $('practice');
+ const count = i => practiceSets[i].filter((_,j)=>state.stars[i+'-'+j]).length;
+ if(unit === null){
+  root.innerHTML = '<div class="row heading"><h2>เลือกหน่วยท้ายคาบ</h2><p>สะสม '+units.reduce((total,_,i)=>total+count(i),0)+' / '+units.length*10+' ข้อ</p></div><div class="map">'+units.map((u,i)=>'<button class="unit" data-unit="'+i+'"><span class="tile" aria-hidden="true">'+u[2]+'</span><span><small>หน่วย '+(i+1)+' · '+count(i)+'/10 ข้อ</small><strong>'+u[0]+'</strong></span><b aria-hidden="true">'+(count(i)===10?'★':'›')+'</b></button>').join('')+'</div>';
+  root.querySelectorAll('[data-unit]').forEach(button=>button.onclick=()=>{
+   unit=Number(button.dataset.unit);
+   practiceIndex=Math.max(0,practiceSets[unit].findIndex((_,i)=>!state.stars[unit+'-'+i]));
+   renderPractice(true);
+  });
+  return;
+ }
+ const [name,title,icon]=units[unit];
+ const tasks=practiceSets[unit];
+ const {prompt,options,correct,why,chart,page}=tasks[practiceIndex];
+ const progressKey=unit+'-'+practiceIndex;
+ const slider='<div class="plot plots-row"><div class="slice" id="disk" aria-hidden="true"></div><div><label for="range">สัดส่วนวัยทำงาน <output id="ratio"></output></label><br><input id="range" type="range" min="0" max="100" value="30"></div></div>';
+ const sources='<a href="'+page+'.html">ทบทวนบทเรียนหน่วยนี้ ↗</a>';
+ root.innerHTML='<div class="row heading">'+back+'<p>★ '+count(unit)+' / 10 ข้อ</p></div><div class="stage"><div class="stage-head"><span class="buddy" aria-hidden="true">'+icon+'</span><div><p>หน่วย '+(unit+1)+' · '+name+'</p><h2 id="stageTitle" tabindex="-1">'+title+'</h2></div></div><div class="pager" aria-label="เลือกข้อฝึก">'+tasks.map((_,i)=>'<button data-practice="'+i+'" '+(i===practiceIndex?'aria-current="true"':'')+' class="'+(state.stars[unit+'-'+i]?'filled':'')+'">'+(i+1)+'</button>').join('')+'</div><div class="exercise"><div class="question-box"><small>ข้อ '+(practiceIndex+1)+' / 10</small><p class="prompt">'+prompt+'</p><div class="bank">'+options.map((option,i)=>'<button class="chip" draggable="true" data-pick="'+i+'" aria-pressed="false">'+option+'</button>').join('')+'</div><div class="slot" id="slot" aria-live="polite">แตะคำตอบหรือลากมาวางที่นี่</div><div class="row"><button class="btn primary" id="check" disabled>ตรวจคำตอบ</button><button class="btn" id="nextUnit" '+(state.stars[progressKey]?'':'hidden')+'>'+(practiceIndex<9?'ข้อถัดไป →':unit<10?'ไปหน่วยถัดไป →':'ไปแบบทดสอบ →')+'</button></div><div class="feedback" id="feedback" role="status" hidden></div></div><div class="activity-art">'+sceneArt(unit,practiceIndex,prompt)+(chart==='slider'?slider:chart||'')+'</div></div><div class="exercise-source">'+sources+'</div></div>';
+ $('back').onclick=()=>{if(location.hash){location.href=$('siteBack').href;return;}const previous=unit;unit=null;renderPractice();root.querySelector('[data-unit="'+previous+'"]').focus();};
+ if(focus)$('stageTitle').focus();
+ root.querySelectorAll('[data-practice]').forEach(button=>button.onclick=()=>{practiceIndex=Number(button.dataset.practice);renderPractice(true);});
+ root.querySelectorAll('[data-value]').forEach(button=>{
+  const label=button.textContent.replace(/\s+/g,' ').trim();
+  button.setAttribute('aria-pressed','false');
+  button.onclick=()=>{
+   const open=button.getAttribute('aria-pressed')==='true';
+   button.setAttribute('aria-pressed',String(!open));
+   const output=button.querySelector('output');
+   if(output)output.textContent=open?'':button.dataset.value;
+   else button.textContent=open?label:label+' · '+button.dataset.value;
+  };
+ });
+ let choice=-1;
+ const chips=[...root.querySelectorAll('[data-pick]')];
+ function pick(index){
+  if(!Number.isInteger(index)||!(index in options))return;
+  choice=index;
+  chips.forEach((chip,i)=>chip.setAttribute('aria-pressed',String(i===index)));
+  $('slot').textContent=options[index];
+  $('check').disabled=false;
+  $('feedback').hidden=true;
+ }
+ chips.forEach((chip,i)=>{
+  chip.onclick=()=>pick(i);
+  chip.ondragstart=event=>event.dataTransfer.setData('text/plain',String(i));
+ });
+ $('slot').ondragover=event=>event.preventDefault();
+ $('slot').ondrop=event=>{event.preventDefault();const value=event.dataTransfer.getData('text/plain');if(/^\d+$/.test(value))pick(Number(value));};
+ if(chart==='slider'){
+  const refresh=()=>{
+   const percent=$('range').value;
+   $('ratio').textContent=percent+'%';
+   $('disk').style.background='conic-gradient(#80bc77 '+percent+'%, #e7def5 0)';
+   $('feedback').hidden=true;
+  };
+  $('range').oninput=refresh;
+  refresh();
+ }
+ $('check').onclick=()=>{
+  const feedback=$('feedback');
+  const sliderReady=chart!=='slider'||Number($('range').value)===60;
+  const passed=choice===correct&&sliderReady;
+  if(sliderReady)window.MNGBackup?.answer({part:'แบบฝึกทักษะ หน่วยที่ '+(unit+1)+' ข้อ '+(practiceIndex+1),item:prompt,answer:options[choice],ok:passed});
+  feedback.hidden=false;
+  feedback.classList.toggle('retry',!passed);
+  feedback.textContent=passed?'★ ถูกต้อง · '+why:sliderReady?'ลองอีกครั้ง ดูข้อมูลในภาพหรือโจทย์แล้วเลือกใหม่':'เลื่อนวงกลมให้ถึง 60% ก่อนตรวจ';
+  if(passed){
+   state.stars[progressKey]=true;save();
+   $('nextUnit').hidden=false;
+   root.querySelector('.heading p').textContent='★ '+count(unit)+' / 10 ข้อ';
+   root.querySelector('[data-practice="'+practiceIndex+'"]').classList.add('filled');
+  }
+ };
+ $('nextUnit').onclick=()=>{
+  if(practiceIndex<9)practiceIndex++;
+  else if(unit<units.length-1){unit++;practiceIndex=0;}
+  else if(location.hash){location.hash='quiz';return;}
+  else{showQuiz(true);return;}
+  renderPractice(true);
+ };
+}
+function renderQuiz(focus=false){
+ const root=$('quiz');
+ const total=Object.keys(state.answers).length;
+ if(state.submitted){
+  const score=quiz.filter((item,i)=>state.answers[i]===item[3]).length;
+  root.innerHTML='<div class="stage"><h2 id="quizTitle" tabindex="-1">คะแนน '+score+' / '+quiz.length+'</h2><button class="btn primary" id="restart">ทำใหม่</button><ol class="review">'+quiz.map((item,i)=>'<li><strong>'+item[1]+'</strong><br>คำตอบของคุณ '+letters[state.answers[i]]+' · เฉลย '+letters[item[3]]+' '+item[2][item[3]]+'<br>'+item[4]+'</li>').join('')+'</ol></div>';
+  $('restart').onclick=()=>{state.answers={};state.submitted=false;question=0;save();renderQuiz(true);};
+ }else{
+  const [unitIndex,prompt,options,,,chart]=quiz[question];
+  root.innerHTML='<div class="stage"><div class="stage-head"><span class="buddy" aria-hidden="true">'+units[unitIndex][2]+'</span><div><p>ข้อ '+(question+1)+' / '+quiz.length+' · ตอบแล้ว '+total+' ข้อ</p><h2 id="quizTitle" tabindex="-1">'+units[unitIndex][0]+'</h2></div></div><p class="prompt">'+prompt+'</p><div class="quiz-illustration">'+sceneArt(unitIndex,question,prompt)+(chart||'')+'</div><div class="answers">'+options.map((option,i)=>'<button class="choice" data-choice="'+i+'" aria-pressed="'+(state.answers[question]===i)+'"><b>'+letters[i]+'</b>'+option+'</button>').join('')+'</div><div class="pager" aria-label="เลือกข้อสอบ">'+quiz.map((_,i)=>'<button aria-label="ข้อ '+(i+1)+(i in state.answers?' ตอบแล้ว':'')+'" data-question="'+i+'" '+(i===question?'aria-current="true"':'')+' class="'+(i in state.answers?'filled':'')+'">'+(i+1)+'</button>').join('')+'</div><div class="row"><button class="btn" id="prev" '+(question===0?'disabled':'')+'>← ข้อก่อน</button><button class="btn" id="next" '+(question===quiz.length-1?'disabled':'')+'>ข้อถัดไป →</button><button class="btn primary" id="submit" '+(total!==quiz.length?'disabled':'')+'>ส่งแบบทดสอบ</button></div>'+(total!==quiz.length?'<small>ตอบอีก '+(quiz.length-total)+' ข้อเพื่อส่งตรวจ</small>':'')+'</div>';
+  root.querySelectorAll('[data-choice]').forEach(button=>button.onclick=()=>{
+   state.answers[question]=Number(button.dataset.choice);save();renderQuiz();
+   root.querySelector('[data-choice="'+button.dataset.choice+'"]').focus();
+  });
+  root.querySelectorAll('[data-question]').forEach(button=>button.onclick=()=>{question=Number(button.dataset.question);renderQuiz(true);});
+  $('prev').onclick=()=>{question--;renderQuiz(true);};
+  $('next').onclick=()=>{question++;renderQuiz(true);};
+  $('submit').onclick=()=>{
+   state.submitted=true;
+   state.score=quiz.filter((item,i)=>state.answers[i]===item[3]).length;
+   save();
+   quiz.forEach((item,i)=>window.MNGBackup?.answer({part:'แบบทดสอบบทที่ 2 ข้อ '+(i+1),item:item[1],answer:item[2][state.answers[i]],ok:state.answers[i]===item[3]}));
+   window.MNGBackup?.result({part:'คะแนนแบบทดสอบบทที่ 2',score:state.score,total:quiz.length});
+   renderQuiz(true);};
+ }
+ if(focus)$('quizTitle').focus();
+}
+function showQuiz(enabled){
+ $('practice').hidden=enabled;$('quiz').hidden=!enabled;
+ $('practiceTab').setAttribute('aria-pressed',String(!enabled));
+ $('quizTab').setAttribute('aria-pressed',String(enabled));
+ if(enabled)renderQuiz(true);
+}
+$('practiceTab').onclick=()=>showQuiz(false);
+$('quizTab').onclick=()=>showQuiz(true);
+// เปิดจากเมนูบนเว็บ: #practice-3 = แบบฝึกหน่วยที่ 3 อย่างเดียว, #quiz = แบบทดสอบอย่างเดียว ถ้าไม่มี # จะเห็นทั้งสองแท็บ
+function route(){
+ const found=location.hash.match(/^#(?:quiz|practice-(\d+))$/);
+ if(!found)return renderPractice();
+ const only=location.hash==='#quiz';
+ document.querySelector('nav').hidden=true;
+ $('lessonBack').hidden=true;
+ $('siteBack').hidden=false;
+ $('siteBack').href='../index.html#home/'+(only?'tests':'work/2');
+ $('siteBack').textContent=only?'← กลับหน้าแบบทดสอบ':'← กลับหน้าแบบฝึกทักษะ';
+ document.querySelector('.hero p').textContent=only?'แบบทดสอบประจำบท 20 ข้อ':'แบบฝึกทักษะ 8 หน่วย หน่วยละ 10 ข้อ';
+ if(!only&&units[found[1]-1]){
+  unit=found[1]-1;
+  practiceIndex=Math.max(0,practiceSets[unit].findIndex((_,i)=>!state.stars[unit+'-'+i]));
+ }
+ renderPractice();
+ showQuiz(only);
+}
+addEventListener('hashchange',route);
+route();
+</script>
+<script src="practice-fit.js"></script>
+</body></html>

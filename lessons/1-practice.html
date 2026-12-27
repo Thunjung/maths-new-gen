@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมการเชิงเส้นตัวแปรเดียว · แบบฝึกทักษะและแบบทดสอบ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#232b27;font:16px/1.55 system-ui,sans-serif}main{width:min(1120px,calc(100% - 32px));margin:auto}button,a{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #886ac2;outline-offset:3px}[hidden]{display:none!important}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:16px 0}header strong{color:#254330}nav{padding:14px 0}nav button,.btn{border:1px solid #d3dbc8;border-radius:12px;padding:9px 16px;background:white;font-weight:700}nav [aria-pressed=true],.primary{background:#254330;color:#fff;border-color:#254330}.hero{background:#e0edba;border:1px solid #ccdfa3;border-radius:28px;padding:clamp(22px,4vw,45px);display:grid;grid-template-columns:1fr auto;align-items:center;overflow:hidden}.hero p{margin:0}.hero h1{font-size:clamp(40px,8vw,90px);line-height:1.03;letter-spacing:-.065em;margin:7px 0 13px;color:#213c2c}.hero small{font-weight:750;color:#385844}.hero-art{display:flex;align-items:end;gap:6px;padding:0 12px}.buddy{position:relative;display:inline-grid;place-items:center;background:var(--color,#c0abf3);border:3px solid #263529;border-radius:17px;box-shadow:inset -5px -5px #0001;min-width:42px;width:clamp(44px,7vw,80px);height:var(--h,76px);transform:rotate(var(--tilt,0deg));font-weight:950;font-size:20px}.buddy.pie{border-radius:50%;height:clamp(44px,7vw,80px);background:conic-gradient(#c9b5f6 25%,#ffda80 0)}.buddy:after{content:"";position:absolute;width:8px;height:4px;border-bottom:2px solid #263529;border-radius:50%;top:55%;left:calc(50% - 4px)}.heading{justify-content:space-between;margin:18px 0 10px}h2,h3,p{margin-top:0}.heading h2,.heading p{margin:0}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.unit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:12px;background:#fff;border:1px solid #dce2d1;border-radius:17px;padding:14px;min-height:92px}.unit:hover,.choice:hover,.chip:hover{border-color:#47694c}.tile{width:42px;height:42px;border-radius:12px;background:var(--tint,#ede3ff);display:grid;place-items:center;font-size:23px}.unit strong,.unit small{display:block}.unit small{color:#536258}.unit b{color:#3a6348}.stage{background:#fff;border:1px solid #dce2d1;border-radius:22px;padding:clamp(16px,4vw,30px)}.stage-head{display:flex;gap:15px;align-items:center;margin-bottom:16px}.stage-head h2,.stage-head p{margin:0}.stage-head .buddy{width:57px;height:62px;flex:none}.stage .row{margin-top:12px}.prompt{font-weight:700}.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip,.choice{background:#fff;border:1px solid #b8c7b6;border-radius:12px;padding:9px 13px}.chip[aria-pressed=true],.choice[aria-pressed=true]{background:#e7dafb;border-color:#775ca5}.slot{display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;background:#f4f7ed;border:2px dashed #8da487;border-radius:12px;padding:10px;color:#334e3a}.feedback{padding:12px;border-radius:12px;background:#eaf4da;margin-top:12px}.feedback.retry{background:#fff0d2}.plot{padding:14px;background:#f7f6fa;border-radius:14px;margin:10px 0}.plot p{margin:0 0 6px}.plot svg{width:100%;max-width:520px;display:block}.plots-row{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.slice{width:120px;height:120px;border-radius:50%;border:2px solid #29372f;flex:none}.pictures{letter-spacing:.15em}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.choice{display:flex;gap:10px;text-align:left;align-items:center}.choice b{background:#e9efdf;padding:3px 9px;border-radius:8px}.pager{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pager button{min-width:37px;border:1px solid #cbd6c4;background:#fff;border-radius:9px;padding:5px}.pager .filled{background:#e0edba}.pager [aria-current=true]{background:#254330;color:white}.review{padding-left:24px}.review li{margin:10px 0}footer{padding:25px 0;color:#556357;font-size:14px}input[type=range]{max-width:100%;accent-color:#37644a}@media(max-width:760px){.map{grid-template-columns:repeat(2,1fr)}}@media(max-width:490px){.map,.answers{grid-template-columns:1fr}.hero-art .buddy:first-child{display:none}.hero-art{padding:0}.hero{gap:8px}.hero-art .buddy{max-height:82px}.unit{min-height:70px}}
+
+body{background:radial-gradient(ellipse at 8% 0%,#ffebf2 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#e6e2ff 0,transparent 40%),#faf8f1}
+.hero{background:radial-gradient(circle at 88% 28%,#f9e8ab 0,transparent 32%),linear-gradient(120deg,#deefb2,#e9f4d2 55%,#e9dcff);box-shadow:0 8px 0 #d7e5c0}
+.unit{background:linear-gradient(135deg,var(--tint),#fff 68%);border-color:var(--edge);box-shadow:0 3px 0 var(--edge)}
+.unit:nth-child(4n+1){--tint:#fce0eb;--edge:#ead0dc}.unit:nth-child(4n+2){--tint:#eadfff;--edge:#ddcfeb}.unit:nth-child(4n+3){--tint:#dceefd;--edge:#c9e0ec}.unit:nth-child(4n+4){--tint:#fff0c9;--edge:#eadfba}
+.stage-head{padding:12px;border-radius:16px;background:linear-gradient(110deg,#eee3ff,#f7effe 55%,#e5f4dc)}.stage-head p{color:#4e4361}.plot{background:#f1edff;border:1px solid #ded3f2}.plot small{color:#4d435e}
+.prompt{font-size:clamp(18px,2.4vw,23px);line-height:1.45;margin-bottom:12px}.choice:nth-child(1) b{background:#fbe0eb}.choice:nth-child(2) b{background:#e8dbfb}.choice:nth-child(3) b{background:#d9effa}.choice:nth-child(4) b{background:#feeab7}.choice[aria-pressed=true]{background:#e9d9fc;border-color:#65449b;box-shadow:inset 0 0 0 1px #65449b}
+.figure-row{display:grid;grid-template-columns:minmax(92px,auto) 1fr;align-items:center;gap:8px;margin:5px 0}.marks{display:flex;gap:5px;flex-wrap:wrap}.mark{display:inline-grid;place-items:center;min-width:29px;min-height:28px;border-radius:8px;background:#f8dff2}.mark.green{background:#d9edbe}.keyline{margin-top:8px!important;color:#4d435e}.chart-caption{margin-top:5px!important;font-size:.9em}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:4px;background:var(--swatch);border:1px solid #52445b}
+
+body{color:#2f214b;background:linear-gradient(130deg,#fff0f5,#eee9ff 52%,#e4f3ff)}
+.hero{background:radial-gradient(ellipse at 82% 55%,#fff2c5 0,transparent 36%),linear-gradient(120deg,#e1f1c9,#edf5da 55%,#e7d8ff);position:relative;overflow:hidden}
+.hero h1{color:#3b5831;letter-spacing:-.035em}.hero-art{width:clamp(100px,24vw,275px);padding:0}.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 6px 0 #65527a15)}
+nav [aria-pressed=true],.primary,.pager [aria-current=true]{background:#51328a;border-color:#51328a;color:white}
+.exercise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}.question-box>small{color:#655080;font-weight:700}.activity-art .plot{margin:0}.exercise-source{font-size:14px;color:#5b4870;margin-top:16px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;padding:20px}.tiles span{padding:12px;border-radius:14px;background:#f7ddeb;border:1px solid #edc8de}.tiles span:nth-child(even){background:#dcf0dd;border-color:#c8e2c9}
+.reveal{background:#fff;border:1px solid #ab94bf;border-radius:10px;padding:4px 9px}.reveal[aria-pressed=true]{outline:2px solid #75569f;outline-offset:1px}.oil-year{border-top:1px solid #dbcaed;margin-top:10px;padding-top:8px}.oil{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:linear-gradient(90deg,var(--oil) var(--fill),#fff var(--fill));border:1px solid #887a9e;color:#4d4068}
+.measure{display:grid;grid-template-columns:3rem minmax(40px,1fr) 6rem;align-items:center;width:100%;gap:6px;padding:3px 5px;margin:2px 0;background:#fff9;border:1px solid transparent;border-radius:8px;text-align:left}.measure i{display:block;width:var(--width);height:16px;border-radius:8px;background:#bd9de4}.measure:nth-of-type(even) i{background:#a5d6b5}.measure:hover,.measure[aria-pressed=true]{border-color:#9575bc}.measure output{font-size:.8em}.plot b{color:#48306b}
+@media(max-width:700px){.exercise{grid-template-columns:1fr}.activity-art{grid-row:1}.hero-art{width:min(30vw,150px)}}
+.scene img{width:100%;max-height:230px;object-fit:cover;display:block;border-radius:18px;margin-bottom:10px}.scene{overflow:hidden}.cartoon-scene{border:2px solid #23345b;border-radius:18px;overflow:hidden;margin:0 0 12px;background:#fff4df;box-shadow:4px 5px 0 #27305717}.cartoon-scene svg{display:block;width:100%;height:auto}.quiz-illustration{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.quiz-illustration .plot{margin:0}.quiz-illustration .cartoon-scene{margin:0}.activity-art .cartoon-scene{max-width:100%}@media(max-width:640px){.quiz-illustration{grid-template-columns:1fr}.quiz-illustration .cartoon-scene{width:min(100%,330px);justify-self:center}.activity-art .cartoon-scene{max-width:350px;margin-inline:auto}}.data{border-collapse:collapse;margin-top:8px;max-width:100%;background:#fff;border-radius:10px;overflow:hidden}.data th,.data td{border:1px solid #cdbfe6;padding:7px 11px;text-align:center;color:#48306b}.data th{background:#ece2fb;text-align:left}
+</style>
+<link rel="stylesheet" href="practice-fit.css">
+<script defer src="../vendor/firebase-app-compat.js"></script>
+<script defer src="../vendor/firebase-auth-compat.js"></script>
+<script defer src="../firebase.js"></script>
+<script defer src="../backup.js"></script>
+</head>
+<body><main>
+<header><a id="siteBack" href="../index.html#home/work" hidden>← กลับหน้าแบบฝึกทักษะ</a><a id="lessonBack" href="../index.html#home/lessons">← บทเรียน</a><a href="https://pubhtml5.com/zdig/udsc/" target="_blank" rel="noopener">คู่มือครู สสวท. ↗</a></header>
+<section class="hero"><div><small>บทที่ 1</small><h1 style="font-size:clamp(32px,6vw,64px);line-height:1.15">สมการเชิงเส้นตัวแปรเดียว</h1><p>ฝึกหน่วยละ 10 ข้อ แล้วลองทำแบบทดสอบประจำบท</p></div><div class="hero-art" aria-hidden="true"><img src="../chapter-art-1.svg" alt="" style="width:100%"></div></section>
+<nav aria-label="เลือกกิจกรรม"><button id="practiceTab" aria-pressed="true">แบบฝึกทักษะ · 7 หน่วย</button><button id="quizTab" aria-pressed="false">แบบทดสอบ · 20 ข้อ</button></nav>
+<section id="practice"></section><section id="quiz" hidden></section>
+<footer>โครงหน่วยตามบทเรียน MNG · แต่งโจทย์ขึ้นใหม่ตามเนื้อหาบทที่ 1 · ความคืบหน้าบันทึกในเบราว์เซอร์นี้</footer>
+</main>
+<script>
+const charts = [
+ "<div class=\"plot\"><b>ก้านไม้ต่อเป็นรูปหกเหลี่ยม</b><div class=\"figure-row\"><span>รูปที่ 1<br>6 ก้าน</span><svg viewBox=\"0 0 230 94\" role=\"img\" aria-label=\"รูปที่ 1 ใช้ 6 ก้าน\"><polygon points=\"66.0,59.0 40.0,74.0 14.0,59.0 14.0,29.0 40.0,14.0 66.0,29.0\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></div><div class=\"figure-row\"><span>รูปที่ 2<br>11 ก้าน</span><svg viewBox=\"0 0 230 94\" role=\"img\" aria-label=\"รูปที่ 2 ใช้ 11 ก้าน\"><polygon points=\"66.0,59.0 40.0,74.0 14.0,59.0 14.0,29.0 40.0,14.0 66.0,29.0\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"117.9,59.0 92.0,74.0 66.0,59.0 66.0,29.0 92.0,14.0 117.9,29.0\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></div><div class=\"figure-row\"><span>รูปที่ 3<br>16 ก้าน</span><svg viewBox=\"0 0 230 94\" role=\"img\" aria-label=\"รูปที่ 3 ใช้ 16 ก้าน\"><polygon points=\"66.0,59.0 40.0,74.0 14.0,59.0 14.0,29.0 40.0,14.0 66.0,29.0\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"117.9,59.0 92.0,74.0 66.0,59.0 66.0,29.0 92.0,14.0 117.9,29.0\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"169.9,59.0 143.9,74.0 117.9,59.0 117.9,29.0 143.9,14.0 169.9,29.0\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></div></div>",
+ "<div class=\"plot\"><b>แปลงดอกไม้ล้อมด้วยแผ่นหิน</b><div class=\"figure-row\"><span>ดอกไม้ 1 ช่อง</span><svg viewBox=\"0 0 180 84\" role=\"img\" aria-label=\"ดอกไม้ 1 ช่อง ล้อมด้วยหิน 8 แผ่น\"><rect x=\"4\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"4\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><circle cx=\"43\" cy=\"41\" r=\"5\" fill=\"#f0307c\"/><rect x=\"58\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"4\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div><div class=\"figure-row\"><span>ดอกไม้ 2 ช่อง</span><svg viewBox=\"0 0 180 84\" role=\"img\" aria-label=\"ดอกไม้ 2 ช่อง ล้อมด้วยหิน 10 แผ่น\"><rect x=\"4\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"85\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"4\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><circle cx=\"43\" cy=\"41\" r=\"5\" fill=\"#f0307c\"/><rect x=\"58\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"41\" r=\"5\" fill=\"#f0307c\"/><rect x=\"85\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"4\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"85\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div><div class=\"figure-row\"><span>ดอกไม้ 3 ช่อง</span><svg viewBox=\"0 0 180 84\" role=\"img\" aria-label=\"ดอกไม้ 3 ช่อง ล้อมด้วยหิน 12 แผ่น\"><rect x=\"4\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"85\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"112\" y=\"2\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"4\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><circle cx=\"43\" cy=\"41\" r=\"5\" fill=\"#f0307c\"/><rect x=\"58\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"41\" r=\"5\" fill=\"#f0307c\"/><rect x=\"85\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"1.5\"/><circle cx=\"97\" cy=\"41\" r=\"5\" fill=\"#f0307c\"/><rect x=\"112\" y=\"29\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"4\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"31\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"85\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/><rect x=\"112\" y=\"56\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#d9d4e2\" stroke=\"#48306b\" stroke-width=\"1.5\"/></svg></div></div>",
+ "<div class=\"plot\"><b>เครื่องจักรตัวเลข</b><svg viewBox=\"0 0 400 84\" role=\"img\" aria-label=\"ใส่ 7 แล้ว × 5 แล้ว − 8 ได้ ?\"><rect x=\"6\" y=\"18\" width=\"78\" height=\"46\" rx=\"23\" fill=\"#ffe19a\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"45\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">7</text><path d=\"M86 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"106\" y=\"18\" width=\"78\" height=\"46\" rx=\"9\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"145\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">× 5</text><path d=\"M186 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"206\" y=\"18\" width=\"78\" height=\"46\" rx=\"9\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"245\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">− 8</text><path d=\"M286 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"306\" y=\"18\" width=\"78\" height=\"46\" rx=\"23\" fill=\"#ffe19a\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"345\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">?</text></svg></div>",
+ "<div class=\"plot\"><b>เครื่องจักรตัวเลข</b><svg viewBox=\"0 0 400 84\" role=\"img\" aria-label=\"ใส่ ? แล้ว × 5 แล้ว − 8 ได้ 42\"><rect x=\"6\" y=\"18\" width=\"78\" height=\"46\" rx=\"23\" fill=\"#ffe19a\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"45\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">?</text><path d=\"M86 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"106\" y=\"18\" width=\"78\" height=\"46\" rx=\"9\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"145\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">× 5</text><path d=\"M186 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"206\" y=\"18\" width=\"78\" height=\"46\" rx=\"9\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"245\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">− 8</text><path d=\"M286 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"306\" y=\"18\" width=\"78\" height=\"46\" rx=\"23\" fill=\"#ffe19a\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"345\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">42</text></svg></div>",
+ "<div class=\"plot\"><b>ตาชั่งสมดุล</b><svg viewBox=\"0 0 400 130\" role=\"img\" aria-label=\"ข้างซ้าย 4x − 7 เท่ากับข้างขวา 21\"><path d=\"M200 46V112M160 114h80M70 62L330 62M200 46V62\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"23\" y=\"14\" width=\"144\" height=\"42\" rx=\"10\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"95\" y=\"41\" text-anchor=\"middle\" font-size=\"19\" fill=\"#48306b\">4x − 7</text><rect x=\"233\" y=\"14\" width=\"144\" height=\"42\" rx=\"10\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"305\" y=\"41\" text-anchor=\"middle\" font-size=\"19\" fill=\"#48306b\">21</text></svg></div>",
+ "<div class=\"plot\"><b>เหรียญในกระปุก</b><table class=\"data\"><tr><th scope=\"row\">ชนิดเหรียญ</th><td>10 บาท</td><td>5 บาท</td></tr><tr><th scope=\"row\">จำนวน (เหรียญ)</th><td>x</td><td>18 − x</td></tr><tr><th scope=\"row\">เป็นเงิน (บาท)</th><td>10x</td><td>5(18 − x)</td></tr></table></div>",
+ "<div class=\"plot\"><b>แปลงผัก (เมตร)</b><svg viewBox=\"0 0 400 150\" role=\"img\" aria-label=\"สี่เหลี่ยมผืนผ้า ด้านยาว x + 5 ด้านกว้าง x\"><rect x=\"60\" y=\"14\" width=\"230\" height=\"98\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"3\"/><text x=\"175\" y=\"136\" text-anchor=\"middle\" font-size=\"17\" fill=\"#48306b\">x + 5</text><text x=\"300\" y=\"68\" text-anchor=\"start\" font-size=\"17\" fill=\"#48306b\">x</text></svg></div>",
+ "<div class=\"plot\"><b>มุมของรูปสามเหลี่ยม</b><svg viewBox=\"0 0 400 160\" role=\"img\" aria-label=\"รูปสามเหลี่ยมมีมุม x องศา 2x องศา และ 3x องศา\"><path d=\"M60 130H340L250 20z\" fill=\"#ffe19a\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"108\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#48306b\">x°</text><text x=\"246\" y=\"58\" text-anchor=\"middle\" font-size=\"17\" fill=\"#48306b\">3x°</text><text x=\"296\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#48306b\">2x°</text></svg></div>",
+ "<div class=\"plot\"><b>รถสองคันแล่นเข้าหากัน</b><svg viewBox=\"0 0 400 96\" role=\"img\" aria-label=\"60 กม./ชม. ห่างกัน 330 กม. 50 กม./ชม.\"><path d=\"M30 60H370\" stroke=\"#48306b\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/><circle cx=\"30\" cy=\"60\" r=\"9\" fill=\"#f0307c\"/><circle cx=\"370\" cy=\"60\" r=\"9\" fill=\"#12b5ea\"/><path d=\"M52 44h46m-8-7 8 7-8 7M348 44h-46m8-7-8 7 8 7\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"3\"/><text x=\"20\" y=\"28\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">60 กม./ชม.</text><text x=\"380\" y=\"28\" text-anchor=\"end\" font-size=\"15\" fill=\"#48306b\">50 กม./ชม.</text><text x=\"200\" y=\"86\" text-anchor=\"middle\" font-size=\"15\" fill=\"#48306b\">ห่างกัน 330 กม.</text></svg></div>",
+ "<div class=\"plot\"><b>ก้านไม้ต่อเป็นรูปห้าเหลี่ยม</b><div class=\"figure-row\"><span>รูปที่ 1<br>5 ก้าน</span><svg viewBox=\"0 0 230 94\" role=\"img\" aria-label=\"รูปที่ 1 ใช้ 5 ก้าน\"><polygon points=\"16,72 16,34 36,14 56,34 56,72\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></div><div class=\"figure-row\"><span>รูปที่ 2<br>9 ก้าน</span><svg viewBox=\"0 0 230 94\" role=\"img\" aria-label=\"รูปที่ 2 ใช้ 9 ก้าน\"><polygon points=\"16,72 16,34 36,14 56,34 56,72\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"56,34 56,72 76,88 96,72 96,34\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></div><div class=\"figure-row\"><span>รูปที่ 3<br>13 ก้าน</span><svg viewBox=\"0 0 230 94\" role=\"img\" aria-label=\"รูปที่ 3 ใช้ 13 ก้าน\"><polygon points=\"16,72 16,34 36,14 56,34 56,72\" fill=\"#f7bcd6\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"56,34 56,72 76,88 96,72 96,34\" fill=\"#b5d8f7\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"96,72 96,34 116,14 136,34 136,72\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></div></div>",
+ "<div class=\"plot\"><b>เครื่องจักรตัวเลข</b><svg viewBox=\"0 0 400 84\" role=\"img\" aria-label=\"ใส่ ? แล้ว − 3 แล้ว × 6 ได้ 30\"><rect x=\"6\" y=\"18\" width=\"78\" height=\"46\" rx=\"23\" fill=\"#ffe19a\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"45\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">?</text><path d=\"M86 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"106\" y=\"18\" width=\"78\" height=\"46\" rx=\"9\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"145\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">− 3</text><path d=\"M186 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"206\" y=\"18\" width=\"78\" height=\"46\" rx=\"9\" fill=\"#d5bcf4\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"245\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">× 6</text><path d=\"M286 41h11m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><rect x=\"306\" y=\"18\" width=\"78\" height=\"46\" rx=\"23\" fill=\"#ffe19a\" stroke=\"#48306b\" stroke-width=\"2\"/><text x=\"345\" y=\"47\" text-anchor=\"middle\" font-size=\"18\" fill=\"#48306b\">30</text></svg></div>",
+ "<div class=\"plot\"><b>สนามหญ้า (เมตร)</b><svg viewBox=\"0 0 400 150\" role=\"img\" aria-label=\"สี่เหลี่ยมผืนผ้า ด้านยาว 3x ด้านกว้าง x\"><rect x=\"60\" y=\"14\" width=\"230\" height=\"98\" fill=\"#bee6c2\" stroke=\"#48306b\" stroke-width=\"3\"/><text x=\"175\" y=\"136\" text-anchor=\"middle\" font-size=\"17\" fill=\"#48306b\">3x</text><text x=\"300\" y=\"68\" text-anchor=\"start\" font-size=\"17\" fill=\"#48306b\">x</text></svg></div>"
+];
+const units = [
+  ["เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 1","นักล่ากฎของแบบรูป","🧶"],
+  ["เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 2","ล่ามแปลภาษาตัวเลข","🤖"],
+  ["สมการและคำตอบของสมการ","ไขรหัสค่า x","🔑"],
+  ["การแก้สมการเชิงเส้นตัวแปรเดียว ตอนที่ 1","ตาชั่งต้องสมดุล","⚖️"],
+  ["การแก้สมการเชิงเส้นตัวแปรเดียว ตอนที่ 2","ปลดล็อกสองข้าง","🔧"],
+  ["โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 1","เรื่องลับในกระเป๋าเงิน","🐷"],
+  ["โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 2","ภารกิจนอกห้องเรียน","🧭"]
+];
+const quiz = [
+ [0,"แบบรูป 8, 15, 22, 29, … มีกฎของลำดับที่ n ตามข้อใด",["7n + 1","8n","n + 7","7n + 8"],0,"เพิ่มทีละ 7 และเมื่อ n = 1 ต้องได้ 8",null],
+ [0,"จากภาพ ถ้าต่อห้าเหลี่ยม 15 รูป ใช้ก้านไม้กี่ก้าน",["75 ก้าน","60 ก้าน","61 ก้าน","65 ก้าน"],2,"กฎคือ 4n + 1 จึงได้ 4 × 15 + 1 = 61",charts[9]],
+ [0,"แบบรูปหนึ่งมีกฎ 100 − 6n จำนวนในลำดับที่ 9 คือจำนวนใด",["54","46","40","52"],1,"100 − 6 × 9 = 46",null],
+ [1,"“สองเท่าของผลที่ได้จากการนำ 5 ไปลบออกจาก n” เขียนได้อย่างไร",["2(n − 5)","2n − 5","5 − 2n","2(5 − n)"],0,"ลบ 5 ออกจาก n ก่อน แล้วคูณทั้งก้อนด้วย 2",null],
+ [1,"เมื่อ n = −4 ค่าของ 10 − 3n เท่ากับเท่าไร",["−2","−28","22","3"],2,"10 − 3 × (−4) = 22",null],
+ [1,"เครื่องจักรในภาพให้ผลลัพธ์ 30 จำนวนที่ใส่เข้าไปคือจำนวนใด",["2","8","11","162"],1,"ย้อนกลับจากปลายทาง 30 ÷ 6 + 3 = 8",charts[10]],
+ [2,"สมการใดมี −2 เป็นคำตอบ",["x − 2 = 0","2x + 1 = 5","5 − x = 3","3x + 10 = 4"],3,"3 × (−2) + 10 = 4 ทำให้สมการเป็นจริง",null],
+ [2,"สมการใดไม่มีจำนวนใดเป็นคำตอบ",["2x = 0","x + 4 = 4 + x","2x + 3 = 2x − 1","3x = x"],2,"ตัด 2x ทั้งสองข้างแล้วเหลือ 3 = −1 ซึ่งเป็นเท็จ",null],
+ [2,"ข้อใดไม่เป็นสมการ",["x = 0","7x − 4","5 + 2 = 8","3 = y + 1"],1,"7x − 4 ไม่มีเครื่องหมายเท่ากับ",null],
+ [3,"แก้สมการ 6x + 11 = −7",["3","−18","−12","−3"],3,"6x = −7 − 11 = −18 แล้ว x = −18 ÷ 6 = −3",null],
+ [3,"แก้สมการ x/4 − 2 = 5",["28","12","20","3"],0,"x/4 = 7 แล้ว x = 7 × 4 = 28",null],
+ [3,"จาก 2x + 1 = 13 เขียนเป็น 2x + 1 + (−1) = 13 + (−1) ใช้สมบัติใด",["สมบัติสมมาตร","สมบัติของการเท่ากันเกี่ยวกับการบวก","สมบัติถ่ายทอด","สมบัติของการเท่ากันเกี่ยวกับการคูณ"],1,"นำ −1 มาบวกทั้งสองข้าง",null],
+ [4,"แก้สมการ 8x + 3 = 5x − 12",["5","−3","−15","−5"],3,"8x − 5x = −12 − 3 จึงได้ 3x = −15 และ x = −5",null],
+ [4,"แก้สมการ 2(3x − 4) = x + 17",["5","4.2","25","1.8"],0,"6x − 8 = x + 17 จึงได้ 5x = 25 และ x = 5",null],
+ [4,"แก้สมการ x/2 − x/5 = 9",["27","3","30","90"],2,"คูณด้วย 10 ได้ 5x − 2x = 90 จึงได้ x = 30",null],
+ [5,"จำนวนคี่สามจำนวนเรียงติดกันรวมกันได้ 81 จำนวนที่มากที่สุดคือจำนวนใด",["27","25","31","29"],3,"x + (x + 2) + (x + 4) = 81 จึงได้ x = 25 และจำนวนที่มากที่สุดคือ 25 + 4 = 29",null],
+ [5,"ปู่อายุเป็น 5 เท่าของหลาน และทั้งสองอายุต่างกัน 48 ปี หลานอายุกี่ปี",["12","8","9.6","60"],0,"5x − x = 48 จึงได้ x = 12",null],
+ [5,"ขายบัตรผู้ใหญ่ใบละ 80 บาท และบัตรเด็กใบละ 50 บาท รวม 25 ใบ ได้เงิน 1,550 บาท ขายบัตรผู้ใหญ่กี่ใบ",["15","12","10","8"],2,"80x + 50(25 − x) = 1550 จึงได้ 30x = 300 และ x = 10",null],
+ [6,"สนามหญ้ารูปสี่เหลี่ยมผืนผ้ามีด้านตามภาพ และความยาวรอบสนาม 64 เมตร กว้างกี่เมตร",["16","8","24","21"],1,"2(3x + x) = 64 จึงได้ 8x = 64 และ x = 8",charts[11]],
+ [6,"รถสองคันออกจากที่เดียวกันพร้อมกันไปทางเดียวกัน ความเร็ว 90 และ 70 กิโลเมตรต่อชั่วโมง อีกกี่ชั่วโมงจึงห่างกัน 50 กิโลเมตร",["2.5","2","5","3"],0,"90x − 70x = 50 จึงได้ x = 2.5",null]
+];
+const sceneArt = (() => {
+const K='#0f2350',SK='#ffdcc0',LI='#cdb9f6',YE='#ffd028',PK='#ff9dc2',HP='#f0307c',BL='#12b5ea',CY='#7fe3ff',MI='#a9f0c6',GR='#4fbf7f',WH='#fff',OR='#ffb057';
+const FC=[BL,HP,YE];
+const g=(x,y,s,b,extra='')=>'<g transform="translate('+x+' '+y+') scale('+s+')'+extra+'">'+b+'</g>';
+const R=(x,y,w,h,f,r=8,st=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"'+(st?' stroke="'+K+'" stroke-width="'+st+'"':'')+'/>';
+const C=(x,y,r,f,st=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(st?' stroke="'+K+'" stroke-width="'+st+'"':'')+'/>';
+const P=(d,f='none',st=3,c=K,e='')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+st+'" stroke-linecap="round" stroke-linejoin="round" '+e+'/>';
+const T=(x,y,t,s=20,c=K,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="font:500 '+s+'px Mitr,Sarabun,sans-serif;fill:'+c+'">'+t+'</text>';
+const n=v=>String(v).replace('-','−');
+/* ฉากหลัง */
+const bg={
+ canteen:()=>R(0,0,560,420,'#fff3da',0,0)+R(0,310,560,110,'#ffdfae',0,0)+Array.from({length:10},(_,i)=>P('M'+(i*56)+' 0h56v34a28 22 0 0 1-56 0z',i%2?WH:PK,2.5)).join(''),
+ room:()=>R(0,0,560,420,'#e9f8ff',0,0)+R(0,330,560,90,'#ffe6bf',0,0)+P('M0 330H560','none',3,'#e2bd86'),
+ library:()=>R(0,0,560,420,'#fdeedd',0,0)+R(0,340,560,80,'#f1cfa4',0,0)+[0,1].map(r=>R(0,18+r*78,560,70,'#e3b27c',0,0)+Array.from({length:22},(_,i)=>R(6+i*25.4,26+r*78+(i*7+r*5)%4*5,19,62-(i*7+r*5)%4*5,[CY,PK,YE,MI,LI][(i*3+r)%5],3,2)).join('')).join(''),
+ out:()=>R(0,0,560,420,'#d5f2ff',0,0)+P('M0 330Q140 280 290 322T560 300V420H0z',MI,0)+cloud(80,60,1)+cloud(430,44,.8)+C(500,96,26,YE,0),
+ mint:()=>R(0,0,560,420,'#e5faee',0,0)+dots('#c5f0d7'),pink:()=>R(0,0,560,420,'#ffeef5',0,0)+dots('#ffd3e4'),lilac:()=>R(0,0,560,420,'#f2ecff',0,0)+dots('#ddd0fb'),sun:()=>R(0,0,560,420,'#fff8dc',0,0)+dots('#ffeaa0'),
+};
+const dots=c=>Array.from({length:24},(_,i)=>C(40+(i%6)*96+(Math.floor(i/6)%2)*46,40+Math.floor(i/6)*112,9,c,0)).join('');
+const cloud=(x,y,s)=>g(x,y,s,P('M-44 16a18 18 0 0 1 8-34 26 26 0 0 1 48-6 20 20 0 0 1 28 22 10 10 0 0 1-2 18z',WH,0));
+/* เด็กนักเรียน: จุดอ้างอิงอยู่ที่เท้า สูงประมาณ 230 */
+const hairs={
+ g:c=>[P('M-56-160Q-62-226 0-228T56-160Q62-110 50-92L-50-92Q-62-110-56-160z',c),P('M-51-160Q-50-214 0-216T51-160Q34-172 26-192Q-4-166-51-160z',c)],
+ b:c=>['',P('M-53-158Q-64-224-6-228Q56-230 53-156Q46-166 42-182L30-172L18-188L2-172L-14-188L-28-170L-40-180Q-46-168-53-158z',c)],
+ t:c=>[P('M-48-176Q-96-196-92-130Q-74-120-54-150z',c)+P('M48-176Q96-196 92-130Q74-120 54-150z',c),P('M-52-158Q-54-218 0-220T52-158Q40-184 0-186Q-40-184-52-158z',c)+C(-54,-168,8,HP,2)+C(54,-168,8,HP,2)],
+ u:c=>[C(0,-228,22,c),P('M-52-158Q-54-218 0-220T52-158Q30-168 16-194Q-14-170-52-158z',c)],
+ h:c=>['',P('M-54-164Q-56-226 0-228T54-164Q0-184-54-164z',WH)+P('M-50-176Q-74-262-24-248Q0-276 24-248Q74-262 50-176Q0-192-50-176z',WH)],
+};
+const poses={down:[[-44,-40],[44,-40]],wave:[[-44,-40],[72,-138]],point:[[-44,-40],[88,-92]],up:[[-70,-140],[70,-140]],think:[[-44,-40],[24,-104]],hold:[[-24,-58],[24,-58]],both:[[-82,-88],[82,-88]],pl:[[-88,-92],[44,-40]]};
+/* คอ เชื่อมหัวกับตัว */
+const NECK=R(-13,-116,26,34,SK,0,3);
+function kid(x,y,o={}){
+ const {h='g',s=1,pose='down',flip=0,mood='smile',shirt=LI,hair=h==='b'?'#35343f':'#5a3a35',boy=h==='b'}=o;
+ const [L,Q]=poses[pose],[back,front]=hairs[h](hair);
+ const arm=(sx,[ex,ey])=>{const mx=(sx+ex)/2+(ex<sx?-9:9),my=Math.max(-80,(ey-80)/2)+7,d='M'+sx+'-82Q'+mx+' '+my+' '+ex+' '+ey;
+  return P(d,'none',21)+P(d,'none',15,SK)+P('M'+sx+'-82Q'+(sx+(mx-sx)*.5)+' '+(-82+(my+82)*.5)+' '+(sx+(ex-sx)*.36)+' '+(-82+(ey+82)*.3+4),'none',23)+P('M'+sx+'-82Q'+(sx+(mx-sx)*.5)+' '+(-82+(my+82)*.5)+' '+(sx+(ex-sx)*.36)+' '+(-82+(ey+82)*.3+4),'none',17,shirt)+C(ex,ey,10,SK,3)};
+ const eye=mood==='happy'?P('M-29-146q9-11 18 0M11-146q9-11 18 0','none',4):[-20,20].map(e=>'<ellipse cx="'+e+'" cy="-146" rx="7" ry="10" fill="'+K+'"/>'+C(e+2.5,-150,3,WH,0)).join('');
+ const mouth={smile:P('M-9-126q9 9 18 0','none',3.5),happy:P('M-11-129h22q-2 16-11 16t-11-16z',HP,3),oh:C(0,-123,6,HP,3),hmm:P('M-8-123q8-6 16 0','none',3.5)}[mood];
+ const b=back+NECK+P('M-13-30V-6M13-30V-6','none',17)+P('M-13-30V-8M13-30V-8','none',11,SK)+P('M-25 0q0-12 12-12t11 12zM2 0q0-12 11-12t12 12z',K,2)+
+  (boy?P('M-28-44H28L30-20H4L0-30L-4-20H-30z','#3b5aa8'):P('M-26-46H26L38-18Q0-10-38-18z','#3b5aa8'))+
+  P('M-22-94Q0-88 22-94Q34-88 32-42H-32Q-34-88-22-94z',shirt)+(h==='h'?P('M-18-78H18V-34H-18z',WH):P('M-19-94L0-74L19-94L12-96L0-84L-12-96z',WH,2.5)+P('M0-78l-6 8 6 10 6-10z',boy?'#3b5aa8':HP,2))+
+  C(-53,-146,9,SK)+C(53,-146,9,SK)+'<ellipse cx="0" cy="-152" rx="52" ry="47" fill="'+SK+'" stroke="'+K+'" stroke-width="3"/>'+
+  '<ellipse cx="-33" cy="-131" rx="9" ry="6" fill="#ffb0ae"/><ellipse cx="33" cy="-131" rx="9" ry="6" fill="#ffb0ae"/>'+eye+mouth+front+arm(-24,L)+arm(24,Q);
+ return g(x,y,s,flip?'<g transform="scale(-1 1)">'+b+'</g>':b);
+}
+const food=[
+ (x,y,s=1)=>g(x,y,s,'<ellipse cx="0" cy="14" rx="46" ry="16" fill="#fff" stroke="'+K+'" stroke-width="3"/>'+P('M-32 10Q-28-24 0-24T32 10Q0 22-32 10z','#ffd277')+[[-16,-2],[4,-12],[14,2],[-4,6]].map(([a,b],i)=>C(a,b,4,[GR,'#ff7d5c',GR,'#ff7d5c'][i],0)).join('')+P('M20-6q14-12 22 2q-8 10-22-2z','#8ddc8a',2)),
+ (x,y,s=1)=>g(x,y,s,P('M-14-22q-6-9 0-17M6-22q-6-9 0-17','none',3,'#9bb4c9')+'<ellipse cx="0" cy="-8" rx="42" ry="13" fill="#ffe9b0" stroke="'+K+'" stroke-width="3"/>'+P('M-26-8q8-8 14 0t14 0 14 0M-20-3q8-6 14 0t14 0','none',3,'#e0a030')+C(12,-11,5,'#ff8f8f',2)+P('M-42-8Q-38 28 0 28T42-8Q0 10-42-8z','#ff7d5c')),
+ (x,y,s=1)=>g(x,y,s,'<ellipse cx="0" cy="14" rx="46" ry="16" fill="#fff" stroke="'+K+'" stroke-width="3"/>'+P('M-30 10Q-26-18 0-18T30 10Q0 20-30 10z','#fffaf0')+[0,1,2,3].map(i=>P('M'+(-24+i*12)+'-6q6-14 13-6v12q-7 3-13 0z','#ffcf9e',2.5)).join('')+C(30,8,6,'#8ddc8a',2)),
+];
+
+const clock=(x,y,s,hh=12,mm=0)=>g(x,y,s,C(0,0,34,WH,4)+[0,90,180,270].map(a=>'<path d="M0-28v6" stroke="'+K+'" stroke-width="3" transform="rotate('+a+')"/>').join('')+'<path d="M0 0V-14" stroke="'+K+'" stroke-width="5" stroke-linecap="round" transform="rotate('+(hh%12*30+mm/2)+')"/><path d="M0 0V-22" stroke="'+HP+'" stroke-width="4" stroke-linecap="round" transform="rotate('+mm*6+')"/>'+C(0,0,3.5,K,0));
+const bub=(x,y,w,h,b,tx=0,ty=0,f=WH)=>(tx||ty?P('M'+(x-12)+' '+(y+(ty>y?h/2-3:3-h/2))+'L'+tx+' '+ty+'L'+(x+12)+' '+(y+(ty>y?h/2-3:3-h/2))+'z',f):'')+R(x-w/2,y-h/2,w,h,f,18)+(tx||ty?P('M'+(x-10)+' '+(y+(ty>y?h/2:-h/2))+'h20','none',5,f):'')+b;
+const clip=(x,y,s,b,w=130,h=160)=>g(x,y,s,R(-w/2,-h/2,w,h,'#d9a05f',12)+R(-w/2+10,-h/2+16,w-20,h-28,WH,6,2)+R(-22,-h/2-8,44,20,'#9fb3c8',6)+b);
+const lines=(k,y0=-40,gap=34,w=60)=>Array.from({length:k},(_,i)=>R(-46,y0+i*gap-9,18,18,MI,5,2)+P('M-42 '+(y0+i*gap)+'l5 5 8-10','none',3,'#0a7d4b')+P('M-18 '+(y0+i*gap)+'h'+w,'none',5,'#b9d9ea')).join('');
+const glass=(x,y,s)=>g(x,y,s,P('M22 22L48 50','none',14)+P('M22 22L48 50','none',8,OR)+C(0,0,30,'#e6f8ffaa',5)+P('M-16-6q4-12 14-14','none',4,WH));
+const bus=(x,y,s,f=YE)=>g(x,y,s,R(-70,-44,140,66,f,14)+[-58,-24,10].map(a=>R(a,-34,28,24,'#d9f4ff',5,2.5)).join('')+R(44,-34,18,40,'#d9f4ff',4,2.5)+C(-38,24,14,K,0)+C(-38,24,6,WH,0)+C(36,24,14,K,0)+C(36,24,6,WH,0));
+const book=(x,y,s,f=CY)=>g(x,y,s,P('M0-22Q-26-34-50-24V22Q-26 12 0 24Q26 12 50 22V-24Q26-34 0-22z',WH)+P('M0-22V24','none',3)+P('M-40-12q16-5 30 0M-40 0q16-5 30 0M10-12q16-5 30 0M10 0q16-5 30 0','none',3,f));
+const bottle=(x,y,s=1)=>g(x,y,s,R(-6,-34,12,10,HP,2,2)+P('M-7-24h14q8 10 8 20v26q0 6-6 6h-18q-6 0-6-6v-26q0-10 8-20z','#bdeaff',2.5)+R(-15,-2,30,14,WH,0,2));
+const bulb=(x,y,s)=>g(x,y,s,C(0,-6,26,YE)+R(-10,18,20,16,'#9fb3c8',4)+P('M-8 2q8 8 16 0M0-44v-12M34-30l9-8M-34-30l-9-8','none',3));
+
+ const props = {
+  grow:()=>[[-34,1],[-8,2],[24,3]].map(([x,k])=>Array.from({length:k},(_,i)=>R(x-9,18-i*20,19,19,[PK,CY,MI][i],3,2.5)).join('')).join(''),
+  box:()=>R(-28,-25,56,50,YE)+T(0,11,'x',32),
+  scale:()=>P('M0-28V28M-18 29h36M-34-20h68','none',4)+P('M-47 6l13-26 13 26zM21 6l13-26 13 26z',CY,3),
+  coins:()=>[[-20,10,PK],[20,10,MI],[0,-14,YE]].map(([x,y,f])=>C(x,y,20,f)+T(x,y+7,'฿',20)).join(''),
+  cup:()=>P('M-24-26h48l-7 54h-34z','#e6f8ff')+P('M-21-6h42l-4 34h-34z',PK,2)+P('M6-26l8-14','none',4),
+  percent:()=>C(0,0,33,PK)+T(0,12,'%',36),
+  shape:()=>R(-34,-20,68,40,MI,2)+P('M-34 31h68M-34 26v10M34 26v10','none',3),
+  grid:()=>P('M-34-20h68M-34 20h68M-20-34v68M20-34v68','none',1.5,'#a99bc4')+P('M-38 0h76M0-36v72','none',4)+C(20,-20,6,HP,2),
+  travel:()=>bus(0,5,.83,YE),
+  time:()=>clock(0,0,1,12,15),
+  books:()=>book(0,0,.9),
+  food:()=>food[0](0,0,.9),
+  eggs:()=>R(-43,9,86,18,'#efa980',8)+[-25,0,25].map(x=>'<ellipse cx="'+x+'" cy="0" rx="11" ry="17" fill="#fff5dc" stroke="'+K+'" stroke-width="3"/>').join(''),
+  survey:()=>clip(0,0,.46,lines(3)),
+  detective:()=>glass(-4,-4,.8),
+  lab:()=>[bottle(-21,0,.92),bottle(19,0,.78)].join(''),
+  oil:()=>R(-27,-33,54,67,'#bdaceb',9)+P('M-28-17h56M-28 17h56','none',3)+P('M0-12q-17 22 0 25q17-3 0-25z','#ffe19a',2),
+  bars:()=>P('M-37-29V30H40','none',4)+[-23,0,23].map((x,i)=>R(x,14-i*16,15,16+i*16,[PK,CY,MI][i],3,2)).join(''),
+  trend:()=>P('M-38-30V30H41','none',4)+P('M-30 16L-11-2L9 6L32-22','none',4,'#8760bc')+[[-30,16],[-11,-2],[9,6],[32,-22]].map(([x,y])=>C(x,y,4,YE,2)).join(''),
+  pie:()=>C(0,0,34,'#ffdb85')+P('M0 0V-34A34 34 0 0 1 34 0z','#cdb6f5'),
+  people:()=>[-26,0,26].map(x=>C(x,-14,8,PK,2)+R(x-10,0,20,25,LI,7,2)).join(''),
+  ideas:()=>bulb(0,0,.82)
+ };
+ const themes = [['lilac','grow','detective'],['sun','box','ideas'],['pink','scale','box'],['mint','scale','ideas'],['lilac','box','scale'],['canteen','coins','people'],['out','shape','travel']];
+ function contextualProp(text,fallback){
+  const subjects=[[/บาท|เหรียญ|เงิน|ราคา/,'coins'],[/รถ|ปั่น|เดิน/,'travel'],[/อายุ|ปี/,'people'],[/สี่เหลี่ยม|สามเหลี่ยม|แปลง|สนาม|เมตร/,'shape'],[/ส้ม|มะม่วง/,'food'],[/สมุด|หนังสือ/,'books'],[/เครื่อง/,'box']];
+  return subjects.find(([pattern])=>pattern.test(text))?.[1]||fallback;
+ }
+ return (unit,index,prompt)=>{
+  const [background,left,right]=themes[unit];
+  const prop=contextualProp(prompt,left);
+  const hair=['g','t','u'][Math.floor((index+unit)/2)%3];
+  const poses=['point','think','wave','both'];
+  const first=poses[(index+unit)%poses.length];
+  const second=poses[(index+unit+1)%poses.length];
+  const colors=[LI,'#b5d8f7','#bee6c2','#ffd1e4'];
+  const side=prop===right?left:right;
+  const scene=bg[background]()+kid(152,373,{h:hair,s:1.09,pose:first,mood:index%3===0?'happy':'smile',shirt:colors[unit%4]})+
+   kid(409,373,{h:'b',s:1.09,flip:1,pose:second,mood:index%3===1?'hmm':'smile',shirt:colors[(unit+1)%4]})+
+   bub(134,84,119,87,g(134,84,1,props[prop]()),154,140)+
+   bub(426,84,119,87,g(426,84,1,props[side]()),402,140)+
+   P('M271 174v24m-12-12h24M288 237v16m-8-8h16','none',4,'#a482c7');
+  return '<div class="cartoon-scene" aria-hidden="true"><svg viewBox="0 0 560 390" focusable="false">'+scene+'</svg></div>';
+ };
+})();
+
+const pack = (prompt, options, correct, why, chart, page) => ({prompt,options,correct,why,chart,page});
+const practiceSets = [
+ [
+  pack("แบบรูป 5, 9, 13, 17, … จำนวนถัดไปคือจำนวนใด",["19","21","20","22"],1,"เพิ่มทีละ 4 จึงได้ 17 + 4 = 21",null,'1-1'),
+  pack("แบบรูป 5, 9, 13, 17, … มีกฎของลำดับที่ n ตามข้อใด",["n + 4","5n","4n + 5","4n + 1"],3,"เพิ่มทีละ 4 และเมื่อ n = 1 ต้องได้ 5 จึงเป็น 4n + 1",null,'1-1'),
+  pack("จากภาพ รูปที่ n ใช้ก้านไม้กี่ก้าน",["5n + 1","6n","5n + 6","n + 5"],0,"รูปแรกใช้ 6 ก้าน แล้วเพิ่มรูปละ 5 ก้าน เพราะมีด้านที่ใช้ร่วมกัน",charts[0],'1-1'),
+  pack("จากภาพ ถ้าต่อหกเหลี่ยมให้ครบ 10 รูป ต้องใช้ก้านไม้กี่ก้าน",["60","50","51","56"],2,"5 × 10 + 1 = 51",charts[0],'1-1'),
+  pack("แขวนภาพถ่ายเรียงกันบนเชือก ภาพที่ติดกันใช้ตัวหนีบร่วมกัน 1 ตัว และปลายสองข้างมีตัวหนีบข้างละ 1 ตัว ภาพ 12 ภาพใช้ตัวหนีบกี่ตัว",["12","24","11","13"],3,"จำนวนตัวหนีบมากกว่าจำนวนภาพอยู่ 1 จึงได้ 12 + 1 = 13",null,'1-1'),
+  pack("แบบรูปหนึ่งมีกฎ 7n − 2 จำนวนในลำดับที่ 6 คือจำนวนใด",["40","42","44","11"],0,"7 × 6 − 2 = 40",null,'1-1'),
+  pack("แบบรูปหนึ่งมีกฎ 3n + 8 จำนวน 38 อยู่ในลำดับที่เท่าไร",["30","12","10","9"],2,"(38 − 8) ÷ 3 = 10",null,'1-1'),
+  pack("แบบรูป 50, 47, 44, 41, … จำนวนในลำดับที่ 8 คือจำนวนใด",["26","29","32","38"],1,"ลดทีละ 3 ทั้งหมด 7 ครั้ง ได้ 50 − 7 × 3 = 29",null,'1-1'),
+  pack("แบบรูป 3, 6, 12, 24, … เปลี่ยนไปอย่างไร",["คูณจำนวนก่อนหน้าด้วย 2","บวกจำนวนก่อนหน้าด้วย 3","บวกจำนวนก่อนหน้าด้วย 6","คูณจำนวนก่อนหน้าด้วย 3"],0,"3 × 2 = 6, 6 × 2 = 12 และ 12 × 2 = 24",null,'1-1'),
+  pack("จากภาพ แถวดอกไม้ยาว 9 ช่อง ต้องใช้แผ่นหินล้อมกี่แผ่น",["72","26","24","22"],2,"หินใช้ 8, 10, 12 แผ่น กฎคือ 2n + 6 จึงได้ 2 × 9 + 6 = 24",charts[1],'1-1')
+ ],
+ [
+  pack("ให้ n แทนจำนวนหนึ่ง “สามเท่าของจำนวนนั้น บวกด้วย 7” เขียนได้อย่างไร",["3(n + 7)","3n + 7","7n + 3","n + 21"],1,"คูณ n ด้วย 3 ก่อน แล้วจึงบวก 7",null,'1-2'),
+  pack("ให้ n แทนจำนวนหนึ่ง “ห้าเท่าของผลบวกของจำนวนนั้นกับ 4” เขียนได้อย่างไร",["5n + 4","n + 20","4n + 5","5(n + 4)"],3,"ต้องหาผลบวก n + 4 ให้เสร็จก่อน แล้วคูณทั้งก้อนด้วย 5",null,'1-2'),
+  pack("“นำ 6 ไปลบออกจาก n แล้วนำผลที่ได้มาหารด้วย 2” เขียนได้อย่างไร",["n − 6 ÷ 2","(6 − n) ÷ 2","(n − 6) ÷ 2","6 − n ÷ 2"],2,"ลบให้เสร็จก่อนจึงต้องใส่วงเล็บที่ n − 6",null,'1-2'),
+  pack("4n − 9 มีความหมายตรงกับข้อใด",["สี่เท่าของผลลบของจำนวนหนึ่งกับ 9","สี่เท่าของจำนวนหนึ่ง ลบด้วย 9","9 ลบด้วยสี่เท่าของจำนวนหนึ่ง","จำนวนหนึ่งบวก 4 แล้วลบด้วย 9"],1,"4n คือสี่เท่าของจำนวนหนึ่ง แล้วจึงลบด้วย 9",null,'1-2'),
+  pack("เมื่อ n = 6 ค่าของ 4n − 9 เท่ากับเท่าไร",["37","33","−12","15"],3,"4 × 6 − 9 = 15",null,'1-2'),
+  pack("เมื่อ n = −3 ค่าของ 2n + 11 เท่ากับเท่าไร",["5","17","−5","10"],0,"2 × (−3) + 11 = 5",null,'1-2'),
+  pack("ใส่ 7 เข้าเครื่องจักรในภาพ จะได้จำนวนใดออกมา",["−5","27","43","35"],1,"7 × 5 − 8 = 27",charts[2],'1-2'),
+  pack("เครื่องจักรในภาพให้ผลลัพธ์ 42 จำนวนที่ใส่เข้าไปคือจำนวนใด",["34","50","202","10"],3,"ย้อนกลับจากปลายทาง (42 + 8) ÷ 5 = 10",charts[3],'1-2'),
+  pack("ใส่ 4 เข้าเครื่อง ก ที่บวก 2 แล้วคูณ 3 และเครื่อง ข ที่คูณ 3 แล้วบวก 2 ผลลัพธ์ต่างกันเท่าไร",["4","0","2","6"],0,"(4 + 2) × 3 − (4 × 3 + 2) = 4 ลำดับการคำนวณจึงมีผล",null,'1-2'),
+  pack("ไปสวนสัตว์ จ่ายค่าเข้าคนละ 40 บาท และค่ารถทั้งกลุ่ม 150 บาท ถ้าไปกัน n คน จ่ายรวมกี่บาท",["40(n + 150)","190n","40n + 150","150n + 40"],2,"ค่าเข้าคูณตามจำนวนคน ส่วนค่ารถจ่ายครั้งเดียว",null,'1-2')
+ ],
+ [
+  pack("9 + 6 = 14",["เป็นสมการ","ไม่เป็นสมการ"],0,"มีเครื่องหมาย = จึงเป็นสมการ แม้จะเป็นสมการที่เป็นเท็จ",null,'1-3'),
+  pack("4(y + 1)",["เป็นสมการ","ไม่เป็นสมการ"],1,"ไม่มีเครื่องหมาย = จึงเป็นเพียงนิพจน์",null,'1-3'),
+  pack("3n − 8 > 1",["เป็นสมการ","ไม่เป็นสมการ"],1,"ใช้เครื่องหมาย > จึงไม่ใช่สมการ",null,'1-3'),
+  pack("ข้อใดเป็นสมการเชิงเส้นตัวแปรเดียว",["x² = 16","5x − 2 = 13","x + y = 9","7 + 3 = 10"],1,"มีตัวแปร x ตัวเดียว และ x มีเลขชี้กำลังเป็น 1",null,'1-3'),
+  pack("จำนวนใดเป็นคำตอบของสมการ x + 9 = 4",["−5","5","13","−13"],0,"−5 + 9 = 4 ทำให้สมการเป็นจริง",null,'1-3'),
+  pack("จำนวนใดเป็นคำตอบของสมการ x/4 = 6",["10","2","24","1.5"],2,"24 ÷ 4 = 6 ทำให้สมการเป็นจริง",null,'1-3'),
+  pack("แทน x ด้วย 3 ในสมการ 2x + 3 = 11 แล้วสรุปได้อย่างไร",["ได้ 11 = 11 เป็นจริง 3 จึงเป็นคำตอบ","ได้ 9 = 11 เป็นเท็จ 3 จึงไม่ใช่คำตอบ","ได้ 26 = 11 เป็นเท็จ 3 จึงไม่ใช่คำตอบ","ได้ 9 = 11 เป็นเท็จ สมการนี้จึงไม่มีคำตอบ"],1,"2 × 3 + 3 = 9 ซึ่งไม่เท่ากับ 11 แต่จำนวนอื่นยังอาจเป็นคำตอบได้",null,'1-3'),
+  pack("สมการ x + 5 = x + 8 มีคำตอบแบบใด",["มีคำตอบเพียงคำตอบเดียว","ไม่มีจำนวนใดเป็นคำตอบ","จำนวนทุกจำนวนเป็นคำตอบ"],1,"จำนวนเดียวกันบวก 5 กับบวก 8 ไม่มีทางเท่ากัน",null,'1-3'),
+  pack("สมการ 3 + x = x + 3 มีคำตอบแบบใด",["มีคำตอบเพียงคำตอบเดียว","ไม่มีจำนวนใดเป็นคำตอบ","จำนวนทุกจำนวนเป็นคำตอบ"],2,"สลับที่การบวกแล้วเท่ากันเสมอ ไม่ว่า x เป็นจำนวนใด",null,'1-3'),
+  pack("สมการ x + x = 10 มีคำตอบแบบใด",["มีคำตอบเพียงคำตอบเดียว","ไม่มีจำนวนใดเป็นคำตอบ","จำนวนทุกจำนวนเป็นคำตอบ"],0,"มี 5 เพียงจำนวนเดียวที่บวกตัวเองแล้วได้ 10",null,'1-3')
+ ],
+ [
+  pack("ถ้า 15 = x แล้ว x = 15 ใช้สมบัติใด",["สมบัติสมมาตร","สมบัติถ่ายทอด","สมบัติของการเท่ากันเกี่ยวกับการบวก","สมบัติของการเท่ากันเกี่ยวกับการคูณ"],0,"สลับข้างของการเท่ากันได้ เรียกว่าสมบัติสมมาตร",null,'1-4'),
+  pack("ถ้า a = b และ b = 9 แล้ว a = 9 ใช้สมบัติใด",["สมบัติสมมาตร","สมบัติถ่ายทอด","สมบัติของการเท่ากันเกี่ยวกับการบวก","สมบัติของการเท่ากันเกี่ยวกับการคูณ"],1,"a กับ 9 เท่ากันผ่าน b เรียกว่าสมบัติถ่ายทอด",null,'1-4'),
+  pack("ถ้า x − 4 = 10 แล้ว x − 4 + 4 = 10 + 4 ใช้สมบัติใด",["สมบัติสมมาตร","สมบัติถ่ายทอด","สมบัติของการเท่ากันเกี่ยวกับการบวก","สมบัติของการเท่ากันเกี่ยวกับการคูณ"],2,"นำ 4 มาบวกทั้งสองข้าง",null,'1-4'),
+  pack("ถ้า x/3 = 5 แล้ว (x/3) × 3 = 5 × 3 ใช้สมบัติใด",["สมบัติสมมาตร","สมบัติถ่ายทอด","สมบัติของการเท่ากันเกี่ยวกับการบวก","สมบัติของการเท่ากันเกี่ยวกับการคูณ"],3,"นำ 3 มาคูณทั้งสองข้าง",null,'1-4'),
+  pack("แก้สมการ x − 13 = −5",["8","−18","18","−8"],0,"นำ 13 มาบวกทั้งสองข้าง ได้ x = −5 + 13 = 8",null,'1-4'),
+  pack("แก้สมการ −6x = 42",["7","48","−7","36"],2,"นำ −6 มาหารทั้งสองข้าง ได้ x = 42 ÷ (−6) = −7",null,'1-4'),
+  pack("แก้สมการ 3x + 8 = 29",["21","10","12","7"],3,"3x = 29 − 8 = 21 แล้ว x = 21 ÷ 3 = 7",null,'1-4'),
+  pack("แก้สมการ 5x − 9 = −24",["−3","3","−15","−6.6"],0,"5x = −24 + 9 = −15 แล้ว x = −15 ÷ 5 = −3",null,'1-4'),
+  pack("แก้สมการ x/5 + 4 = 1",["15","25","−15","−1"],2,"x/5 = −3 แล้ว x = −3 × 5 = −15",null,'1-4'),
+  pack("จากตาชั่งในภาพ ถ้าต้องการให้เหลือ 4x อยู่ข้างซ้าย ควรทำอย่างไรก่อน",["นำ 7 มาลบทั้งสองข้าง","นำ 7 มาบวกทั้งสองข้าง","นำ 4 มาบวกทั้งสองข้าง","นำ 7 มาบวกเฉพาะข้างซ้าย"],1,"−7 + 7 = 0 และต้องทำเหมือนกันทั้งสองข้าง ตาชั่งจึงยังสมดุล",charts[4],'1-4')
+ ],
+ [
+  pack("แก้สมการ 7x − 5 = 4x + 10",["5","3","15","−5"],0,"7x − 4x = 10 + 5 จึงได้ 3x = 15 และ x = 5",null,'1-5'),
+  pack("แก้สมการ 9 − 2x = 3x − 11",["−4","20","4","2"],2,"9 + 11 = 3x + 2x จึงได้ 20 = 5x และ x = 4",null,'1-5'),
+  pack("แก้สมการ 4(x − 3) = 20",["5","8","2","32"],1,"x − 3 = 5 จึงได้ x = 5 + 3 = 8",null,'1-5'),
+  pack("แก้สมการ 3(2x + 1) = 4x + 15",["7","12","9","6"],3,"6x + 3 = 4x + 15 จึงได้ 2x = 12 และ x = 6",null,'1-5'),
+  pack("แก้สมการ x/3 + x/6 = 5",["45","5","10","30"],2,"คูณทั้งสองข้างด้วย 6 ได้ 2x + x = 30 จึงได้ x = 10",null,'1-5'),
+  pack("แก้สมการ (2x − 1)/5 = 3",["7","8","2","16"],1,"2x − 1 = 15 จึงได้ 2x = 16 และ x = 8",null,'1-5'),
+  pack("เปิดวงเล็บของ 5 − (x − 2) = 4 ข้อใดถูกต้อง",["5 − x − 2 = 4","5 + x − 2 = 4","5 + x + 2 = 4","5 − x + 2 = 4"],3,"เครื่องหมายลบหน้าวงเล็บเปลี่ยนเครื่องหมายทุกพจน์ข้างใน",null,'1-5'),
+  pack("สมการ 3(x + 2) = 3x + 6 มีคำตอบแบบใด",["มีคำตอบเพียงคำตอบเดียว","ไม่มีจำนวนใดเป็นคำตอบ","จำนวนทุกจำนวนเป็นคำตอบ"],2,"เปิดวงเล็บแล้วได้ 3x + 6 เหมือนกันทั้งสองข้าง",null,'1-5'),
+  pack("สมการ 5x − 1 = 5x + 4 มีคำตอบแบบใด",["มีคำตอบเพียงคำตอบเดียว","ไม่มีจำนวนใดเป็นคำตอบ","จำนวนทุกจำนวนเป็นคำตอบ"],1,"ตัด 5x ทั้งสองข้างแล้วเหลือ −1 = 4 ซึ่งเป็นเท็จ",null,'1-5'),
+  pack("แก้สมการ 0.4x + 1.2 = 3.6",["0.6","12","2.4","6"],3,"0.4x = 2.4 แล้ว x = 2.4 ÷ 0.4 = 6",null,'1-5')
+ ],
+ [
+  pack("สี่เท่าของจำนวนหนึ่งลบด้วย 5 ได้ 31 ถ้า x แทนจำนวนนั้น เขียนสมการได้อย่างไร",["4x − 5 = 31","4(x − 5) = 31","5 − 4x = 31","4x + 5 = 31"],0,"คูณ x ด้วย 4 ก่อน แล้วลบ 5",null,'1-6'),
+  pack("สี่เท่าของจำนวนหนึ่งลบด้วย 5 ได้ 31 จำนวนนั้นคือจำนวนใด",["6.5","36","9","26"],2,"(31 + 5) ÷ 4 = 9",null,'1-6'),
+  pack("จำนวนเต็มสามจำนวนเรียงติดกันรวมกันได้ 72 จำนวนที่น้อยที่สุดคือจำนวนใด",["24","25","22","23"],3,"x + (x + 1) + (x + 2) = 72 จึงได้ 3x = 69 และ x = 23",null,'1-6'),
+  pack("จำนวนคู่สองจำนวนเรียงติดกันรวมกันได้ 54 จำนวนที่มากกว่าคือจำนวนใด",["28","26","27","30"],0,"x + (x + 2) = 54 จึงได้ x = 26 และจำนวนที่มากกว่าคือ 26 + 2 = 28",null,'1-6'),
+  pack("พี่อายุมากกว่าน้อง 4 ปี อายุรวมกันเป็น 30 ปี น้องอายุกี่ปี",["17","15","13","11"],2,"x + (x + 4) = 30 จึงได้ 2x = 26 และ x = 13",null,'1-6'),
+  pack("ตอนนี้แม่อายุ 33 ปี อีก 6 ปีข้างหน้าแม่จะมีอายุเป็น 3 เท่าของลูก ตอนนี้ลูกอายุกี่ปี",["11","7","13","5"],1,"3(x + 6) = 39 จึงได้ x + 6 = 13 และ x = 7",null,'1-6'),
+  pack("ในกระปุกมีเหรียญ 5 บาทและ 10 บาทรวม 18 เหรียญ เป็นเงิน 130 บาท มีเหรียญ 10 บาทกี่เหรียญ",["8","10","9","13"],0,"10x + 5(18 − x) = 130 จึงได้ 5x = 40 และ x = 8",charts[5],'1-6'),
+  pack("ซื้อสมุดเล่มละ 15 บาทหลายเล่ม กับปากกา 1 ด้ามราคา 25 บาท จ่ายพอดี 100 บาท ซื้อสมุดกี่เล่ม",["4","6","5","7"],2,"(100 − 25) ÷ 15 = 5",null,'1-6'),
+  pack("มะลิมีเงิน x บาท ต้นมีเงินน้อยกว่าสองเท่าของมะลิอยู่ 10 บาท ต้นมีเงินกี่บาท",["10 − 2x","2x − 10","2(x − 10)","2x + 10"],1,"สองเท่าของมะลิคือ 2x แล้วน้อยกว่านั้น 10",null,'1-6'),
+  pack("ให้ x แทนจำนวนส้ม แก้สมการได้ x = 4 โจทย์บอกว่ามะม่วงมากกว่าส้ม 3 ผล และถามจำนวนมะม่วง ควรตอบอย่างไร",["มะม่วง 4 ผล","ส้ม 4 ผล","มะม่วง 12 ผล","มะม่วง 7 ผล"],3,"x คือจำนวนส้ม ต้องหาต่อว่า 4 + 3 = 7",null,'1-6')
+ ],
+ [
+  pack("แปลงผักรูปสี่เหลี่ยมผืนผ้ายาวกว่ากว้าง 5 เมตร และมีความยาวรอบแปลง 46 เมตร กว้างกี่เมตร",["14","23","9","10"],2,"2(x + x + 5) = 46 จึงได้ 2x + 5 = 23 และ x = 9",charts[6],'1-7'),
+  pack("แปลงผักกว้าง x เมตร ยาว x + 5 เมตร และรอบแปลงยาว 46 เมตร แปลงนี้มีพื้นที่กี่ตารางเมตร",["46","126","99","196"],1,"กว้าง 9 ยาว 14 จึงได้พื้นที่ 9 × 14 = 126",charts[6],'1-7'),
+  pack("รูปสามเหลี่ยมมีขนาดของมุมตามภาพ มุมที่เล็กที่สุดมีขนาดกี่องศา",["60","45","90","30"],3,"มุมภายในรวมกัน 180 องศา จึงได้ x + 2x + 3x = 180 และ x = 30",charts[7],'1-7'),
+  pack("รูปสามเหลี่ยมหน้าจั่วมีฐานยาว 8 เซนติเมตร และความยาวรอบรูป 30 เซนติเมตร ด้านที่เท่ากันยาวด้านละกี่เซนติเมตร",["11","22","19","15"],0,"2x + 8 = 30 จึงได้ x = 11",null,'1-7'),
+  pack("รถสองคันออกพร้อมกันและแล่นเข้าหากันตามภาพ อีกกี่ชั่วโมงจึงพบกัน",["5.5","3","33","6"],1,"60x + 50x = 330 จึงได้ x = 3",charts[8],'1-7'),
+  pack("ขาไปปั่นจักรยาน 12 กิโลเมตรต่อชั่วโมง ขากลับเดินทางเดิม 4 กิโลเมตรต่อชั่วโมง ใช้เวลาไปกลับรวม 2 ชั่วโมง ระยะทางเที่ยวเดียวกี่กิโลเมตร",["16","24","8","6"],3,"x/12 + x/4 = 2 คูณด้วย 12 ได้ x + 3x = 24 จึงได้ x = 6",null,'1-7'),
+  pack("น้องเดินนาทีละ 60 เมตร ออกไปก่อน 10 นาที พี่วิ่งตามทางเดิมนาทีละ 160 เมตร พี่วิ่งกี่นาทีจึงทัน",["6","10","16","4"],0,"160x = 60(x + 10) จึงได้ 100x = 600 และ x = 6",null,'1-7'),
+  pack("ร้านขายสร้อยข้อมือ 20 เส้น เส้นละ 35 บาท ได้กำไรรวม 180 บาท ต้นทุนเส้นละกี่บาท",["9","44","26","25"],2,"20(35 − x) = 180 จึงได้ 35 − x = 9 และ x = 26",null,'1-7'),
+  pack("นักเรียน 45 คนเช่ารถตู้ คันหนึ่งนั่งได้ 10 คน แก้สมการ 10x = 45 ได้ x = 4.5 ต้องเช่ารถกี่คัน",["4 คัน","4.5 คัน","6 คัน","5 คัน"],3,"รถมีครึ่งคันไม่ได้ และ 4 คันนั่งไม่พอ จึงต้องใช้ 5 คัน",null,'1-7'),
+  pack("ให้ x แทนความกว้างของห้อง แก้สมการแล้วได้ x = −3 ควรทำอย่างไร",["กลับไปตรวจสมการและการคำนวณ เพราะความกว้างต้องมากกว่า 0","ตอบว่าห้องกว้าง −3 เมตร","ตัดเครื่องหมายลบแล้วตอบ 3 เมตรทันที","ตอบว่าห้องนี้กว้าง 0 เมตร"],0,"คำตอบต้องสมเหตุสมผลกับสถานการณ์จริงด้วย",null,'1-7')
+ ]
+];
+
+const $ = id => document.getElementById(id);
+// แยกผลตามบัญชีนักเรียน เพราะเครื่องเดียวกันอาจใช้หลายคน (mng-learner มาจาก backup.js)
+let learner = '';
+try { learner = JSON.parse(sessionStorage.getItem('mng-learner'))?.uid || ''; } catch {}
+const key = 'chapter-1-practice-v1' + (learner ? '-' + learner : '');
+let state = { stars:{}, answers:{}, submitted:false };
+try { state = {...state,...JSON.parse(localStorage.getItem(key))}; } catch {}
+function save(){try {localStorage.setItem(key,JSON.stringify(state));} catch {}}
+let unit = null;
+let practiceIndex = 0;
+let question = 0;
+const letters = ['ก','ข','ค','ง'];
+const back = '<button class="btn" id="back">← เลือกหน่วย</button>';
+function renderPractice(focus=false){
+ const root = $('practice');
+ const count = i => practiceSets[i].filter((_,j)=>state.stars[i+'-'+j]).length;
+ if(unit === null){
+  root.innerHTML = '<div class="row heading"><h2>เลือกหน่วยท้ายคาบ</h2><p>สะสม '+units.reduce((total,_,i)=>total+count(i),0)+' / '+units.length*10+' ข้อ</p></div><div class="map">'+units.map((u,i)=>'<button class="unit" data-unit="'+i+'"><span class="tile" aria-hidden="true">'+u[2]+'</span><span><small>หน่วย '+(i+1)+' · '+count(i)+'/10 ข้อ</small><strong>'+u[0]+'</strong></span><b aria-hidden="true">'+(count(i)===10?'★':'›')+'</b></button>').join('')+'</div>';
+  root.querySelectorAll('[data-unit]').forEach(button=>button.onclick=()=>{
+   unit=Number(button.dataset.unit);
+   practiceIndex=Math.max(0,practiceSets[unit].findIndex((_,i)=>!state.stars[unit+'-'+i]));
+   renderPractice(true);
+  });
+  return;
+ }
+ const [name,title,icon]=units[unit];
+ const tasks=practiceSets[unit];
+ const {prompt,options,correct,why,chart,page}=tasks[practiceIndex];
+ const progressKey=unit+'-'+practiceIndex;
+ const slider='<div class="plot plots-row"><div class="slice" id="disk" aria-hidden="true"></div><div><label for="range">สัดส่วนวัยทำงาน <output id="ratio"></output></label><br><input id="range" type="range" min="0" max="100" value="30"></div></div>';
+ const sources='<a href="'+page+'.html">ทบทวนบทเรียนหน่วยนี้ ↗</a>';
+ root.innerHTML='<div class="row heading">'+back+'<p>★ '+count(unit)+' / 10 ข้อ</p></div><div class="stage"><div class="stage-head"><span class="buddy" aria-hidden="true">'+icon+'</span><div><p>หน่วย '+(unit+1)+' · '+name+'</p><h2 id="stageTitle" tabindex="-1">'+title+'</h2></div></div><div class="pager" aria-label="เลือกข้อฝึก">'+tasks.map((_,i)=>'<button data-practice="'+i+'" '+(i===practiceIndex?'aria-current="true"':'')+' class="'+(state.stars[unit+'-'+i]?'filled':'')+'">'+(i+1)+'</button>').join('')+'</div><div class="exercise"><div class="question-box"><small>ข้อ '+(practiceIndex+1)+' / 10</small><p class="prompt">'+prompt+'</p><div class="bank">'+options.map((option,i)=>'<button class="chip" draggable="true" data-pick="'+i+'" aria-pressed="false">'+option+'</button>').join('')+'</div><div class="slot" id="slot" aria-live="polite">แตะคำตอบหรือลากมาวางที่นี่</div><div class="row"><button class="btn primary" id="check" disabled>ตรวจคำตอบ</button><button class="btn" id="nextUnit" '+(state.stars[progressKey]?'':'hidden')+'>'+(practiceIndex<9?'ข้อถัดไป →':unit<10?'ไปหน่วยถัดไป →':'ไปแบบทดสอบ →')+'</button></div><div class="feedback" id="feedback" role="status" hidden></div></div><div class="activity-art">'+sceneArt(unit,practiceIndex,prompt)+(chart==='slider'?slider:chart||'')+'</div></div><div class="exercise-source">'+sources+'</div></div>';
+ $('back').onclick=()=>{if(location.hash){location.href=$('siteBack').href;return;}const previous=unit;unit=null;renderPractice();root.querySelector('[data-unit="'+previous+'"]').focus();};
+ if(focus)$('stageTitle').focus();
+ root.querySelectorAll('[data-practice]').forEach(button=>button.onclick=()=>{practiceIndex=Number(button.dataset.practice);renderPractice(true);});
+ root.querySelectorAll('[data-value]').forEach(button=>{
+  const label=button.textContent.replace(/\s+/g,' ').trim();
+  button.setAttribute('aria-pressed','false');
+  button.onclick=()=>{
+   const open=button.getAttribute('aria-pressed')==='true';
+   button.setAttribute('aria-pressed',String(!open));
+   const output=button.querySelector('output');
+   if(output)output.textContent=open?'':button.dataset.value;
+   else button.textContent=open?label:label+' · '+button.dataset.value;
+  };
+ });
+ let choice=-1;
+ const chips=[...root.querySelectorAll('[data-pick]')];
+ function pick(index){
+  if(!Number.isInteger(index)||!(index in options))return;
+  choice=index;
+  chips.forEach((chip,i)=>chip.setAttribute('aria-pressed',String(i===index)));
+  $('slot').textContent=options[index];
+  $('check').disabled=false;
+  $('feedback').hidden=true;
+ }
+ chips.forEach((chip,i)=>{
+  chip.onclick=()=>pick(i);
+  chip.ondragstart=event=>event.dataTransfer.setData('text/plain',String(i));
+ });
+ $('slot').ondragover=event=>event.preventDefault();
+ $('slot').ondrop=event=>{event.preventDefault();const value=event.dataTransfer.getData('text/plain');if(/^\d+$/.test(value))pick(Number(value));};
+ if(chart==='slider'){
+  const refresh=()=>{
+   const percent=$('range').value;
+   $('ratio').textContent=percent+'%';
+   $('disk').style.background='conic-gradient(#80bc77 '+percent+'%, #e7def5 0)';
+   $('feedback').hidden=true;
+  };
+  $('range').oninput=refresh;
+  refresh();
+ }
+ $('check').onclick=()=>{
+  const feedback=$('feedback');
+  const sliderReady=chart!=='slider'||Number($('range').value)===60;
+  const passed=choice===correct&&sliderReady;
+  if(sliderReady)window.MNGBackup?.answer({part:'แบบฝึกทักษะ หน่วยที่ '+(unit+1)+' ข้อ '+(practiceIndex+1),item:prompt,answer:options[choice],ok:passed});
+  feedback.hidden=false;
+  feedback.classList.toggle('retry',!passed);
+  feedback.textContent=passed?'★ ถูกต้อง · '+why:sliderReady?'ลองอีกครั้ง ดูข้อมูลในภาพหรือโจทย์แล้วเลือกใหม่':'เลื่อนวงกลมให้ถึง 60% ก่อนตรวจ';
+  if(passed){
+   state.stars[progressKey]=true;save();
+   $('nextUnit').hidden=false;
+   root.querySelector('.heading p').textContent='★ '+count(unit)+' / 10 ข้อ';
+   root.querySelector('[data-practice="'+practiceIndex+'"]').classList.add('filled');
+  }
+ };
+ $('nextUnit').onclick=()=>{
+  if(practiceIndex<9)practiceIndex++;
+  else if(unit<units.length-1){unit++;practiceIndex=0;}
+  else if(location.hash){location.hash='quiz';return;}
+  else{showQuiz(true);return;}
+  renderPractice(true);
+ };
+}
+function renderQuiz(focus=false){
+ const root=$('quiz');
+ const total=Object.keys(state.answers).length;
+ if(state.submitted){
+  const score=quiz.filter((item,i)=>state.answers[i]===item[3]).length;
+  root.innerHTML='<div class="stage"><h2 id="quizTitle" tabindex="-1">คะแนน '+score+' / '+quiz.length+'</h2><button class="btn primary" id="restart">ทำใหม่</button><ol class="review">'+quiz.map((item,i)=>'<li><strong>'+item[1]+'</strong><br>คำตอบของคุณ '+letters[state.answers[i]]+' · เฉลย '+letters[item[3]]+' '+item[2][item[3]]+'<br>'+item[4]+'</li>').join('')+'</ol></div>';
+  $('restart').onclick=()=>{state.answers={};state.submitted=false;question=0;save();renderQuiz(true);};
+ }else{
+  const [unitIndex,prompt,options,,,chart]=quiz[question];
+  root.innerHTML='<div class="stage"><div class="stage-head"><span class="buddy" aria-hidden="true">'+units[unitIndex][2]+'</span><div><p>ข้อ '+(question+1)+' / '+quiz.length+' · ตอบแล้ว '+total+' ข้อ</p><h2 id="quizTitle" tabindex="-1">'+units[unitIndex][0]+'</h2></div></div><p class="prompt">'+prompt+'</p><div class="quiz-illustration">'+sceneArt(unitIndex,question,prompt)+(chart||'')+'</div><div class="answers">'+options.map((option,i)=>'<button class="choice" data-choice="'+i+'" aria-pressed="'+(state.answers[question]===i)+'"><b>'+letters[i]+'</b>'+option+'</button>').join('')+'</div><div class="pager" aria-label="เลือกข้อสอบ">'+quiz.map((_,i)=>'<button aria-label="ข้อ '+(i+1)+(i in state.answers?' ตอบแล้ว':'')+'" data-question="'+i+'" '+(i===question?'aria-current="true"':'')+' class="'+(i in state.answers?'filled':'')+'">'+(i+1)+'</button>').join('')+'</div><div class="row"><button class="btn" id="prev" '+(question===0?'disabled':'')+'>← ข้อก่อน</button><button class="btn" id="next" '+(question===quiz.length-1?'disabled':'')+'>ข้อถัดไป →</button><button class="btn primary" id="submit" '+(total!==quiz.length?'disabled':'')+'>ส่งแบบทดสอบ</button></div>'+(total!==quiz.length?'<small>ตอบอีก '+(quiz.length-total)+' ข้อเพื่อส่งตรวจ</small>':'')+'</div>';
+  root.querySelectorAll('[data-choice]').forEach(button=>button.onclick=()=>{
+   state.answers[question]=Number(button.dataset.choice);save();renderQuiz();
+   root.querySelector('[data-choice="'+button.dataset.choice+'"]').focus();
+  });
+  root.querySelectorAll('[data-question]').forEach(button=>button.onclick=()=>{question=Number(button.dataset.question);renderQuiz(true);});
+  $('prev').onclick=()=>{question--;renderQuiz(true);};
+  $('next').onclick=()=>{question++;renderQuiz(true);};
+  $('submit').onclick=()=>{
+   state.submitted=true;
+   state.score=quiz.filter((item,i)=>state.answers[i]===item[3]).length;
+   save();
+   quiz.forEach((item,i)=>window.MNGBackup?.answer({part:'แบบทดสอบบทที่ 1 ข้อ '+(i+1),item:item[1],answer:item[2][state.answers[i]],ok:state.answers[i]===item[3]}));
+   window.MNGBackup?.result({part:'คะแนนแบบทดสอบบทที่ 1',score:state.score,total:quiz.length});
+   renderQuiz(true);};
+ }
+ if(focus)$('quizTitle').focus();
+}
+function showQuiz(enabled){
+ $('practice').hidden=enabled;$('quiz').hidden=!enabled;
+ $('practiceTab').setAttribute('aria-pressed',String(!enabled));
+ $('quizTab').setAttribute('aria-pressed',String(enabled));
+ if(enabled)renderQuiz(true);
+}
+$('practiceTab').onclick=()=>showQuiz(false);
+$('quizTab').onclick=()=>showQuiz(true);
+// เปิดจากเมนูบนเว็บ: #practice-3 = แบบฝึกหน่วยที่ 3 อย่างเดียว, #quiz = แบบทดสอบอย่างเดียว ถ้าไม่มี # จะเห็นทั้งสองแท็บ
+function route(){
+ const found=location.hash.match(/^#(?:quiz|practice-(\d+))$/);
+ if(!found)return renderPractice();
+ const only=location.hash==='#quiz';
+ document.querySelector('nav').hidden=true;
+ $('lessonBack').hidden=true;
+ $('siteBack').hidden=false;
+ $('siteBack').href='../index.html#home/'+(only?'tests':'work/1');
+ $('siteBack').textContent=only?'← กลับหน้าแบบทดสอบ':'← กลับหน้าแบบฝึกทักษะ';
+ document.querySelector('.hero p').textContent=only?'แบบทดสอบประจำบท 20 ข้อ':'แบบฝึกทักษะ 7 หน่วย หน่วยละ 10 ข้อ';
+ if(!only&&units[found[1]-1]){
+  unit=found[1]-1;
+  practiceIndex=Math.max(0,practiceSets[unit].findIndex((_,i)=>!state.stars[unit+'-'+i]));
+ }
+ renderPractice();
+ showQuiz(only);
+}
+addEventListener('hashchange',route);
+route();
+</script>
+<script src="practice-fit.js"></script>
+</body></html>

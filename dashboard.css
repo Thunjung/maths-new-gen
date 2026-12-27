@@ -459,3 +459,62 @@
 }
 
 .grade-back { margin-bottom: 1rem; }
+
+/* One menu button on phones; wider screens keep the full menu. */
+.menu-toggle { display: none; }
+.unit-next { background: var(--t-accent, #4b2caf); color: #fff; }
+.curriculum-chapter { scroll-margin-top: 9rem; }
+.dash-personal .dash-progress + .muted { margin-top: .9rem; }
+@media (max-width: 39rem) {
+  .student-menu-links .menu-toggle { display: block; width: 100%; min-height: 2.9rem; text-align: start; background: #fff; color: var(--t-accent, #4a22a8); border: 0; }
+  .student-layout nav:not(.is-open) .student-menu-links a { display: none; }
+  .student-layout nav.is-open .student-menu-links { display: grid; grid-template-columns: 1fr 1fr; }
+  .student-layout nav.is-open .menu-toggle { grid-column: 1 / -1; }
+  .student-layout nav.is-open .student-menu-links a { min-height: 2.75rem; display: flex; align-items: center; gap: .35rem; }
+  .curriculum-chapter { scroll-margin-top: 1rem; }
+}
+@media (max-width: 52rem) {
+  .teacher-layout nav .menu-toggle { display: block; flex: 1 1 100%; min-height: 2.9rem; text-align: start; background: #fff; color: #35206f; order: 1; }
+  .teacher-layout nav > :not(.profile-link, .menu-toggle) { order: 2; }
+  .teacher-layout nav:not(.is-open) > :not(.profile-link, .menu-toggle) { display: none; }
+}
+
+/* Exercises page: chapters on the left, the teacher's work in a strip on the right. */
+.student-layout #app:has(.work-page) { max-width: 100rem; padding: clamp(1rem, 3vw, 3rem); }
+.work-page { display: grid; gap: 1rem; align-items: start; }
+.work-side { display: grid; gap: .5rem; padding: 1.1rem; }
+.work-side h2 { margin: 0; font-size: 1.25rem; }
+.work-side > p.muted { margin: 0; }
+.work-side .work-group { margin: 0; padding: .55rem .8rem; border-radius: .8rem; background: var(--t-hover, #faf6ff); }
+.work-side :is(p.work-group, .work-group summary) { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.work-group summary { min-height: 2rem; cursor: pointer; list-style: none; }
+.work-group summary::-webkit-details-marker { display: none; }
+.work-group summary:focus-visible { outline: 3px solid var(--t-ring, #7454ce); outline-offset: 3px; border-radius: .5rem; }
+.work-group[open] summary { margin-bottom: .5rem; }
+.work-group h3 { font-size: 1rem; }
+.work-count { min-width: 2rem; padding: .1rem .55rem; border-radius: 999px; background: #fff; text-align: center; font-weight: 700; }
+.work-side .is-fix { background: #ffe5ea; }
+.work-side .is-todo { background: #fff1cf; }
+.work-side .is-waiting { background: #e2f0ff; }
+.work-side .is-passed { background: #e2f6ea; }
+.work-side .actions { display: grid; gap: .5rem; margin-top: .35rem; }
+.work-side .actions > * { width: 100%; justify-content: center; text-align: center; }
+@media (min-width: 60rem) {
+  .work-page { grid-template-columns: minmax(0, 1fr) 18.5rem; }
+  .work-side { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; }
+  .work-page .curriculum-chapter ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-page .curriculum-chapter li:last-child:nth-child(n) { grid-column: auto; justify-content: start; }
+  .work-page .curriculum-chapter li:last-child:nth-child(3n+1) { grid-column: 1 / -1; justify-content: center; }
+  .work-page .curriculum-chapter li:last-child:nth-child(3n+2) { grid-column: span 2; }
+}
+@media (min-width: 60rem) and (max-width: 78rem) {
+  .work-page .curriculum-chapter ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-page .curriculum-chapter li:last-child:nth-child(n) { grid-column: auto; justify-content: start; }
+  .work-page .curriculum-chapter li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-content: center; }
+}
+@media (min-width: 72rem) { .work-side { top: 8.5rem; } }
+@media (max-width: 59.99rem) {
+  .work-side { grid-template-columns: 1fr 1fr; }
+  .work-side > :not(p.work-group) { grid-column: 1 / -1; }
+  .work-side .actions { grid-template-columns: 1fr 1fr; }
+}

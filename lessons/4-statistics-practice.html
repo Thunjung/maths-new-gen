@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สถิติ (1) · การบ้านท้ายคาบ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#232b27;font:16px/1.55 system-ui,sans-serif}main{width:min(1120px,calc(100% - 32px));margin:auto}button,a{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #886ac2;outline-offset:3px}[hidden]{display:none!important}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:16px 0}header strong{color:#254330}nav{padding:14px 0}nav button,.btn{border:1px solid #d3dbc8;border-radius:12px;padding:9px 16px;background:white;font-weight:700}nav [aria-pressed=true],.primary{background:#254330;color:#fff;border-color:#254330}.hero{background:#e0edba;border:1px solid #ccdfa3;border-radius:28px;padding:clamp(22px,4vw,45px);display:grid;grid-template-columns:1fr auto;align-items:center;overflow:hidden}.hero p{margin:0}.hero h1{font-size:clamp(40px,8vw,90px);line-height:1.03;letter-spacing:-.065em;margin:7px 0 13px;color:#213c2c}.hero small{font-weight:750;color:#385844}.hero-art{display:flex;align-items:end;gap:6px;padding:0 12px}.buddy{position:relative;display:inline-grid;place-items:center;background:var(--color,#c0abf3);border:3px solid #263529;border-radius:17px;box-shadow:inset -5px -5px #0001;min-width:42px;width:clamp(44px,7vw,80px);height:var(--h,76px);transform:rotate(var(--tilt,0deg));font-weight:950;font-size:20px}.buddy.pie{border-radius:50%;height:clamp(44px,7vw,80px);background:conic-gradient(#c9b5f6 25%,#ffda80 0)}.buddy:after{content:"";position:absolute;width:8px;height:4px;border-bottom:2px solid #263529;border-radius:50%;top:55%;left:calc(50% - 4px)}.heading{justify-content:space-between;margin:18px 0 10px}h2,h3,p{margin-top:0}.heading h2,.heading p{margin:0}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.unit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:12px;background:#fff;border:1px solid #dce2d1;border-radius:17px;padding:14px;min-height:92px}.unit:hover,.choice:hover,.chip:hover{border-color:#47694c}.tile{width:42px;height:42px;border-radius:12px;background:var(--tint,#ede3ff);display:grid;place-items:center;font-size:23px}.unit strong,.unit small{display:block}.unit small{color:#536258}.unit b{color:#3a6348}.stage{background:#fff;border:1px solid #dce2d1;border-radius:22px;padding:clamp(16px,4vw,30px)}.stage-head{display:flex;gap:15px;align-items:center;margin-bottom:16px}.stage-head h2,.stage-head p{margin:0}.stage-head .buddy{width:57px;height:62px;flex:none}.stage .row{margin-top:12px}.prompt{font-weight:700}.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip,.choice{background:#fff;border:1px solid #b8c7b6;border-radius:12px;padding:9px 13px}.chip[aria-pressed=true],.choice[aria-pressed=true]{background:#e7dafb;border-color:#775ca5}.slot{display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;background:#f4f7ed;border:2px dashed #8da487;border-radius:12px;padding:10px;color:#334e3a}.feedback{padding:12px;border-radius:12px;background:#eaf4da;margin-top:12px}.feedback.retry{background:#fff0d2}.plot{padding:14px;background:#f7f6fa;border-radius:14px;margin:10px 0}.plot p{margin:0 0 6px}.plot svg{width:100%;max-width:520px;display:block}.plots-row{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.slice{width:120px;height:120px;border-radius:50%;border:2px solid #29372f;flex:none}.pictures{letter-spacing:.15em}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.choice{display:flex;gap:10px;text-align:left;align-items:center}.choice b{background:#e9efdf;padding:3px 9px;border-radius:8px}.pager{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pager button{min-width:37px;border:1px solid #cbd6c4;background:#fff;border-radius:9px;padding:5px}.pager .filled{background:#e0edba}.pager [aria-current=true]{background:#254330;color:white}.review{padding-left:24px}.review li{margin:10px 0}footer{padding:25px 0;color:#556357;font-size:14px}input[type=range]{max-width:100%;accent-color:#37644a}@media(max-width:760px){.map{grid-template-columns:repeat(2,1fr)}}@media(max-width:490px){.map,.answers{grid-template-columns:1fr}.hero-art .buddy:first-child{display:none}.hero-art{padding:0}.hero{gap:8px}.hero-art .buddy{max-height:82px}.unit{min-height:70px}}
+
+body{background:radial-gradient(ellipse at 8% 0%,#ffebf2 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#e6e2ff 0,transparent 40%),#faf8f1}
+.hero{background:radial-gradient(circle at 88% 28%,#f9e8ab 0,transparent 32%),linear-gradient(120deg,#deefb2,#e9f4d2 55%,#e9dcff);box-shadow:0 8px 0 #d7e5c0}
+.unit{background:linear-gradient(135deg,var(--tint),#fff 68%);border-color:var(--edge);box-shadow:0 3px 0 var(--edge)}
+.unit:nth-child(4n+1){--tint:#fce0eb;--edge:#ead0dc}.unit:nth-child(4n+2){--tint:#eadfff;--edge:#ddcfeb}.unit:nth-child(4n+3){--tint:#dceefd;--edge:#c9e0ec}.unit:nth-child(4n+4){--tint:#fff0c9;--edge:#eadfba}
+.stage-head{padding:12px;border-radius:16px;background:linear-gradient(110deg,#eee3ff,#f7effe 55%,#e5f4dc)}.stage-head p{color:#4e4361}.plot{background:#f1edff;border:1px solid #ded3f2}.plot small{color:#4d435e}
+.prompt{font-size:clamp(18px,2.4vw,23px);line-height:1.45;margin-bottom:12px}.choice:nth-child(1) b{background:#fbe0eb}.choice:nth-child(2) b{background:#e8dbfb}.choice:nth-child(3) b{background:#d9effa}.choice:nth-child(4) b{background:#feeab7}.choice[aria-pressed=true]{background:#e9d9fc;border-color:#65449b;box-shadow:inset 0 0 0 1px #65449b}
+.figure-row{display:grid;grid-template-columns:minmax(92px,auto) 1fr;align-items:center;gap:8px;margin:5px 0}.marks{display:flex;gap:5px;flex-wrap:wrap}.mark{display:inline-grid;place-items:center;min-width:29px;min-height:28px;border-radius:8px;background:#f8dff2}.mark.green{background:#d9edbe}.keyline{margin-top:8px!important;color:#4d435e}.chart-caption{margin-top:5px!important;font-size:.9em}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:4px;background:var(--swatch);border:1px solid #52445b}
+
+body{color:#2f214b;background:linear-gradient(130deg,#fff0f5,#eee9ff 52%,#e4f3ff)}
+.hero{background:radial-gradient(ellipse at 82% 55%,#fff2c5 0,transparent 36%),linear-gradient(120deg,#e1f1c9,#edf5da 55%,#e7d8ff);position:relative;overflow:hidden}
+.hero h1{color:#3b5831;letter-spacing:-.035em}.hero-art{width:clamp(100px,24vw,275px);padding:0}.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 6px 0 #65527a15)}
+nav [aria-pressed=true],.primary,.pager [aria-current=true]{background:#51328a;border-color:#51328a;color:white}
+.exercise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}.question-box>small{color:#655080;font-weight:700}.activity-art .plot{margin:0}.exercise-source{font-size:14px;color:#5b4870;margin-top:16px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;padding:20px}.tiles span{padding:12px;border-radius:14px;background:#f7ddeb;border:1px solid #edc8de}.tiles span:nth-child(even){background:#dcf0dd;border-color:#c8e2c9}
+.reveal{background:#fff;border:1px solid #ab94bf;border-radius:10px;padding:4px 9px}.reveal[aria-pressed=true]{outline:2px solid #75569f;outline-offset:1px}.oil-year{border-top:1px solid #dbcaed;margin-top:10px;padding-top:8px}.oil{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:linear-gradient(90deg,var(--oil) var(--fill),#fff var(--fill));border:1px solid #887a9e;color:#4d4068}
+.measure{display:grid;grid-template-columns:3rem minmax(40px,1fr) 6rem;align-items:center;width:100%;gap:6px;padding:3px 5px;margin:2px 0;background:#fff9;border:1px solid transparent;border-radius:8px;text-align:left}.measure i{display:block;width:var(--width);height:16px;border-radius:8px;background:#bd9de4}.measure:nth-of-type(even) i{background:#a5d6b5}.measure:hover,.measure[aria-pressed=true]{border-color:#9575bc}.measure output{font-size:.8em}.plot b{color:#48306b}
+@media(max-width:700px){.exercise{grid-template-columns:1fr}.activity-art{grid-row:1}.hero-art{width:min(30vw,150px)}}
+.scene img{width:100%;max-height:230px;object-fit:cover;display:block;border-radius:18px;margin-bottom:10px}.scene{overflow:hidden}.cartoon-scene{border:2px solid #23345b;border-radius:18px;overflow:hidden;margin:0 0 12px;background:#fff4df;box-shadow:4px 5px 0 #27305717}.cartoon-scene svg{display:block;width:100%;height:auto}.quiz-illustration{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.quiz-illustration .plot{margin:0}.quiz-illustration .cartoon-scene{margin:0}.activity-art .cartoon-scene{max-width:100%}@media(max-width:640px){.quiz-illustration{grid-template-columns:1fr}.quiz-illustration .cartoon-scene{width:min(100%,330px);justify-self:center}.activity-art .cartoon-scene{max-width:350px;margin-inline:auto}}</style>
+<link rel="stylesheet" href="practice-fit.css">
+<script defer src="../vendor/firebase-app-compat.js"></script>
+<script defer src="../vendor/firebase-auth-compat.js"></script>
+<script defer src="../firebase.js"></script>
+<script defer src="../backup.js"></script>
+</head>
+<body><main>
+<header><a id="siteBack" href="../index.html#home/work" hidden>← กลับหน้าแบบฝึกทักษะ</a><a id="lessonBack" href="4-statistics.html">← บทเรียนสถิติ (1)</a><a href="https://pubhtml5.com/zdig/udsc/" target="_blank" rel="noopener">คู่มือครู สสวท. ↗</a></header>
+<section class="hero"><div><small>บทที่ 4</small><h1>สถิติ (1)</h1><p>เล่นการบ้านท้ายคาบหน่วยละ 10 ข้อ แล้วลองทำแบบทดสอบประจำบท</p></div><div class="hero-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120" xmlns:c2pa="http://c2pa.org/manifest"><g stroke="#2f1d5c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="66" width="38" height="52" rx="6" fill="#ffb9cf"/><g transform="translate(31 86) scale(1)"><circle cx="-7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><circle cx="7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><path d="M-5 5q5 6 10 0" fill="none"/><circle cx="-13" cy="5" r="3" fill="#ff9db8" stroke="none"/><circle cx="13" cy="5" r="3" fill="#ff9db8" stroke="none"/></g><rect x="58" y="38" width="38" height="80" rx="6" fill="#a9d4ff"/><g transform="translate(77 60) scale(1)"><circle cx="-7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><circle cx="7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><path d="M-5 5q5 6 10 0" fill="none"/><circle cx="-13" cy="5" r="3" fill="#ff9db8" stroke="none"/><circle cx="13" cy="5" r="3" fill="#ff9db8" stroke="none"/></g>
+<rect x="104" y="14" width="38" height="104" rx="6" fill="#b8e59a"/><g transform="translate(123 38) scale(1)"><circle cx="-7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><circle cx="7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><path d="M-5 5q5 6 10 0" fill="none"/><circle cx="-13" cy="5" r="3" fill="#ff9db8" stroke="none"/><circle cx="13" cy="5" r="3" fill="#ff9db8" stroke="none"/></g>
+<circle cx="184" cy="84" r="32" fill="#ffe07a"/><path d="M184 84V52a32 32 0 0 1 30 21z" fill="#c9b0ff"/><g transform="translate(180 94) scale(1)"><circle cx="-7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><circle cx="7" cy="0" r="2.4" fill="#2f1d5c" stroke="none"/><path d="M-5 5q5 6 10 0" fill="none"/><circle cx="-13" cy="5" r="3" fill="#ff9db8" stroke="none"/><circle cx="13" cy="5" r="3" fill="#ff9db8" stroke="none"/></g></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZGU5ODhkZS1iZDU0LTQ3M2ItYmI0NS01MWY0ZTA4YWM2OTIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEthDepWIysGNYBhuKOwHRcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0YzI1NmNmNC1kZDI3LTQ0NzYtOGYwZC0wYjY3NGM3MDFiNGFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoD4gmQ5Na+ZZjXdJIBvL46gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg/vArzuJpSFOSVH28xAAhWvPTLo7bi9eLh1mFhjk0MH6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEWRXvHrYK6C5cIaq+Mw8oUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPdTErHZRp0xqirBb8M6EUm6Nlm66G9I4+1cdFAkWkQ2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQcVZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNkZTk4OGRlLWJkNTQtNDczYi1iYjQ1LTUxZjRlMDhhYzY5Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ3NTRkMjEwLTUwZmEtNDA2Zi05ZjNjLTIxZjRiNzgzNWJlY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD+8CvO4mlIU5JUfbzEACFa89MujtuL14uHWYWGOTQwfqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg9TJdK9Dk8H+wUt7BbJSKgiBlgTD1+mX3oVkIBhvRxTuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguvEiXzCcDXoiPDWcr+8MM8izNqHlmHxl84bXVk7v24l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFXAiArrQsYk0M8Mzt1lThpmVoouCmXNRZEbebuLSaR00FUFZjSSY1PhyIESi05lXatnHuTAymDnCR9v93F60ks=</c2pa:manifest></metadata></svg>
+</div></section>
+<nav aria-label="เลือกกิจกรรม"><button id="practiceTab" aria-pressed="true">แบบฝึกทักษะ · 11 หน่วย</button><button id="quizTab" aria-pressed="false">แบบทดสอบ · 20 ข้อ</button></nav>
+<section id="practice"></section><section id="quiz" hidden></section>
+<footer>โครงหน่วยตามบทเรียน MNG · เรียบเรียงโจทย์จากบริบทและข้อมูลในคู่มือครู บทที่ 4 · ความคืบหน้าบันทึกในเบราว์เซอร์นี้</footer>
+</main>
+<script>
+const paw = '<span class="mark" aria-hidden="true">🐾</span>';
+const pictures = '<div class="plot" role="img" aria-label="อาสาพัฒนา 4 รูป รักการอ่าน 1 รูป ผลต่าง 36 คน"><b>แผนภูมิรูปภาพ · นักเรียนสองชุมนุม</b><div class="figure-row"><span>อาสาพัฒนา</span><div class="marks">'+paw.repeat(4)+'</div></div><div class="figure-row"><span>รักการอ่าน</span><div class="marks">'+paw+'</div></div><p class="keyline">ภาพจำลอง · ผลต่าง 3 รูป แทน 36 คน</p></div>';
+const eggs = '<div class="plot"><p>ปู่ 1 ฟอง · ย่า 1 ฟอง · พ่อ 3–4 ฟอง · แม่ 3–4 ฟอง · น้องน้ำตาล 7 ฟอง</p><span class="pictures" aria-label="ไข่ 12 ฟอง">🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚</span><p>ไข่ที่ซื้อ 12 ฟอง</p></div>';
+const deer = '<div class="plot"><b>กวางป่าที่พบต่อระยะทาง 1 กม.</b><svg viewBox="0 0 360 135" role="img" aria-label="2551: 0.5062, 2552: 0.5649, 2553: 0.5246, 2554: 0.6229"><path d="M25 14V108H337" fill="none" stroke="#8a8292"/><polyline points="45,90 135,60 225,80 315,30" fill="none" stroke="#7356ae" stroke-width="4"/><g fill="#7356ae"><circle cx="45" cy="90" r="4"/><circle cx="135" cy="60" r="4"/><circle cx="225" cy="80" r="4"/><circle cx="315" cy="30" r="4"/></g><g text-anchor="middle" font-size="12"><text x="45" y="80">0.5062</text><text x="135" y="50">0.5649</text><text x="225" y="70">0.5246</text><text x="315" y="20">0.6229</text><text x="45" y="126">2551</text><text x="135" y="126">2552</text><text x="225" y="126">2553</text><text x="315" y="126">2554</text></g></svg><small>ปี พ.ศ.</small></div>';
+const bars = '<div class="plot"><b>รายได้รวมสองปีแรกของแพรวพรรณ</b><svg viewBox="0 0 400 125" role="img" aria-label="ปีที่ 1 300,000 บาท ปีที่ 2 330,000 บาท"><text x="4" y="38">ปีที่ 1</text><rect x="52" y="16" width="225" height="29" rx="5" fill="#acd1f1"/><text x="62" y="37">300,000 บาท</text><text x="4" y="88">ปีที่ 2</text><rect x="52" y="66" width="247.5" height="29" rx="5" fill="#b5d998"/><text x="62" y="87">330,000 บาท</text></svg></div>';
+const pie = '<div class="plot plots-row"><div class="slice" style="background:conic-gradient(#8960c9 14.5%,#e9def6 0)" aria-hidden="true"></div><div><b>ส่วนสีม่วง 14.5%</b><p>ประชากรอายุ 11–20 ปี จากทั้งหมด 65 ล้านคน</p></div></div>';
+const pay = '<div class="plot"><b>องค์ประกอบรายได้ปีที่ 3</b><svg viewBox="0 0 400 80" role="img" aria-label="เงินเดือน 360,000 บาท เงินพิเศษไม่ทราบค่า รายได้รวม 400,000 บาท"><rect x="12" y="12" width="315" height="33" rx="7" fill="#bce4a5"/><rect x="327" y="12" width="35" height="33" rx="5" fill="#d8b6f8"/><text x="22" y="34" font-size="15">360,000 บาท</text><text x="339" y="34" font-size="17">?</text><text x="12" y="67" font-size="14">รายได้รวม 400,000 บาท</text></svg><div class="legend"><span><i style="--swatch:#bce4a5"></i>เงินเดือน</span><span><i style="--swatch:#d8b6f8"></i>เงินพิเศษ</span></div></div>';
+const workers = '<div class="plot plots-row"><div class="slice" style="background:conic-gradient(#8ec47f 60%,#e7d6ff 0)" aria-hidden="true"></div><div><b>ประชากรทั้งหมด = หนึ่งวงกลม</b><div class="legend"><span><i style="--swatch:#8ec47f"></i>วัยทำงาน 60%</span><span><i style="--swatch:#e7d6ff"></i>กลุ่มอายุอื่น</span></div></div></div>';
+const units = [
+  ['ข้อมูลและประเภทของข้อมูล','ตู้จัดประเภท','🧩'],
+  ['คำถามทางสถิติ','นักสืบคำถาม','🔍'],
+  ['การเก็บรวบรวมข้อมูล','แยกไฟจราจร','🚦'],
+  ['แผนภูมิรูปภาพ ตอนที่ 1','ตะกร้าของเจ้าไข่','🥚'],
+  ['แผนภูมิรูปภาพ ตอนที่ 2','อ่านถังน้ำมันทีละรูป','🛢️'],
+  ['แผนภูมิแท่ง ตอนที่ 1','อ่านแท่งเงินเดือน','📊'],
+  ['แผนภูมิแท่ง ตอนที่ 2','เปิดกล่องเงินพิเศษ','🎁'],
+  ['กราฟเส้น ตอนที่ 1','เดินตามรอยกวาง','🦌'],
+  ['แผนภูมิรูปวงกลม ตอนที่ 1','อ่านวงกลมภัยธรรมชาติ','☔'],
+  ['แผนภูมิรูปวงกลม ตอนที่ 2','หมุนวงกลมวัยทำงาน','🍕'],
+ ['สรุปบทเรียน','สถานีเลือกกราฟ','🗺️']
+];
+const quiz = [
+ [0,'ข้อมูลใดเป็นข้อมูลเชิงคุณภาพ',['จำนวนหนังสือ','ประเภทหนังสือ','นาทีที่ใช้อ่าน','จำนวนครั้งที่ยืม'],1,'ประเภทหนังสือเป็นหมวดหมู่'],
+ [1,'ข้อใดเป็นคำถามทางสถิติ',['วันนี้ปิดห้องสมุดกี่โมง','ใครเป็นบรรณารักษ์วันนี้','นักเรียนแต่ละคนออกกำลังกายวันละกี่ชั่วโมง','วันนี้เป็นวันอะไร'],2,'ต้องรวบรวมเวลาจากนักเรียนหลายคน'],
+ [2,'ต้องการเก็บความคิดเห็นของนักเรียนต่อบริการห้องสมุด ควรทำอย่างไร',['จับเวลาเดินทาง','นับรถหน้าโรงเรียน','ชั่งน้ำหนักหนังสือ','ใช้แบบสอบถามหรือสัมภาษณ์'],3,'แบบสอบถามหรือสัมภาษณ์เก็บความคิดเห็นได้โดยตรง'],
+ [2,'ถ้าต้องการทราบจำนวนอุบัติเหตุช่วงปีใหม่ที่ผ่านมา ควรใช้ข้อมูลใด',['สถิติที่ตำรวจรวบรวมไว้','ยอดขายขนม','คำตอบจากเพื่อนเพียงคนเดียว','ตารางเวลาไฟจราจร'],0,'ใช้ข้อมูลที่หน่วยงานเก็บไว้ในช่วงเทศกาลนั้น'],
+ [2,'ควรเก็บจำนวนรถที่ผ่านสี่แยกอย่างไร',['อ่านตารางสอบ','ถามผู้ขับหนึ่งคน','สังเกตและนับรถตามช่วงเวลา','ชั่งรถทุกคัน'],2,'การนับโดยตรงให้จำนวนรถตามช่วงเวลาที่ต้องการ'],
+ [3,'ตามเงื่อนไขในภาพ ไข่ที่ซื้อไว้ 12 ฟอง ขาดจากจำนวนขั้นต่ำกี่ฟอง',['1 ฟอง','3 ฟอง','5 ฟอง','7 ฟอง'],1,'ขั้นต่ำ 15 ฟอง จึงขาด 15 − 12 = 3 ฟอง',eggs],
+ [3,'ถ้าไข่ 1 ฟองให้พลังงาน 75 กิโลแคลอรี ไข่ 7 ฟองให้พลังงานรวมเท่าไร',['75','350','475','525'],3,'75 × 7 = 525 กิโลแคลอรี'],
+ [4,'จากภาพจำลอง รอยเท้า 1 รูปแทนกี่คน',['12 คน','9 คน','18 คน','36 คน'],0,'3 รูปแทน 36 คน จึงได้รูปละ 12 คน',pictures],
+ [4,'จากภาพจำลอง สองชุมนุมนี้มีนักเรียนรวมกี่คน',['36 คน','48 คน','60 คน','72 คน'],2,'รวม 5 รูป รูปละ 12 คน เป็น 60 คน',pictures],
+ [5,'ปีใดมีรายได้สูงกว่า และสูงกว่ากี่บาท',['ปีที่ 1 สูงกว่า 30,000 บาท','ปีที่ 2 สูงกว่า 30,000 บาท','ปีที่ 2 สูงกว่า 3,000 บาท','เท่ากัน'],1,'330,000 − 300,000 = 30,000 บาท',bars],
+ [6,'แพรวพรรณมีเงินเดือนรวมปีที่ 3 เท่ากับ 360,000 บาท รายได้รวม 400,000 บาท เงินพิเศษเท่าไร',['30,000 บาท','36,000 บาท','60,000 บาท','40,000 บาท'],3,'400,000 − 360,000 = 40,000 บาท',pay],
+ [7,'กวางป่ามีความชุกชุมสูงที่สุดในปีใด',['2554','2551','2552','2553'],0,'จุดสูงสุดคือ 0.6229 ใน พ.ศ. 2554',deer],
+ [7,'ความชุกชุมของกวางป่าลดลงในช่วงใด',['2551–2552','2553–2554','2552–2553','ไม่มีช่วงที่ลดลง'],2,'0.5649 ลดลงเป็น 0.5246',deer],
+ [7,'หากต้องการแสดงว่าความชุกชุมของกวางป่าเพิ่มขึ้นหรือลดลงในแต่ละปี ควรเลือกกราฟใด',['แผนภูมิรูปวงกลม','กราฟเส้น','แผนที่','แผนภูมิรูปภาพแบบไม่มีสเกล'],1,'กราฟเส้นแสดงการเปลี่ยนแปลงตามเวลา','<div class="plot"><b>กวางป่าที่พบต่อ 1 กม.</b><p>2551 → 0.5062 · 2552 → 0.5649 · 2553 → 0.5246 · 2554 → 0.6229</p></div>'],
+ [8,'ประชากรอายุ 11–20 ปีมีประมาณกี่คน',['942,500 คน','14,500,000 คน','6,500,000 คน','9,425,000 คน'],3,'65,000,000 × 0.145 = 9,425,000 คน',pie],
+ [8,'ประชากรที่อยู่นอกกลุ่มอายุ 11–20 ปี คิดเป็นร้อยละเท่าใด',['85.5%','75.5%','14.5%','95.5%'],0,'100 − 14.5 = 85.5',pie],
+ [9,'วัยทำงานคิดเป็นร้อยละ 60 เขียนเป็นเศษส่วนอย่างต่ำได้เท่าใด',['2/5','1/6','3/5','6/5'],2,'60/100 = 3/5',workers],
+ [9,'ส่วนของวัยทำงานร้อยละ 60 มีมุมที่จุดศูนย์กลางกี่องศา',['144°','216°','180°','60°'],1,'0.60 × 360° = 216°',workers],
+ [10,'ถ้าต้องการให้เห็นสัดส่วนของกิจกรรมแต่ละประเภทเทียบกับทั้งหมด ควรเลือกอะไร',['รายการที่ไม่มีจำนวน','กราฟเส้น','แผนที่','แผนภูมิรูปวงกลม'],3,'แผนภูมิรูปวงกลมแสดงส่วนประกอบของทั้งหมด'],
+ [10,'ร้านหนังสือมีจำนวนเล่มที่ขายได้ของแต่ละชื่อเรื่อง หากต้องการเปรียบเทียบยอดขายระหว่างชื่อเรื่อง ควรนำเสนออย่างไร',['แผนภูมิแท่งโดยเริ่มแกนที่ศูนย์','เส้นเชื่อมชื่อหนังสือตามตัวอักษร','รูปปกที่ไม่มีสเกล','แผนที่ร้าน'],0,'ความยาวแท่งช่วยเปรียบเทียบยอดขายแต่ละชื่อเรื่อง']
+];
+const sceneArt = (() => {
+const K='#0f2350',SK='#ffdcc0',LI='#cdb9f6',YE='#ffd028',PK='#ff9dc2',HP='#f0307c',BL='#12b5ea',CY='#7fe3ff',MI='#a9f0c6',GR='#4fbf7f',WH='#fff',OR='#ffb057';
+const FC=[BL,HP,YE];
+const g=(x,y,s,b,extra='')=>'<g transform="translate('+x+' '+y+') scale('+s+')'+extra+'">'+b+'</g>';
+const R=(x,y,w,h,f,r=8,st=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"'+(st?' stroke="'+K+'" stroke-width="'+st+'"':'')+'/>';
+const C=(x,y,r,f,st=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(st?' stroke="'+K+'" stroke-width="'+st+'"':'')+'/>';
+const P=(d,f='none',st=3,c=K,e='')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+st+'" stroke-linecap="round" stroke-linejoin="round" '+e+'/>';
+const T=(x,y,t,s=20,c=K,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="font:500 '+s+'px Mitr,Sarabun,sans-serif;fill:'+c+'">'+t+'</text>';
+const n=v=>String(v).replace('-','−');
+/* ฉากหลัง */
+const bg={
+ canteen:()=>R(0,0,560,420,'#fff3da',0,0)+R(0,310,560,110,'#ffdfae',0,0)+Array.from({length:10},(_,i)=>P('M'+(i*56)+' 0h56v34a28 22 0 0 1-56 0z',i%2?WH:PK,2.5)).join(''),
+ room:()=>R(0,0,560,420,'#e9f8ff',0,0)+R(0,330,560,90,'#ffe6bf',0,0)+P('M0 330H560','none',3,'#e2bd86'),
+ library:()=>R(0,0,560,420,'#fdeedd',0,0)+R(0,340,560,80,'#f1cfa4',0,0)+[0,1].map(r=>R(0,18+r*78,560,70,'#e3b27c',0,0)+Array.from({length:22},(_,i)=>R(6+i*25.4,26+r*78+(i*7+r*5)%4*5,19,62-(i*7+r*5)%4*5,[CY,PK,YE,MI,LI][(i*3+r)%5],3,2)).join('')).join(''),
+ out:()=>R(0,0,560,420,'#d5f2ff',0,0)+P('M0 330Q140 280 290 322T560 300V420H0z',MI,0)+cloud(80,60,1)+cloud(430,44,.8)+C(500,96,26,YE,0),
+ mint:()=>R(0,0,560,420,'#e5faee',0,0)+dots('#c5f0d7'),pink:()=>R(0,0,560,420,'#ffeef5',0,0)+dots('#ffd3e4'),lilac:()=>R(0,0,560,420,'#f2ecff',0,0)+dots('#ddd0fb'),sun:()=>R(0,0,560,420,'#fff8dc',0,0)+dots('#ffeaa0'),
+};
+const dots=c=>Array.from({length:24},(_,i)=>C(40+(i%6)*96+(Math.floor(i/6)%2)*46,40+Math.floor(i/6)*112,9,c,0)).join('');
+const cloud=(x,y,s)=>g(x,y,s,P('M-44 16a18 18 0 0 1 8-34 26 26 0 0 1 48-6 20 20 0 0 1 28 22 10 10 0 0 1-2 18z',WH,0));
+/* เด็กนักเรียน: จุดอ้างอิงอยู่ที่เท้า สูงประมาณ 230 */
+const hairs={
+ g:c=>[P('M-56-160Q-62-226 0-228T56-160Q62-110 50-92L-50-92Q-62-110-56-160z',c),P('M-51-160Q-50-214 0-216T51-160Q34-172 26-192Q-4-166-51-160z',c)],
+ b:c=>['',P('M-53-158Q-64-224-6-228Q56-230 53-156Q46-166 42-182L30-172L18-188L2-172L-14-188L-28-170L-40-180Q-46-168-53-158z',c)],
+ t:c=>[P('M-48-176Q-96-196-92-130Q-74-120-54-150z',c)+P('M48-176Q96-196 92-130Q74-120 54-150z',c),P('M-52-158Q-54-218 0-220T52-158Q40-184 0-186Q-40-184-52-158z',c)+C(-54,-168,8,HP,2)+C(54,-168,8,HP,2)],
+ u:c=>[C(0,-228,22,c),P('M-52-158Q-54-218 0-220T52-158Q30-168 16-194Q-14-170-52-158z',c)],
+ h:c=>['',P('M-54-164Q-56-226 0-228T54-164Q0-184-54-164z',WH)+P('M-50-176Q-74-262-24-248Q0-276 24-248Q74-262 50-176Q0-192-50-176z',WH)],
+};
+const poses={down:[[-44,-40],[44,-40]],wave:[[-44,-40],[72,-138]],point:[[-44,-40],[88,-92]],up:[[-70,-140],[70,-140]],think:[[-44,-40],[24,-104]],hold:[[-24,-58],[24,-58]],both:[[-82,-88],[82,-88]],pl:[[-88,-92],[44,-40]]};
+/* คอ เชื่อมหัวกับตัว */
+const NECK=R(-13,-116,26,34,SK,0,3);
+function kid(x,y,o={}){
+ const {h='g',s=1,pose='down',flip=0,mood='smile',shirt=LI,hair=h==='b'?'#35343f':'#5a3a35',boy=h==='b'}=o;
+ const [L,Q]=poses[pose],[back,front]=hairs[h](hair);
+ const arm=(sx,[ex,ey])=>{const mx=(sx+ex)/2+(ex<sx?-9:9),my=Math.max(-80,(ey-80)/2)+7,d='M'+sx+'-82Q'+mx+' '+my+' '+ex+' '+ey;
+  return P(d,'none',21)+P(d,'none',15,SK)+P('M'+sx+'-82Q'+(sx+(mx-sx)*.5)+' '+(-82+(my+82)*.5)+' '+(sx+(ex-sx)*.36)+' '+(-82+(ey+82)*.3+4),'none',23)+P('M'+sx+'-82Q'+(sx+(mx-sx)*.5)+' '+(-82+(my+82)*.5)+' '+(sx+(ex-sx)*.36)+' '+(-82+(ey+82)*.3+4),'none',17,shirt)+C(ex,ey,10,SK,3)};
+ const eye=mood==='happy'?P('M-29-146q9-11 18 0M11-146q9-11 18 0','none',4):[-20,20].map(e=>'<ellipse cx="'+e+'" cy="-146" rx="7" ry="10" fill="'+K+'"/>'+C(e+2.5,-150,3,WH,0)).join('');
+ const mouth={smile:P('M-9-126q9 9 18 0','none',3.5),happy:P('M-11-129h22q-2 16-11 16t-11-16z',HP,3),oh:C(0,-123,6,HP,3),hmm:P('M-8-123q8-6 16 0','none',3.5)}[mood];
+ const b=back+NECK+P('M-13-30V-6M13-30V-6','none',17)+P('M-13-30V-8M13-30V-8','none',11,SK)+P('M-25 0q0-12 12-12t11 12zM2 0q0-12 11-12t12 12z',K,2)+
+  (boy?P('M-28-44H28L30-20H4L0-30L-4-20H-30z','#3b5aa8'):P('M-26-46H26L38-18Q0-10-38-18z','#3b5aa8'))+
+  P('M-22-94Q0-88 22-94Q34-88 32-42H-32Q-34-88-22-94z',shirt)+(h==='h'?P('M-18-78H18V-34H-18z',WH):P('M-19-94L0-74L19-94L12-96L0-84L-12-96z',WH,2.5)+P('M0-78l-6 8 6 10 6-10z',boy?'#3b5aa8':HP,2))+
+  C(-53,-146,9,SK)+C(53,-146,9,SK)+'<ellipse cx="0" cy="-152" rx="52" ry="47" fill="'+SK+'" stroke="'+K+'" stroke-width="3"/>'+
+  '<ellipse cx="-33" cy="-131" rx="9" ry="6" fill="#ffb0ae"/><ellipse cx="33" cy="-131" rx="9" ry="6" fill="#ffb0ae"/>'+eye+mouth+front+arm(-24,L)+arm(24,Q);
+ return g(x,y,s,flip?'<g transform="scale(-1 1)">'+b+'</g>':b);
+}
+const food=[
+ (x,y,s=1)=>g(x,y,s,'<ellipse cx="0" cy="14" rx="46" ry="16" fill="#fff" stroke="'+K+'" stroke-width="3"/>'+P('M-32 10Q-28-24 0-24T32 10Q0 22-32 10z','#ffd277')+[[-16,-2],[4,-12],[14,2],[-4,6]].map(([a,b],i)=>C(a,b,4,[GR,'#ff7d5c',GR,'#ff7d5c'][i],0)).join('')+P('M20-6q14-12 22 2q-8 10-22-2z','#8ddc8a',2)),
+ (x,y,s=1)=>g(x,y,s,P('M-14-22q-6-9 0-17M6-22q-6-9 0-17','none',3,'#9bb4c9')+'<ellipse cx="0" cy="-8" rx="42" ry="13" fill="#ffe9b0" stroke="'+K+'" stroke-width="3"/>'+P('M-26-8q8-8 14 0t14 0 14 0M-20-3q8-6 14 0t14 0','none',3,'#e0a030')+C(12,-11,5,'#ff8f8f',2)+P('M-42-8Q-38 28 0 28T42-8Q0 10-42-8z','#ff7d5c')),
+ (x,y,s=1)=>g(x,y,s,'<ellipse cx="0" cy="14" rx="46" ry="16" fill="#fff" stroke="'+K+'" stroke-width="3"/>'+P('M-30 10Q-26-18 0-18T30 10Q0 20-30 10z','#fffaf0')+[0,1,2,3].map(i=>P('M'+(-24+i*12)+'-6q6-14 13-6v12q-7 3-13 0z','#ffcf9e',2.5)).join('')+C(30,8,6,'#8ddc8a',2)),
+];
+
+const clock=(x,y,s,hh=12,mm=0)=>g(x,y,s,C(0,0,34,WH,4)+[0,90,180,270].map(a=>'<path d="M0-28v6" stroke="'+K+'" stroke-width="3" transform="rotate('+a+')"/>').join('')+'<path d="M0 0V-14" stroke="'+K+'" stroke-width="5" stroke-linecap="round" transform="rotate('+(hh%12*30+mm/2)+')"/><path d="M0 0V-22" stroke="'+HP+'" stroke-width="4" stroke-linecap="round" transform="rotate('+mm*6+')"/>'+C(0,0,3.5,K,0));
+const bub=(x,y,w,h,b,tx=0,ty=0,f=WH)=>(tx||ty?P('M'+(x-12)+' '+(y+(ty>y?h/2-3:3-h/2))+'L'+tx+' '+ty+'L'+(x+12)+' '+(y+(ty>y?h/2-3:3-h/2))+'z',f):'')+R(x-w/2,y-h/2,w,h,f,18)+(tx||ty?P('M'+(x-10)+' '+(y+(ty>y?h/2:-h/2))+'h20','none',5,f):'')+b;
+const clip=(x,y,s,b,w=130,h=160)=>g(x,y,s,R(-w/2,-h/2,w,h,'#d9a05f',12)+R(-w/2+10,-h/2+16,w-20,h-28,WH,6,2)+R(-22,-h/2-8,44,20,'#9fb3c8',6)+b);
+const lines=(k,y0=-40,gap=34,w=60)=>Array.from({length:k},(_,i)=>R(-46,y0+i*gap-9,18,18,MI,5,2)+P('M-42 '+(y0+i*gap)+'l5 5 8-10','none',3,'#0a7d4b')+P('M-18 '+(y0+i*gap)+'h'+w,'none',5,'#b9d9ea')).join('');
+const glass=(x,y,s)=>g(x,y,s,P('M22 22L48 50','none',14)+P('M22 22L48 50','none',8,OR)+C(0,0,30,'#e6f8ffaa',5)+P('M-16-6q4-12 14-14','none',4,WH));
+const bus=(x,y,s,f=YE)=>g(x,y,s,R(-70,-44,140,66,f,14)+[-58,-24,10].map(a=>R(a,-34,28,24,'#d9f4ff',5,2.5)).join('')+R(44,-34,18,40,'#d9f4ff',4,2.5)+C(-38,24,14,K,0)+C(-38,24,6,WH,0)+C(36,24,14,K,0)+C(36,24,6,WH,0));
+const book=(x,y,s,f=CY)=>g(x,y,s,P('M0-22Q-26-34-50-24V22Q-26 12 0 24Q26 12 50 22V-24Q26-34 0-22z',WH)+P('M0-22V24','none',3)+P('M-40-12q16-5 30 0M-40 0q16-5 30 0M10-12q16-5 30 0M10 0q16-5 30 0','none',3,f));
+const bottle=(x,y,s=1)=>g(x,y,s,R(-6,-34,12,10,HP,2,2)+P('M-7-24h14q8 10 8 20v26q0 6-6 6h-18q-6 0-6-6v-26q0-10 8-20z','#bdeaff',2.5)+R(-15,-2,30,14,WH,0,2));
+const bulb=(x,y,s)=>g(x,y,s,C(0,-6,26,YE)+R(-10,18,20,16,'#9fb3c8',4)+P('M-8 2q8 8 16 0M0-44v-12M34-30l9-8M-34-30l-9-8','none',3));
+
+ const props = {
+  travel:()=>bus(0,5,.83,YE),
+  time:()=>clock(0,0,1,12,15),
+  books:()=>book(0,0,.9),
+  food:()=>food[0](0,0,.9),
+  eggs:()=>R(-43,9,86,18,'#efa980',8)+[-25,0,25].map(x=>'<ellipse cx="'+x+'" cy="0" rx="11" ry="17" fill="#fff5dc" stroke="'+K+'" stroke-width="3"/>').join(''),
+  survey:()=>clip(0,0,.46,lines(3)),
+  detective:()=>glass(-4,-4,.8),
+  lab:()=>[bottle(-21,0,.92),bottle(19,0,.78)].join(''),
+  oil:()=>R(-27,-33,54,67,'#bdaceb',9)+P('M-28-17h56M-28 17h56','none',3)+P('M0-12q-17 22 0 25q17-3 0-25z','#ffe19a',2),
+  bars:()=>P('M-37-29V30H40','none',4)+[-23,0,23].map((x,i)=>R(x,14-i*16,15,16+i*16,[PK,CY,MI][i],3,2)).join(''),
+  trend:()=>P('M-38-30V30H41','none',4)+P('M-30 16L-11-2L9 6L32-22','none',4,'#8760bc')+[[-30,16],[-11,-2],[9,6],[32,-22]].map(([x,y])=>C(x,y,4,YE,2)).join(''),
+  pie:()=>C(0,0,34,'#ffdb85')+P('M0 0V-34A34 34 0 0 1 34 0z','#cdb6f5'),
+  people:()=>[-26,0,26].map(x=>C(x,-14,8,PK,2)+R(x-10,0,20,25,LI,7,2)).join(''),
+  ideas:()=>bulb(0,0,.82)
+ };
+ const themes = [
+  ['lilac','books','time'],['sun','detective','ideas'],['room','survey','people'],
+  ['canteen','eggs','food'],['mint','oil','survey'],['lilac','bars','survey'],
+  ['pink','bars','ideas'],['out','trend','detective'],['lilac','pie','people'],
+  ['sun','pie','ideas'],['room','survey','ideas']
+ ];
+ function contextualProp(text,fallback){
+  const subjects=[
+   [/อุบัติเหตุ|รถ|เดินทาง|สนามบิน|นักบิน/,'travel'],
+   [/น้ำมันดิบ/,'oil'],[/สารกันบูด|น้ำตาล|ผักตบชวา|ปริมาณไฟฟ้า/,'lab'],
+   [/หนังสือ|ห้องสมุด/,'books'],[/ไข่/,'eggs'],
+   [/ทะเล|ภูเขา/,'detective'],[/เวลา|นอน|ชั่วโมง|อินเทอร์เน็ต/,'time'],
+   [/กวาง|แนวโน้ม/,'trend'],[/รายได้|เงินเดือน|เงินพิเศษ/,'bars'],
+   [/วงกลม|วัยทำงาน|ร้อยละ|สัดส่วน|ประชากร/,'pie'],
+   [/ความคิดเห็น|สำรวจ|นักเรียนแต่ละคน|สมาชิก|ชุมนุม/,'people']
+  ];
+  return subjects.find(([pattern])=>pattern.test(text))?.[1]||fallback;
+ }
+ return (unit,index,prompt)=>{
+  const [background,left,right]=themes[unit];
+  const prop=contextualProp(prompt,left);
+  const hair=['g','t','u'][Math.floor((index+unit)/2)%3];
+  const poses=['point','think','wave','both'];
+  const first=poses[(index+unit)%poses.length];
+  const second=poses[(index+unit+1)%poses.length];
+  const colors=[LI,'#b5d8f7','#bee6c2','#ffd1e4'];
+  const side=prop===right?left:right;
+  const scene=bg[background]()+kid(152,373,{h:hair,s:1.09,pose:first,mood:index%3===0?'happy':'smile',shirt:colors[unit%4]})+
+   kid(409,373,{h:'b',s:1.09,flip:1,pose:second,mood:index%3===1?'hmm':'smile',shirt:colors[(unit+1)%4]})+
+   bub(134,84,119,87,g(134,84,1,props[prop]()),154,140)+
+   bub(426,84,119,87,g(426,84,1,props[side]()),402,140)+
+   P('M271 174v24m-12-12h24M288 237v16m-8-8h16','none',4,'#a482c7');
+  return '<div class="cartoon-scene" aria-hidden="true"><svg viewBox="0 0 560 390" focusable="false">'+scene+'</svg></div>';
+ };
+})();
+
+const figures = {
+ oil:'<div class="plot"><b>🛢️ สัดส่วนน้ำมันดิบตามแหล่งที่มา</b><p>หนึ่งรูปเต็มแทน 10% · รูปที่ระบายบางส่วนแทนตามสัดส่วน</p>'+[[2556,48,52],[2557,53,47],[2558,37,63]].map(([year,local,foreign])=>'<div class="oil-year"><strong>พ.ศ. '+year+'</strong>'+[[local,'ในประเทศ','#b3dcaf'],[foreign,'ต่างประเทศ','#d5bcf4']].map(([value,label,color])=>'<div class="figure-row"><span>'+label+'</span><div class="marks">'+Array.from({length:Math.ceil(value/10)},(_,i)=>'<span class="oil" style="--fill:'+Math.min(100,(value-i*10)*10)+'%;--oil:'+color+'" aria-hidden="true">▣</span>').join('')+'<button class="reveal" data-value="'+value+'%" aria-label="อ่านค่าของ '+label+' ปี '+year+'">อ่านค่า</button></div></div>').join('')+'</div>').join('')+'</div>',
+ income:'<div class="plot"><b>💰 รายได้รวมของแพรวพรรณตามปีที่ทำงาน</b><p>แตะแท่งเพื่ออ่านค่า (บาท)</p>'+[300,330,400,390,420,490,480,510,580,570].map((n,i)=>'<button class="measure" style="--width:'+n/6+'%" data-value="'+(n*1000).toLocaleString('en-US')+' บาท" aria-label="อ่านรายได้ปี '+(i+1)+'"><span>ปี '+(i+1)+'</span><i></i><output></output></button>').join('')+'</div>',
+ deer: deer.replace('</svg>','</svg><div class="bank">'+[.5062,.5649,.5246,.6229].map((n,i)=>'<button class="reveal" data-value="'+n+'">'+(2551+i)+'</button>').join('')+'</div>'),
+ disasters:'<div class="plot plots-row"><div class="slice" style="background:conic-gradient(#c8a9ef 63%,#addcc6 0 71%,#ffd291 0 76%,#f3aeca 0)" aria-hidden="true"></div><div><b>สัดส่วนผู้เสียชีวิตจากภัยธรรมชาติ ค.ศ. 2010–2015</b><p>แตะชื่อกลุ่มเพื่ออ่านร้อยละ</p><div class="legend">'+[['แผ่นดินไหว',63,'#c8a9ef'],['อุทกภัย',8,'#addcc6'],['พายุ',5,'#ffd291'],['อื่น ๆ',24,'#f3aeca']].map(([name,n,color])=>'<button class="reveal" style="background:'+color+'" data-value="'+n+'%">'+name+'</button>').join('')+'</div></div></div>',
+};
+const pack = (prompt, options, correct, why, chart, page) => ({prompt,options,correct,why,chart,page});
+const classify = (items, options, chart, page) => items.map(([prompt,correct,why])=>pack(prompt,options,correct,why,chart,page));
+const numeric = (rows, chart, page, suffix='') => rows.map(([prompt,answer,why],i)=>{
+  const step = answer >= 1000000 ? 100000 : answer >= 2500 ? 1 : answer >= 100 ? 10 : Number.isInteger(answer) ? 2 : answer >= 1 ? .5 : .01;
+  const variations = [step,step * 2];
+  const options = [answer,...variations.map(n=>Number((answer+n).toFixed(4))),Number((answer+variations[1]*2).toFixed(4))];
+  const shift=i%4;
+  return pack(prompt,options.slice(shift).concat(options.slice(0,shift)).map(v=>v.toLocaleString('en-US',{maximumFractionDigits:4})+suffix),(4-shift)%4,why,chart,page);
+});
+const practiceSets = [
+ classify([
+  ['ชั่วโมงบินสะสมของนักบิน',0,'วัดเป็นจำนวนชั่วโมงได้'],['จุดหมายที่นักเรียนชอบระหว่างทะเลกับภูเขา',1,'คำตอบเป็นชื่อสถานที่'],['ผลผลิตข้าวหอมมะลิต่อไร่',0,'วัดปริมาณผลผลิตได้'],['แนวรายการโทรทัศน์ที่คนวัยทำงานชอบ',1,'คำตอบแบ่งเป็นหมวดรายการ'],['ระยะเวลาใช้อินเทอร์เน็ตต่อวัน',0,'วัดระยะเวลาได้'],['ร้อยละของน้ำตาลในนมเปรี้ยว',0,'เป็นสัดส่วนที่วัดและเปรียบเทียบได้'],['ชื่อผู้ให้บริการมือถือของลูกค้า',1,'เป็นชื่อกลุ่มผู้ให้บริการ'],['จำนวนนักเรียนที่ไปค่าย',0,'นับจำนวนคนได้'],['กิจกรรมในค่ายที่นักเรียนเลือก',1,'คำตอบเป็นชื่อกิจกรรม'],['ความเห็นต่อบริการห้องสมุดในรูปข้อความ',1,'คำตอบเป็นข้อความหรือหมวดความคิดเห็น']
+ ],['ข้อมูลเชิงปริมาณ','ข้อมูลเชิงคุณภาพ'],null,'187–191, 230'),
+ classify([
+  ['นักเรียนแต่ละคนชอบเที่ยวทะเลหรือภูเขา',0,'ความชอบของนักเรียนแต่ละคนอาจต่างกัน'],['นนท์ไปเที่ยวทะเลเมื่อวานหรือไม่',1,'ถามข้อเท็จจริงของนนท์ในวันเดียว'],['คนวัยทำงานแต่ละคนชอบรายการโทรทัศน์แนวใด',0,'มีคนหลายคนและแนวรายการหลายแบบ'],['นักบินแต่ละคนมีชั่วโมงบินสะสมเท่าไร',0,'นักบินแต่ละคนอาจมีประสบการณ์ต่างกัน'],['ข้าวหอมมะลิของแต่ละแปลงให้ผลผลิตต่อไร่เท่าไร',0,'แต่ละแปลงอาจให้ผลผลิตต่างกัน'],['ค่ายลูกเสือปีนี้เริ่มวันที่เท่าไร',1,'ถามวันเริ่มค่ายครั้งเดียว'],['เยาวชนไทยอายุ 12–18 ปีแต่ละคนใช้อินเทอร์เน็ตวันละเท่าไร',0,'ระยะเวลาอาจแตกต่างกันตามคน'],['นมเปรี้ยวแต่ละยี่ห้อมีน้ำตาลร้อยละเท่าไร',0,'ร้อยละของน้ำตาลอาจต่างกันตามผลิตภัณฑ์'],['เมื่อคืนเพื่อนคนหนึ่งหลับตอนกี่โมง',1,'กำหนดคนและคืนเดียว'],['นักเรียนแต่ละคนใน ม.1/1 นอนวันละกี่ชั่วโมงตลอดเดือนนี้',0,'เก็บหลายคนหลายวันและเวลาอาจต่างกัน']
+ ],['คำถามทางสถิติ','คำถามทั่วไป'],null,'187–191'),
+ classify([
+  ['นับลูกค้าที่เดินเข้าร้านแต่ละชั่วโมง',0,'สังเกตแล้วนับคนที่เข้ามาจริง'],['ศึกษาความใสของน้ำหลังใช้ผักตบชวาต่างระยะเวลา',2,'ทดลองแล้วบันทึกความใสในแต่ละช่วง'],['ถามความพอใจต่อห้องสมุดของนักเรียนในโรงเรียน',1,'ผู้ใช้บริการบอกความคิดเห็นได้โดยตรง'],['หาสถิติการใช้ไฟฟ้าของจังหวัดย้อนหลัง',3,'ใช้บันทึกของหน่วยงานด้านไฟฟ้า'],['นับรถที่ผ่านสี่แยกในชั่วโมงเร่งด่วน',0,'สังเกตและนับตามช่วงเวลาที่กำหนด'],['ถามว่าเพื่อนแต่ละคนมีสมาชิกในครอบครัวกี่คน',1,'ถามผู้ให้ข้อมูลแต่ละคน'],['หาจำนวนอุบัติเหตุช่วงปีใหม่ที่ผ่านไปแล้ว',3,'ใช้สถิติที่หน่วยงานรวบรวมในช่วงนั้น'],['วัดปริมาณสารกันบูดในตัวอย่างขนมปัง',2,'ใช้การตรวจวิเคราะห์ตัวอย่าง'],['หาจำนวนลูกค้ามือถือแต่ละค่ายจากรายงานที่เผยแพร่แล้ว',3,'ใช้ข้อมูลที่เก็บไว้แล้ว'],['สำรวจประเภทกีฬาที่เยาวชนชอบเล่นหลังเลิกเรียน',1,'เก็บคำตอบจากเยาวชนผ่านแบบสอบถาม']
+ ],['สังเกตและนับ','สอบถาม','ทดลองหรือวัด','ใช้บันทึกเดิม'],null,'192–193, 230'),
+ numeric([
+  ['ปู่และย่ารวมกันใช้ไข่กี่ฟองต่อสัปดาห์',2,'1 + 1 = 2'],['พ่อและแม่รวมกันใช้อย่างน้อยกี่ฟอง',6,'3 + 3 = 6'],['พ่อและแม่รวมกันใช้ได้มากที่สุดกี่ฟอง',8,'4 + 4 = 8'],['น้องน้ำตาลใช้กี่ฟองต่อสัปดาห์',7,'อ่านค่าของน้องน้ำตาลจากภาพ'],['ครอบครัวใช้ไข่อย่างน้อยกี่ฟอง',15,'2 + 6 + 7 = 15'],['ครอบครัวใช้ไข่ได้มากที่สุดกี่ฟอง',17,'2 + 8 + 7 = 17'],['ไข่ที่ซื้อขาดจากขั้นต่ำกี่ฟอง',3,'15 − 12 = 3'],['ถ้าซื้อให้ถึงจำนวนสูงสุด ต้องเพิ่มอีกกี่ฟอง',5,'17 − 12 = 5'],['ไข่ 7 ฟองให้พลังงานกี่กิโลแคลอรี ถ้าฟองละ 75',525,'7 × 75 = 525'],['ไข่ที่ซื้อ 12 ฟองให้พลังงานรวมกี่กิโลแคลอรี ถ้าฟองละ 75',900,'12 × 75 = 900']
+ ],eggs,'196–197'),
+ numeric([
+  ['น้ำมันดิบในประเทศปี 2556 คิดเป็นร้อยละเท่าไร',48,'อ่านค่าในประเทศของปี 2556'],['น้ำมันดิบต่างประเทศปี 2556 คิดเป็นร้อยละเท่าไร',52,'อ่านค่าต่างประเทศของปี 2556'],['น้ำมันดิบในประเทศปี 2557 คิดเป็นร้อยละเท่าไร',53,'อ่านค่าในประเทศของปี 2557'],['น้ำมันดิบต่างประเทศปี 2557 คิดเป็นร้อยละเท่าไร',47,'อ่านค่าต่างประเทศของปี 2557'],['น้ำมันดิบในประเทศปี 2558 คิดเป็นร้อยละเท่าไร',37,'อ่านค่าในประเทศของปี 2558'],['น้ำมันดิบต่างประเทศปี 2558 คิดเป็นร้อยละเท่าไร',63,'อ่านค่าต่างประเทศของปี 2558'],['ปี 2556 สองแหล่งต่างกันกี่จุดร้อยละ',4,'52 − 48 = 4'],['ปี 2557 สองแหล่งต่างกันกี่จุดร้อยละ',6,'53 − 47 = 6'],['ปี 2558 สองแหล่งต่างกันกี่จุดร้อยละ',26,'63 − 37 = 26'],['สัดส่วนในประเทศจากปี 2557 ถึง 2558 ลดลงกี่จุดร้อยละ',16,'53 − 37 = 16']
+ ],figures.oil,'198'),
+ numeric([
+  ['รายได้ปีแรกเท่ากับกี่พันบาท',300,'ปีแรกมีรายได้ 300,000 บาท'],['รายได้ปีที่ 2 เท่ากับกี่พันบาท',330,'ปีที่ 2 มีรายได้ 330,000 บาท'],['รายได้ปีที่ 2 เพิ่มจากปีแรกกี่พันบาท',30,'330 − 300 = 30'],['สองปีแรกรวมกันได้กี่พันบาท',630,'300 + 330 = 630'],['ปีที่ 3 มีรายได้กี่พันบาท',400,'อ่านจากแท่งปีที่ 3'],['ปีที่ 4 มีรายได้กี่พันบาท',390,'อ่านจากแท่งปีที่ 4'],['ปีที่ 4 น้อยกว่าปีที่ 3 กี่พันบาท',10,'400 − 390 = 10'],['ปีที่ 5 มีรายได้กี่พันบาท',420,'อ่านจากแท่งปีที่ 5'],['ปีที่ 6 มีรายได้กี่พันบาท',490,'อ่านจากแท่งปีที่ 6'],['รายได้ปีที่ 6 มากกว่าปีที่ 5 กี่พันบาท',70,'490 − 420 = 70']
+ ],figures.income,'205–206'),
+ numeric([
+  ['เงินเดือนรวมปีที่ 3 ก่อนบวกเงินพิเศษเป็นกี่พันบาท',360,'สองปีแรกต่างกัน 30 พันบาท ดังนั้น 330 + 30 = 360'],['เงินพิเศษที่ได้ในปีที่ 3 เป็นกี่พันบาท',40,'400 − 360 = 40'],['เงินเดือนรวมปีที่ 6 ก่อนบวกเงินพิเศษเป็นกี่พันบาท',450,'300 + 5 × 30 = 450'],['เงินพิเศษที่ได้ในปีที่ 6 เป็นกี่พันบาท',40,'490 − 450 = 40'],['ปีที่ 7 มีรายได้กี่พันบาท',480,'อ่านจากแท่งปีที่ 7'],['ปีที่ 8 มีรายได้กี่พันบาท',510,'อ่านจากแท่งปีที่ 8'],['เงินเดือนรวมปีที่ 9 ก่อนบวกเงินพิเศษเป็นกี่พันบาท',540,'300 + 8 × 30 = 540'],['เงินพิเศษในสามปีที่ได้รับรวมกันกี่พันบาท',120,'40 × 3 = 120'],['ปีที่ 10 มียอดรายได้กี่พันบาท',570,'อ่านจากแท่งปีที่ 10'],['รายได้สูงสุดตลอดสิบปีอยู่ในปีที่เท่าไร',9,'ยอดสูงสุด 580,000 บาท อยู่ที่แท่งปีที่ 9']
+ ],figures.income,'205–206'),
+ [
+  ...numeric([['ปีแรกที่แสดงในกราฟคือ พ.ศ. ใด',2551,'อ่านแกนนอนจากซ้าย'],['กราฟมีจุดข้อมูลกี่จุด',4,'หนึ่งจุดแทนหนึ่งปี']],figures.deer,'213'),
+  ...classify([['จุดต่ำสุดอยู่ในปีใด',0,'0.5062 ต่ำที่สุด'],['จุดสูงสุดอยู่ในปีใด',3,'0.6229 สูงที่สุด'],['ก่อนช่วงที่กราฟลดลง จุดเริ่มของช่วงคือปีใด',1,'จาก 2552 ไป 2553 กราฟลาดลง'],['หลังช่วงที่กราฟลดลง จุดปลายของช่วงคือปีใด',2,'ปลายช่วงลดลงคือ 2553']],['2551','2552','2553','2554'],figures.deer,'213'),
+  ...numeric([['พ.ศ. 2551 ความชุกชุมต่อ 1 กม. เท่ากับเท่าไร',.5062,'อ่านจุดแรก'],['พ.ศ. 2553 ความชุกชุมต่อ 1 กม. เท่ากับเท่าไร',.5246,'อ่านจุดปี 2553'],['ช่วง 2552–2553 ลดลงเท่าไร',.0403,'0.5649 − 0.5246 = 0.0403'],['ช่วง 2553–2554 เพิ่มขึ้นเท่าไร',.0983,'0.6229 − 0.5246 = 0.0983']],figures.deer,'213')
+ ],
+ numeric([
+  ['ผู้เสียชีวิตจากแผ่นดินไหวคิดเป็นร้อยละเท่าไร',63,'อ่านส่วนสีม่วง'],['ผู้เสียชีวิตจากอุทกภัยคิดเป็นร้อยละเท่าไร',8,'อ่านส่วนสีเขียว'],['ผู้เสียชีวิตจากพายุคิดเป็นร้อยละเท่าไร',5,'อ่านส่วนสีเหลือง'],['ภัยธรรมชาติอื่น ๆ คิดเป็นร้อยละเท่าไร',24,'อ่านส่วนสีชมพู'],['อุทกภัยกับพายุรวมเป็นร้อยละเท่าไร',13,'8 + 5 = 13'],['แผ่นดินไหวมีสัดส่วนมากกว่าภัยอื่น ๆ กี่จุดร้อยละ',39,'63 − 24 = 39'],['ถ้าไม่นับแผ่นดินไหว เหลือสัดส่วนรวมร้อยละเท่าไร',37,'100 − 63 = 37'],['สัดส่วนรวมของสองกลุ่มที่มีค่ามากที่สุดคือร้อยละเท่าไร',87,'63 + 24 = 87'],['อุทกภัยมากกว่าพายุกี่จุดร้อยละ',3,'8 − 5 = 3'],['รวมทุกส่วนในวงกลมได้ร้อยละเท่าไร',100,'63 + 8 + 5 + 24 = 100']
+ ],figures.disasters,'219'),
+ [
+  pack('ตั้งสัดส่วนของวัยทำงานไว้ที่ 60% แล้วเลือกมุมของส่วนนี้',['60°','144°','216°','360°'],2,'0.60 × 360° = 216°','slider','218'),
+  ...numeric([['ส่วนที่ไม่ใช่วัยทำงานคิดเป็นร้อยละเท่าไร',40,'100 − 60 = 40'],['ส่วนที่ไม่ใช่วัยทำงานมีมุมกี่องศา',144,'0.40 × 360° = 144°'],['มุมสองส่วนต่างกันกี่องศา',72,'216° − 144° = 72°'],['ถ้าประชากรทั้งหมด 65 ล้านคน วัยทำงานจะมีกี่ล้านคน',39,'65 × 0.60 = 39'],['ถ้าประชากรทั้งหมด 65 ล้านคน คนที่ไม่ใช่วัยทำงานจะมีกี่ล้านคน',26,'65 × 0.40 = 26']],workers,'218'),
+  ...numeric([['ประชากรอายุ 11–20 ปีคิดเป็นร้อยละเท่าไร',14.5,'อ่านจากภาพ'],['ประชากรที่อยู่นอกช่วงอายุ 11–20 ปีคิดเป็นร้อยละเท่าไร',85.5,'100 − 14.5 = 85.5'],['ส่วนของช่วงอายุ 11–20 ปีมีมุมกี่องศา',52.2,'0.145 × 360° = 52.2°'],['อายุ 11–20 ปีมีจำนวนกี่คนจากฐานประชากรในภาพ',9425000,'65,000,000 × 0.145 = 9,425,000']],pie,'218')
+ ],
+ [
+  pack("หมายเลขเสื้อของนักฟุตบอลเป็นข้อมูลประเภทใด",["เชิงปริมาณ เพราะเขียนเป็นตัวเลข","เชิงคุณภาพ เพราะใช้บอกว่าเป็นผู้เล่นคนใด","เชิงปริมาณ เพราะนำมาบวกกันได้","ไม่เป็นข้อมูล เพราะเป็นแค่หมายเลข"],1,"เลขบางอย่างใช้แทนชื่อ ไม่ได้บอกปริมาณ เช่น เบอร์ 10 ไม่ได้มากกว่าเบอร์ 5",null,'186–232'),
+  pack("จะสำรวจเรื่องการเดินทางมาโรงเรียน คำถามใดเป็นคำถามทางสถิติ",["ประตูโรงเรียนเปิดกี่โมง","วันนี้ครูเวรชื่ออะไร","โรงเรียนมีที่จอดรถกี่แห่ง","นักเรียน ม.1 แต่ละคนใช้เวลาเดินทางมาโรงเรียนกี่นาที"],3,"นักเรียนแต่ละคนตอบไม่เหมือนกัน จึงต้องเก็บข้อมูลจากหลายคน",null,'186–232'),
+  pack("อยากรู้ว่าถั่วงอกที่รดน้ำวันละ 1 ครั้งกับ 3 ครั้งสูงต่างกันหรือไม่ ควรเก็บข้อมูลด้วยวิธีใด",["ทดลองปลูกสองกลุ่ม แล้ววัดความสูงทุกวัน","ถามเพื่อนว่าชอบกินถั่วงอกหรือไม่","นับจำนวนถั่วงอกที่ขายในตลาด","เดาจากภาพในหนังสือ"],0,"ต้องควบคุมจำนวนครั้งที่รดน้ำแล้ววัดผลจริง จึงเป็นการทดลอง",null,'186–232'),
+  pack("จากแผนภูมิรูปภาพ แปลงหน้าอาคารมีต้นไม้มากกว่าแปลงริมรั้วกี่ต้น",["3","56","24","32"],2,"ต่างกัน 7 − 4 = 3 รูป จึงได้ 3 × 8 = 24","<div class=\"plot\"><b>ต้นไม้ที่ปลูก</b><div class=\"figure-row\"><span>แปลงริมรั้ว</span><div class=\"marks\"><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span></div></div><div class=\"figure-row\"><span>แปลงหน้าอาคาร</span><div class=\"marks\"><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span><span class=\"mark green\" aria-hidden=\"true\">🌳</span></div></div><p class=\"keyline\">🌳 1 รูป แทนต้นไม้ 8 ต้น</p></div>",'186–232'),
+  pack("จากแผนภูมิแท่ง ห้องที่เก็บขวดได้มากที่สุดเก็บได้มากกว่าห้องที่เก็บได้น้อยที่สุดกี่กิโลกรัม",["7","12","37","13"],3,"25 − 12 = 13","<div class=\"plot\"><b>ขวดรีไซเคิลที่เก็บได้</b><svg viewBox=\"0 0 400 156\" role=\"img\" aria-label=\"ม.1/1 18 ม.1/2 25 ม.1/3 12 ม.1/4 21\"><text x=\"4\" y=\"25\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/1</text><rect x=\"84\" y=\"6\" width=\"165.6\" height=\"27\" rx=\"5\" fill=\"#f7bcd6\"/><text x=\"257.6\" y=\"25\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">18 กก.</text><text x=\"4\" y=\"63\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/2</text><rect x=\"84\" y=\"44\" width=\"230\" height=\"27\" rx=\"5\" fill=\"#b5d8f7\"/><text x=\"322\" y=\"63\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">25 กก.</text><text x=\"4\" y=\"101\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/3</text><rect x=\"84\" y=\"82\" width=\"110.39999999999999\" height=\"27\" rx=\"5\" fill=\"#bee6c2\"/><text x=\"202.39999999999998\" y=\"101\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">12 กก.</text><text x=\"4\" y=\"139\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/4</text><rect x=\"84\" y=\"120\" width=\"193.2\" height=\"27\" rx=\"5\" fill=\"#d5bcf4\"/><text x=\"285.2\" y=\"139\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">21 กก.</text></svg></div>",'186–232'),
+  pack("จากแผนภูมิแท่ง ทั้งสี่ห้องเก็บขวดได้รวมกี่กิโลกรัม",["76","64","72","86"],0,"18 + 25 + 12 + 21 = 76","<div class=\"plot\"><b>ขวดรีไซเคิลที่เก็บได้</b><svg viewBox=\"0 0 400 156\" role=\"img\" aria-label=\"ม.1/1 18 ม.1/2 25 ม.1/3 12 ม.1/4 21\"><text x=\"4\" y=\"25\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/1</text><rect x=\"84\" y=\"6\" width=\"165.6\" height=\"27\" rx=\"5\" fill=\"#f7bcd6\"/><text x=\"257.6\" y=\"25\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">18 กก.</text><text x=\"4\" y=\"63\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/2</text><rect x=\"84\" y=\"44\" width=\"230\" height=\"27\" rx=\"5\" fill=\"#b5d8f7\"/><text x=\"322\" y=\"63\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">25 กก.</text><text x=\"4\" y=\"101\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/3</text><rect x=\"84\" y=\"82\" width=\"110.39999999999999\" height=\"27\" rx=\"5\" fill=\"#bee6c2\"/><text x=\"202.39999999999998\" y=\"101\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">12 กก.</text><text x=\"4\" y=\"139\" text-anchor=\"start\" font-size=\"15\" fill=\"#48306b\">ม.1/4</text><rect x=\"84\" y=\"120\" width=\"193.2\" height=\"27\" rx=\"5\" fill=\"#d5bcf4\"/><text x=\"285.2\" y=\"139\" text-anchor=\"start\" font-size=\"14\" fill=\"#48306b\">21 กก.</text></svg></div>",'186–232'),
+  pack("จากกราฟเส้น อุณหภูมิเริ่มลดลงหลังเวลาใด",["8 นาฬิกา","10 นาฬิกา","12 นาฬิกา","14 นาฬิกา"],2,"อุณหภูมิสูงสุด 35 องศาตอน 12 นาฬิกา แล้วลดเหลือ 33 องศา","<div class=\"plot\"><b>อุณหภูมิในสวนโรงเรียน</b><svg viewBox=\"0 0 366 232\" role=\"img\" aria-label=\"อุณหภูมิในสวนโรงเรียน อุณหภูมิ (6, 24) (8, 27) (10, 31) (12, 35) (14, 33)\"><path d=\"M44 190H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"195\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">0</text><path d=\"M44 169.375H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"174.375\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">5</text><path d=\"M44 148.75H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"153.75\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">10</text><path d=\"M44 128.125H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"133.125\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">15</text><path d=\"M44 107.5H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"112.5\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">20</text><path d=\"M44 86.875H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"91.875\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">25</text><path d=\"M44 66.25H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"71.25\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">30</text><path d=\"M44 45.625H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"50.625\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">35</text><path d=\"M44 25H354\" stroke=\"#d8cdec\"/><text x=\"37\" y=\"30\" text-anchor=\"end\" font-size=\"13\" fill=\"#48306b\">40</text><path d=\"M58 190V25\" stroke=\"#e6def4\"/><text x=\"58\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#48306b\">6</text><path d=\"M129.5 190V25\" stroke=\"#e6def4\"/><text x=\"129.5\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#48306b\">8</text><path d=\"M201 190V25\" stroke=\"#e6def4\"/><text x=\"201\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#48306b\">10</text><path d=\"M272.5 190V25\" stroke=\"#e6def4\"/><text x=\"272.5\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#48306b\">12</text><path d=\"M344 190V25\" stroke=\"#e6def4\"/><text x=\"344\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#48306b\">14</text><path d=\"M44 21V190H354\" fill=\"none\" stroke=\"#48306b\" stroke-width=\"2.5\"/><polyline points=\"58,91 129.5,78.62499999999999 201,62.125 272.5,45.625 344,53.875\" fill=\"none\" stroke=\"#7356ae\" stroke-width=\"3.5\"/><circle cx=\"58\" cy=\"91\" r=\"4\" fill=\"#7356ae\"/><circle cx=\"129.5\" cy=\"78.62499999999999\" r=\"4\" fill=\"#7356ae\"/><circle cx=\"201\" cy=\"62.125\" r=\"4\" fill=\"#7356ae\"/><circle cx=\"272.5\" cy=\"45.625\" r=\"4\" fill=\"#7356ae\"/><circle cx=\"344\" cy=\"53.875\" r=\"4\" fill=\"#7356ae\"/><text x=\"200\" y=\"228\" text-anchor=\"middle\" font-size=\"13\" fill=\"#48306b\">เวลา (นาฬิกา)</text></svg><small>แกนตั้ง: องศาเซลเซียส</small></div>",'186–232'),
+  pack("จากแผนภูมิรูปวงกลม ถ้ามีนักเรียนทั้งหมด 240 คน เลือกชุมนุมดนตรีกี่คน",["25","60","84","96"],1,"240 × 25 ÷ 100 = 60","<div class=\"plot plots-row\"><div class=\"slice\" style=\"background:conic-gradient(#f7bcd6 0 35%,#b5d8f7 0 60%,#bee6c2 0 82%,#d5bcf4 0 100%)\" aria-hidden=\"true\"></div><div><b>ชุมนุมที่นักเรียนเลือก</b><div class=\"legend\"><span><i style=\"--swatch:#f7bcd6\"></i>กีฬา 35%</span><span><i style=\"--swatch:#b5d8f7\"></i>ดนตรี 25%</span><span><i style=\"--swatch:#bee6c2\"></i>ศิลปะ 22%</span><span><i style=\"--swatch:#d5bcf4\"></i>ทำอาหาร 18%</span></div></div></div>",'186–232'),
+  pack("จากแผนภูมิรูปวงกลม ส่วนของชุมนุมกีฬามีมุมที่จุดศูนย์กลางกี่องศา",["126","35","63","140"],0,"35 ÷ 100 × 360 = 126","<div class=\"plot plots-row\"><div class=\"slice\" style=\"background:conic-gradient(#f7bcd6 0 35%,#b5d8f7 0 60%,#bee6c2 0 82%,#d5bcf4 0 100%)\" aria-hidden=\"true\"></div><div><b>ชุมนุมที่นักเรียนเลือก</b><div class=\"legend\"><span><i style=\"--swatch:#f7bcd6\"></i>กีฬา 35%</span><span><i style=\"--swatch:#b5d8f7\"></i>ดนตรี 25%</span><span><i style=\"--swatch:#bee6c2\"></i>ศิลปะ 22%</span><span><i style=\"--swatch:#d5bcf4\"></i>ทำอาหาร 18%</span></div></div></div>",'186–232'),
+  pack("แผนภูมิแท่งเปรียบเทียบคะแนน 92 กับ 95 โดยเริ่มแกนตั้งที่ 90 ผู้อ่านอาจเข้าใจผิดอย่างไร",["คิดว่าคะแนนสองจำนวนเท่ากัน","คิดว่าคะแนนเต็มคือ 90","คิดว่าคะแนนต่างกันมาก ทั้งที่ต่างกัน 3 คะแนน","คิดว่า 92 มากกว่า 95"],2,"แท่งหนึ่งสูง 2 หน่วยอีกแท่งสูง 5 หน่วย จึงดูต่างกันกว่าสองเท่า ต้องดูตัวเลขบนแกนเสมอ",null,'186–232')
+ ]
+];
+
+const $ = id => document.getElementById(id);
+// แยกผลตามบัญชีนักเรียน เพราะเครื่องเดียวกันอาจใช้หลายคน (mng-learner มาจาก backup.js)
+let learner = '';
+try { learner = JSON.parse(sessionStorage.getItem('mng-learner'))?.uid || ''; } catch {}
+const key = 'statistics-1-chapter-4-v2' + (learner ? '-' + learner : '');
+let state = { stars:{}, answers:{}, submitted:false };
+try { state = {...state,...JSON.parse(localStorage.getItem(key))}; } catch {}
+function save(){try {localStorage.setItem(key,JSON.stringify(state));} catch {}}
+let unit = null;
+let practiceIndex = 0;
+let question = 0;
+const letters = ['ก','ข','ค','ง'];
+const back = '<button class="btn" id="back">← เลือกหน่วย</button>';
+function renderPractice(focus=false){
+ const root = $('practice');
+ const count = i => practiceSets[i].filter((_,j)=>state.stars[i+'-'+j]).length;
+ if(unit === null){
+  root.innerHTML = '<div class="row heading"><h2>เลือกหน่วยท้ายคาบ</h2><p>สะสม '+units.reduce((total,_,i)=>total+count(i),0)+' / 110 ข้อ</p></div><div class="map">'+units.map((u,i)=>'<button class="unit" data-unit="'+i+'"><span class="tile" aria-hidden="true">'+u[2]+'</span><span><small>หน่วย '+(i+1)+' · '+count(i)+'/10 ข้อ</small><strong>'+u[0]+'</strong></span><b aria-hidden="true">'+(count(i)===10?'★':'›')+'</b></button>').join('')+'</div>';
+  root.querySelectorAll('[data-unit]').forEach(button=>button.onclick=()=>{
+   unit=Number(button.dataset.unit);
+   practiceIndex=Math.max(0,practiceSets[unit].findIndex((_,i)=>!state.stars[unit+'-'+i]));
+   renderPractice(true);
+  });
+  return;
+ }
+ const [name,title,icon]=units[unit];
+ const tasks=practiceSets[unit];
+ const {prompt,options,correct,why,chart,page}=tasks[practiceIndex];
+ const progressKey=unit+'-'+practiceIndex;
+ const slider='<div class="plot plots-row"><div class="slice" id="disk" aria-hidden="true"></div><div><label for="range">สัดส่วนวัยทำงาน <output id="ratio"></output></label><br><input id="range" type="range" min="0" max="100" value="30"></div></div>';
+ const sources=String(page).split(', ').map(part=>{
+  const group=parseInt(part,10)<199?'151-200':'201-250';
+  return '<a href="https://pubhtml5.com/zdig/udsc/basic/'+group+'" target="_blank" rel="noopener">คู่มือครู หน้า '+part+' ↗</a>';
+ }).join(' · ');
+ root.innerHTML='<div class="row heading">'+back+'<p>★ '+count(unit)+' / 10 ข้อ</p></div><div class="stage"><div class="stage-head"><span class="buddy" aria-hidden="true">'+icon+'</span><div><p>หน่วย '+(unit+1)+' · '+name+'</p><h2 id="stageTitle" tabindex="-1">'+title+'</h2></div></div><div class="pager" aria-label="เลือกข้อฝึก">'+tasks.map((_,i)=>'<button data-practice="'+i+'" '+(i===practiceIndex?'aria-current="true"':'')+' class="'+(state.stars[unit+'-'+i]?'filled':'')+'">'+(i+1)+'</button>').join('')+'</div><div class="exercise"><div class="question-box"><small>ข้อ '+(practiceIndex+1)+' / 10</small><p class="prompt">'+prompt+'</p><div class="bank">'+options.map((option,i)=>'<button class="chip" draggable="true" data-pick="'+i+'" aria-pressed="false">'+option+'</button>').join('')+'</div><div class="slot" id="slot" aria-live="polite">แตะคำตอบหรือลากมาวางที่นี่</div><div class="row"><button class="btn primary" id="check" disabled>ตรวจคำตอบ</button><button class="btn" id="nextUnit" '+(state.stars[progressKey]?'':'hidden')+'>'+(practiceIndex<9?'ข้อถัดไป →':unit<10?'ไปหน่วยถัดไป →':'ไปแบบทดสอบ →')+'</button></div><div class="feedback" id="feedback" role="status" hidden></div></div><div class="activity-art">'+sceneArt(unit,practiceIndex,prompt)+(chart==='slider'?slider:chart||'')+'</div></div><div class="exercise-source">'+sources+'</div></div>';
+ $('back').onclick=()=>{if(location.hash){location.href=$('siteBack').href;return;}const previous=unit;unit=null;renderPractice();root.querySelector('[data-unit="'+previous+'"]').focus();};
+ if(focus)$('stageTitle').focus();
+ root.querySelectorAll('[data-practice]').forEach(button=>button.onclick=()=>{practiceIndex=Number(button.dataset.practice);renderPractice(true);});
+ root.querySelectorAll('[data-value]').forEach(button=>{
+  const label=button.textContent.replace(/\s+/g,' ').trim();
+  button.setAttribute('aria-pressed','false');
+  button.onclick=()=>{
+   const open=button.getAttribute('aria-pressed')==='true';
+   button.setAttribute('aria-pressed',String(!open));
+   const output=button.querySelector('output');
+   if(output)output.textContent=open?'':button.dataset.value;
+   else button.textContent=open?label:label+' · '+button.dataset.value;
+  };
+ });
+ let choice=-1;
+ const chips=[...root.querySelectorAll('[data-pick]')];
+ function pick(index){
+  if(!Number.isInteger(index)||!(index in options))return;
+  choice=index;
+  chips.forEach((chip,i)=>chip.setAttribute('aria-pressed',String(i===index)));
+  $('slot').textContent=options[index];
+  $('check').disabled=false;
+  $('feedback').hidden=true;
+ }
+ chips.forEach((chip,i)=>{
+  chip.onclick=()=>pick(i);
+  chip.ondragstart=event=>event.dataTransfer.setData('text/plain',String(i));
+ });
+ $('slot').ondragover=event=>event.preventDefault();
+ $('slot').ondrop=event=>{event.preventDefault();const value=event.dataTransfer.getData('text/plain');if(/^\d+$/.test(value))pick(Number(value));};
+ if(chart==='slider'){
+  const refresh=()=>{
+   const percent=$('range').value;
+   $('ratio').textContent=percent+'%';
+   $('disk').style.background='conic-gradient(#80bc77 '+percent+'%, #e7def5 0)';
+   $('feedback').hidden=true;
+  };
+  $('range').oninput=refresh;
+  refresh();
+ }
+ $('check').onclick=()=>{
+  const feedback=$('feedback');
+  const sliderReady=chart!=='slider'||Number($('range').value)===60;
+  const passed=choice===correct&&sliderReady;
+  if(sliderReady)window.MNGBackup?.answer({part:'แบบฝึกทักษะ หน่วยที่ '+(unit+1)+' ข้อ '+(practiceIndex+1),item:prompt,answer:options[choice],ok:passed});
+  feedback.hidden=false;
+  feedback.classList.toggle('retry',!passed);
+  feedback.textContent=passed?'★ ถูกต้อง · '+why:sliderReady?'ลองอีกครั้ง ดูข้อมูลในภาพหรือโจทย์แล้วเลือกใหม่':'เลื่อนวงกลมให้ถึง 60% ก่อนตรวจ';
+  if(passed){
+   state.stars[progressKey]=true;save();
+   $('nextUnit').hidden=false;
+   root.querySelector('.heading p').textContent='★ '+count(unit)+' / 10 ข้อ';
+   root.querySelector('[data-practice="'+practiceIndex+'"]').classList.add('filled');
+  }
+ };
+ $('nextUnit').onclick=()=>{
+  if(practiceIndex<9)practiceIndex++;
+  else if(unit<10){unit++;practiceIndex=0;}
+  else if(location.hash){location.hash='quiz';return;}
+  else{showQuiz(true);return;}
+  renderPractice(true);
+ };
+}
+function renderQuiz(focus=false){
+ const root=$('quiz');
+ const total=Object.keys(state.answers).length;
+ if(state.submitted){
+  const score=quiz.filter((item,i)=>state.answers[i]===item[3]).length;
+  root.innerHTML='<div class="stage"><h2 id="quizTitle" tabindex="-1">คะแนน '+score+' / '+quiz.length+'</h2><button class="btn primary" id="restart">ทำใหม่</button><ol class="review">'+quiz.map((item,i)=>'<li><strong>'+item[1]+'</strong><br>คำตอบของคุณ '+letters[state.answers[i]]+' · เฉลย '+letters[item[3]]+' '+item[2][item[3]]+'<br>'+item[4]+'</li>').join('')+'</ol></div>';
+  $('restart').onclick=()=>{state.answers={};state.submitted=false;question=0;save();renderQuiz(true);};
+ }else{
+  const [unitIndex,prompt,options,,,chart]=quiz[question];
+  root.innerHTML='<div class="stage"><div class="stage-head"><span class="buddy" aria-hidden="true">'+units[unitIndex][2]+'</span><div><p>ข้อ '+(question+1)+' / '+quiz.length+' · ตอบแล้ว '+total+' ข้อ</p><h2 id="quizTitle" tabindex="-1">'+units[unitIndex][0]+'</h2></div></div><p class="prompt">'+prompt+'</p><div class="quiz-illustration">'+sceneArt(unitIndex,question,prompt)+(chart||'')+'</div><div class="answers">'+options.map((option,i)=>'<button class="choice" data-choice="'+i+'" aria-pressed="'+(state.answers[question]===i)+'"><b>'+letters[i]+'</b>'+option+'</button>').join('')+'</div><div class="pager" aria-label="เลือกข้อสอบ">'+quiz.map((_,i)=>'<button aria-label="ข้อ '+(i+1)+(i in state.answers?' ตอบแล้ว':'')+'" data-question="'+i+'" '+(i===question?'aria-current="true"':'')+' class="'+(i in state.answers?'filled':'')+'">'+(i+1)+'</button>').join('')+'</div><div class="row"><button class="btn" id="prev" '+(question===0?'disabled':'')+'>← ข้อก่อน</button><button class="btn" id="next" '+(question===quiz.length-1?'disabled':'')+'>ข้อถัดไป →</button><button class="btn primary" id="submit" '+(total!==quiz.length?'disabled':'')+'>ส่งแบบทดสอบ</button></div>'+(total!==quiz.length?'<small>ตอบอีก '+(quiz.length-total)+' ข้อเพื่อส่งตรวจ</small>':'')+'</div>';
+  root.querySelectorAll('[data-choice]').forEach(button=>button.onclick=()=>{
+   state.answers[question]=Number(button.dataset.choice);save();renderQuiz();
+   root.querySelector('[data-choice="'+button.dataset.choice+'"]').focus();
+  });
+  root.querySelectorAll('[data-question]').forEach(button=>button.onclick=()=>{question=Number(button.dataset.question);renderQuiz(true);});
+  $('prev').onclick=()=>{question--;renderQuiz(true);};
+  $('next').onclick=()=>{question++;renderQuiz(true);};
+  $('submit').onclick=()=>{
+   state.submitted=true;
+   state.score=quiz.filter((item,i)=>state.answers[i]===item[3]).length;
+   save();
+   quiz.forEach((item,i)=>window.MNGBackup?.answer({part:'แบบทดสอบบทที่ 4 ข้อ '+(i+1),item:item[1],answer:item[2][state.answers[i]],ok:state.answers[i]===item[3]}));
+   window.MNGBackup?.result({part:'คะแนนแบบทดสอบบทที่ 4',score:state.score,total:quiz.length});
+   renderQuiz(true);};
+ }
+ if(focus)$('quizTitle').focus();
+}
+function showQuiz(enabled){
+ $('practice').hidden=enabled;$('quiz').hidden=!enabled;
+ $('practiceTab').setAttribute('aria-pressed',String(!enabled));
+ $('quizTab').setAttribute('aria-pressed',String(enabled));
+ if(enabled)renderQuiz(true);
+}
+$('practiceTab').onclick=()=>showQuiz(false);
+$('quizTab').onclick=()=>showQuiz(true);
+// เปิดจากเมนูบนเว็บ: #practice-3 = แบบฝึกหน่วยที่ 3 อย่างเดียว, #quiz = แบบทดสอบอย่างเดียว ถ้าไม่มี # จะเห็นทั้งสองแท็บ
+function route(){
+ const found=location.hash.match(/^#(?:quiz|practice-(\d+))$/);
+ if(!found)return renderPractice();
+ const only=location.hash==='#quiz';
+ document.querySelector('nav').hidden=true;
+ $('lessonBack').hidden=true;
+ $('siteBack').hidden=false;
+ $('siteBack').href='../index.html#home/'+(only?'tests':'work/4');
+ $('siteBack').textContent=only?'← กลับหน้าแบบทดสอบ':'← กลับหน้าแบบฝึกทักษะ';
+ document.querySelector('.hero p').textContent=only?'แบบทดสอบประจำบท 20 ข้อ':'แบบฝึกทักษะ 11 หน่วย หน่วยละ 10 ข้อ';
+ if(!only&&units[found[1]-1]){
+  unit=found[1]-1;
+  practiceIndex=Math.max(0,practiceSets[unit].findIndex((_,i)=>!state.stars[unit+'-'+i]));
+ }
+ renderPractice();
+ showQuiz(only);
+}
+addEventListener('hashchange',route);
+route();
+</script>
+<script src="practice-fit.js"></script>
+</body></html>

@@ -5,7 +5,8 @@ function teacherLogin() {
   return accountScene("เข้าสู่ระบบครู", `
     <form data-form="teacher">
       <label>ชื่อเข้าระบบครู<input type="text" name="name" required autocomplete="username" autocapitalize="none" placeholder="123 หรืออีเมลครู"></label>
-      <label>รหัสผ่าน MNG<input name="code" required type="password" autocomplete="current-password" placeholder="รหัสผ่านสำหรับเว็บนี้"></label>
+      <label for="teacher-password">รหัสผ่าน MNG</label>
+      <div class="password-field"><input id="teacher-password" name="code" required type="password" autocomplete="current-password" placeholder="รหัสผ่านสำหรับเว็บนี้">${passwordEye}</div>
       <button class="login-submit">เข้าสู่ระบบครู</button>
       <button class="secondary" name="action" value="reset" formnovalidate>ตั้งรหัสผ่านครั้งแรก / ลืมรหัสผ่าน</button>
       <button class="secondary" name="action" value="verify">ส่งอีเมลยืนยันบัญชี</button>

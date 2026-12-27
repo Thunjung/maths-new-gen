@@ -1,0 +1,116 @@
+/* Keeps every exercise and quiz question on one screen, without scrolling. practice-fit.js sizes the pictures. */
+main { display: flex; flex-direction: column; min-height: calc(100vh / var(--page, 1)); min-height: calc(100dvh / var(--page, 1)); padding-bottom: 12px; }
+header { padding: 10px 0; }
+nav { padding: 10px 0; }
+.hero { padding: 8px 24px; border-radius: 18px; box-shadow: 0 4px 0 #d7e5c0; }
+.hero > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.hero h1 { margin: 0; font-size: clamp(20px, 2.6vw, 30px) !important; line-height: 1.35 !important; letter-spacing: -.015em; }
+.hero-art { width: 92px; }
+.hero-art :is(svg, img) { display: block; width: 100% !important; height: 58px !important; object-fit: contain; }
+footer { margin-top: auto; padding: 12px 0 0; }
+#practice, #quiz { margin-top: 12px; }
+.heading { margin: 0 0 8px; }
+.stage { padding: 16px 20px; }
+
+[data-screen="question"] footer { display: none; }
+[data-screen="question"] :is(#practice, #quiz) { flex: 1; display: flex; flex-direction: column; }
+[data-screen="question"] .stage { flex: 1; display: grid; align-content: start; gap: 12px 24px; }
+[data-screen="question"] .stage > * { margin: 0; min-width: 0; }
+[data-screen="question"] .stage-head { padding: 8px 12px; }
+.stage-head .buddy { width: 44px; height: 46px; min-width: 0; border-radius: 13px; }
+.stage-head p { font-size: 15px; line-height: 1.4; }
+.stage-head h2 { font-size: clamp(17px, 2vw, 21px); line-height: 1.4; }
+.pager { margin: 0; }
+
+/* Pictures: --art shrinks them only as far as the screen needs. */
+.cartoon-scene { width: calc(100% * var(--art, 1)) !important; max-width: 100%; margin: 0 auto !important; }
+.activity-art, .quiz-illustration { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; margin: 0; }
+.activity-art .plot, .quiz-illustration .plot { margin: 0; justify-self: center; }
+.is-beside { grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); align-items: center; }
+.is-chart-only .cartoon-scene { display: none; }
+
+@media (min-width: 701px) {
+  #practice .stage { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  #practice .stage > :is(.exercise, .exercise-source) { grid-column: 1 / -1; }
+  .question-box .prompt { margin: 2px 0 8px; }
+  .slot { min-height: 46px; padding: 6px; }
+  .bank { margin: 8px 0; }
+  #quiz .stage { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr auto; }
+  #quiz .stage > :is(.stage-head, .pager) { grid-column: 1 / -1; }
+  #quiz .stage > .quiz-illustration { grid-column: 2; grid-row: 2 / span 4; }
+  #quiz .stage > :is(.prompt, .answers, .row, small) { grid-column: 1; }
+  #quiz .stage > small { grid-row: 5; }
+  #quiz .stage > .pager { grid-row: 6; justify-content: center; }
+  [data-screen="review"] #quiz .stage { display: block; }
+}
+@media (max-width: 700px) {
+  main { width: min(1120px, calc(100% - 20px)); padding-bottom: 8px; }
+  header { padding: 6px 0; font-size: 14px; }
+  .hero { padding: 4px 14px; border-radius: 14px; }
+  .hero-art, .hero p { display: none; }
+  .hero h1 { font-size: 18px !important; }
+  #practice, #quiz { margin-top: 8px; }
+  .stage { padding: 10px; border-radius: 16px; }
+  [data-screen="question"] .stage { gap: 8px; }
+  [data-screen="question"] .stage-head { padding: 5px 8px; gap: 9px; }
+  .stage-head .buddy { width: 34px; height: 36px; border-width: 2px; font-size: 16px; }
+  .stage-head p { font-size: 13px; }
+  .stage-head h2 { font-size: 15px; }
+  .prompt { margin-bottom: 0; font-size: 17px; }
+  .answers { grid-template-columns: 1fr 1fr; }
+  .answers .choice { padding: 7px 8px; gap: 7px; }
+  .pager { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+  .pager button { min-width: 0; padding: 3px 0; }
+  .btn { padding: 7px 12px; }
+  .stage .row { gap: 8px; }
+  .exercise { gap: 8px; }
+  .bank { margin: 6px 0; gap: 6px; }
+  .chip { padding: 6px 10px; }
+  /* The chosen answer is already coloured, and dragging needs a mouse. */
+  .slot { display: none; }
+  [data-screen="question"] .hero { display: none; }
+  .question-box .row, .feedback { margin-top: 8px; }
+  .feedback { padding: 8px 10px; }
+}
+/* Short windows, such as a small laptop with many browser bars. */
+@media (min-width: 701px) and (max-height: 740px) {
+  main { padding-bottom: 8px; }
+  header { padding: 4px 0; font-size: 15px; }
+  nav { padding: 6px 0; }
+  nav button { padding: 5px 14px; }
+  .hero { padding: 2px 20px; }
+  .hero-art { width: 64px; }
+  .hero-art :is(svg, img) { height: 38px !important; }
+  #practice, #quiz { margin-top: 8px; }
+  .heading { margin-bottom: 6px; }
+  .heading .btn { padding: 4px 14px; }
+  .stage { padding: 10px 16px; }
+  [data-screen="question"] .stage { gap: 8px 20px; }
+  [data-screen="question"] .stage-head { padding: 4px 10px; }
+  .stage-head .buddy { width: 38px; height: 40px; }
+  .stage .row { margin-top: 8px; }
+  .prompt { font-size: 18px; }
+  .feedback { margin-top: 8px; padding: 8px 12px; }
+  .choice { padding: 7px 12px; }
+  .unit { min-height: 0; padding: 9px 12px; }
+}
+/* Roomy windows: larger text and buttons fill the space. */
+@media (min-width: 1000px) and (min-height: 760px) {
+  main { width: min(1280px, calc(100% - 32px)); }
+  .stage { padding: 22px 26px; }
+  [data-screen="question"] .stage { gap: 16px 30px; }
+  .stage-head .buddy { width: 52px; height: 54px; }
+  .stage-head h2 { font-size: 23px; }
+  .prompt { font-size: 26px; }
+  .question-box .prompt { margin: 4px 0 14px; }
+  .answers { gap: 12px; }
+  .choice { padding: 18px 16px; font-size: 19px; }
+  .bank { gap: 12px; margin: 14px 0; }
+  .chip { padding: 12px 20px; font-size: 19px; }
+  .slot { min-height: 64px; font-size: 19px; }
+  .stage .btn { padding: 11px 20px; font-size: 17px; }
+  .stage .row { margin-top: 16px; }
+  .feedback { margin-top: 16px; padding: 14px 16px; font-size: 18px; }
+  .pager { gap: 8px; }
+  .pager button { min-width: 42px; padding: 8px 5px; }
+}

@@ -3,7 +3,7 @@
 const lastStudentKey = 'mng-last-student-id';
 const kinds = { warmup:'เปิดคาบ', pre:'Pre-test', explain:'อธิบาย', activity:'กิจกรรมโต้ตอบ', work:'ส่งงาน', post:'Post-test' };
 const curriculum = [
-  {title: 'สมการเชิงเส้นตัวแปรเดียว', ready: true, units: [
+  {title: 'สมการเชิงเส้นตัวแปรเดียว', ready: true, practice: {page: '1-practice', saved: 'chapter-1-practice-v1', each: 10, quiz: 20}, units: [
     ['เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 1'],
     ['เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 2'],
     ['สมการและคำตอบของสมการ'],
@@ -12,7 +12,7 @@ const curriculum = [
     ['โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 1'],
     ['โจทย์ปัญหาเกี่ยวกับสมการเชิงเส้นตัวแปรเดียว ตอนที่ 2'],
   ]},
-  {title: 'อัตราส่วน สัดส่วน และร้อยละ', ready: true, units: [
+  {title: 'อัตราส่วน สัดส่วน และร้อยละ', ready: true, practice: {page: '2-practice', saved: 'chapter-2-practice-v1', each: 10, quiz: 20}, units: [
     ['อัตราส่วน'],
     ['อัตราส่วนของจำนวนหลาย ๆ จำนวน', {title: 'เล่นเกมซุ้มน้ำมอนสเตอร์', file: '2-2-game'}],
     ['สัดส่วน'],
@@ -22,7 +22,7 @@ const curriculum = [
     ['ร้อยละ'],
     ['โจทย์ปัญหาร้อยละ'],
   ]},
-  {title: 'กราฟและความสัมพันธ์เชิงเส้น', ready: true, units: [
+  {title: 'กราฟและความสัมพันธ์เชิงเส้น', ready: true, practice: {page: '3-practice', saved: 'chapter-3-practice-v1', each: 10, quiz: 20}, units: [
     ['กราฟ ตอนที่ 1 : กราฟและความสัมพันธ์เชิงเส้น'],
     ['กราฟ ตอนที่ 2 : แผนที่ค่ายกับกราฟน้ำฝน'],
     ['กราฟ ตอนที่ 3 : ระบบพิกัดฉากบนจอสัมผัส'],
@@ -31,7 +31,7 @@ const curriculum = [
     ['กราฟ ตอนที่ 6 : กระปุกออมสินกับเส้นตรงยิงดาว'],
     ['กราฟ ตอนที่ 7 : โรงหนังชุมชนกับสรุปทั้งบท'],
   ]},
-  {title: 'สถิติ (1)', ready: true, page: '4-statistics', topics: ['1', '2', '3', '4', '4-5', '5', '5-5', '6', '7', '7-5', '8'], units: [
+  {title: 'สถิติ (1)', ready: true, practice: {page: '4-statistics-practice', saved: 'statistics-1-chapter-4-v2', each: 10, quiz: 20}, page: '4-statistics', topics: ['1', '2', '3', '4', '4-5', '5', '5-5', '6', '7', '7-5', '8'], units: [
     ['ข้อมูลและประเภทของข้อมูล'],
     ['คำถามทางสถิติ'],
     ['การเก็บรวบรวมข้อมูล'],
@@ -110,7 +110,8 @@ let timer;
 function message(text) {
   clearTimeout(timer);
   status.textContent = text;
-  timer = setTimeout(() => { status.textContent = ''; }, 3500);
+  // Long messages stay longer, so there is time to read them.
+  timer = setTimeout(() => { status.textContent = ''; }, Math.max(3500, text.length * 90));
 }
 const mutate=classroom.save;
 function selectRoom(value) {
@@ -121,9 +122,16 @@ function go(hash) {
   if (location.hash === '#' + hash) render();
   else location.hash = hash;
 }
+// A step that cannot be undone asks once more on the spot. Holds the button's key while it is asking.
+let asking = '';
 const button = (text, action, style = '') => `<button type="button" class="${style}" data-action="${action}">${text}</button>`;
 const link = (text, hash, style = '') => `<a class="button ${style}" href="#${hash}">${text}</a>`;
+const passwordEye = `<button type="button" class="password-toggle" aria-label="แสดงรหัสผ่าน" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+          </button>`;
 const title = (heading, text) => `<header class="page-title"><h1>${heading}</h1><p class="muted">${text}</p></header>`;
+// Same heading with the tab's own picture. The pictures are listed in tab-banners.css.
+const tabBanner = (tab, heading, text) => `<header class="tab-banner" data-tab="${tab}"><h1>${heading}</h1><p>${text}</p></header>`;
 const labelling = index => String.fromCharCode(65 + index);
 function welcome() {
   return `<section class="welcome">
@@ -194,9 +202,7 @@ function login() {
         <label for="login-password">รหัสผ่าน</label>
         <div class="password-field">
           <input id="login-password" name="code" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required>
-          <button type="button" class="password-toggle" aria-label="แสดงรหัสผ่าน" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
-          </button>
+          ${passwordEye}
         </div>
         <button class="login-submit">เข้าสู่ระบบ</button>
       </form>
@@ -215,9 +221,11 @@ function signup() {
         <label>ห้องเรียน
           <select name="room" required><option value="">${Object.keys(read().rooms).length?"เลือกห้องเรียน":"รอครูเปิดห้องเรียน"}</option>${roomOptions(read(), '')}</select>
         </label>
-        <label>รหัสผ่านเข้าสู่ระบบ
-          <input name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" minlength="6" maxlength="128" required>
-        </label>
+        <label for="signup-password">รหัสผ่านเข้าสู่ระบบ</label>
+        <div class="password-field">
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" minlength="6" maxlength="128" required>
+          ${passwordEye}
+        </div>
         <small>สมัครแล้วเข้าใช้งานและเข้าห้องที่เลือกได้ทันที</small>
         <button class="login-submit">สมัครใช้งาน</button>
       </form>
@@ -247,7 +255,7 @@ function teacherRoster(data) {
     const submitted = assigned.filter(({run, index}) => Object.hasOwn(run.answers[index] || {}, student)).length;
     const percent = assigned.length ? Math.round(submitted * 100 / assigned.length) : null;
     return `<tr>
-      <th scope="row">${escape(name)}</th>
+      <th scope="row">${rooms.length ? `<a href="#analytics/${encodeURIComponent(account.uid)}">${escape(name)}</a>` : escape(name)}</th>
       <td class="roster-id">${escape(id)}</td>
       <td>${links.map(m=>escape(m.room)).join(' · ')||'—'}</td>
       <td>${links.map(m=>m.approved?'เข้าห้องได้':'รออนุมัติ').join(' · ')||'ยังไม่ขอเข้าห้อง'}</td>
@@ -278,7 +286,8 @@ function teacherHome(data) {
   return title('พื้นที่ครู', 'เตรียมสไลด์ เปิดห้อง และคุมกิจกรรมจากชุดเดียว') +
     `<div class="actions">${link('สร้างคาบ','new')}${live ? link('กลับไปคุมคาบ','teach','secondary') : ''}</div>
     <div class="columns space"><section class="panel stack"><h2>คาบและแม่แบบ</h2>
-    ${Object.entries(data.plans).map(([id, plan]) => `<div class="row"><div><h3>${planName(plan)}</h3><p class="muted">${escape(plan.chapter)} · ${plan.slides.length} สไลด์${plan.template ? ' · แม่แบบ' : ''}</p></div><div class="actions">${link('แก้ไข','edit/'+id,'secondary')}${plan.template ? button('ใช้แม่แบบ','copy/'+id,'quiet') : ''}</div></div>`).join('') || '<p class="muted">เริ่มจากสร้างคาบแรก แล้วเพิ่มเนื้อหาของคุณเอง</p>'}</section>
+    ${Object.entries(data.plans).map(([id, plan]) => `<div class="row"><div><h3>${planName(plan)}</h3><p class="muted">${escape(plan.chapter)} · ${plan.slides.length} สไลด์${plan.template ? ' · แม่แบบ' : ''}</p></div><div class="actions">${link('แก้ไข','edit/'+id,'secondary')}${plan.template ? button('ใช้แม่แบบ','copy/'+id,'quiet') : ''}${asking === 'plan-'+id ?
+      `<span>ลบเลยไหม ผลของคาบที่สอนแล้วยังอยู่</span>${button('ลบ','unplan/'+id)}${button('ไม่ลบ','ask','secondary')}` : button('ลบ','ask/plan-'+id,'secondary')}</div></div>`).join('') || '<p class="muted">เริ่มจากสร้างคาบแรก แล้วเพิ่มเนื้อหาของคุณเอง</p>'}</section>
     <section class="panel stack"><h2>ห้องเรียน</h2><label>ห้องปัจจุบัน<select id="room-select">${roomOptions(data, room)}</select></label>
       <form data-form="room"><label>ชื่อห้องใหม่ (แสดงในหน้าสมัคร)<input name="name" required maxlength="60"></label><label>รหัสห้อง<input name="code" required pattern="[A-Za-z0-9]{4,12}" maxlength="12"></label><button class="secondary">เพิ่มห้อง</button></form></section></div>`;
 }
@@ -302,7 +311,7 @@ function editor(data, id) {
         ${item.type==='activity' ? `<label><span><input type="checkbox" name="graph-${i}" ${item.graph?'checked':''}> เพิ่มกราฟที่ปรับความเร็วได้</span></label>` : ''}
         <div class="actions">${i ? button('เลื่อนขึ้น','move/'+i+'/up','secondary') : ''}${i+1<plan.slides.length ? button('เลื่อนลง','move/'+i+'/down','secondary') : ''}${button('นำออก','remove/'+i,'secondary')}</div></fieldset>`).join('')}
       <label>เพิ่มบล็อก<select name="block">${Object.entries(kinds).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}</select></label>
-      <div class="actions">${button('เพิ่มสไลด์','add','quiet')}<button>บันทึก</button></div></form>
+      <div class="actions">${button('เพิ่มสไลด์','add','quiet')}<button>บันทึก</button><span class="muted" data-draft role="status">ระบบบันทึกให้เองระหว่างพิมพ์</span></div></form>
       <aside class="panel stack"><h2>พร้อมสำหรับคาบ</h2><p class="muted">${plan.slides.length} สไลด์ · เลือกห้องจากฟอร์มก่อนเปิด</p>
       ${button('ดูตัวอย่างนักเรียน','preview','secondary')}${button('บันทึกเป็นแม่แบบ','template','secondary')}${button('เปิดคาบ','start')}</aside></div>`;
 }
@@ -348,16 +357,26 @@ function preview(data, id, index) {
 function number(results, index) {
   return Object.values(results[index] || {}).length;
 }
+// Nothing is open in the chosen room: say so, and point to what can be opened.
+function teachWaiting(data) {
+  const open = Object.entries(data.rooms).filter(([code, info]) => code !== room && data.runs[info.active]);
+  return title('คุมคาบ', 'หน้านี้ใช้ควบคุมคาบที่เปิดอยู่') + `<section class="panel stack">
+    <label>ห้องเรียน<select id="room-select">${roomOptions(data, room)}</select></label>
+    <p>ห้องนี้ยังไม่มีคาบเปิดอยู่ เลือกคาบที่เตรียมไว้แล้วกด เปิดคาบ</p>
+    ${open.map(([code, info]) => `<div class="row"><p>${escape(info.name)} กำลังเปิด <strong>${planName(data.runs[info.active].plan)}</strong></p>${button('ไปคุมคาบนี้', 'room/'+code)}</div>`).join('')}
+    <div class="actions">${link('เลือกคาบ', 'lessons')}${link('เลือกชุด Idea Live', 'idea', 'secondary')}</div></section>`;
+}
 function teach(data) {
   const run = currentRun(data);
-  if (!run) return teacherHome(data);
+  if (!run) return teachWaiting(data);
   const item = run.plan.slides[run.index];
   const responses = run.answers[run.index] || {};
   const attendees = Object.entries(run.attendance);
   return title(planName(run.plan), `${escape(currentRoom(data).name)} · สไลด์ ${run.index+1} จาก ${run.plan.slides.length}`) +
     `<div class="columns"><article class="panel stack">${material(item)}
     <div class="actions">${run.index ? button('ก่อนหน้า','step/back','secondary') : ''}${run.index+1<run.plan.slides.length ? button('ถัดไป','step/next','secondary') : ''}</div>
-    <div class="actions">${canAnswer(item) ? button(run.open ? 'ปิดรับคำตอบ' : 'เปิดให้ตอบ','toggle') : ''}${canAnswer(item) ? button(run.reveal ? 'ซ่อนผลรวม' : 'เปิดผลรวม','reveal','secondary') : ''}${button('จบคาบ','end','secondary')}</div>
+    <div class="actions">${canAnswer(item) ? button(run.open ? 'ปิดรับคำตอบ' : 'เปิดให้ตอบ','toggle') : ''}${canAnswer(item) ? button(run.reveal ? 'ซ่อนผลรวม' : 'เปิดผลรวม','reveal','secondary') : ''}${asking === 'end-'+run.id ? '' : button('จบคาบ','ask/end-'+run.id,'secondary')}</div>
+    ${asking === 'end-'+run.id ? `<div class="actions"><span>จบแล้วเปิดคาบนี้ต่อไม่ได้ จบเลยไหม</span>${button('จบคาบเลย','end')}${button('ยังไม่จบ','ask','secondary')}</div>` : ''}
     ${run.reveal ? aggregate(item,responses) : ''}</article>
     <aside class="panel stack"><h2>สถานะคาบ</h2><div class="metrics"><div class="metric"><strong>${attendees.length}</strong> เช็กชื่อแล้ว</div><div class="metric"><strong>${number(run.answers,run.index)}</strong> ส่งแล้ว</div></div>
     ${attendees.map(([name,entry])=>`<div class="row"><span>${escape(name)} · ${new Date(entry.at).toLocaleTimeString('th-TH')}</span>${button('ยกเลิกเช็กชื่อ','attendance/'+encodeURIComponent(name),'secondary')}</div>`).join('')}
@@ -415,7 +434,12 @@ function studentGradePicker() {
   </section>`;
 }
 
+// The chapter opened last, so coming back from a lesson does not start from chapter 1 again.
+const chapterKey = 'mng-chapter';
 function studentCurriculum() {
+  const next = termUnits().find(key => !classroom.profile().finished?.[key]);
+  const saved = sessionStorage.getItem(chapterKey);
+  const current = saved === null ? Number((next || '1').split('-')[0]) - 1 : Number(saved);
   const styles = ['game-equations', 'game-ratios', 'game-graphs', 'game-stats'];
   return `<div class="curriculum-page">
     <header class="curriculum-banner">
@@ -424,7 +448,7 @@ function studentCurriculum() {
       ${link('← กลับไปเลือกชั้นเรียน', 'home/lessons', 'secondary')}
     </header>
     ${curriculum.map(({title, ready, page, topics, units}, index) =>
-      `<details class="curriculum-chapter ${styles[index] || ''}" ${index === 0 ? 'open' : ''}>
+      `<details class="curriculum-chapter ${styles[index] || ''}" data-chapter="${index}" ${index === current ? 'open' : ''}>
         <summary><span class="curriculum-number" aria-hidden="true">${index + 1}</span>
           <span><strong>บทที่ ${index + 1} ${escape(title)}</strong><small>${units.length} หน่วยย่อย${ready ? ' · เข้าเรียนได้แล้ว' : ' · กำลังเตรียมบทเรียน'}</small></span>
           <img src="chapter-art-${index + 1}.svg" alt="" width="220" height="120">
@@ -432,7 +456,8 @@ function studentCurriculum() {
         <ol>${units.map(([name, game], unit) => {
           const file = page ? `${page}.html#${topics[unit]}` : `${index + 1}-${unit + 1}.html`;
           const label = ready ? `<a class="unit-link" href="lessons/${file}">${escape(name)}</a>` : `<span>${escape(name)}</span>`;
-          const done = classroom.profile().finished?.[`${index + 1}-${unit + 1}`] ? '<span class="unit-done">✓ เรียนจบแล้ว</span>' : '';
+          const done = classroom.profile().finished?.[`${index + 1}-${unit + 1}`] ? '<span class="unit-done">✓ เรียนจบแล้ว</span>' :
+            next === `${index + 1}-${unit + 1}` ? '<span class="unit-done unit-next">เรียนต่อที่นี่</span>' : '';
           return `<li><span class="unit-number" aria-hidden="true">${unit + 1}</span><div>${label}${done}${game ? `<a class="unit-game" href="lessons/${game.file}.html">${escape(game.title)}</a>` : ''}</div></li>`;
         }).join('')}
           <li class="unit-labs"><span class="unit-number" aria-hidden="true">★</span><div><a class="unit-link" href="#games">ไปห้องทดลอง</a><small>ลองปรับค่า แล้วดูว่าเกิดอะไรขึ้น</small></div></li>
@@ -466,16 +491,79 @@ function studentRoom(data) {
     ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>`;
 }
 
+// Exercises and quizzes that students can do any time. Progress stays in this browser, one record per student.
+const practiceChapters = () => curriculum.flatMap((chapter, index) => {
+  if (!chapter.practice) return [];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(`${chapter.practice.saved}-${session.cloudUid}`)) || {}; } catch {}
+  return [{...chapter, ...chapter.practice, index, saved}];
+});
+const practiceStyles = ['game-equations', 'game-ratios', 'game-graphs', 'game-stats'];
+
+function chapterExercises() {
+  const chapters = practiceChapters(), last = sessionStorage.getItem(chapterKey);
+  // Open one chapter only: the last one opened, or the furthest one with progress.
+  const current = last !== null ? Number(last) : chapters.findLast(({saved}) => Object.keys(saved.stars || {}).length)?.index ?? 0;
+  return chapters.map(({title: name, page, each, units, index, saved}) => {
+    const done = units.map((_, unit) => Array.from({length: each}, (_, i) => saved.stars?.[`${unit}-${i}`]).filter(Boolean).length);
+    return `<details class="curriculum-chapter ${practiceStyles[index]}" data-chapter="${index}" ${index === current ? 'open' : ''}>
+      <summary><span class="curriculum-number" aria-hidden="true">${index + 1}</span>
+        <span><strong>บทที่ ${index + 1} ${escape(name)}</strong><small>${units.length} หน่วย หน่วยละ ${each} ข้อ · ทำถูกแล้ว ${done.reduce((sum, n) => sum + n, 0)} / ${units.length * each} ข้อ</small></span>
+        <img src="chapter-art-${index + 1}.svg" alt="" width="220" height="120"></summary>
+      <ol>${units.map(([unitName], unit) => `<li><span class="unit-number" aria-hidden="true">${unit + 1}</span><div>
+        <a class="unit-link" href="lessons/${page}.html#practice-${unit + 1}">${escape(unitName.split(' : ').pop())}</a>
+        ${done[unit] ? `<span class="unit-done">${done[unit] === each ? '✓ ครบ' : done[unit] + ' /'} ${each} ข้อ</span>` : ''}</div></li>`).join('')}</ol>
+    </details>`;
+  }).join('');
+}
+
+function chapterQuizzes() {
+  const rows = practiceChapters().map(({title: name, page, quiz, index, saved}) => {
+    const answered = Object.keys(saved.answers || {}).length;
+    const note = saved.submitted ? `ได้ ${saved.score} / ${quiz} คะแนน` : answered ? `ตอบแล้ว ${answered} / ${quiz} ข้อ` : `${quiz} ข้อ`;
+    return `<div class="row"><div><h3>บทที่ ${index + 1} ${escape(name)}</h3><p class="muted">${note}</p></div>
+      <a class="button" href="lessons/${page}.html#quiz">${saved.submitted ? 'ดูคะแนนและเฉลย' : answered ? 'ทำต่อ' : 'เริ่มทำแบบทดสอบ'}</a></div>`;
+  });
+  return `<section class="panel stack"><h2>แบบทดสอบประจำบท</h2>${rows.join('')}</section>`;
+}
+
 function studentTests(data) {
   const joined = session.rooms.includes(room);
   const run = joined ? currentRun(data) : null;
   const tests = joined ? Object.entries(data.runs).filter(([, record]) => record.room === room && record.ended &&
     Object.hasOwn(record.attendance, session.name) && record.plan.slides.some(isTest))
     .sort(([, a], [, b]) => b.ended - a.ended) : [];
-  return title('แบบทดสอบ', 'แบบทดสอบก่อนเรียนและหลังเรียน') + `<section class="panel stack">
+  return tabBanner('tests', 'แบบทดสอบ', 'แบบทดสอบประจำบท ก่อนเรียน และหลังเรียน') + `<div class="stack">${chapterQuizzes()}<section class="panel stack"><h2>แบบทดสอบในคาบ</h2>
     <p class="muted">${run && isTest(run.plan.slides[run.index]) ? 'แบบทดสอบอยู่ในคาบปัจจุบัน' : 'ทำแบบทดสอบได้เมื่อคุณครูเปิดในคาบ'}</p>
+    ${run && isTest(run.plan.slides[run.index]) ? Object.hasOwn(run.attendance, session.name) ? link('ไปทำแบบทดสอบ', 'live') : button('เข้าคาบและทำแบบทดสอบ', 'checkin') : ''}
     ${tests.map(([id, record]) => `<div class="row"><p>${planName(record.plan)}</p>${link('ดูคะแนน', 'summary/'+id, 'secondary')}</div>`).join('')}
-    ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>`;
+    ${link('กลับหน้าหลัก', 'home', 'secondary')}</section></div>`;
+}
+
+// Work to hand in, work sent back, and work waiting for the teacher, from every room the student is in.
+function studentWork(data) {
+  const work = Object.entries(data.runs).filter(([, run]) => session.rooms.includes(run.room) && Object.hasOwn(run.attendance, session.name))
+    .sort(([, a], [, b]) => (b.ended || Infinity) - (a.ended || Infinity) || 0)
+    .flatMap(([id, run]) => run.plan.slides.flatMap((item, i) => item.type === 'work' ?
+      [{id, i, item, run, sent: run.answers[i]?.[session.name]?.length, review: run.reviews[i]?.[session.name]}] : []));
+  const row = ({id, i, item, run, review}, label = '', note = '') => `<div class="row"><div><h3>${escape(item.title || 'งานส่ง')}</h3>
+    <p class="muted">${planName(run.plan)}${note}</p>${review?.feedback ? `<p class="prose">คุณครูบอกว่า ${escape(review.feedback)}</p>` : ''}</div>${label ? link(label, 'revise/'+id+'/'+i) : ''}</div>`;
+  // One line per status with its count. A line with work in it opens to show the list.
+  const group = (heading, list, kind, open = false) => {
+    const line = `<strong>${heading}</strong><span class="work-count">${list.length}</span>`;
+    return list.length ? `<details class="work-group ${kind}" ${open ? 'open' : ''}><summary>${line}</summary>${list.join('')}</details>` : `<p class="work-group">${line}</p>`;
+  };
+  const todo = work.filter(entry => !entry.sent && entry.run.ended), fix = work.filter(({review}) => review?.status === 'revise');
+  const waiting = work.filter(({sent, review}) => sent && !['revise', 'pass'].includes(review?.status)), passed = work.filter(({review}) => review?.status === 'pass');
+  return tabBanner('work', 'แบบฝึกทักษะ', 'งานที่ต้องส่ง งานที่ต้องแก้ และงานที่รอคุณครูตรวจ') + `<div class="work-page">
+    <aside class="panel work-side"><h2>งานจากคุณครู</h2>
+      ${fix.length || todo.length ? '' : '<p class="muted">ตอนนี้ไม่มีงานค้าง</p>'}
+      ${group('ต้องแก้', fix.map(entry => row(entry, 'ไปแก้งาน')), 'is-fix', true)}
+      ${group('ต้องส่ง', todo.map(entry => row(entry, 'ไปทำงาน')), 'is-todo', true)}
+      ${group('รอคุณครูตรวจ', waiting.map(entry => row(entry)), 'is-waiting')}
+      ${group('ผ่านแล้ว', passed.map(entry => row(entry)), 'is-passed')}
+      <div class="actions">${link('ดูประวัติทั้งหมด', 'tasks', 'secondary')}${link('ฝึกเพิ่มในห้องทดลอง', 'games', 'secondary')}</div></aside>
+    <div class="stack">${chapterExercises()}</div></div>`;
 }
 
 function studentHome(data) {
@@ -498,6 +586,7 @@ function studentHome(data) {
       [{answers: record.answers[i] || {}, attendance: record.attendance}] : [])) : [];
   const submitted = roomActivity.filter(({answers}) => Object.hasOwn(answers, session.name)).length;
   const percent = roomActivity.length ? Math.round(100 * submitted / roomActivity.length) : 0;
+  const term = termProgress(data, ownRecord(data)), nextUnit = termUnits().find(key => !classroom.profile().finished?.[key]);
   const shortcut = (icon, heading, description, action) => `<button type="button" class="dash-shortcut" data-action="${action}">
     ${dashboardIcon(icon)}<span><strong>${heading}</strong><small>${description}</small></span></button>`;
 
@@ -524,9 +613,11 @@ function studentHome(data) {
         <h2>${dashboardIcon('progress')}ความก้าวหน้าของฉัน</h2>
         <p class="muted">${roomActivity.length ? `ส่งแล้ว ${submitted} จาก ${roomActivity.length} กิจกรรมในคาบที่จบแล้ว` :
           'ความก้าวหน้าจะเริ่มแสดงเมื่อห้องมีคาบที่จบแล้วและมีกิจกรรมให้ส่ง'}</p>
-        <div class="dash-progress"><progress max="100" value="${percent}" aria-label="ความก้าวหน้าของฉัน"></progress><strong>${percent}%</strong></div>
+        <div class="dash-progress"><progress max="100" value="${percent}" aria-label="กิจกรรมที่ส่งแล้ว"></progress><strong>${percent}%</strong></div>
+        <p class="muted">ความก้าวหน้าทั้งเทอม เรียนจบ ${term.parts.lesson.join(' จาก ')} หน่วย</p>
+        <div class="dash-progress"><progress max="100" value="${term.percent}" aria-label="ความก้าวหน้าทั้งเทอม"></progress><strong>${term.percent}%</strong></div>
         <p class="dash-tip">ลองฝึกวันละนิด แล้วกลับมาดูว่าคุณทำได้เพิ่มขึ้นเท่าไร</p>
-        <div class="actions">${link('เส้นทางและเหรียญของฉัน', 'progress', 'secondary')}${link('ผลวิเคราะห์ของฉัน', 'analytics', 'secondary')}</div>
+        <div class="actions">${nextUnit ? `<a class="button" href="lessons/${topicInfo(nextUnit).file}">เรียนต่อหน่วย ${topicNumber(nextUnit)}</a>` : ''}${link('เส้นทางและเหรียญของฉัน', 'progress', 'secondary')}${link('ผลวิเคราะห์ของฉัน', 'analytics', 'secondary')}</div>
       </section>
       <section class="dash-card dash-work">
         <h2>${dashboardIcon('tasks')}งานของฉัน</h2>
@@ -598,25 +689,33 @@ function summary(data,id) {
   const {scores,review} = scoreFor(run,session.name);
   return title('สรุปผลคาบ',planName(run.plan)) + `<section class="panel stack"><div class="metrics"><div class="metric"><strong>${scores.pre[0]} / ${scores.pre[1]}</strong> ก่อนเรียน</div><div class="metric"><strong>${scores.post[0]} / ${scores.post[1]}</strong> หลังเรียน</div></div>
     <h2>หัวข้อที่ควรทบทวน</h2>${review.length ? `<ul>${review.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>` : '<p>ไม่มีหัวข้อที่พลาดในแบบทดสอบหลังเรียน</p>'}
-    ${link('ดูประวัติ EXP','exp','secondary')}</section>`;
+    <div class="actions">${link('ดูผลวิเคราะห์ของฉัน','analytics')}${link('ดูประวัติ EXP','exp','secondary')}${link('กลับหน้าหลัก','home','secondary')}</div></section>`;
 }
 const gameTitle=game=>game==='walk'?'เดินสำรวจสถิติ':game==='stars'?'เก็บดาว':'บทที่ '+escape(game);
 const gameTotal=game=>['stars','walk'].includes(game)?6:3;
 function practiceList(teacher=false) {
   const results=classroom.all('practice').filter(p=>!teacher||classroom.links(p.uid).some(m=>m.approved&&m.room===room))
     .sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
+  // The old chapter games are no longer on the games page, so an empty list would only confuse.
+  if (!results.length) return '';
   return `<section class="panel stack"><h2>ผลฝึกเกม</h2><small>บันทึกจากเครื่องผู้เล่น แยกจากคะแนนสอบ</small>
     ${results.map(p=>`<div class="row"><span>${teacher?escape(classroom.nameFor(p.uid))+' · ':''}${gameTitle(p.game)} · ${p.at?.toDate().toLocaleString('th-TH')||'กำลังบันทึก'}</span><strong>${p.points} / ${gameTotal(p.game)}</strong></div>`).join('')||'<p>ยังไม่มีผลฝึก</p>'}</section>`;
 }
 function studentGames() {
-  return title('เกมคณิตศาสตร์', 'เลือกเกมหรือห้องทดลอง คาดการณ์ ปรับค่า แล้วดูว่าเกิดอะไรขึ้น') +
-    `<p class="games-history">${link('ดูประวัติ EXP และเกม', 'exp', 'secondary')}</p>
+  return tabBanner('games', 'เกมคณิตศาสตร์', 'เลือกเกมหรือห้องทดลอง คาดการณ์ ปรับค่า แล้วดูว่าเกิดอะไรขึ้น') +
+    `<p class="games-history">${link('ดูประวัติ EXP', 'exp', 'secondary')}</p>
     ${labs.map(({chapter, style, items}) => `<section class="lab-group ${style}">
       <h2><small>บทที่ ${chapter}</small> ${escape(chapters[chapter - 1])}</h2>
       <ul>${items.map(([file, icon, name, topic]) => `<li><a class="lab-tile" href="lessons/${file}">
         <span class="lab-icon" aria-hidden="true">${icon}</span>
         <span><strong>${name}</strong><small>${topic}</small></span></a></li>`).join('')}</ul>
     </section>`).join('')}`;
+}
+function taskLine(run, item, index) {
+  const sent = run.answers[index]?.[session.name]?.length, state = run.reviews[index]?.[session.name]?.status;
+  const text = !sent ? 'ยังไม่ส่ง' : ({revise: 'คุณครูให้แก้', pass: 'ผ่านแล้ว', submitted: 'ส่งแก้แล้ว รอตรวจ'})[state] || 'ส่งแล้ว รอตรวจ';
+  const open = state === 'revise' || (!sent && run.ended);
+  return `<li>${escape(item.title || 'งานส่ง')} · ${text}${open ? ` · <a href="#revise/${run.id}/${index}">${sent ? 'ไปแก้งาน' : 'ไปส่งงาน'}</a>` : ''}</li>`;
 }
 function studentRecords(data) {
   const records = Object.values(data.runs)
@@ -629,13 +728,14 @@ function studentRecords(data) {
       const grades = run.ended ? run.grades?.[session.name] : null;
       const at = new Date(run.attendance[session.name].at);
       const work = run.plan.slides.flatMap((item, index) => item.type === 'work'
-        ? [`<li>${escape(item.title || 'งานส่ง')} · ${run.answers[index]?.[session.name]?.length ? 'ส่งแล้ว' : 'ยังไม่ส่ง'}</li>`] : []);
+        ? [taskLine(run, item, index)] : []);
       return `<section class="panel stack"><h2>${planName(run.plan)}</h2><p>เช็กชื่อ ${at.toLocaleString('th-TH')}</p>${work.length ? '<ul>'+work.join('')+'</ul>' : ''}
-          ${grades ? `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>` : ''}</section>`;
+          ${grades ? `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>` : ''}
+          ${run.ended ? `<div class="actions">${link('ดูสรุปคาบ', 'summary/'+run.id, 'secondary')}</div>` : ''}</section>`;
     }).join('') || '<section class="panel">ยังไม่มีประวัติการเข้าเรียน</section>') + '</div>';
 }
 function reports(data) {
-  const reports = Object.values(data.runs).filter(run=>run.room===room && !isIdea(run));
+  const reports = Object.values(data.runs).filter(run=>run.room===room && !isIdea(run)).sort((a,b)=>(b.ended||Infinity)-(a.ended||Infinity)||0);
   return title('รายงานผลการเรียน', 'คะแนน Pre-test และ Post-test ของนักเรียนในห้องที่เลือก') +
     `<div class="stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>${reportCenter(data)}${MNGBackup.panel()}${practiceList(true)}${reports.map(run=>`<section class="panel stack"><h2>${planName(run.plan)}</h2>
       ${run.ended?button('บันทึกคะแนนอีกครั้ง','rescore/'+run.id,'secondary'):''}
@@ -645,14 +745,17 @@ function reports(data) {
       }).join('') || '<p>ยังไม่มีนักเรียนเช็กชื่อ</p>'}</section>`).join('') || '<section class="panel">ยังไม่มีรายงานในห้องนี้</section>'}</div>`;
 }
 function reviews(data) {
-  const sessions = Object.entries(data.runs).filter(([,run])=>run.room===room);
-  return title('ตรวจงาน', 'ให้ฟีดแบ็กและดูคำตอบย้อนหลัง') + `<div class="stack">${sessions.flatMap(([id,run])=>run.plan.slides.map((item,index)=>{
+  const sessions = Object.entries(data.runs).filter(([,run])=>run.room===room).sort(([,a],[,b])=>(b.ended||Infinity)-(a.ended||Infinity)||0);
+  const waits = (run,index,name) => run.answers[index]?.[name]?.length && !['revise','pass'].includes(run.reviews[index]?.[name]?.status);
+  const total = sessions.reduce((sum,[,run])=>sum+run.plan.slides.reduce((n,item,i)=>n+(item.type==='work'?Object.keys(run.attendance).filter(name=>waits(run,i,name)).length:0),0),0);
+  return title('ตรวจงาน', 'ให้ฟีดแบ็กและดูคำตอบย้อนหลัง') + `<div class="stack"><section class="panel stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>
+    <p>${total ? `รอตรวจ <strong>${total}</strong> ชิ้น` : 'ไม่มีงานรอตรวจในห้องนี้'}</p></section>${sessions.flatMap(([id,run])=>run.plan.slides.map((item,index)=>{
     if (item.type!=='work') return '';
-    return `<section class="panel stack"><h2>${escape(item.title || 'งานส่ง')}</h2><p class="muted">${planName(run.plan)}</p>${Object.keys(run.attendance).map(name=>{
+    return `<section class="panel stack"><h2>${escape(item.title || 'งานส่ง')}</h2><p class="muted">${planName(run.plan)}</p>${Object.keys(run.attendance).sort((a,b)=>!!waits(run,index,b)-!!waits(run,index,a)).map(name=>{
       const answers=run.answers[index]?.[name] || [];
       const review=run.reviews[index]?.[name];
       if (!answers.length) return `<div class="row"><strong>${escape(name)}</strong><span>ยังไม่ส่ง</span></div>`;
-      return `<details><summary>${escape(name)} · ${({revise:'ให้แก้',pass:'ผ่าน'})[review?.status] || 'ส่งแล้ว'}</summary>
+      return `<details><summary>${escape(name)} · ${({revise:'ให้แก้แล้ว รอนักเรียนส่ง',pass:'ผ่าน',submitted:'ส่งแก้แล้ว รอตรวจ'})[review?.status] || 'รอตรวจ'}</summary>
         ${answers.map((entry,i)=>`<p class="prose">ครั้งที่ ${i+1} · ${escape(entry.value)}</p>`).join('')}
         <form data-form="review" data-id="${id}" data-index="${index}" data-name="${escape(name)}"><label>ฟีดแบ็ก<textarea name="feedback" maxlength="1000">${escape(review?.feedback)}</textarea></label>
         <div class="actions"><button name="decision" value="revise" class="secondary">ส่งกลับให้แก้</button><button name="decision" value="pass">ให้ผ่าน</button></div></form></details>`;
@@ -667,7 +770,8 @@ function revise(data,id,index) {
   if (!run || !Object.hasOwn(run.attendance,session.name) || item?.type!=='work' || (answers.length ? review?.status!=='revise' : !run.ended)) return studentHome(data);
   return title(review?.status==='revise' ? 'แก้ไขงาน' : 'ส่งงาน', escape(item.title || 'งานส่ง')) + `<section class="panel stack">${material(item)}
     ${review ? `<p class="prose">ฟีดแบ็กครู · ${escape(review.feedback)}</p>` : ''}
-    <form data-form="revision" data-id="${id}" data-index="${index}">${answerFields(item)}<button>ส่งงาน</button></form></section>`;
+    ${answers.length ? `<p class="prose muted">คำตอบครั้งก่อน · ${escape(answers.at(-1).value)}</p>` : ''}
+    <form data-form="revision" data-id="${id}" data-index="${index}">${answerFields(item)}<button>ส่งงาน</button></form>${link('กลับ','home/work','secondary')}</section>`;
 }
 const readProfile=classroom.profile;
 function profileAvatar(profile, name) {
@@ -751,50 +855,90 @@ async function render() {
   ];
   const activeRoute = '#' + (id && page === 'home' ? page + '/' + id : page);
   const logout = button('ออกจากระบบ','logout','secondary');
+  // Phones show one menu button instead of several rows of links.
+  const here = teacher ? navItems[page] : studentMenu.find(([href]) => href === activeRoute)?.[2];
+  const menuToggle = `<button type="button" class="menu-toggle secondary" data-action="menu" aria-expanded="${nav.classList.contains('is-open')}"><span aria-hidden="true">☰</span> เมนู${here ? ' · ' + here : ''}</button>`;
   nav.innerHTML = teacher
-    ? profileLink + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
+    ? profileLink + menuToggle + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
       logout
     : `<span class="student-menu-title">นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</span>
-      <div class="student-menu-links">${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>
+      <div class="student-menu-links">${menuToggle}${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>
       <div class="student-menu-account">${profileLink}${logout}</div>`;
   if (page === 'profile') {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
   const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),idea:()=>ideaHome(data,id,index),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
-    {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
+    {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : id === 'work' ? studentWork(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:()=>title('สื่อเพิ่มเติม','สื่อคณิตศาสตร์สำหรับทบทวน')+
         '<section class="panel stack"><h2>Project 14</h2><a href="https://proj14.ipst.ac.th/" class="button">เปิดสื่อของ สสวท.</a><a href="#home/lessons" class="button secondary">ดูบทเรียนใน MNG</a></section>',
       about:()=>title('เกี่ยวกับ MNG.','Maths New Gen')+
         '<section class="panel stack"><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ มหาวิทยาลัยวลัยลักษณ์ ปีการศึกษา 2569</p></section>',
-      exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${expLog(data,ownRecord(data)).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}</section>${practiceList()}`};
+      exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${expLog(data,ownRecord(data)).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}${link('กลับไปเส้นทางของฉัน','progress','secondary')}</section>${practiceList()}`};
   if (teacher && page==='new') {
     if (!data.rooms[room]) {app.innerHTML='<p>กำลังโหลดห้องเรียน…</p>';return;}
     const id=uid();
-    if (await mutate(db=>{db.plans[id]={title:'',chapter:chapters[0],room,slides:[]};})) go('edit/'+id);
+    if (await mutate(db=>{db.plans[id]={title:'',chapter:chapters[0],room,slides:[]};})) {
+      // Take the place of #new, so the Back button does not make another empty lesson.
+      history.replaceState(null,'','#edit/'+id);render();
+    }
     else go('lessons');
     return;
   }
   const openDashboardSections = app.hasAttribute('data-view-enter') ? [] :
     Array.from(app.querySelectorAll('.student-dashboard details[open]'), details => details.id);
+  // Coming back from an exercise (#home/work/2): show that chapter open.
+  const backToWork = !teacher && page === 'home' && id === 'work' && curriculum[index - 1] && app.hasAttribute('data-view-enter');
+  if (backToWork) sessionStorage.setItem(chapterKey, index - 1);
   app.innerHTML = (Object.hasOwn(views,page) ? views[page] : views.home)();
   ideaLive.mount();ideaEditor.mount();sendProgress();
   for (const id of openDashboardSections) {
     document.getElementById(id)?.setAttribute('open', '');
   }
-  if (!teacher && page === 'home' && app.hasAttribute('data-view-enter')) {
-    if (id === 'work') {
-      const section = document.getElementById('dash-work-pending');
-      section.open = true;
-      section.querySelector('summary').focus();
-    }
+  if (!teacher && page === 'home' && index === '1-2' && app.hasAttribute('data-view-enter') && Number(sessionStorage.getItem(chapterKey))) {
+    app.querySelector('.curriculum-chapter[open]')?.scrollIntoView({block:'start'});
   }
+  if (backToWork) app.querySelector('.curriculum-chapter[open]')?.scrollIntoView({block:'start'});
 }
+
+// The lesson editor saves by itself while the teacher types, and once more when the page is left.
+let draftTimer, draftDirty = false, draftSaving = null;
+const draftNote = text => {const note = app.querySelector('[data-draft]'); if (note) note.textContent = text;};
+function draftChanged() {
+  draftDirty = true; draftNote('กำลังบันทึก…');
+  clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 1200);
+}
+async function saveDraft() {
+  clearTimeout(draftTimer);
+  const form = app.querySelector('[data-form="plan"]');
+  if (!draftDirty || !form || !read().plans[form.dataset.id]) {draftDirty = false; return draftSaving;}
+  const key = form.dataset.id, copy = syncEditor(structuredClone(read()), form);
+  draftDirty = false;
+  // Another save may be running, so try again a few times before giving up.
+  return draftSaving = (async () => {
+    for (let tries = 0; tries < 4; tries++) {
+      if (!session) return;
+      if (await mutate(db => {db.plans[key] = copy;})) return draftNote(draftDirty ? 'กำลังบันทึก…' : 'บันทึกแล้ว');
+      if (draftDirty) return;
+      await new Promise(resolve => {setTimeout(resolve, 700);});
+    }
+    if (form.isConnected) draftDirty = true;
+    draftNote('ยังไม่ได้บันทึก กดบันทึกอีกครั้ง');
+  })();
+}
+window.addEventListener('beforeunload', event => {if (draftDirty) event.preventDefault();});
+const slideProblem = item => !item.title ? 'ยังไม่มีหัวข้อ' : !item.body && (!item.image || isTest(item)) ? 'ยังไม่มีข้อความหรือโจทย์' :
+  isTest(item) && (!item.options[0] || !item.options[1]) ? 'กรอกตัวเลือก A และ B ให้ครบ' : isTest(item) && item.options[0] === item.options[1] ? 'ตัวเลือก A และ B ซ้ำกัน' : '';
 
 async function saveEditorAction(action, arg, direction) {
   const form = app.querySelector('[data-form="plan"]');
   if (!form) return;
+  clearTimeout(draftTimer);
+  await draftSaving;
+  if (!form.isConnected) return;
+  const typed = draftDirty;
+  draftDirty = false;
   let next = '';
   if (await mutate(db=>{
     const plan = syncEditor(db,form);
@@ -815,27 +959,48 @@ async function saveEditorAction(action, arg, direction) {
       next = 'preview/'+form.dataset.id+'/0';
     }
     if (action==='start') {
-      if (!plan.title || !plan.chapter || !plan.slides.length || plan.slides.some(item=>!item.title || (!item.body && (!item.image || isTest(item))) || (isTest(item) && (!item.options[0] || !item.options[1] || item.options[0]===item.options[1])))) {
-        throw Error('กรอกชื่อคาบ บทเรียน หัวข้อและเนื้อหาทุกสไลด์ และตัวเลือกแบบทดสอบให้ครบ');
+      if (!plan.title) throw Error('ตั้งชื่อคาบก่อนเปิด');
+      if (!plan.chapter) throw Error('ใส่ชื่อบทเรียนก่อนเปิดคาบ');
+      if (!plan.slides.length) throw Error('เพิ่มสไลด์อย่างน้อยหนึ่งหน้าก่อนเปิดคาบ');
+      const broken = plan.slides.findIndex(slideProblem);
+      if (broken >= 0) {
+        form.elements['title-'+broken]?.scrollIntoView({block:'center'});
+        throw Error(`สไลด์ ${broken+1} ${slideProblem(plan.slides[broken])}`);
       }
+      if (!db.rooms[plan.room]) throw Error('เลือกห้องสำหรับเปิดคาบก่อน');
       if (db.rooms[plan.room].active) throw Error('ห้องนี้มีคาบเปิดอยู่ กรุณาจบคาบเดิมก่อน');
       const id=uid();
       db.runs[id]={id,room:plan.room,plan:structuredClone(plan),index:0,open:false,reveal:false,attendance:{},answers:{},reviews:{}};
       db.rooms[plan.room].active=id;
       selectRoom(plan.room);
+      message('เปิดคาบแล้ว');
       next='teach';
     }
   })) next ? go(next) : render();
+  else if (typed) draftChanged();
 }
 document.addEventListener('click',async event=>{
   const control=event.target.closest('[data-action]');
   if (!control || !session) return;
   const [action,id,direction]=control.dataset.action.split('/');
+  if (action==='menu') {
+    control.setAttribute('aria-expanded', String(nav.classList.toggle('is-open')));
+    return;
+  }
+  if (action==='ask') {asking=id||'';render();return;}
+  if (action==='room' && session.role==='teacher') {selectRoom(id);render();return;}
+  if (action==='unplan' && session.role==='teacher') {
+    asking='';
+    try {await ref('plans',id).delete();message('ลบคาบแล้ว');}
+    catch {message('ลบไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง');}
+    render();return;
+  }
   if (action==='remove-image' && session.role==='teacher') {
     const form=control.form;
     form.elements['image-'+id].value='';
     form.querySelector(`[data-slide-image="${id}"]`).value='';
     form.querySelector(`[data-image-status="${id}"]`).textContent='นำรูปออกแล้ว';
+    draftChanged();
     return;
   }
   if (session.role === 'student' && action.startsWith('dashboard-')) {
@@ -844,11 +1009,7 @@ document.addEventListener('click',async event=>{
       app.querySelector('.dash-cta')?.click();
       return;
     }
-    if (action === 'dashboard-test') return go('home/tests');
-    const section = document.getElementById('dash-work-pending');
-    section.open = true;
-    section.querySelector('summary').focus();
-    return;
+    return go(action === 'dashboard-test' ? 'home/tests' : 'home/work');
   }
   if (action==='logout') {
     rosterRoom=''; classroom.stop(); session=null;
@@ -912,7 +1073,7 @@ document.addEventListener('click',async event=>{
 app.addEventListener('click', event => {
   const toggle = event.target.closest('.password-toggle');
   if (!toggle) return;
-  const password = toggle.form.elements.code;
+  const password = toggle.closest('.password-field').querySelector('input');
   const visible = password.type === 'password';
   password.type = visible ? 'text' : 'password';
   toggle.setAttribute('aria-pressed', String(visible));
@@ -950,7 +1111,7 @@ app.addEventListener('submit',async event=>{
   }
   if (kind==='join' && session.role==='student') {
     if (/^\d{6}$/.test(code) && await joinIdea(code)) return;
-    if (!Object.hasOwn(read().rooms,code)) {message('ไม่พบรหัสห้องเรียนนี้');return;}
+    if (!Object.hasOwn(read().rooms,code)) {message(/^\d{6}$/.test(code)?'ไม่พบกิจกรรมนี้ ตรวจรหัสอีกครั้ง และดูว่าเข้าห้องเรียนของครูแล้วหรือยัง':'ไม่พบรหัสห้องเรียนนี้ ตรวจรหัสกับคุณครูอีกครั้ง');return;}
     try {
       const joined = await classroom.join(code);
       if (joined) selectRoom(code);
@@ -979,10 +1140,13 @@ app.addEventListener('submit',async event=>{
       }
       history.push({value:result,at:Date.now()});
       if (kind==='revision' && oldReview) run.reviews[index][session.name]={...oldReview,status:'submitted'};
-    })) kind==='revision' ? go('home') : render();
+    })) {
+      if (kind==='revision') {go('home/work');message('ส่งงานแล้ว');} else render();
+    }
     return;
   }
   if (session.role!=='teacher') return;
+  if (kind==='plan') {clearTimeout(draftTimer);await draftSaving;if (!form.isConnected) return;draftDirty=false;}
   if (await mutate(db=>{
     if (kind==='plan') syncEditor(db,form);
     if (kind==='room') {
@@ -1032,6 +1196,7 @@ app.addEventListener('change',event=>{
       if (!form.isConnected || input.files[0] !== file) return;
       form.elements['image-'+index].value=reader.result;
       note.textContent='มีรูปประกอบแล้ว';
+      draftChanged();
     });
     reader.addEventListener('error', () => {note.textContent='อ่านไฟล์รูปไม่ได้';});
     reader.readAsDataURL(file);
@@ -1045,6 +1210,7 @@ app.addEventListener('change',event=>{
   }
 });
 app.addEventListener('input',event=>{
+  if (event.target.closest('[data-form="plan"]') && !event.target.matches('[type="file"], [name="block"], [data-speed]')) draftChanged();
   if (!event.target.matches('[data-speed]')) return;
   const value=Number(event.target.value);
   const field=event.target.closest('.simulation');
@@ -1055,5 +1221,11 @@ app.addEventListener('input',event=>{
   field.querySelector('[data-point]').setAttribute('cy',y);
   field.querySelector('[data-car]').setAttribute('transform',`translate(${value*27.5},0)`);
 });
-window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render();});
+app.addEventListener('click',event=>{
+  const chapter=event.target.closest('.curriculum-chapter');
+  if (chapter && event.target.closest('summary, a')) sessionStorage.setItem(chapterKey,chapter.dataset.chapter);
+});
+window.addEventListener('hashchange',()=>{asking='';nav.classList.remove('is-open');saveDraft();window.scrollTo(0,0);render();});
+// Going back from a lesson can show a kept copy of this page, without the unit that was just finished.
+window.addEventListener('pageshow',event=>{if (event.persisted) location.reload();});
 begin();

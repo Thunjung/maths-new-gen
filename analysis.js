@@ -196,6 +196,9 @@ function roomLearners(data) {
     .sort((a, b) => a.id.localeCompare(b.id, 'th', {numeric: true}));
 }
 function teacherAnalysis(data, uid) {
+  // A link from the student list can lead to someone in another room.
+  const home = uid && classroom.links(uid).filter(link => link.approved && data.rooms[link.room]).map(link => link.room);
+  if (home?.length && !home.includes(room)) selectRoom(home[0]);
   const learners = roomLearners(data);
   const chosen = learners.find(learner => learner.uid === uid);
   if (chosen) {
