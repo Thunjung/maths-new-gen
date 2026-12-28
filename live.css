@@ -90,6 +90,8 @@ body.live-on .stage{bottom:calc(var(--nb) + var(--nh) + 68px)}
 .phone header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 20px 12px;background:#ffffffb8}
 .phone header span{flex:none;font-weight:700;color:var(--deep)}
 .phone main:has(header){padding-top:calc(70px + env(safe-area-inset-top))}
+.phone-rank{display:inline-block;margin-right:10px;padding:1px 12px;border-radius:999px;background:#ffd84d;color:var(--ink)}
+.phone header>b{min-width:0;overflow-wrap:anywhere}
 .phone-off{padding:8px 12px;border-radius:12px;background:#fff1c9;font-size:16px}
 .phone-wait,.phone-form{justify-content:center;gap:14px}
 .phone-form form{display:grid;gap:16px;margin-top:8px}.phone-form label{display:grid;gap:6px;font-weight:600}

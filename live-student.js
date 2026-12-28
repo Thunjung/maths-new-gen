@@ -5,7 +5,7 @@
   // Same fixed ending as shortEnding in login-cloud.js. Never change it.
   const studentPassword=typed=>typed.length<6?typed+'-MNG-':typed;
   const teacher='thunchanok.t.09@gmail.com';
-  let user=null, name='', code='', db, room, q=null, answer, result, score=0, sending=false, joined=false, linked=true, problem='', watched='';
+  let user=null, name='', code='', db, room, q=null, answer, result, score=0, rank=0, sending=false, joined=false, linked=true, problem='', watched='';
   const asked=new URLSearchParams(location.search).get('r')||'';
   code=/^\d{6}$/.test(asked)?asked:'';
 
@@ -69,6 +69,7 @@
       });
       room.child('meta').on('value',s=>{if (!joined) return;if (!MNGLive.running(s.val())) return finish();place=s.val().page||null;draw();});
       room.child('scores/'+user.uid).on('value',s=>{score=s.val()||0;draw();});
+      room.child('answers/rank/'+user.uid).on('value',s=>{rank=s.val()||0;draw();});
       room.child('q').on('value',s=>{q=s.val();watch();draw();});
     } catch(e) {console.warn('MNGLive',e);joined=false;problem='เข้าห้องไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง';door();}
   }
@@ -83,7 +84,7 @@
   function finish() {
     joined=false;follow.hide();document.body.classList.remove('is-following');room.child('meta').off();room.child('q').off();db.ref('.info/connected').off();
     sessionStorage.removeItem(roomKey);
-    page('phone-wait',`<h1>จบคาบแล้ว</h1><p class="phone-score">${score}<small>คะแนนของฉัน</small></p><a class="phone-link" href="index.html#home">กลับหน้าหลัก</a>`);
+    page('phone-wait',`<h1>จบคาบแล้ว</h1><p class="phone-score">${score}<small>คะแนนของฉัน${rank?` · อันดับ ${rank} ของห้อง`:''}</small></p><a class="phone-link" href="index.html#home">กลับหน้าหลัก</a>`);
   }
   async function send(pick) {
     if (sending || answer || q?.state!=='open') return;
@@ -102,7 +103,7 @@
     follow.mark(q,answer?.pick);
     const following=follow.ready();
     document.body.classList.toggle('is-following',following);
-    const top=`<header><b>${escape(name)}</b><span>${score} คะแนน</span></header>${linked?'':'<p class="phone-off" role="status">อินเทอร์เน็ตหลุด กำลังต่อใหม่ให้…</p>'}`;
+    const top=`<header><b>${escape(name)}</b><span>${rank?`<b class="phone-rank">อันดับ ${rank} ของห้อง</b>`:''}${score} คะแนน</span></header>${linked?'':'<p class="phone-off" role="status">อินเทอร์เน็ตหลุด กำลังต่อใหม่ให้…</p>'}`;
     let cls='phone-wait', html;
     const type=q?.type||'mc', full=q && follow.question(q.key), unitText=q?.unit?' '+escape(q.unit):'';
     const said=pick=>type==='num'?MNGLive.pickText(pick)+unitText:type==='sort'?'':`${letters[pick]} (${thai[pick]})`;

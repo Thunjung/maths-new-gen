@@ -44,6 +44,17 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (text===told) return;
     told=text;room.child('meta/page').set(page).catch(e=>{console.warn('MNGLive',e);told='';});
   }
+  // Each student may read only their own line, so the place in class is written for each one here.
+  // Same places as the ranking table: equal scores share a place, no score has no place yet.
+  let ranked='';
+  function tellPlaces() {
+    const scores=Object.entries(live.scores||{}).filter(([,n])=>n>0), old=live.answers?.rank||{};
+    const places=Object.fromEntries(scores.map(([uid,n])=>[uid,1+scores.filter(([,x])=>x>n).length]));
+    if (count(places)===count(old) && Object.keys(places).every(uid=>places[uid]===old[uid])) {ranked='';return;}
+    const text=JSON.stringify(places);
+    if (text===ranked) return;
+    ranked=text;room.child('answers/rank').set(count(places)?places:null).catch(e=>{console.warn('MNGLive',e);ranked='';});
+  }
   // A question opens by itself after the teacher has stayed on it for a moment, so paging past it does nothing.
   function autoOpen() {
     const q=here(), now=live.q, waiting=now && now.state!=='shown';
@@ -64,7 +75,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     return new Promise(first=>room.on('value',s=>{first();live=s.val();if (!MNGLive.running(live?.meta)) return leave();draw();},()=>{first();note('ไม่มีสิทธิ์เปิดห้องนี้ ลองเข้าสู่ระบบครูอีกครั้ง');}));
   }
   function leave() {
-    room?.off();room=null;live=null;code='';told='';soonKey='';clearTimeout(soonOpen);clearTimeout(soonDrop);localStorage.removeItem(roomKey);
+    room?.off();room=null;live=null;code='';told='';ranked='';soonKey='';clearTimeout(soonOpen);clearTimeout(soonDrop);localStorage.removeItem(roomKey);
     if (box.open) box.close();
     draw();
   }
@@ -267,7 +278,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     name==='past'?past():drawBox();
   }
   let soon;
-  function draw() {clearTimeout(soon);soon=setTimeout(()=>{if (live) {tellPage();autoOpen();}drawStrip();mark();drawBox();},30);}
+  function draw() {clearTimeout(soon);soon=setTimeout(()=>{if (live) {tellPage();tellPlaces();autoOpen();}drawStrip();mark();drawBox();},30);}
 
   start.addEventListener('click',checkIn);
   for (const el of [strip,box]) el.addEventListener('click',e=>{
