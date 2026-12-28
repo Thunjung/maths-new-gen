@@ -92,6 +92,34 @@ document.addEventListener('DOMContentLoaded',async()=>{
     }
   },250);
 
+  /* ---------- show the answer when everyone has answered ---------- */
+  // Everyone = the students connected now. One who dropped out still counts for a while, because a phone
+  // often loses its connection for a moment. Later than that, they no longer hold up the class.
+  const patience=8000, pause=1500, seen={};
+  let asking='', fullAt=0, triedReveal='';
+  function allIn(q) {
+    const now=Date.now(), players=Object.entries(live.players||{}), answers=live.answers?.[q.key]||{};
+    if (!players.some(([,p])=>p.on)) return false;
+    return players.every(([uid,p])=>answers[uid] || !(p.on || now-seen[uid]<patience));
+  }
+  function autoReveal() {
+    if (!live) return;
+    for (const [uid,p] of Object.entries(live.players||{})) if (p.on || !seen[uid]) seen[uid]=Date.now();
+    const q=live.q, id=q && q.state!=='shown'?q.key+q.at:'';
+    if (asking!==id) {asking=id;fullAt=0;}
+    if (!id || triedReveal===id) return;
+    // When the time is up before everyone has answered, the teacher shows the answer.
+    if (q.state==='open') {
+      const full=allIn(q);
+      if (full!==!!fullAt) {fullAt=full?Date.now():0;drawStrip();}
+    }
+    // Wait while the teacher is on another slide or has a window open: showing the answer would pull them away.
+    if (!fullAt || Date.now()-fullAt<pause || busy || box.open || byKey(q.key)?.slide!==slides.S.cur) return;
+    triedReveal=id; // once only: if it fails, the teacher has the button
+    act('reveal');
+  }
+  setInterval(autoReveal,250);
+
   /* ---------- the room ---------- */
   function follow(id) {
     code=id;room=db.ref('live/'+id);localStorage.setItem(roomKey,id);
@@ -182,6 +210,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       if (now.state==='open' && now.time) text+=` <b class="live-time" role="timer" aria-label="เวลาที่เหลือเป็นวินาที">${Math.max(0,Math.ceil(MNGLive.left(now)))}</b>`;
       else if (now.state==='closed' && now.time) text+=' หมดเวลาแล้ว';
       text+=` <b class="live-sent">ส่งแล้ว ${sent} จาก ${ready()[1]} คน</b>`;
+      if (mine && fullAt) text+=' ตอบครบแล้ว';
       buttons=main('reveal',byKey(now.key)?(now.type==='guess'?'ปิดรับ / ดูผล':'เฉลย / ปิดรับคำตอบ'):'ปิดข้อนั้น');
     } else if (done) {
       text=q.type==='guess'?'ปิดรับการคาดการณ์แล้ว':'เฉลยข้อนี้แล้ว';
