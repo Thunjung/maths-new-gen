@@ -1,0 +1,259 @@
+'use strict';
+// ตอบคำถามสด: แถบควบคุมของครูบนสไลด์บทเรียน (เห็นเฉพาะบัญชีครู)
+document.addEventListener('DOMContentLoaded',async()=>{
+  const slides=window.MNG, {letters,thai,escape,rank,totals}=MNGLive;
+  if (!slides || location.hash==='#lab') return;
+  const site='https://thunjung.github.io/maths-new-gen/'; // phones can only open the online site
+  const roomKey='mng-live-room', topKey='mng-live-top';
+  const unit=location.pathname.split('/').pop().replace('.html','');
+  const user=await authReady.catch(()=>null);
+  if (user?.email!=='thunchanok.t.09@gmail.com') return;
+
+  let db, room, code='', live=null, busy=false, panel='';
+  const start=document.createElement('button');
+  start.type='button';start.className='nb live-start';start.textContent='เช็คอิน';
+  document.querySelector('#counter').before(start);
+  // Back to teach.html, unless the teacher came from the student view: then the lesson's own link stays.
+  if (!sessionStorage.getItem('mng-student-view')) {
+    const back=document.querySelector('#hubLink');back.href='../teach.html';back.textContent='← เลือกหน่วย';
+  }
+  const strip=document.createElement('section');
+  strip.className='live-strip';strip.hidden=true;strip.setAttribute('aria-label','ตอบคำถามสด');
+  const box=document.createElement('dialog');
+  box.className='live-box';box.setAttribute('aria-labelledby','live-title');
+  document.body.append(strip,box);
+  // Lessons listen for arrow keys and the space bar on the whole page.
+  for (const el of [strip,box]) el.addEventListener('keydown',e=>{if (!/^(Page|Arrow)/.test(e.key) || el===box) e.stopPropagation();});
+  box.addEventListener('close',()=>{panel='';});
+
+  /* ---------- questions already in the lesson ---------- */
+  function questionAt(i) {
+    const s=slides.SL[i];
+    if (!s) return null;
+    let q, el=s.el;
+    if (s.kind==='act') q=slides.L.act[s.i];
+    else if (s.kind==='test') q=slides.L.test[s.i];
+    else for (const c of s.el.querySelectorAll('.check[data-check]')) {
+      const found=slides.L.checks?.[c.dataset.check];
+      if (found?.opts) {q=found;el=c;break;}
+    }
+    if (!q?.opts || q.opts.length>letters.length) return null;
+    return {key:unit+'_s'+(i+1),slide:i,el,ask:q.q,opts:q.opts,ans:q.ans,why:q.exp||(Array.isArray(q.why)?q.why[q.ans]:q.why)||''};
+  }
+  const here=()=>{const q=questionAt(slides.S.cur);return q && !q.el.closest('.hide')?q:null;};
+  const byKey=key=>key?.startsWith(unit+'_s')?questionAt(Number(key.slice(unit.length+2))-1):null;
+  const count=o=>Object.keys(o||{}).length;
+  const nameOf=uid=>live?.players?.[uid]?.name||'นักเรียน';
+  const top=()=>Math.min(100,Math.max(1,Math.round(Number(localStorage.getItem(topKey)))||20));
+
+  /* ---------- the room ---------- */
+  function follow(id) {
+    code=id;room=db.ref('live/'+id);localStorage.setItem(roomKey,id);
+    return new Promise(first=>room.on('value',s=>{first();live=s.val();if (!MNGLive.running(live?.meta)) return leave();draw();},()=>{first();note('ไม่มีสิทธิ์เปิดห้องนี้ ลองเข้าสู่ระบบครูอีกครั้ง');}));
+  }
+  function leave() {
+    room?.off();room=null;live=null;code='';localStorage.removeItem(roomKey);
+    if (box.open) box.close();
+    draw();
+  }
+  async function checkIn() {
+    if (room) return show('lobby');
+    if (busy) return;
+    busy=true;start.disabled=true;start.textContent='กำลังเปิดห้อง…';
+    try {
+      db=await MNGLive.open();
+      for (let tries=0;tries<8 && !room;tries++) {
+        const id=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+        const meta={id:db.ref('history').push().key,unit,at:MNGLive.now()};
+        const made=await db.ref('live/'+id).transaction(old=>MNGLive.running(old?.meta)?undefined:{meta});
+        if (made.committed) await follow(id);
+      }
+      if (!room) throw Error('busy');
+      show('lobby');
+    } catch(e) {console.warn('MNGLive',e);note('เปิดห้องไม่ได้ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง');}
+    finally {busy=false;start.disabled=false;start.textContent='เช็คอิน';}
+  }
+  function record(results) {
+    // Kept so that scores can be seen after class. Written with every reveal, so closing the laptop loses nothing.
+    const sum=totals(results), players={};
+    for (const uid of Object.keys(sum)) players[uid]={name:nameOf(uid),score:sum[uid],
+      right:Object.values(results).filter(r=>r[uid]?.ok).length};
+    return {scores:sum,history:count(results)?{unit:live.meta.unit,at:live.meta.at,questions:count(results),players}:null};
+  }
+  async function save(changes,results) {
+    const {scores,history}=record(results), all={['history/'+live.meta.id]:history,[`live/${code}/scores`]:scores};
+    for (const [path,value] of Object.entries(changes)) all[`live/${code}/${path}`]=value;
+    await db.ref().update(all);
+  }
+  async function openQuestion() {
+    const q=here();
+    if (!q) return;
+    const others={...live.results};delete others[q.key];
+    await save({q:{key:q.key,n:q.opts.length,top:top(),state:'open',at:MNGLive.now()},
+      ['answers/'+q.key]:null,['results/'+q.key]:null},others);
+  }
+  async function reveal() {
+    const {key}=live.q, q=byKey(key);
+    if (!q) return room.child('q').remove(); // a question left open in another unit
+    if (slides.S.cur!==q.slide) slides.go(q.slide,99);
+    // Close first. Once Firebase accepts this no answer can come in, so the order below is final.
+    const shut=await room.child('q/state').transaction(s=>s==='open' || s==='closed'?'closed':undefined);
+    if (!shut.committed) return;
+    const answers=(await room.child('answers/'+key).get()).val()||{};
+    const result=rank(answers,q.ans,live.q.top);
+    await save({'q/state':'shown','q/ans':q.ans,['results/'+key]:count(result)?result:null},{...live.results,[key]:result});
+    show('answer');
+  }
+  async function act(name) {
+    if (busy) return;
+    busy=true;draw();
+    try {
+      if (name==='open') {await openQuestion();if (box.open) box.close();}
+      if (name==='reveal') await reveal();
+      if (name==='end') {await room.update({'meta/ended':true,q:null});if (room) leave();}
+    } catch(e) {console.warn('MNGLive',e);note('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง');}
+    finally {busy=false;draw();}
+  }
+
+  /* ---------- what the teacher sees ---------- */
+  let hush;
+  function note(text) {
+    const t=document.querySelector('#toast');
+    t.textContent=text;t.hidden=false;clearTimeout(hush);hush=setTimeout(()=>{t.hidden=true;},4000);
+  }
+  function ready() {const all=Object.values(live?.players||{});return [all.filter(p=>p.on).length,all.length];}
+  function drawStrip() {
+    const wasOn=document.body.classList.contains('live-on');
+    strip.hidden=!live;start.hidden=!!live;document.body.classList.toggle('live-on',!!live);
+    if (wasOn!==!!live) window.dispatchEvent(new Event('resize')); // the lesson fits its slide to the new space
+    if (!live) return;
+    const q=here(), now=live.q, waiting=now && now.state!=='shown', mine=q && now?.key===q.key;
+    const sent=count(live.answers?.[now?.key]), done=q && (live.results?.[q.key] || (mine && now.state==='shown'));
+    let text, buttons='';
+    const main=(name,label)=>`<button type="button" class="live-main" data-live="${name}" ${busy?'disabled':''}>${busy?'รอสักครู่…':label}</button>`;
+    if (waiting) {
+      text=mine?'':byKey(now.key)?'ยังเปิดรับข้อก่อนหน้าอยู่':'ยังเปิดรับข้อของหน่วยอื่นอยู่';
+      text+=` <b class="live-sent">ส่งแล้ว ${sent} จาก ${ready()[1]} คน</b>`;
+      buttons=main('reveal',byKey(now.key)?'เฉลย / ปิดรับคำตอบ':'ปิดข้อนั้น');
+    } else if (done) {
+      text='เฉลยข้อนี้แล้ว';
+      buttons=`<button type="button" data-live="answer">ดูผลข้อนี้</button><button type="button" data-live="redo" ${busy?'disabled':''}>เปิดรับใหม่</button>`;
+    } else if (q) {text='คำถามข้อนี้พร้อมแล้ว';buttons=main('open','เปิดรับคำตอบ');}
+    else text='สไลด์นี้ไม่มีคำถามแบบตัวเลือก';
+    strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>พร้อม ${ready()[0]} คน</span></button>
+      <p role="status">${text}</p>${buttons}<button type="button" data-live="board">ตารางอันดับ</button>`;
+  }
+  // A B C D on the slide, so that it matches the buttons on the phones.
+  function mark() {
+    const q=here(), shown=q && live && (live.results?.[q.key] || (live.q?.key===q.key && live.q.state==='shown'));
+    document.querySelectorAll('.opt[data-live-letter]').forEach(o=>{
+      if (q && live && q.el.contains(o)) return;
+      o.removeAttribute('data-live-letter');o.classList.remove('live-right');
+    });
+    if (q && live) q.el.querySelectorAll('.opt[data-i]').forEach(o=>{
+      const i=Number(o.dataset.i);
+      if (o.dataset.liveLetter!==letters[i]) o.dataset.liveLetter=letters[i];
+      o.classList.toggle('live-right',!!shown && i===q.ans);
+    });
+  }
+  const head=(title,extra='')=>`<header><h2 id="live-title">${title}</h2>${extra}<button type="button" class="live-close" data-live="close">ปิด</button></header>`;
+  const pages={
+    lobby() {
+      const list=Object.values(live.players||{}).sort((a,b)=>a.at-b.at), [on]=ready(), t=top();
+      return head('เช็คอินก่อนเรียน')+`<div class="live-lobby">
+        <div class="live-door">${MNGQR(site+'live.html?r='+code)}<p>สแกน QR หรือกรอกรหัสห้อง</p><strong>${code.slice(0,3)} ${code.slice(3)}</strong></div>
+        <div class="live-class"><h3>พร้อมเรียนแล้ว <b>${on}</b> คน</h3>
+          ${list.length?`<ul>${list.map(p=>`<li class="${p.on?'':'away'}">${escape(p.name)}${p.on?'':'<small>หลุดจากห้อง</small>'}</li>`).join('')}</ul>`:'<p class="live-empty">รอนักเรียนเช็คอิน ชื่อจะขึ้นตรงนี้ทันที</p>'}
+        </div></div>
+        <footer><div class="live-top"><span>คนตอบถูกคนแรกได้</span>
+          <button type="button" data-top="-1" aria-label="ลดคะแนน">−</button><output>${t}</output><button type="button" data-top="1" aria-label="เพิ่มคะแนน">+</button>
+          <span>คะแนน คนถัดไปได้ ${[1,2,3].map(n=>Math.max(1,t-n)).join(', ')}${t>4?' … 1':''}</span></div>
+          <button type="button" data-live="past">คะแนนคาบก่อนๆ</button>
+          <button type="button" data-live="end-ask">จบคาบนี้</button>
+          <button type="button" class="live-main" data-live="close">เริ่มสอน</button></footer>`;
+    },
+    end() {
+      return head('จบคาบนี้ไหม')+`<div class="live-ask"><p>มือถือนักเรียนจะออกจากห้อง คะแนนยังดูได้ที่ “คะแนนคาบก่อนๆ”</p>
+        <footer><button type="button" data-live="lobby">ยังไม่จบ</button><button type="button" class="live-main" data-live="end">จบคาบ</button></footer></div>`;
+    },
+    redo() {
+      return head('ให้ตอบข้อนี้ใหม่ไหม')+`<div class="live-ask"><p>คำตอบและคะแนนเดิมของข้อนี้จะถูกล้าง ข้ออื่นยังอยู่ครบ</p>
+        <footer><button type="button" data-live="close">ไม่ล้าง</button><button type="button" class="live-main" data-live="open">ล้างแล้วเปิดรับใหม่</button></footer></div>`;
+    },
+    answer() {
+      const q=here()||byKey(live.q?.key);
+      if (!q) return pages.board();
+      const answers=Object.values(live.answers?.[q.key]||{}), result=live.results?.[q.key]||{};
+      const right=Object.entries(result).filter(([,r])=>r.ok).sort((a,b)=>a[1].place-b[1].place);
+      const most=Math.max(1,answers.length);
+      return head('เฉลย')+`<div class="live-answer"><div><p class="live-key"><b>${letters[q.ans]}</b><span>${thai[q.ans]}. ${q.opts[q.ans]}</span></p>
+          <ul class="live-bars">${q.opts.map((o,i)=>{const n=answers.filter(a=>a.pick===i).length;
+            return `<li class="${i===q.ans?'is-right':''}"><b>${letters[i]}</b><span><i style="width:${n/most*100}%"></i></span><em>${n} คน</em></li>`;}).join('')}</ul>
+          <p class="live-why">${q.why}</p></div>
+        <div class="live-class"><h3>ตอบถูก <b>${right.length}</b> คน</h3>${right.length?`<ol>${right.slice(0,10).map(([uid,r])=>`<li><b>${r.place}</b><span>${escape(nameOf(uid))}</span><em>+${r.points}</em></li>`).join('')}</ol>`:'<p class="live-empty">ข้อนี้ยังไม่มีคนตอบถูก</p>'}</div></div>
+        <footer><button type="button" class="live-main" data-live="board">ดูตารางอันดับ</button></footer>`;
+    },
+    board() {
+      const scores=live.scores||{};
+      const list=Object.keys({...live.players,...scores}).map(uid=>({name:nameOf(uid),score:scores[uid]||0}))
+        .sort((a,b)=>b.score-a.score || a.name.localeCompare(b.name,'th'));
+      return head('ตารางอันดับ',`<span>${count(live.results)} ข้อ</span>`)+places(list,'ยังไม่มีนักเรียนในห้อง');
+    }
+  };
+  function places(list,empty) {
+    if (!list.length) return `<p class="live-empty">${empty}</p>`;
+    return `<div class="live-scroll"><ol class="live-board">${list.map(p=>{const place=1+list.filter(x=>x.score>p.score).length;
+      return `<li class="${p.score && place<4?'top-'+place:''}"><b>${p.score?place:'–'}</b><span>${escape(p.name)}</span><em>${p.score}</em></li>`;}).join('')}</ol></div>`;
+  }
+  async function past() {
+    panel='past';
+    box.innerHTML=head('คะแนนคาบก่อนๆ')+'<p class="live-empty">กำลังโหลด…</p>';
+    try {
+      const all=Object.values((await db.ref('history').orderByKey().limitToLast(30).get()).val()||{}).reverse();
+      if (panel!=='past') return;
+      box.innerHTML=head('คะแนนคาบก่อนๆ')+(all.length?`<div class="live-past">${all.map(h=>`<details><summary>หน่วย ${escape(h.unit)}
+        <span>${new Date(h.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})} · ${h.questions} ข้อ · ${count(h.players)} คน</span></summary>
+        ${places(Object.values(h.players||{}).sort((a,b)=>b.score-a.score),'ไม่มีคะแนน')}</details>`).join('')}</div>`:'<p class="live-empty">ยังไม่มีคะแนนที่บันทึกไว้</p>')
+        +'<footer><button type="button" data-live="lobby">กลับไปหน้าเช็คอิน</button></footer>';
+    } catch(e) {console.warn('MNGLive',e);box.querySelector('.live-empty').textContent='โหลดไม่สำเร็จ ลองเปิดใหม่อีกครั้ง';}
+  }
+  function drawBox() {
+    if (!panel || panel==='past' || !live) return;
+    const focus=box.contains(document.activeElement)?document.activeElement.dataset:null;
+    const scroll=box.querySelector('.live-scroll,ul,ol')?.scrollTop||0;
+    box.innerHTML=pages[panel]();
+    const list=box.querySelector('.live-scroll,ul,ol');if (list) list.scrollTop=scroll;
+    if (focus?.live) box.querySelector(`[data-live="${focus.live}"]`)?.focus();
+    if (focus?.top) box.querySelector(`[data-top="${focus.top}"]`)?.focus();
+  }
+  function show(name) {
+    if (!live) return;
+    panel=name;
+    if (!box.open) box.showModal();
+    name==='past'?past():drawBox();
+  }
+  let soon;
+  function draw() {clearTimeout(soon);soon=setTimeout(()=>{drawStrip();mark();drawBox();},30);}
+
+  start.addEventListener('click',checkIn);
+  for (const el of [strip,box]) el.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.top) {localStorage.setItem(topKey,Math.min(100,Math.max(1,top()+Number(b.dataset.top))));return drawBox();}
+    const name=b.dataset.live;
+    if (name==='close') box.close();
+    else if (name==='end-ask') show('end');
+    else if (['lobby','board','answer','past','redo'].includes(name)) show(name);
+    else if (name) act(name);
+  });
+  new MutationObserver(draw).observe(document.querySelector('#frame'),{childList:true,subtree:true});
+  new MutationObserver(draw).observe(document.querySelector('#counter'),{childList:true});
+
+  // Back from a refresh, or on to the next unit: the same room goes on.
+  const kept=localStorage.getItem(roomKey);
+  if (/^\d{6}$/.test(kept||'')) try {
+    db=await MNGLive.open();
+    if (MNGLive.running((await db.ref(`live/${kept}/meta`).get()).val())) follow(kept);
+    else localStorage.removeItem(roomKey);
+  } catch(e) {console.warn('MNGLive',e);}
+});

@@ -886,7 +886,7 @@ async function render() {
   const here = teacher ? navItems[page] : studentMenu.find(([href]) => href === activeRoute)?.[2];
   const menuToggle = `<button type="button" class="menu-toggle secondary" data-action="menu" aria-expanded="${nav.classList.contains('is-open')}"><span aria-hidden="true">☰</span> เมนู${here ? ' · ' + here : ''}</button>`;
   nav.innerHTML = teacher
-    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
+    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>${key==='teach'?'<a href="teach.html">สอนสด</a>':''}`).join('') +
       logout
     : `<span class="student-menu-title">นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</span>
       <div class="student-menu-links">${menuToggle}${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>

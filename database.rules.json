@@ -1,0 +1,41 @@
+{
+  "rules": {
+    "live": {
+      ".read": "auth.token.email === 'thunchanok.t.09@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth.token.email === 'thunchanok.t.09@gmail.com' && auth.token.email_verified === true",
+      "$code": {
+        "meta": { ".read": "auth != null" },
+        "q": { ".read": "auth != null" },
+        "players": {
+          "$uid": {
+            ".read": "auth.uid === $uid",
+            ".write": "auth.uid === $uid && newData.exists() && auth.token.email.matches(/^s[0-9a-f]+@mng-maths-new-gen[.]invalid$/) && root.child('live/' + $code + '/meta').exists() && !root.child('live/' + $code + '/meta/ended').exists()",
+            ".validate": "newData.hasChildren(['name', 'at', 'on'])",
+            "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+            "at": { ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())" },
+            "on": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "answers": {
+          "$q": {
+            "$uid": {
+              ".read": "auth.uid === $uid",
+              ".write": "auth.uid === $uid && !data.exists() && newData.exists() && root.child('live/' + $code + '/players/' + $uid).exists() && root.child('live/' + $code + '/q/key').val() === $q && root.child('live/' + $code + '/q/state').val() === 'open'",
+              ".validate": "newData.hasChildren(['pick', 'at'])",
+              "pick": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < root.child('live/' + $code + '/q/n').val() && newData.val() % 1 === 0" },
+              "at": { ".validate": "newData.val() === now" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "results": { "$q": { "$uid": { ".read": "auth.uid === $uid" } } },
+        "scores": { "$uid": { ".read": "auth.uid === $uid" } }
+      }
+    },
+    "history": {
+      ".read": "auth.token.email === 'thunchanok.t.09@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth.token.email === 'thunchanok.t.09@gmail.com' && auth.token.email_verified === true"
+    }
+  }
+}
