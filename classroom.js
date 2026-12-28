@@ -170,7 +170,7 @@ const classroom=(()=>{
       if (!session && kind==='rooms') {
         classPicker.refill(state.rooms);
       } else refresh(kind,before);
-      // The class rooms (ม.1/1 to ม.3/10) are added by themselves the first time the teacher opens the site.
+      // The rooms of each open level (openLevels in class-picker.js) are added by themselves the first time the teacher opens the site.
       if (kind==='rooms' && session?.role==='teacher' && !classesAdded && !snapshot.metadata.fromCache && classPicker.missing(rows.rooms).length) {
         classesAdded=true;
         setTimeout(()=>{if (token===generation && session?.role==='teacher') save(db=>classPicker.missing(db.rooms).forEach(level=>classPicker.openLevel(db.rooms,level)),true);},0);
@@ -189,7 +189,7 @@ const classroom=(()=>{
     if (code) roomStops.set(code,off); else stops.push(off);
   }
   function directory(){watch('rooms',mngDB.collection('rooms'));}
-  // A signed-in student follows only their own rooms: reading all 31 on every page load would use up the free Firebase limit.
+  // A signed-in student follows only their own rooms: reading the whole list on every page load would use up the free Firebase limit.
   let ownRooms='', ownRoomsOff;
   function watchOwnRooms(codes) {
     const list=[...new Set(codes)].sort().slice(0,30);
