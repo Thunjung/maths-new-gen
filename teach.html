@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>สอนสด · Maths New Gen</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="live.css?v=20261228225321">
+<link rel="stylesheet" href="live.css?v=20261228231237">
 </head>
 <body class="phone teach">
 <main><h1>กำลังเปิด…</h1></main>
@@ -59,10 +59,10 @@ const address=id=>id[0]==='1'?`lessons/${id}.html#s1`:`lessons/${id[0]==='4'?'4-
 const openKey='mng-live-chapter', lastOpen=Number(sessionStorage.getItem(openKey)??-1);
 authReady.catch(()=>null).then(user=>{
   document.querySelector('main').innerHTML=user?.email==='thunchanok.t.09@gmail.com'
-    ?`<a class="teach-back" href="index.html#home">← กลับหน้าครู</a><h1>สอนสด</h1><p>เลือกห้องเรียนและหน่วยที่จะสอน แล้วกด “เปิดห้องเช็คอิน” ที่แถบล่างของสไลด์</p>
+    ?`<section class="teach-hero"><a class="teach-back" href="index.html#home">← กลับหน้าครู</a><h1>สอนสด</h1><p>เลือกห้องเรียนและหน่วยที่จะสอน แล้วกด “เปิดห้องเช็คอิน” ที่แถบล่างของสไลด์</p>
       <div class="teach-class"><label for="teach-class">ห้องเรียน</label><select id="teach-class" aria-describedby="teach-note" disabled><option value="">กำลังโหลดห้อง…</option></select>
-        <a href="index.html#reports/live" hidden>ดูผลของห้องนี้</a><p id="teach-note" role="status"></p></div>
-      ${chapters.map(([title,units],c)=>`<details name="chapter" ${c===lastOpen?'open':''}><summary>บทที่ ${c+1} ${title}<small>${units.length} หน่วย</small></summary><ol>${units.map(([id,name,about],i)=>`<li><a href="${address(id)}"><b>${i+1}</b><span>${name}${about?`<small>${about}</small>`:''}<i class="teach-tag" hidden></i></span><em>เปิดสไลด์</em></a></li>`).join('')}</ol></details>`).join('')}`
+        <a href="index.html#reports/live" hidden>ดูผลของห้องนี้</a><p id="teach-note" role="status"></p></div></section>
+      ${chapters.map(([title,units],c)=>`<details name="chapter" class="teach-chapter-${c+1}" ${c===lastOpen?'open':''}><summary><b aria-hidden="true">${c+1}</b><span>บทที่ ${c+1} ${title}<small>${units.length} หน่วย</small></span><img src="chapter-art-${c+1}.svg" alt="" width="220" height="120"></summary><ol>${units.map(([id,name,about],i)=>`<li><a href="${address(id)}"><b>${i+1}</b><span>${name}${about?`<small>${about}</small>`:''}<i class="teach-tag" hidden></i></span><em>เปิดสไลด์ →</em></a></li>`).join('')}</ol></details>`).join('')}`
     :'<h1>หน้านี้สำหรับคุณครู</h1><a class="phone-link" href="index.html#teacher">เข้าสู่ระบบครู</a>';
   // กลับมาหน้านี้แล้วบทที่เปิดไว้ล่าสุดยังเปิดอยู่
   document.querySelectorAll('details').forEach((d,c)=>d.addEventListener('toggle',()=>{if (d.open) sessionStorage.setItem(openKey,c);}));

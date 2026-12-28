@@ -91,13 +91,39 @@
 .idea-table thead { background: #ebe1f8; color: #39215e; }
 .idea-table tbody th { font-weight: 600; }
 .live-simple summary { cursor: pointer; }
-.live-lesson { padding: .75rem 0; border-top: 1px solid var(--line); }
-.live-lesson > summary { padding: .35rem 0; }
-.live-lesson > summary strong { font-size: 1.15rem; }
-.live-lesson details { margin: .4rem 0; }
-.live-lesson h3 { margin: 1.25rem 0 .5rem; }
-.live-lesson ol { display: grid; gap: .9rem; margin: 0; padding-left: 1.6rem; }
-.live-lesson li p { margin: .1rem 0; }
+/* One card per lesson, in the colour of its chapter like the lessons page (--game-ink, --game-tint from games.css). */
+.live-lesson { overflow: hidden; border: 1px solid var(--t-line, #ded0f7); border-radius: 1.2rem; background: #fff; }
+.live-lesson > summary { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; padding: .9rem 1.35rem 0; background: var(--game-tint, #eee3ff); color: var(--game-ink, #4a239d); list-style: none; }
+.live-lesson > summary::-webkit-details-marker { display: none; }
+.live-lesson > summary > :not(img) { margin-bottom: .9rem; }
+.live-lesson > summary strong { font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.35; }
+.live-lesson > summary small { display: block; font-size: .95rem; }
+.live-lesson > summary img { display: block; align-self: end; width: clamp(7rem, 12vw, 10rem); height: auto; }
+.live-lesson > summary::after { content: ""; width: .65rem; height: .65rem; margin: 0 .25rem .9rem .75rem; border-inline-end: 3px solid currentColor; border-block-end: 3px solid currentColor; transform: rotate(45deg); }
+.live-lesson[open] > summary::after { transform: rotate(225deg); }
+.live-lesson-body { padding: 1.2rem 1.35rem 1.4rem; }
+.live-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.live-numbers li { padding: .8rem 1.1rem; border-radius: 1rem; background: var(--game-tint, #eee3ff); color: var(--t-ink, #2f1d5c); }
+.live-numbers strong { display: block; color: var(--game-ink, #4a239d); font-size: 1.9rem; line-height: 1.25; }
+.live-lesson details { margin: .7rem 0 0; }
+.live-lesson h3 { margin: 1.4rem 0 .6rem; }
+.live-lesson .idea-table thead { background: var(--game-tint, #ebe1f8); color: var(--game-ink, #39215e); }
+.live-place { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-inline-end: .7rem; border-radius: 50%; font-weight: 700; }
+.live-place.is-top-1 { background: #ffd84d; }
+.live-place.is-top-2 { background: #dfe3ec; }
+.live-place.is-top-3 { background: #f6c79b; }
+.live-bar { display: block; height: .5rem; margin-top: .35rem; overflow: hidden; border-radius: 99rem; background: var(--game-tint, #eee3ff); }
+.live-bar i { display: block; height: 100%; border-radius: inherit; background: var(--game-ink, #4a239d); }
+.live-lesson td .live-bar { min-width: 6rem; max-width: 12rem; }
+.live-lesson ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .8rem; margin: 0; padding: 0; counter-reset: q; list-style: none; }
+.live-lesson ol > li { position: relative; padding: .9rem 1rem .9rem 3.7rem; border: 1.5px solid var(--game-tint, #ded0f7); border-radius: 1rem; counter-increment: q; }
+.live-lesson ol > li::before { content: counter(q); position: absolute; inset: .9rem auto auto .9rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .7rem; background: var(--game-tint, #eee3ff); color: var(--game-ink, #4a239d); font-weight: 700; }
+.live-lesson li p { margin: .15rem 0; }
+@media (max-width: 39rem) {
+  .live-lesson > summary { grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: 0 .75rem; padding: .9rem .9rem 0; }
+  .live-lesson > summary img { display: none; }
+  .live-lesson-body { padding: .9rem; }
+}
 
 @media (max-width: 65rem) { .idea-host, .idea-columns { grid-template-columns: minmax(0, 1fr); } .idea-stage { min-height: 24rem; } }
 @media (max-width: 39rem) {
