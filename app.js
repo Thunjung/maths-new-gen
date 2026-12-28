@@ -746,16 +746,33 @@ function practiceList(teacher=false) {
 const drawing = name => `<img src="lessons/result-${name}.svg" alt="" width="360" height="262">`;
 const artCard = name => `<div class="art-card" aria-hidden="true">${drawing(name)}</div>`;
 const emptyCard = text => `<section class="panel empty-card">${drawing('grow')}<p>${text}</p></section>`;
+// The team on the About page: nickname and full name.
+const team = [
+  ['ครูฟู', 'นายภควัฒน์ ถิรตันติกุล'], ['ครูไนซ์', 'นางสาวกรภัทร์ จโนภาส'],
+  ['ครูกี้', 'นางสาวธัญชนก นาคสุวรรณ'], ['ครูนาวี', 'นายพัชรพล จิตต์ประไพย']
+];
 function studentAbout() {
   const units = curriculum.reduce((sum, chapter) => sum + chapter.units.length, 0);
   const tile = (style, icon, name, text, hash) => `<li><a class="lab-tile ${style}" href="#${hash}"><span class="lab-icon" aria-hidden="true">${icon}</span>
     <span><strong>${name}</strong><small>${text}</small></span></a></li>`;
-  return title('เกี่ยวกับ MNG.', 'Maths New Gen') + `<div class="about-page">
-    <div class="about-main">
-      <section class="panel">${drawing('cheer')}<p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p></section>
-      <section class="panel">${drawing('good')}<p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ <span class="keep">มหาวิทยาลัยวลัยลักษณ์</span> ปีการศึกษา 2569</p></section>
-    </div>
-    <section class="panel about-more"><h2>ในเว็บนี้มีอะไรบ้าง</h2><ul>
+  return `<div class="about-page">
+    <header class="about-hero">
+      <p class="about-eyebrow">ABOUT US</p>
+      <h1>คุณครู<span class="keep">ผู้อยู่เบื้องหลัง</span> <span class="keep">Maths New Gen</span></h1>
+      <p>จากความตั้งใจของนักศึกษาครูคณิตศาสตร์ สู่การพัฒนานวัตกรรมการเรียนรู้ที่เชื่อมโยงเนื้อหา เทคโนโลยี และการมีส่วนร่วมของผู้เรียน</p>
+      <img src="about-team.webp" alt="ภาพถ่ายรวมทีมผู้พัฒนา 4 คน" width="1536" height="952">
+    </header>
+    <section class="panel about-team">
+      <h2>ผู้ริเริ่มและพัฒนา<span class="keep">นวัตกรรมการศึกษา</span></h2>
+      <p>นักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์</p>
+      <p><span class="keep">มหาวิทยาลัยวลัยลักษณ์</span> ปีการศึกษา 2569</p>
+      <ol>${team.map(([nickname, name], i) => `<li><span class="about-dot" aria-hidden="true">${i + 1}</span><span><strong>${nickname}</strong>${name}</span></li>`).join('')}</ol>
+    </section>
+    <section class="panel about-advisor">
+      <div><h2>อาจารย์ที่ปรึกษา<span class="keep">นวัตกรรมการศึกษา</span></h2><p>ผู้ให้คำแนะนำด้านเนื้อหาและการพัฒนานวัตกรรม</p></div>
+      <div class="about-person"><span class="about-dot" aria-hidden="true">🎓</span><div><strong>อาจารย์ ดร.ณัฐ <span class="keep">ธนนิมิตร</span></strong><p>อาจารย์ที่ปรึกษานวัตกรรมการศึกษา</p><p>มหาวิทยาลัยวลัยลักษณ์</p></div></div>
+    </section>
+    <section class="panel about-more"><h2>ในเว็บนี้มีอะไรบ้าง</h2><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><ul>
       ${tile('game-equations', '📖', 'บทเรียน', `${curriculum.length} บท ${units} หน่วย`, 'home/lessons')}
       ${tile('game-ratios', '✏️', 'แบบฝึกทักษะ', 'ฝึกหน่วยละ 10 ข้อ', 'home/work')}
       ${tile('game-stats', '✅', 'แบบทดสอบ', 'บทละ 20 ข้อ', 'home/tests')}

@@ -104,11 +104,45 @@ body:not(.entrance) #app :is(input:not([type=radio], [type=checkbox], [type=rang
 
 /* เกี่ยวกับ MNG. */
 .about-page { display: grid; gap: 1rem; }
-.about-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.about-main .panel { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); align-items: center; gap: 1.4rem; }
-.about-main img { display: block; width: 100%; height: auto; }
-.about-main p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); font-weight: 600; line-height: 1.6; text-wrap: pretty; }
-.about-main .keep { white-space: nowrap; }
+.about-page .keep { white-space: nowrap; }
+.about-hero {
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  padding: clamp(1.6rem, 3.4vw, 3rem) clamp(1rem, 4vw, 3.5rem) 0;
+  border-radius: 1.2rem;
+  /* The photo has no background of its own; the deeper middle keeps the white shirts clear. */
+  background: radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--mng-accent) 30%, transparent), transparent 62%), var(--t-soft, #ead9ff);
+  color: var(--t-ink, #2f1d5c);
+  text-align: center;
+}
+.about-hero h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); letter-spacing: -.025em; text-wrap: balance; }
+.about-hero p { max-width: 46rem; color: var(--t-ink-soft, #57477a); font-size: clamp(1rem, 1.35vw, 1.15rem); text-wrap: pretty; }
+.about-hero .about-eyebrow { color: var(--mng-accent); font-size: .9rem; font-weight: 700; letter-spacing: .14em; }
+.about-hero img {
+  display: block;
+  width: min(100%, 54rem);
+  height: auto;
+  margin-top: .5rem;
+}
+.about-page .about-team { padding-block: clamp(1.4rem, 2.6vw, 2.3rem); text-align: center; }
+.about-page h2 { color: var(--t-ink, #2f1d5c); }
+.about-page .panel > p, .about-advisor p { color: var(--muted); }
+.about-team ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1.4rem 0 0; padding: 0; list-style: none; text-align: start; }
+.about-team li, .about-person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--mng-border);
+  border-radius: 1rem;
+  background: var(--light);
+}
+.about-team strong, .about-person strong { display: block; color: var(--mng-accent); font-size: 1.2rem; line-height: 1.45; }
+.about-dot { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--mng-accent); font-weight: 700; }
+.about-page .about-advisor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 1.4rem; }
+.about-person .about-dot { width: 4rem; height: 4rem; font-size: 1.8rem; }
+.about-person p + p { margin-top: 0; }
 .about-more ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0 0; padding: 0; list-style: none; }
 
 /* Idea Live on a computer uses the width; phones keep one column. */
@@ -126,7 +160,7 @@ body:not(.entrance) #app :is(input:not([type=radio], [type=checkbox], [type=rang
 @keyframes offline-float { to { transform: translateY(-7px); } }
 
 @media (max-width: 60rem) {
-  .with-art, .about-main, .records { grid-template-columns: minmax(0, 1fr); }
+  .with-art, .about-page .about-advisor, .records { grid-template-columns: minmax(0, 1fr); }
   .records > .panel:last-child:nth-child(n) { grid-column: auto; }
   .art-card { min-height: 0; }
   .art-card img { width: min(62%, 15rem); }
@@ -149,7 +183,9 @@ body:not(.entrance) #app :is(input:not([type=radio], [type=checkbox], [type=rang
     padding: 1rem 1.1rem;
     background: var(--t-soft, #ead9ff);
   }
-  .about-main .panel { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+  .about-team ol { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .about-person { padding: .9rem; }
+  .about-person .about-dot { width: 3.2rem; height: 3.2rem; font-size: 1.5rem; }
   .about-more ul { gap: .6rem; }
   .about-more .lab-tile { flex-direction: column; align-items: flex-start; }
   .room-panel form { grid-template-columns: minmax(0, 1fr); }
