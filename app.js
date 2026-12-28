@@ -636,7 +636,10 @@ function studentHome(data) {
     .flatMap(record => record.plan.slides.flatMap((item, i) => canAnswer(item) ?
       [{answers: record.answers[i] || {}, attendance: record.attendance}] : [])) : [];
   const submitted = roomActivity.filter(({answers}) => Object.hasOwn(answers, session.name)).length;
-  const percent = roomActivity.length ? Math.round(100 * submitted / roomActivity.length) : 0;
+  const liveLessons = joined ? classroom.all('awards').filter(award => award.live && award.room === room).map(award => award.live) : [];
+  const activities = roomActivity.length + liveLessons.reduce((sum, live) => sum + live.questions, 0);
+  const done = submitted + liveLessons.reduce((sum, live) => sum + live.sent, 0);
+  const percent = activities ? Math.round(100 * done / activities) : 0;
   const term = termProgress(data, ownRecord(data)), nextUnit = termUnits().find(key => !classroom.profile().finished?.[key]);
   const shortcut = (icon, heading, description, action) => `<button type="button" class="dash-shortcut" data-action="${action}">
     ${dashboardIcon(icon)}<span><strong>${heading}</strong><small>${description}</small></span></button>`;
@@ -663,7 +666,7 @@ function studentHome(data) {
     <div class="dash-grid">
       <section class="dash-card dash-personal">
         <h2>${dashboardIcon('progress')}ความก้าวหน้าของฉัน</h2>
-        <div class="dash-meters"><div><p class="muted">${roomActivity.length ? `ส่งแล้ว ${submitted} จาก ${roomActivity.length} กิจกรรมในคาบที่จบแล้ว` :
+        <div class="dash-meters"><div><p class="muted">${activities ? `ส่งแล้ว ${done} จาก ${activities} กิจกรรมในคาบที่จบแล้ว` :
           'ความก้าวหน้าจะเริ่มแสดงเมื่อห้องมีคาบที่จบแล้วและมีกิจกรรมให้ส่ง'}</p>
         <div class="dash-progress"><progress max="100" value="${percent}" aria-label="กิจกรรมที่ส่งแล้ว"></progress><strong>${percent}%</strong></div></div>
         <div><p class="muted">ความก้าวหน้าทั้งเทอม เรียนจบ ${term.parts.lesson.join(' จาก ')} หน่วย</p>
@@ -799,7 +802,7 @@ function studentRecords(data) {
 function reports(data) {
   const reports = Object.values(data.runs).filter(run=>run.room===room && !isIdea(run)).sort((a,b)=>(b.ended||Infinity)-(a.ended||Infinity)||0);
   return title('รายงานผลการเรียน', 'คะแนน Pre-test และ Post-test ของนักเรียนในห้องที่เลือก') +
-    `<div class="stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>${reportCenter(data)}${MNGBackup.panel()}${practiceList(true)}${reports.map(run=>`<section class="panel stack"><h2>${planName(run.plan)}</h2>
+    `<div class="stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>${reportCenter(data)}${MNGResults.panel(room)}${MNGBackup.panel()}${practiceList(true)}${reports.map(run=>`<section class="panel stack"><h2>${planName(run.plan)}</h2>
       ${run.ended?button('บันทึกคะแนนอีกครั้ง','rescore/'+run.id,'secondary'):''}
       ${Object.keys(run.attendance).map(name=>{
         const {scores}=scoreFor(run,name);

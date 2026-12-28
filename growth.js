@@ -2,7 +2,7 @@
 // Term progress, EXP and badges. Everything is worked out again from saved activity, so nothing is counted twice
 // and nobody can type in a score. The teacher's settings are kept on the room as `exp` and `weights`.
 const expRules = {
-  checkin: ['เช็กชื่อเข้าเรียน', 5], activity: ['ส่งกิจกรรมในคาบ', 10], revise: ['ส่งงานแก้', 5], right: ['ตอบถูกใน Idea Live', 10],
+  checkin: ['เช็กชื่อเข้าเรียน', 5], activity: ['ส่งกิจกรรมในคาบ', 10], revise: ['ส่งงานแก้', 5], right: ['ตอบถูกตอนสอนสด', 10],
   improve: ['คะแนนหลังเรียนดีกว่าก่อนเรียน', 10], lesson: ['เรียนจบหน่วย', 10], game: ['ผ่านเกมครั้งแรก', 15],
 };
 const progressParts = {lesson: ['หน่วยที่เรียนจบ', 100], activity: ['กิจกรรมในคาบ', 0], test: ['แบบทดสอบ', 0], game: ['เกมที่ผ่าน', 0]};
@@ -50,7 +50,13 @@ function expLog(data, record) {
     add('พัฒนาคะแนน · ' + (run.plan.title || 'คาบยังไม่มีชื่อ'), roomRules(data, run.room).improve, run.ended);
   for (const key of record.finished) add('เรียนจบ · ' + topicInfo(key).name, own.lesson, record.finishedAt[key]);
   for (const [game, at] of record.games) add('ผ่านเกม · ' + (['walk', 'stars'].includes(game) ? gameTitle(game) : 'บทที่ ' + game), own.game, at);
-  for (const award of record.awards) add('ภารกิจพิเศษ · ' + award.title, award.points, stamp(award.at));
+  for (const award of record.awards) {
+    if (!award.live) {add('ภารกิจพิเศษ · ' + award.title, award.points, stamp(award.at)); continue;}
+    const rules = roomRules(data, award.room), {joined, sent, right} = award.live;
+    if (joined) add('เช็คอิน · ' + award.title, rules.checkin, stamp(award.at));
+    add(`ส่งคำตอบ ${sent} ข้อ · ${award.title}`, sent * rules.activity, stamp(award.at));
+    add(`ตอบถูก ${right} ข้อ · ${award.title}`, right * rules.right, stamp(award.at));
+  }
   return log.sort((a, b) => b.at - a.at);
 }
 const expTotal = log => log.reduce((sum, entry) => sum + entry.points, 0);

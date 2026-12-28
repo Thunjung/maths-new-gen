@@ -148,15 +148,50 @@ document.addEventListener('DOMContentLoaded',async()=>{
     } catch(e) {console.warn('MNGLive',e);note('เปิดห้องไม่ได้ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง');}
     finally {busy=false;start.disabled=false;start.textContent='เปิดห้องเช็คอิน';}
   }
-  function record(results) {
-    // Kept so that scores can be seen after class. Written with every reveal, so closing the laptop loses nothing.
-    const sum=totals(results), players={};
-    for (const uid of Object.keys(sum)) players[uid]={name:nameOf(uid),score:sum[uid],
-      right:Object.values(results).filter(r=>r[uid]?.ok).length};
-    return {scores:sum,history:count(results)?{unit:live.meta.unit,at:live.meta.at,questions:scored(results),players}:null};
+  // What a question looked like, in plain text. Kept on the room, because a lesson can go on through several units.
+  function plain(html) {
+    const body=new DOMParser().parseFromString(String(html??''),'text/html').body;
+    // Fractions are drawn as two lines, so without this 3/4 would be kept as 34.
+    for (const f of body.querySelectorAll('.frac')) {
+      const [a,b]=[...f.children].map(x=>x.textContent.trim()), part=x=>/^[−-]?[\w.]+$/.test(x)?x:`(${x})`;
+      f.replaceWith(` ${part(a)}/${part(b)} `);
+    }
+    for (const up of body.querySelectorAll('sup')) up.prepend('^');
+    return (body.textContent.replace(/\s+/g,' ').trim() || (body.querySelector('svg,img')?'(รูปภาพ)':'')).slice(0,300);
   }
-  async function save(changes,results) {
-    const {scores,history}=record(results), all={['history/'+live.meta.id]:history,[`live/${code}/scores`]:scores};
+  function about(q) {
+    const kept={unit,ask:plain(q.ask),type:q.type};
+    if (q.opts) kept.opts=q.opts.map(plain);
+    if (q.items) {kept.items=q.items.map(plain);kept.bins=q.bins.map(b=>plain(b.label));}
+    if (q.unit) kept.suffix=plain(q.unit);
+    if (q.ans!==null) kept.right=q.ans;
+    return kept;
+  }
+  function said(q,pick) {
+    if (q.type==='num') return MNGLive.pickText(pick)+(q.suffix?' '+q.suffix:'');
+    if (q.type==='sort') return MNGLive.sortPlace(pick,q).map((bin,i)=>`${q.items[i]} → ${q.bins[bin]}`).join(' ; ');
+    return `${letters[pick]}. ${q.opts?.[pick]??''}`;
+  }
+  function record(results,answers,asked) {
+    // Kept so that results can be seen after class. Written with every reveal, so closing the laptop loses nothing.
+    // The teacher's main page copies a finished lesson to Firestore (live-results.js).
+    const sum=totals(results), players={}, items={};
+    for (const key of Object.keys(results)) if (asked?.[key]) {
+      const q=asked[key];
+      items[key]={unit:q.unit,ask:q.ask,type:q.type,...(q.right===undefined?{}:{ans:said(q,q.right)})};
+    }
+    for (const uid of new Set([...Object.keys(live.players||{}),...Object.keys(sum)])) {
+      const picks={};
+      for (const key of Object.keys(items)) {
+        const r=results[key][uid], a=answers?.[key]?.[uid];
+        if (r && a) picks[key]={said:said(asked[key],a.pick),ok:!!r.ok,points:r.points};
+      }
+      players[uid]={name:nameOf(uid),score:sum[uid]||0,right:Object.values(results).filter(r=>r[uid]?.ok).length,picks};
+    }
+    return {scores:sum,history:count(results)?{unit:live.meta.unit,at:live.meta.at,questions:scored(results),items,players}:null};
+  }
+  async function save(changes,results,answers=live.answers,asked=live.asked) {
+    const {scores,history}=record(results,answers,asked), all={['history/'+live.meta.id]:history,[`live/${code}/scores`]:scores};
     for (const [path,value] of Object.entries(changes)) all[`live/${code}/${path}`]=value;
     await db.ref().update(all);
   }
@@ -175,8 +210,10 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const shut=await room.child('q/state').transaction(s=>s==='open' || s==='closed'?'closed':undefined);
     if (!shut.committed) return;
     const answers=(await room.child('answers/'+key).get()).val()||{};
-    const result=rank(answers,q.ans,live.q.top);
-    await save({'q/state':'shown','q/ans':q.ans,['results/'+key]:count(result)?result:null},{...live.results,[key]:result});
+    const result=rank(answers,q.ans,live.q.top), kept=about(q), results={...live.results};
+    if (count(result)) results[key]=result; else delete results[key];
+    await save({'q/state':'shown','q/ans':q.ans,['results/'+key]:count(result)?result:null,['asked/'+key]:kept},
+      results,{...live.answers,[key]:answers},{...live.asked,[key]:kept});
     show('answer');
   }
   async function act(name) {
@@ -185,7 +222,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
     try {
       if (name==='open') {await openQuestion();if (box.open) box.close();}
       if (name==='reveal') await reveal();
-      if (name==='end') {await room.update({'meta/ended':true,q:null});if (room) leave();}
+      if (name==='end') {
+        const ending={[`live/${code}/meta/ended`]:true,[`live/${code}/q`]:null};
+        if (count(live.results)) ending[`history/${live.meta.id}/ended`]=MNGLive.now();
+        await db.ref().update(ending);if (room) leave();
+      }
     } catch(e) {console.warn('MNGLive',e);note('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง');}
     finally {busy=false;draw();}
   }

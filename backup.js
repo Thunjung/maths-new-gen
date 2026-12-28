@@ -160,6 +160,15 @@ window.MNGBackup=(()=>{
         q&&run.ended&&isQuiz(q)?({true:'ถูก',false:'ยังไม่ถูก'})[markIdea(q,first)]||'':test?(first===String(key(run,a.index)??0)?'ถูก':'ยังไม่ถูก'):'',a.history.length,time(a.submittedAt)||a.history.at(-1)?.at||'',
         ({revise:'ให้แก้',pass:'ผ่าน',submitted:'ส่งแก้แล้ว'})[a.review?.status]||'',a.review?.feedback||'');
     }
+    // Live lessons use the tabs that are already in the sheet.
+    const lives=Object.entries(rows.awards||{}).filter(([,a])=>a.live);
+    for (const [id,a] of new Map(lives.map(([,a])=>[a.live.id,a]))) add('คาบเรียน','live_'+id,a.title,'สอนสด',a.room,'จบแล้ว',time(a.at),a.live.questions,
+      lives.filter(([,x])=>x.live.id===id && x.live.joined).length);
+    for (const [id,a] of lives) {
+      if (a.live.joined) add('เช็กชื่อ',id,a.title,a.room,...person(a.uid),time(a.at));
+      Object.entries(a.live.picks||{}).sort(([x],[y])=>x.localeCompare(y,'en',{numeric:true})).forEach(([key,p])=>
+        add('คำตอบในคาบ',id+'_'+key,a.title,a.room,...person(a.uid),Number(key.split('_s')[1])||'','สอนสด',p.ask,p.said,p.guess?'':p.ok?'ถูก':'ยังไม่ถูก',1,time(a.at),'',p.guess?'':`ได้ ${p.points} คะแนน`));
+    }
     for (const [id,g] of Object.entries(rows.grades)) add('คะแนนก่อน-หลังเรียน',id,...lesson(g.run),...person(g.uid),...g.scores.pre,...g.scores.post);
     for (const [id,p] of Object.entries(rows.practice)) add('ผลฝึกเกม',id,...person(p.uid),
       p.game==='walk'?'เดินสำรวจสถิติ':p.game==='stars'?'เก็บดาว':'เกมบทที่ '+p.game,p.points,gameTotal(p.game),time(p.at));

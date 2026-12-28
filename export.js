@@ -14,6 +14,8 @@ const reportKinds = {
     ...people.map(({id, name, result, ended, full}) => [id, name, percentCell(share(result.attendance)), ...result.sent, result.waiting, dayText(Math.max(0, ...ended.map(run => run.attendance[full]?.at || 0)))])]],
   live: ['ผล Idea Live', (data, people, runs) => [['กิจกรรม', 'วันที่', 'ชื่อ', 'คะแนน', 'ข้อที่ถูก', 'ข้อที่มีเฉลย', 'ข้อที่ส่ง', 'เวลาตอบเฉลี่ย (วินาที)'],
     ...runs.filter(isIdea).flatMap(run => ideaResults(run).people.map(person => [run.plan.title, dayText(run.ended), person.name, person.points, person.right, person.scored, person.sent, person.time === null ? '' : Math.round(person.time * 10) / 10]))]],
+  teach: ['ผลสอนสด', () => MNGResults.people()],
+  answers: ['ผลสอนสดรายข้อ', () => MNGResults.answers()],
   individual: ['วิเคราะห์รายบุคคล', (data, people) => [['รหัส', 'ชื่อ', 'หัวข้อ', 'ระดับ', 'ถูก', 'ตอบ', 'ร้อยละ'],
     ...people.flatMap(({id, name, result}) => judgedTopics(result).map(topic => [id, name, `${topicNumber(topic.key)} ${topic.name}`, topic.label, topic.correct, topic.total, topic.percent]))]],
   classroom: ['วิเคราะห์ทั้งห้อง', (data, people) => {
@@ -53,7 +55,7 @@ function reportCenter(data) {
   return `<section class="panel stack report-center"><h2>รายงานสำหรับดาวน์โหลดและพิมพ์</h2>
     <div class="idea-row report-tools"><label>รายงาน<select data-report="kind">${Object.entries(reportKinds).map(([key, [label]]) => `<option value="${key}" ${key === reportChoice.kind ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
       ${reportChoice.kind === 'weekly' ? '' : `<label>คาบตั้งแต่วันที่<input type="date" data-report="from" value="${reportChoice.from}"></label><label>ถึงวันที่<input type="date" data-report="to" value="${reportChoice.to}"></label>`}</div>
-    <div class="actions report-tools"><button type="button" data-report-save="xlsx">ดาวน์โหลด Excel ครบ 8 รายงาน</button><button type="button" class="secondary" data-report-save="csv">ดาวน์โหลด CSV ของรายงานนี้</button><button type="button" class="secondary" data-report-save="print">พิมพ์หรือบันทึก PDF</button></div>
+    <div class="actions report-tools"><button type="button" data-report-save="xlsx">ดาวน์โหลด Excel ครบ ${Object.keys(reportKinds).length} รายงาน</button><button type="button" class="secondary" data-report-save="csv">ดาวน์โหลด CSV ของรายงานนี้</button><button type="button" class="secondary" data-report-save="print">พิมพ์หรือบันทึก PDF</button></div>
     <h3>${reportKinds[reportChoice.kind][0]}</h3><p class="muted">${escape(reportSource(data))}</p>
     ${body.length ? `<div class="roster-scroll" tabindex="0" role="region" aria-label="ตารางรายงาน"><table class="idea-table"><thead><tr>${head.map(cell => `<th scope="col">${escape(cell)}</th>`).join('')}</tr></thead><tbody>${body.map(row => `<tr>${row.map(cell => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">ยังไม่มีข้อมูลสำหรับรายงานนี้</p>'}</section>`;
 }

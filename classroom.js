@@ -163,7 +163,8 @@ const classroom=(()=>{
       }
       if (kind==='rooms' && (session?.role==='teacher' || session?.viewing) && rows.rooms.MNG1 && !rows.rooms[room]) selectRoom('MNG1');
       rebuild();
-      if (['runs','students'].includes(kind)) refreshFaces().catch(e=>console.warn('top',e.code||e));
+      if (['runs','students'].includes(kind) && !facesChecked) facesDone=refreshFaces().catch(e=>console.warn('top',e.code||e));
+      MNGResults.ready();
       MNGBackup.changed();
       if (!session && kind==='rooms') {
         const select=app.querySelector('form[data-form="signup"] select');
@@ -303,7 +304,7 @@ const classroom=(()=>{
   }
   // Once each time the teacher opens the site: put today's names and pictures on every room's saved ranking.
   // Places and percentages stay as they were saved.
-  let facesChecked=false;
+  let facesChecked=false, facesDone=Promise.resolve();
   async function refreshFaces() {
     if (facesChecked || !(session?.role==='teacher' || session?.viewing)) return;
     if (!Object.keys(rows.runs||{}).length || !Object.keys(rows.students||{}).length) return;
@@ -325,13 +326,20 @@ const classroom=(()=>{
   async function publishTop(r,latestAnswers) {
     const lessons=[...Object.values(state.runs).filter(x=>x.room===r.room && x.ended && x.id!==r.id),r];
     const slides=Object.fromEntries(lessons.map(x=>[x.id,x.plan.slides]));
-    const total=lessons.reduce((sum,x)=>sum+x.plan.slides.filter(canAnswer).length,0);
+    // Questions answered on the phone in live lessons (live-results.js) count the same as activities.
+    const lives=all('awards').filter(a=>a.live && a.room===r.room);
+    const total=lessons.reduce((sum,x)=>sum+x.plan.slides.filter(canAnswer).length,0)+
+      Object.values(Object.fromEntries(lives.map(a=>[a.live.id,a.live.questions]))).reduce((sum,n)=>sum+n,0);
     const approved=new Set(all('members').filter(m=>m.room===r.room && m.approved).map(m=>m.uid));
     const sent={};
     for (const a of [...all('answers').filter(a=>a.run!==r.id),...latestAnswers]) {
       if (!approved.has(a.uid) || !canAnswer(slides[a.run]?.[a.index])) continue;
       const entry=sent[a.uid]||={uid:a.uid,count:0,last:0};
       entry.count++;entry.last=Math.max(entry.last,a.history[0].at);
+    }
+    for (const a of lives) if (a.live.sent && approved.has(a.uid)) {
+      const entry=sent[a.uid]||={uid:a.uid,count:0,last:0};
+      entry.count+=a.live.sent;entry.last=Math.max(entry.last,a.at?.toMillis?.()||0);
     }
     // Equal shares are ordered by who finished sending first.
     const order=Object.values(sent).sort((a,b)=>b.count-a.count || a.last-b.last).slice(0,3);
@@ -347,6 +355,12 @@ const classroom=(()=>{
     for (const x of lessons) if (x.id!==newest.id && x.top?.some(entry=>entry.name || entry.photo))
       batch.update(ref('runs',x.id),{top:x.top.map(({uid,percent})=>({uid,percent}))});
     await batch.commit();
+  }
+  // After a live lesson has been copied. The ranking is kept on the room's newest finished lesson, so without one there is no place for it.
+  async function publishRoom(code) {
+    await facesDone;settle();
+    const newest=Object.values(state.runs).filter(r=>r.room===code && r.ended).sort((a,b)=>b.ended-a.ended)[0];
+    if (newest) await publishTop(newest,all('answers').filter(a=>a.run===newest.id));
   }
   async function publishScores(r) {
     // Read again after the close commits to include answers arriving at the deadline.
@@ -413,5 +427,5 @@ const classroom=(()=>{
     all:kind=>session?.viewing?[]:all(kind),
     links:id=>!session?.viewing?links(id):id===session.cloudUid?session.rooms.map(code=>({uid:id,room:code,approved:true})):[],
     nameFor:id=>session?.viewing && id===session.cloudUid?session.name:nameFor(id),
-    join:async(code,user)=>session?.viewing || join(code,user),save,saveProfile,publishScores};
+    join:async(code,user)=>session?.viewing || join(code,user),save,saveProfile,publishScores,publishRoom};
 })();
