@@ -81,6 +81,8 @@ service cloud.firestore {
     }
     match /answers/{id} {
       allow read: if teacher() || mine();
+      // Deleting a finished lesson from the report page removes its answers too.
+      allow delete: if teacher();
       allow create: if student() && attending(request.resource.data)
         && request.resource.data.keys().hasOnly(['uid','run','index','history','submittedAt'])
         && id == request.auth.uid + '_' + request.resource.data.run + '_' + string(request.resource.data.index)

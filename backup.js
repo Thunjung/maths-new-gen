@@ -154,6 +154,7 @@ window.MNGBackup=(()=>{
     }
     for (const [id,c] of Object.entries(rows.checks)) add('เช็กชื่อ',id,...lesson(c.run),...(c.manualName?['',c.manualName]:person(c.uid)),time(c.at));
     for (const [id,a] of Object.entries(rows.answers)) {
+      if (!rows.runs[a.run]) continue; // its lesson was deleted
       const run=rows.runs[a.run], q=run?.plan.slides[a.index], test=q&&isTest(q), first=a.history[0]?.value;
       add('คำตอบในคาบ',id,...lesson(a.run),...person(a.uid),a.index+1,q?kinds[q.type]||'Idea Live':'',q?.title||'',
         q&&isQuiz(q)?answerText(q,first):test?labelling(Number(first))+'. '+(q.options[Number(first)]??''):a.history.map((h,i)=>(a.history.length>1?`ครั้งที่ ${i+1}: `:'')+h.value).join('\n'),

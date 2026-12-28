@@ -804,11 +804,21 @@ function liveReports(data) {
     `<div class="stack"><label>ห้องเรียน<select id="room-select">${MNGLive.classOptions(liveRooms,room,'เลือกห้องเรียน')}</select></label>${data.rooms[room]?MNGResults.simple(room,data.rooms[room].name):''}
       <div class="actions"><a class="button secondary" href="teach.html">กลับหน้าสอนสด</a></div></div>`;
 }
+// Asks once more on the spot, and says what goes with the lesson.
+const removeRunButtons = run => asking === 'run-'+run.id
+  ? `<span>ลบถาวร เช็กชื่อ คำตอบ คะแนน และ EXP ของคาบนี้จะหายไปด้วย ลบเลยไหม</span>${button('ลบคาบนี้เลย','unrun/'+run.id)}${button('ไม่ลบ','ask','secondary')}`
+  : button('ลบคาบนี้','ask/run-'+run.id,'secondary');
+// Old Idea Live lessons have no score card of their own on this page.
+function ideaLessons(data) {
+  const old = Object.values(data.runs).filter(run => run.room === room && run.ended && isIdea(run)).sort((a, b) => b.ended - a.ended);
+  return old.length ? `<section class="panel stack"><h2>คาบ Idea Live เดิม</h2>${old.map(run => `<div class="row"><div><h3>${planName(run.plan)}</h3>
+      <p class="muted">${dayText(run.ended)} · เช็กชื่อ ${Object.keys(run.attendance).length} คน</p></div><div class="actions">${removeRunButtons(run)}</div></div>`).join('')}</section>` : '';
+}
 function reports(data) {
   const reports = Object.values(data.runs).filter(run=>run.room===room && !isIdea(run)).sort((a,b)=>(b.ended||Infinity)-(a.ended||Infinity)||0);
   return title('รายงานผลการเรียน', 'คะแนน Pre-test และ Post-test ของนักเรียนในห้องที่เลือก') +
-    `<div class="stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>${reportCenter(data)}${MNGResults.panel(room)}${MNGBackup.panel()}${practiceList(true)}${reports.map(run=>`<section class="panel stack"><h2>${planName(run.plan)}</h2>
-      ${run.ended?button('บันทึกคะแนนอีกครั้ง','rescore/'+run.id,'secondary'):''}
+    `<div class="stack"><label>ห้องเรียน<select id="room-select">${roomOptions(data,room)}</select></label>${reportCenter(data)}${MNGResults.panel(room)}${MNGBackup.panel()}${practiceList(true)}${ideaLessons(data)}${reports.map(run=>`<section class="panel stack"><h2>${planName(run.plan)}</h2>
+      ${run.ended?`<div class="actions">${asking==='run-'+run.id?'':button('บันทึกคะแนนอีกครั้ง','rescore/'+run.id,'secondary')}${removeRunButtons(run)}</div>`:''}
       ${Object.keys(run.attendance).map(name=>{
         const {scores}=scoreFor(run,name);
         return `<div class="row"><strong>${escape(name)}</strong><span>ก่อนเรียน ${scores.pre.join(' / ')} · หลังเรียน ${scores.post.join(' / ')}</span></div>`;
@@ -1078,6 +1088,12 @@ document.addEventListener('click',async event=>{
     try {await ref('plans',id).delete();message('ลบคาบแล้ว');}
     catch {message('ลบไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง');}
     render();return;
+  }
+  if (action==='unrun' && session.role==='teacher') {
+    control.disabled=true;
+    try {await classroom.removeRun(id);message('ลบคาบแล้ว');}
+    catch(e) {message(e.code?'ลบไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง':e.message);}
+    asking='';render();return;
   }
   if (action==='remove-image' && session.role==='teacher') {
     const form=control.form;

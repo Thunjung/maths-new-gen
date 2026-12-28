@@ -411,6 +411,29 @@ const classroom=(()=>{
     if (count%400) await batch.commit();
     await publishTop(data,answers.docs.map(doc=>doc.data()));
   }
+  // Removes one finished lesson with its check-ins, answers and scores. The lesson itself goes last, so a cut connection can be tried again.
+  async function removeRun(id) {
+    settle();
+    const run=state.runs[id];
+    if (session?.role!=='teacher' || !run?.ended) throw Error('ลบได้เฉพาะคาบที่จบแล้ว');
+    const [answers,checks,grades]=await Promise.all(['answers','checks','grades'].map(k=>
+      mngDB.collection(k).where('run','==',id).get({source:'server'})));
+    const clear=async docs=>{
+      for (let i=0;i<docs.length;i+=400) {
+        const batch=mngDB.batch();
+        docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));
+        await batch.commit();
+      }
+    };
+    // Needs the newest firestore.rules. Without it the answers stay stored, but no page shows an answer whose lesson is gone.
+    await clear(answers.docs).catch(e=>{if (e.code!=='permission-denied') throw e;});
+    await clear([...checks.docs,...grades.docs]);
+    const batch=mngDB.batch();
+    batch.delete(ref('keys',id));batch.delete(ref('runs',id));
+    await batch.commit();
+    // The ranking is worked out again from the lessons that are left.
+    await publishRoom(run.room).catch(e=>console.warn('top',e.code||e));
+  }
   async function save(change,quiet=false) {
     if (saving && session && !quiet) message('กำลังบันทึกรายการก่อนหน้า รอสักครู่แล้วกดอีกครั้ง');
     if (saving || !session) return false;
@@ -456,5 +479,5 @@ const classroom=(()=>{
     all:kind=>session?.viewing?[]:all(kind),
     links:id=>!session?.viewing?links(id):id===session.cloudUid?session.rooms.map(code=>({uid:id,room:code,approved:true})):[],
     nameFor:id=>session?.viewing && id===session.cloudUid?session.name:nameFor(id),
-    join:async(code,user)=>session?.viewing || join(code,user),save,saveProfile,publishScores,publishRoom};
+    join:async(code,user)=>session?.viewing || join(code,user),save,saveProfile,publishScores,publishRoom,removeRun};
 })();
