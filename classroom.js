@@ -53,7 +53,7 @@ const classroom=(()=>{
     return true;
   }
   function stop() {
-    generation++;closingRun=null;tried={};seen=null;
+    generation++;closingRun=null;facesChecked=false;tried={};seen=null;
     waiting.clear();clearTimeout(drawTimer);drawTimer=0;drawSoon.kinds?.clear();
     MNGBackup.signedOut();
     stops.splice(0).forEach(fn=>fn());
@@ -163,6 +163,7 @@ const classroom=(()=>{
       }
       if (kind==='rooms' && (session?.role==='teacher' || session?.viewing) && rows.rooms.MNG1 && !rows.rooms[room]) selectRoom('MNG1');
       rebuild();
+      if (['runs','students'].includes(kind)) refreshFaces().catch(e=>console.warn('top',e.code||e));
       MNGBackup.changed();
       if (!session && kind==='rooms') {
         const select=app.querySelector('form[data-form="signup"] select');
@@ -291,11 +292,34 @@ const classroom=(()=>{
       return small.length<6000?small:'';
     } catch {return '';}
   }
+  async function topFace(uid) {
+    // Where the profile cannot be read, the sign-up name is used without a picture.
+    const own=await ref('profiles',uid).get().then(doc=>doc.data()||{}).catch(()=>null);
+    return {read:!!own,name:String(own?.displayName||rows.students?.[uid]?.fullName||'').trim().slice(0,60),photo:await smallPhoto(own?.photo)};
+  }
   async function topPerson({uid,count},total) {
-    // Where the database rules keep profiles closed to the teacher, the sign-up name is used without a picture.
-    const own=await ref('profiles',uid).get().then(doc=>doc.data()||{}).catch(()=>({}));
-    return {uid,percent:Math.round(100*count/total),
-      name:String(own.displayName||rows.students?.[uid]?.fullName||'').trim().slice(0,60),photo:await smallPhoto(own.photo)};
+    const {name,photo}=await topFace(uid);
+    return {uid,percent:Math.round(100*count/total),name,photo};
+  }
+  // Once each time the teacher opens the site: put today's names and pictures on every room's saved ranking.
+  // Places and percentages stay as they were saved.
+  let facesChecked=false;
+  async function refreshFaces() {
+    if (facesChecked || !(session?.role==='teacher' || session?.viewing)) return;
+    if (!Object.keys(rows.runs||{}).length || !Object.keys(rows.students||{}).length) return;
+    facesChecked=true;
+    const token=generation, newest={};
+    for (const [id,r] of Object.entries(rows.runs))
+      if (r.ended && r.top && !(newest[r.room]?.ended>r.ended)) newest[r.room]={id,ended:r.ended,top:r.top};
+    for (const {id,top} of Object.values(newest)) {
+      if (!top.length) continue;
+      const faces=await Promise.all(top.map(async entry=>{
+        const {read,name,photo}=await topFace(entry.uid);
+        return !read && entry.name?entry:{...entry,name,photo};
+      }));
+      if (token!==generation) return;
+      if (faces.some((entry,i)=>entry.name!==top[i].name || entry.photo!==top[i].photo)) await ref('runs',id).update({top:faces});
+    }
   }
   // Save the room's top three on its newest finished lesson, where approved members may read it.
   async function publishTop(r,latestAnswers) {
