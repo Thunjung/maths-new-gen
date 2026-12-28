@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       db=await MNGLive.open();
       for (let tries=0;tries<8 && !room;tries++) {
         const id=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
-        const meta={id:db.ref('history').push().key,unit,at:MNGLive.now()};
+        const cls=MNGLive.chosenClass(), meta={id:db.ref('history').push().key,unit,at:MNGLive.now(),room:cls?.code||null,roomName:cls?.name||null};
         const made=await db.ref('live/'+id).transaction(old=>MNGLive.running(old?.meta)?undefined:{meta});
         if (made.committed) await follow(id);
       }
@@ -172,6 +172,16 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (q.type==='sort') return MNGLive.sortPlace(pick,q).map((bin,i)=>`${q.items[i]} → ${q.bins[bin]}`).join(' ; ');
     return `${letters[pick]}. ${q.opts?.[pick]??''}`;
   }
+  // The class this lesson is for. It goes with the results, so they can be seen room by room.
+  let classes=[];
+  const className=()=>live?.meta?.roomName||'';
+  async function setClass(chosen) {
+    const c=classes.find(x=>x.code===chosen)||null, all={};
+    const places=[`live/${code}/meta`];if (count(live.results)) places.push('history/'+live.meta.id);
+    for (const at of places) {all[at+'/room']=c?.code||null;all[at+'/roomName']=c?.name||null;}
+    try {await db.ref().update(all);MNGLive.chooseClass(c);}
+    catch(e) {console.warn('MNGLive',e);note('เปลี่ยนห้องไม่สำเร็จ ลองอีกครั้ง');draw();}
+  }
   function record(results,answers,asked) {
     // Kept so that results can be seen after class. Written with every reveal, so closing the laptop loses nothing.
     // The teacher's main page copies a finished lesson to Firestore (live-results.js).
@@ -188,7 +198,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       }
       players[uid]={name:nameOf(uid),score:sum[uid]||0,right:Object.values(results).filter(r=>r[uid]?.ok).length,picks};
     }
-    return {scores:sum,history:count(results)?{unit:live.meta.unit,at:live.meta.at,questions:scored(results),items,players}:null};
+    return {scores:sum,history:count(results)?{unit:live.meta.unit,at:live.meta.at,room:live.meta.room||null,roomName:live.meta.roomName||null,questions:scored(results),items,players}:null};
   }
   async function save(changes,results,answers=live.answers,asked=live.asked) {
     const {scores,history}=record(results,answers,asked), all={['history/'+live.meta.id]:history,[`live/${code}/scores`]:scores};
@@ -222,10 +232,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
     try {
       if (name==='open') {await openQuestion();if (box.open) box.close();}
       if (name==='reveal') await reveal();
-      if (name==='end') {
+      if (name==='end' || name==='switch') {
         const ending={[`live/${code}/meta/ended`]:true,[`live/${code}/q`]:null};
         if (count(live.results)) ending[`history/${live.meta.id}/ended`]=MNGLive.now();
         await db.ref().update(ending);if (room) leave();
+        if (name==='switch') {busy=false;await checkIn();}
       }
     } catch(e) {console.warn('MNGLive',e);note('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง');}
     finally {busy=false;draw();}
@@ -263,7 +274,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       text=hidden?'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถาม';
       if (!hidden && nextQuestion()>0) buttons='<button type="button" data-live="next">ไปคำถามถัดไป</button>';
     }
-    strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>พร้อม ${ready()[0]} คน</span></button>
+    strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>${className()?escape(className())+' · ':''}พร้อม ${ready()[0]} คน</span></button>
       <p role="status">${text}</p>${buttons}${waiting?'':'<button type="button" data-live="time">ตั้งเวลา</button>'}<button type="button" data-live="board">ตารางอันดับ</button>`;
   }
   // A B C D on the slide, so that it matches the buttons on the phones.
@@ -283,7 +294,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const pages={
     lobby() {
       const list=Object.values(live.players||{}).sort((a,b)=>a.at-b.at), [on]=ready(), t=top();
-      return head('เช็คอินก่อนเรียน')+`<div class="live-lobby">
+      const pick=classes.length?`<label class="live-pick">ห้องเรียน<select data-class>${MNGLive.classOptions(classes,live.meta.room,'เลือกห้องเรียน')}</select></label>`:className()?`<span>${escape(className())}</span>`:'';
+      return head('เช็คอินก่อนเรียน',pick)+`<div class="live-lobby">
         <div class="live-door">${MNGQR(site+'live.html?r='+code)}<p>สแกน QR หรือกด “เข้าเรียนสด” ในเว็บ แล้วกรอกรหัสนี้</p><strong>${code.slice(0,3)} ${code.slice(3)}</strong></div>
         <div class="live-class"><h3>พร้อมเรียนแล้ว <b>${on}</b> คน</h3>
           ${list.length?`<ul>${list.map(p=>`<li class="${p.on?'':'away'}">${escape(p.name)}${p.on?'':'<small>หลุดจากห้อง</small>'}</li>`).join('')}</ul>`:'<p class="live-empty">รอนักเรียนเช็คอิน ชื่อจะขึ้นตรงนี้ทันที</p>'}
@@ -306,6 +318,12 @@ document.addEventListener('DOMContentLoaded',async()=>{
         ${list.map(([s,q])=>`<label><span><b>สไลด์ ${q.slide+1}</b><small>${parts[s.sec]?parts[s.sec]+' ':''}${s.title} · ${kinds[q.type]}</small></span>
           <select data-time="${q.key}">${pick(own[q.key],`<option value="">เท่ากับทุกข้อ (${timeName(all)})</option>`)}</select></label>`).join('')}</div>
         <footer><button type="button" data-live="time-same">ใช้เวลาเดียวกันทุกข้อ</button><button type="button" class="live-main" data-live="${timeBack}">เสร็จแล้ว</button></footer>`;
+    },
+    // The room from the last class was never closed, and another class was chosen on the page before.
+    other() {
+      const next=MNGLive.chosenClass();
+      return head('ห้องเดิมยังเปิดอยู่')+`<div class="live-ask"><p>คาบของ ${escape(className())} ยังไม่จบ แต่เลือก ${escape(next?.name)} ไว้ ถ้าเปิดห้องใหม่ คะแนนของ ${escape(className())} ยังเก็บไว้ครบ</p>
+        <footer><button type="button" data-live="stay">สอน ${escape(className())} ต่อ</button><button type="button" class="live-main" data-live="switch">จบคาบเดิม แล้วเปิดห้อง ${escape(next?.name)}</button></footer></div>`;
     },
     end() {
       return head('จบคาบนี้ไหม')+`<div class="live-ask"><p>มือถือนักเรียนจะออกจากห้อง คะแนนยังดูได้ที่ “คะแนนคาบก่อนๆ”</p>
@@ -357,13 +375,15 @@ document.addEventListener('DOMContentLoaded',async()=>{
     return `<div class="live-scroll"><ol class="live-board">${list.map(p=>{const place=1+list.filter(x=>x.score>p.score).length;
       return `<li class="${p.score && place<4?'top-'+place:''}"><b>${p.score?place:'–'}</b><span>${escape(p.name)}</span><em>${p.score}</em></li>`;}).join('')}</ol></div>`;
   }
-  async function past() {
+  async function past(wanted=live?.meta?.room||'') {
     panel='past';
     box.innerHTML=head('คะแนนคาบก่อนๆ')+'<p class="live-empty">กำลังโหลด…</p>';
     try {
-      const all=Object.values((await db.ref('history').orderByKey().limitToLast(30).get()).val()||{}).reverse();
+      const every=Object.values((await db.ref('history').orderByKey().limitToLast(100).get()).val()||{}).reverse();
       if (panel!=='past') return;
-      box.innerHTML=head('คะแนนคาบก่อนๆ')+(all.length?`<div class="live-past">${all.map(h=>`<details><summary>หน่วย ${escape(h.unit)}
+      const rooms=[...new Map(every.filter(h=>h.room).map(h=>[h.room,{code:h.room,name:h.roomName||h.room}])).values()].sort((a,b)=>a.code.localeCompare(b.code));
+      const only=rooms.some(c=>c.code===wanted)?wanted:'', all=every.filter(h=>!only || h.room===only);
+      box.innerHTML=head('คะแนนคาบก่อนๆ',rooms.length?`<label class="live-pick">ห้องเรียน<select data-past>${MNGLive.classOptions(rooms,only,'ทุกห้อง')}</select></label>`:'')+(all.length?`<div class="live-past">${all.map(h=>`<details><summary>${h.roomName?escape(h.roomName)+' · ':''}หน่วย ${escape(h.unit)}
         <span>${new Date(h.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})} · ${h.questions} ข้อ · ${count(h.players)} คน</span></summary>
         ${places(Object.values(h.players||{}).sort((a,b)=>b.score-a.score),'ไม่มีคะแนน')}</details>`).join('')}</div>`:'<p class="live-empty">ยังไม่มีคะแนนที่บันทึกไว้</p>')
         +'<footer><button type="button" data-live="lobby">กลับไปหน้าเช็คอิน</button></footer>';
@@ -371,7 +391,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   function drawBox() {
     // An open list of seconds must not close when a student checks in.
-    if (!panel || panel==='past' || !live || (panel==='time' && box.querySelector('.live-times'))) return;
+    // The same goes for an open list of rooms: it is drawn again when the teacher leaves it.
+    if (!panel || panel==='past' || !live || (panel==='lobby' && document.activeElement?.matches('[data-class]')) || (panel==='time' && box.querySelector('.live-times'))) return;
     const focus=box.contains(document.activeElement)?document.activeElement.dataset:null;
     const scroll=box.querySelector('.live-scroll,ul,ol')?.scrollTop||0;
     box.innerHTML=pages[panel]();
@@ -404,11 +425,15 @@ document.addEventListener('DOMContentLoaded',async()=>{
       localStorage.setItem(timesKey,JSON.stringify(own));show('time');
     }
     else if (name==='end-ask') show('end');
+    else if (name==='stay') {MNGLive.chooseClass({code:live.meta.room,name:className()});box.close();}
     else if (name==='next') {const i=nextQuestion();if (i>0) slides.go(i,0);}
     else if (['lobby','board','answer','past','redo','time'].includes(name)) show(name);
     else if (name) act(name);
   });
+  box.addEventListener('focusout',e=>{if (e.target.matches('[data-class]')) draw();});
   box.addEventListener('change',e=>{
+    if (e.target.matches('[data-class]')) {setClass(e.target.value);e.target.blur();return;}
+    if (e.target.matches('[data-past]')) {past(e.target.value);return;}
     const key=e.target.dataset?.time;
     if (key===undefined) return;
     if (!key) {
@@ -423,11 +448,16 @@ document.addEventListener('DOMContentLoaded',async()=>{
   new MutationObserver(draw).observe(document.querySelector('#frame'),{childList:true,subtree:true});
   new MutationObserver(draw).observe(document.querySelector('#counter'),{childList:true});
 
+  MNGLive.classes().then(list=>{classes=list;draw();}).catch(e=>console.warn('MNGLive',e));
   // Back from a refresh, or on to the next unit: the same room goes on.
   const kept=localStorage.getItem(roomKey);
   if (/^\d{6}$/.test(kept||'')) try {
     db=await MNGLive.open();
-    if (MNGLive.running((await db.ref(`live/${kept}/meta`).get()).val())) follow(kept);
+    if (MNGLive.running((await db.ref(`live/${kept}/meta`).get()).val())) {
+      await follow(kept);
+      const next=MNGLive.chosenClass();
+      if (next && live?.meta?.room && next.code!==live.meta.room) show('other');
+    }
     else localStorage.removeItem(roomKey);
   } catch(e) {console.warn('MNGLive',e);}
 });

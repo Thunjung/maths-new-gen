@@ -31,6 +31,23 @@ window.MNGLive=(()=>{
   // Seconds left for a question, or null when it has no time limit.
   const left=q=>q?.time?(q.at+q.time*1000-Date.now()-ahead)/1000:null;
   const running=meta=>!!meta && !meta.ended && Date.now()-meta.at<lifetime;
+  // Which class the teacher is teaching now: {code:'M1R03',name:'ม.1/3'}. Kept for this browser tab only,
+  // so the class from this morning is not still chosen in a new window.
+  const classKey='mng-live-class';
+  function chosenClass() {try {const c=JSON.parse(sessionStorage.getItem(classKey));return c?.code?c:null;} catch {return null;}}
+  const chooseClass=c=>c?sessionStorage.setItem(classKey,JSON.stringify({code:c.code,name:c.name})):sessionStorage.removeItem(classKey);
+  // The rooms made in the teacher's main page. Their names may be read by anyone (firestore.rules), so no Firestore code is needed here.
+  let listing;
+  function classes() {
+    return listing||=(async()=>{
+      const reply=await fetch('https://firestore.googleapis.com/v1/projects/mng-maths-new-gen/databases/(default)/documents/rooms?pageSize=100&mask.fieldPaths=name');
+      if (!reply.ok) throw Error('rooms '+reply.status);
+      const level=c=>/^M\dR\d\d$/.test(c.code)?0:1; // ม.1/1 … first, then rooms with names of their own
+      return ((await reply.json()).documents||[]).map(d=>{const code=d.name.split('/').pop();return {code,name:d.fields?.name?.stringValue||code};})
+        .sort((a,b)=>level(a)-level(b) || a.code.localeCompare(b.code));
+    })().catch(e=>{listing=null;throw e;});
+  }
+  const classOptions=(list,chosen,first)=>`<option value="">${first}</option>`+list.map(c=>`<option value="${escape(c.code)}" ${c.code===chosen?'selected':''}>${escape(c.name)}</option>`).join('');
   // Order comes from Firebase's own clock, never the phone's. Same millisecond = same place and same points.
   function rank(answers,right,top) {
     const result={}, list=Object.entries(answers||{});
@@ -84,5 +101,5 @@ window.MNGLive=(()=>{
     if (!q.opts || q.opts.length>letters.length) return null;
     return {...about,type:guess?'guess':'mc',n:q.opts.length,opts:q.opts,ans:guess?null:q.ans};
   }
-  return {left,questionAt,readNumber,numberPick,pickText,sortPick,sortPlace,open,now,running,rank,totals,letters,thai,escape};
+  return {chosenClass,chooseClass,classes,classOptions,left,questionAt,readNumber,numberPick,pickText,sortPick,sortPlace,open,now,running,rank,totals,letters,thai,escape};
 })();

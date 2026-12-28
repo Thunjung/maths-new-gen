@@ -6,7 +6,7 @@ const MNGResults=(()=>{
   const finishedAfter=12*60*60*1000; // same as lifetime in live-core.js
   let checked=null, checkedAt=0, working=false;
   const teacherHere=()=>session && (session.role==='teacher' || session.viewing);
-  // The live room has no classroom of its own: it belongs to the room most of its students are in.
+  // The teacher chooses the class before the lesson (h.room). Without a choice it belongs to the room most of its students are in.
   function homeRoom(players,members) {
     const seats={};
     for (const m of members) if (m.approved && players[m.uid]) seats[m.room]=(seats[m.room]||0)+1;
@@ -14,7 +14,7 @@ const MNGResults=(()=>{
     return Object.entries(seats).sort((a,b)=>b[1]-a[1] || classPicker.isClass(b[0])-classPicker.isClass(a[0]))[0]?.[0]||'';
   }
   function documents(id,h,members) {
-    const players=h.players||{}, items=h.items, room=homeRoom(players,members);
+    const players=h.players||{}, items=h.items, room=h.room||homeRoom(players,members);
     if (!room) return null;
     const list=new Set([...Object.keys(players),...members.filter(m=>m.approved && m.room===room).map(m=>m.uid)]);
     const units=[...new Set(Object.values(items).map(item=>item.unit))].sort().map(unit=>unit.replace('-','.')).join(', ');

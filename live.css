@@ -165,3 +165,13 @@ body.live-on .stage{bottom:calc(var(--nb) + var(--nh) + 68px)}
 .teach li b{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--soft);color:var(--deep);font-size:22px}
 .teach li span{flex:1}.teach li small{display:block;font-size:16px;font-weight:400}
 .teach li em{flex:none;padding:8px 14px;border-radius:12px;background:var(--deep);color:#fff;font-style:normal;font-size:16px}
+.teach-class{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:4px 0 0}
+.teach-class label{font-size:18px;font-weight:600}
+.teach-class select,.live-pick select{min-height:48px;padding:4px 14px;border:2px solid var(--deep);border-radius:12px;background:#fff;color:var(--deep);font:600 18px Kodchasan,"Noto Sans Thai",sans-serif}
+.teach-class select{min-width:190px}
+.teach-class select:focus-visible,.live-pick select:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+.teach-class a{padding:10px 4px;color:var(--deep);font-weight:600}
+.teach-class p{flex-basis:100%;min-height:1.5em;margin:0;text-align:center;color:#a3163c;font-weight:600}
+.teach-tag{display:inline-block;margin-top:6px;padding:1px 12px;border-radius:999px;background:#ffd84d;color:var(--ink);font-size:16px;font-style:normal}
+.teach-class [hidden],.teach-tag[hidden]{display:none}
+.live-pick{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
