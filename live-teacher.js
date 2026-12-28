@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const user=await authReady.catch(()=>null);
   if (user?.email!=='thunchanok.t.09@gmail.com') return;
 
-  let db, room, code='', live=null, busy=false, panel='';
+  let db, room, code='', live=null, given={}, busy=false, panel='';
   const start=document.createElement('button');
   start.type='button';start.className='nb live-start';start.textContent='เปิดห้องเช็คอิน';
   document.querySelector('#counter').before(start);
@@ -45,15 +45,16 @@ document.addEventListener('DOMContentLoaded',async()=>{
     told=text;room.child('meta/page').set(page).catch(e=>{console.warn('MNGLive',e);told='';});
   }
   // Each student may read only their own line, so the place in class is written for each one here.
+  // It is kept in results/rank: the rules let only real answers into answers/. The room listener takes it out of live.results.
   // Same places as the ranking table: equal scores share a place, no score has no place yet.
   let ranked='';
   function tellPlaces() {
-    const scores=Object.entries(live.scores||{}).filter(([,n])=>n>0), old=live.answers?.rank||{};
+    const scores=Object.entries(live.scores||{}).filter(([,n])=>n>0), old=given;
     const places=Object.fromEntries(scores.map(([uid,n])=>[uid,1+scores.filter(([,x])=>x>n).length]));
     if (count(places)===count(old) && Object.keys(places).every(uid=>places[uid]===old[uid])) {ranked='';return;}
     const text=JSON.stringify(places);
     if (text===ranked) return;
-    ranked=text;room.child('answers/rank').set(count(places)?places:null).catch(e=>{console.warn('MNGLive',e);ranked='';});
+    ranked=text;room.child('results/rank').set(count(places)?places:null).catch(e=>{console.warn('MNGLive',e);ranked='';});
   }
   // A question opens by itself after the teacher has stayed on it for a moment, so paging past it does nothing.
   function autoOpen() {
@@ -94,7 +95,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   /* ---------- the room ---------- */
   function follow(id) {
     code=id;room=db.ref('live/'+id);localStorage.setItem(roomKey,id);
-    return new Promise(first=>room.on('value',s=>{first();live=s.val();if (!MNGLive.running(live?.meta)) return leave();draw();},()=>{first();note('ไม่มีสิทธิ์เปิดห้องนี้ ลองเข้าสู่ระบบครูอีกครั้ง');}));
+    return new Promise(first=>room.on('value',s=>{first();live=s.val();given=live?.results?.rank||{};delete live?.results?.rank;if (!MNGLive.running(live?.meta)) return leave();draw();},()=>{first();note('ไม่มีสิทธิ์เปิดห้องนี้ ลองเข้าสู่ระบบครูอีกครั้ง');}));
   }
   function leave() {
     room?.off();room=null;live=null;code='';told='';ranked='';soonKey='';clearTimeout(soonOpen);clearTimeout(soonDrop);localStorage.removeItem(roomKey);

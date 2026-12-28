@@ -69,7 +69,7 @@
       });
       room.child('meta').on('value',s=>{if (!joined) return;if (!MNGLive.running(s.val())) return finish();place=s.val().page||null;draw();});
       room.child('scores/'+user.uid).on('value',s=>{score=s.val()||0;draw();});
-      room.child('answers/rank/'+user.uid).on('value',s=>{rank=s.val()||0;draw();});
+      room.child('results/rank/'+user.uid).on('value',s=>{rank=s.val()||0;draw();});
       room.child('q').on('value',s=>{q=s.val();watch();draw();});
     } catch(e) {console.warn('MNGLive',e);joined=false;problem='เข้าห้องไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง';door();}
   }
