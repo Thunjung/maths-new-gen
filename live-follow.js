@@ -12,7 +12,10 @@ window.MNGFollow=pick=>{
     .replace(/\b(src|href)="\.\.\//g,'$1="')
     .replace('<head>','<head><script>Storage.prototype.setItem=()=>{};<\/script>')
     .replace('</body>',`<style>:root{--hb:0px!important;--nb:0px!important;--nh:0px!important}.bar,.nav,.drawer,.notes,.toast{display:none!important}
-      .slide:not([data-sec=lab]) :is(button,input,select,a):not(.opt),.lnav{pointer-events:none}.lnav,.menu,[data-jump],.a-go,.t-go,.a-sort{display:none!important}</style></body>`);
+      .slide:not([data-sec=lab]) :is(button,input,select,a):not(.opt),.lnav{pointer-events:none}
+      .lnav,.menu,[data-jump],.t-go,.slide:not([data-sec=lab]) .row:has(input.num),body:not(.can-sort) .a-sort{display:none!important}
+      body.can-sort .slide :is(.scard,.bin-h,.a-sort){pointer-events:auto}
+      .a-sort{font-size:0!important}.a-sort::after{content:"ส่งคำตอบ";font-size:20px}</style></body>`);
   async function load(name) {
     unit=name;view=null;placed='';
     try {
@@ -35,9 +38,15 @@ window.MNGFollow=pick=>{
       const target=e.target.closest?.bind(e.target);
       if (here().sec==='lab' && !target?.('.check,.predict,a') && (e.type!=='keydown' || target?.('input,select,textarea'))) return;
       if (e.type==='keydown' && /^(Tab|Shift)$/.test(e.key)) return;
+      const sorting=view.document.body.classList.contains('can-sort') && target?.('.scard,.bin-h,.bin,.a-sort');
+      if (sorting && !sorting.matches('.a-sort') && (e.type!=='keydown' || /^(Enter| )$/.test(e.key))) return;
       const option=target?.('.opt[data-i]');
       e.stopImmediatePropagation();
-      if (e.type!=='keydown' || !option || !/^(Enter| )$/.test(e.key)) e.preventDefault();
+      if (e.type!=='keydown' || !(option || sorting) || !/^(Enter| )$/.test(e.key)) e.preventDefault();
+      if (e.type==='click' && sorting && !sorting.disabled) {
+        const q=MNGLive.questionAt(view.MNG,unit,view.MNG.S.cur), place=view.MNG.A.sort[here().i].place;
+        if (place.every(x=>x!==null)) pick(MNGLive.sortPick(place.map(id=>q.bins.findIndex(b=>b.id===id)),q.bins.length));
+      }
       if (e.type==='click' && option && MNGLive.questionAt(view.MNG,unit,view.MNG.S.cur)?.el.contains(option)) pick(Number(option.dataset.i));
     };
     for (const name of ['click','keydown','dragstart','drop']) view.addEventListener(name,stop,true);
@@ -58,10 +67,12 @@ window.MNGFollow=pick=>{
       want=page;
       if (page.unit!==unit) load(page.unit); else place();
     },
+    question:key=>view && key?.startsWith(unit+'_s')?MNGLive.questionAt(view.MNG,unit,Number(key.slice(unit.length+2))-1):null,
     // Letters like the buttons, the student's own choice, and the right one only after the teacher reveals it.
     mark(q,mine) {
       if (!view) return;
-      const found=q && q.key.startsWith(unit+'_s') && MNGLive.questionAt(view.MNG,unit,Number(q.key.slice(unit.length+2))-1);
+      const found=this.question(q?.key);
+      view.document.body.classList.toggle('can-sort',found?.type==='sort' && q.state==='open' && mine===undefined);
       view.document.querySelectorAll('.opt[data-i]').forEach(o=>{
         const i=Number(o.dataset.i), on=!!found && found.el.contains(o);
         on?o.dataset.liveLetter=MNGLive.letters[i]:o.removeAttribute('data-live-letter');

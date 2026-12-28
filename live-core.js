@@ -30,8 +30,8 @@ window.MNGLive=(()=>{
   // Order comes from Firebase's own clock, never the phone's. Same millisecond = same place and same points.
   function rank(answers,right,top) {
     const result={}, list=Object.entries(answers||{});
-    for (const [uid] of list) result[uid]={ok:false,points:0};
-    const correct=list.filter(([,a])=>a.pick===right).sort((a,b)=>a[1].at-b[1].at);
+    for (const [uid] of list) result[uid]=right===null?{ok:false,points:0,guess:true}:{ok:false,points:0};
+    const correct=list.filter(([,a])=>right!==null && a.pick===right).sort((a,b)=>a[1].at-b[1].at);
     correct.forEach(([uid,a],i)=>{
       const before=i && correct[i-1], place=before && before[1].at===a.at ? result[before[0]].place : i+1;
       result[uid]={ok:true,place,points:Math.max(1,top-place+1)};
@@ -44,19 +44,41 @@ window.MNGLive=(()=>{
     for (const one of Object.values(results||{})) for (const [uid,r] of Object.entries(one)) sum[uid]=(sum[uid]||0)+r.points;
     return sum;
   }
-  // A question with choices that is already in a lesson slide. Used by the teacher's strip and the students' copy.
+  // Every answer is sent as one whole number, `pick`, so the database rules stay the same for all kinds of question.
+  // Choices: 0, 1, 2… · typed numbers: value × 10,000 + shift · card sorting: the groups read as digits.
+  const shift=1e12, scale=1e4, highest=1e7;
+  function readNumber(text) {
+    const plain=String(text??'').replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/[−–]/g,'-').replace(/[,\s]/g,'');
+    return /^-?\d+(\.\d+)?$/.test(plain) && Math.abs(Number(plain))<=highest?Number(plain):NaN;
+  }
+  const numberPick=value=>Math.round(value*scale)+shift;
+  const pickText=pick=>String((pick-shift)/scale).replace('-','−');
+  const sortPick=(place,groups)=>place.reduce((sum,group)=>sum*groups+group,0);
+  function sortPlace(pick,q) {
+    const place=[];
+    for (let i=0;i<q.items.length;i++) {place.unshift(pick%q.bins.length);pick=Math.floor(pick/q.bins.length);}
+    return place;
+  }
+  // The question that is already in a lesson slide. Used by the teacher's strip and the students' copy.
+  // type: mc = choices, num = typed number, sort = cards into groups, guess = a prediction without a right answer.
   function questionAt(slides,unit,i) {
     const s=slides.SL[i];
-    if (!s) return null;
-    let q, el=s.el;
+    if (!s || s.sec==='lab') return null;
+    let q, el=s.el, guess=false;
     if (s.kind==='act') q=slides.L.act[s.i];
     else if (s.kind==='test') q=slides.L.test[s.i];
-    else for (const c of s.el.querySelectorAll('.check[data-check]')) {
-      const found=slides.L.checks?.[c.dataset.check];
-      if (found?.opts) {q=found;el=c;break;}
+    else {
+      el=s.el.querySelector('.check[data-check],.predict[data-pred]');
+      guess=!!el?.matches('.predict');
+      q=el && (guess?slides.L.preds:slides.L.checks)?.[guess?el.dataset.pred:el.dataset.check];
     }
-    if (!q?.opts || q.opts.length>letters.length) return null;
-    return {key:unit+'_s'+(i+1),slide:i,el,ask:q.q,opts:q.opts,ans:q.ans,why:q.exp||(Array.isArray(q.why)?q.why[q.ans]:q.why)||''};
+    if (!q) return null;
+    const about={key:unit+'_s'+(i+1),slide:i,el,ask:q.q,why:q.exp||q.ok||(Array.isArray(q.why)?q.why[q.ans]:q.why)||''};
+    if (q.type==='num') return {...about,type:'num',n:shift*2,ans:numberPick(q.ans),unit:q.unit||''};
+    if (q.type==='sort') return {...about,type:'sort',n:q.bins.length**q.items.length,items:q.items.map(x=>x.t),bins:q.bins,
+      ans:sortPick(q.items.map(x=>q.bins.findIndex(b=>b.id===x.bin)),q.bins.length)};
+    if (!q.opts || q.opts.length>letters.length) return null;
+    return {...about,type:guess?'guess':'mc',n:q.opts.length,opts:q.opts,ans:guess?null:q.ans};
   }
-  return {questionAt,open,now,running,rank,totals,letters,thai,escape};
+  return {questionAt,readNumber,numberPick,pickText,sortPick,sortPlace,open,now,running,rank,totals,letters,thai,escape};
 })();

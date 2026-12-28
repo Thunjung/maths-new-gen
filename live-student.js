@@ -10,7 +10,7 @@
   code=/^\d{6}$/.test(asked)?asked:'';
 
   const follow=MNGFollow(pick=>send(pick));
-  let place=null;
+  let place=null, typed='';
   const page=(cls,html)=>{main.className=cls;main.innerHTML=html;};
   const status=()=>`<p class="phone-note" role="status">${escape(problem)}</p>`;
   function login() {
@@ -75,7 +75,7 @@
   function watch() {
     if ((q?.key||'')===watched) return;
     if (watched) for (const part of ['answers','results']) room.child(`${part}/${watched}/${user.uid}`).off();
-    watched=q?.key||'';answer=result=null;sending=false;problem='';
+    watched=q?.key||'';answer=result=null;sending=false;problem='';typed='';
     if (!watched) return;
     room.child(`answers/${watched}/${user.uid}`).on('value',s=>{answer=s.val();draw();});
     room.child(`results/${watched}/${user.uid}`).on('value',s=>{result=s.val();draw();});
@@ -104,23 +104,53 @@
     document.body.classList.toggle('is-following',following);
     const top=`<header><b>${escape(name)}</b><span>${score} คะแนน</span></header>${linked?'':'<p class="phone-off" role="status">อินเทอร์เน็ตหลุด กำลังต่อใหม่ให้…</p>'}`;
     let cls='phone-wait', html;
-    const mine=answer?`<p class="phone-pick c${answer.pick}">${letters[answer.pick]}<small>${thai[answer.pick]}</small></p>`:'';
+    const type=q?.type||'mc', full=q && follow.question(q.key), unitText=q?.unit?' '+escape(q.unit):'';
+    const said=pick=>type==='num'?MNGLive.pickText(pick)+unitText:type==='sort'?'':`${letters[pick]} (${thai[pick]})`;
+    const mine=!answer || type==='sort'?'':type==='num'?`<p class="phone-said">${said(answer.pick)}</p>`
+      :`<p class="phone-pick c${answer.pick}">${letters[answer.pick]}<small>${thai[answer.pick]}</small></p>`;
     if (following && (!q || (q.state==='shown' && place && q.key!==`${place.unit}_s${place.slide+1}`))) html='<p>ดูสไลด์ไปพร้อมคุณครู คำถามจะขึ้นตรงนี้เอง</p>';
     else if (!q) html='<div class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></div><h1>รอครูเริ่มคำถาม…</h1><p>เช็คอินแล้ว มองจอคุณครูได้เลย</p>';
+    else if (q.state==='open' && !answer && type==='num') {cls='phone-play phone-type';html=`<h1>พิมพ์คำตอบ</h1><form data-number>
+      <button type="button" data-minus aria-label="ใส่หรือลบเครื่องหมายลบ">−</button><input name="number" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="คำตอบเป็นตัวเลข">${unitText?`<span>${unitText}</span>`:''}<button>ส่ง</button></form>${status()}`;}
+    else if (q.state==='open' && !answer && type==='sort') html=following?'<h1>จัดการ์ดในสไลด์ให้ครบ</h1><p>แตะการ์ด แล้วแตะชื่อกลุ่ม เสร็จแล้วกด “ส่งคำตอบ” ในสไลด์</p>':'<h1>กำลังเปิดสไลด์…</h1><p>ถ้ารอนาน ให้รีเฟรชหน้านี้</p>';
     else if (q.state==='open' && !answer) {cls='phone-play';html=`<h1>เลือกคำตอบ</h1><div class="phone-buttons n${q.n}">${letters.slice(0,q.n).map((l,i)=>
       `<button type="button" class="c${i}" data-pick="${i}">${l}<small>${thai[i]}</small></button>`).join('')}</div>`;}
-    else if (q.state!=='shown') html=answer?`${mine}<h1>${sending?'กำลังส่ง…':'ได้รับคำตอบแล้ว'}</h1><p>${sending?'อย่าเพิ่งปิดหน้านี้':'รอคุณครูเฉลย'}</p>`:`<h1>ปิดรับคำตอบแล้ว</h1><p>${escape(problem)||'รอคุณครูเฉลย'}</p>`;
+    else if (q.state!=='shown') html=answer?`${mine}<h1>${sending?'กำลังส่ง…':'ได้รับคำตอบแล้ว'}</h1><p>${sending?'อย่าเพิ่งปิดหน้านี้':type==='guess'?'รอดูผลพร้อมเพื่อน':'รอคุณครูเฉลย'}</p>`:`<h1>ปิดรับคำตอบแล้ว</h1><p>${escape(problem)||'รอคุณครูเฉลย'}</p>`;
+    else if (type==='guess') html=answer?`${mine}<h1>บันทึกการคาดการณ์แล้ว</h1><p>ข้อนี้ไม่มีถูกผิด เดี๋ยวมาดูกันว่าใครเดาใกล้</p>`:'<h1>ข้อนี้ไม่ได้ตอบ</h1>';
     else {
-      const right=`<p>คำตอบที่ถูกคือ <b>${letters[q.ans]} (${thai[q.ans]})</b></p>`;
+      let right=`<p>คำตอบที่ถูกคือ <b>${said(q.ans)}</b></p>`;
+      if (type==='sort' && full) {
+        const key=MNGLive.sortPlace(q.ans,full), put=answer && MNGLive.sortPlace(answer.pick,full);
+        right=`<ul class="phone-key">${full.items.map((t,i)=>`<li>${put?(put[i]===key[i]?'✓ ':'✗ '):''}${t} → <b>${full.bins[key[i]].label}</b></li>`).join('')}</ul>`;
+      } else if (type==='sort') right='<p>ดูเฉลยบนจอคุณครู</p>';
       if (result?.ok) {cls='phone-wait is-right';html=`<h1>ตอบถูก</h1><p class="phone-score">+${result.points}<small>ตอบถูกเป็นคนที่ ${result.place}</small></p>`;}
       else if (answer && !sending) {cls='phone-wait is-wrong';html=`${mine}<h1>ตอบผิด</h1>${right}<p>ข้อหน้าเอาใหม่นะ</p>`;}
       else html=`<h1>ข้อนี้ไม่ได้ตอบ</h1>${right}<p>${escape(problem)}</p>`;
     }
     // Redraw only what changed, so a button never moves under a finger.
     if (before===cls+top+html) return;
+    const typing=document.activeElement?.name==='number';
     before=cls+top+html;page(cls,top+html);
+    const box=main.querySelector('[name=number]');
+    if (box) {box.value=typed;if (typing) box.focus();}
   }
   follow.onchange(draw);
+  main.addEventListener('input',e=>{if (e.target.name==='number') typed=e.target.value;});
+  main.addEventListener('submit',e=>{
+    if (!e.target.matches('[data-number]')) return;
+    e.preventDefault();
+    const value=MNGLive.readNumber(typed);
+    if (Number.isNaN(value)) {main.querySelector('[role=status]').textContent='พิมพ์คำตอบเป็นตัวเลขก่อนนะ';return;}
+    send(MNGLive.numberPick(value));
+  });
+  // Phone number pads have no minus sign.
+  main.addEventListener('click',e=>{
+    if (!e.target.closest('[data-minus]')) return;
+    const box=main.querySelector('[name=number]');
+    typed=/^[-−–]/.test(typed)?typed.slice(1):'-'+typed;box.value=typed;box.focus();
+  });
+  // Keep the slide and the answer box above the on-screen keyboard.
+  window.visualViewport?.addEventListener('resize',()=>{document.body.style.setProperty('--view',visualViewport.height+'px');scrollTo(0,0);});
   main.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if (b) send(Number(b.dataset.pick));});
 
   user=await authReady.catch(()=>null);

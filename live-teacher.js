@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const here=()=>{const q=questionAt(slides.S.cur);return q && !q.el.closest('.hide')?q:null;};
   const nextQuestion=()=>slides.SL.findIndex((_,i)=>i>slides.S.cur && questionAt(i));
   const byKey=key=>key?.startsWith(unit+'_s')?questionAt(Number(key.slice(unit.length+2))-1):null;
+  const scored=results=>Object.values(results||{}).filter(r=>!Object.values(r).some(x=>x.guess)).length;
   const count=o=>Object.keys(o||{}).length;
   const nameOf=uid=>live?.players?.[uid]?.name||'นักเรียน';
   const top=()=>Math.min(100,Math.max(1,Math.round(Number(localStorage.getItem(topKey)))||20));
@@ -89,7 +90,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const sum=totals(results), players={};
     for (const uid of Object.keys(sum)) players[uid]={name:nameOf(uid),score:sum[uid],
       right:Object.values(results).filter(r=>r[uid]?.ok).length};
-    return {scores:sum,history:count(results)?{unit:live.meta.unit,at:live.meta.at,questions:count(results),players}:null};
+    return {scores:sum,history:count(results)?{unit:live.meta.unit,at:live.meta.at,questions:scored(results),players}:null};
   }
   async function save(changes,results) {
     const {scores,history}=record(results), all={['history/'+live.meta.id]:history,[`live/${code}/scores`]:scores};
@@ -100,7 +101,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const q=here();
     if (!q) return;
     const others={...live.results};delete others[q.key];
-    await save({q:{key:q.key,n:q.opts.length,step:slides.S.all?99:slides.S.step,top:top(),state:'open',at:MNGLive.now()},
+    await save({q:{key:q.key,n:q.n,type:q.type,unit:q.unit||null,step:slides.S.all?99:slides.S.step,top:top(),state:'open',at:MNGLive.now()},
       ['answers/'+q.key]:null,['results/'+q.key]:null},others);
   }
   async function reveal() {
@@ -145,14 +146,14 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (waiting) {
       text=mine?'':byKey(now.key)?'ยังเปิดรับข้อก่อนหน้าอยู่':'ยังเปิดรับข้อของหน่วยอื่นอยู่';
       text+=` <b class="live-sent">ส่งแล้ว ${sent} จาก ${ready()[1]} คน</b>`;
-      buttons=main('reveal',byKey(now.key)?'เฉลย / ปิดรับคำตอบ':'ปิดข้อนั้น');
+      buttons=main('reveal',byKey(now.key)?(now.type==='guess'?'ปิดรับ / ดูผล':'เฉลย / ปิดรับคำตอบ'):'ปิดข้อนั้น');
     } else if (done) {
-      text='เฉลยข้อนี้แล้ว';
+      text=q.type==='guess'?'ปิดรับการคาดการณ์แล้ว':'เฉลยข้อนี้แล้ว';
       buttons=`<button type="button" data-live="answer">ดูผลข้อนี้</button><button type="button" data-live="redo" ${busy?'disabled':''}>เปิดรับใหม่</button>`;
     } else if (q) {text=soonKey===q.key?'กำลังเปิดให้ตอบ…':'คำถามข้อนี้พร้อมแล้ว';buttons=main('open','เปิดรับคำตอบ');}
     else {
       const hidden=questionAt(slides.S.cur);
-      text=hidden?'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถามแบบตัวเลือก';
+      text=hidden?'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถาม';
       if (!hidden && nextQuestion()>0) buttons='<button type="button" data-live="next">ไปคำถามถัดไป</button>';
     }
     strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>พร้อม ${ready()[0]} คน</span></button>
@@ -165,7 +166,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       if (q && live && q.el.contains(o)) return;
       o.removeAttribute('data-live-letter');o.classList.remove('live-right');
     });
-    if (q && live) q.el.querySelectorAll('.opt[data-i]').forEach(o=>{
+    if (q?.opts && live) q.el.querySelectorAll('.opt[data-i]').forEach(o=>{
       const i=Number(o.dataset.i);
       if (o.dataset.liveLetter!==letters[i]) o.dataset.liveLetter=letters[i];
       o.classList.toggle('live-right',!!shown && i===q.ans);
@@ -201,10 +202,27 @@ document.addEventListener('DOMContentLoaded',async()=>{
       if (!q) return pages.board();
       const answers=Object.values(live.answers?.[q.key]||{}), result=live.results?.[q.key]||{};
       const right=Object.entries(result).filter(([,r])=>r.ok).sort((a,b)=>a[1].place-b[1].place);
-      const most=Math.max(1,answers.length);
-      return head('เฉลย')+`<div class="live-answer"><div><p class="live-key"><b>${letters[q.ans]}</b><span>${thai[q.ans]}. ${q.opts[q.ans]}</span></p>
-          <ul class="live-bars">${q.opts.map((o,i)=>{const n=answers.filter(a=>a.pick===i).length;
-            return `<li class="${i===q.ans?'is-right':''}"><b>${letters[i]}</b><span><i style="width:${n/most*100}%"></i></span><em>${n} คน</em></li>`;}).join('')}</ul>
+      const most=Math.max(1,answers.length), guess=q.type==='guess';
+      // One line for each choice, each typed answer, or each card.
+      let key, bars;
+      if (q.type==='num') {
+        const said=new Map([[q.ans,0]]);
+        for (const a of answers) said.set(a.pick,(said.get(a.pick)||0)+1);
+        key=`<b class="is-wide">${MNGLive.pickText(q.ans)}</b><span>${q.unit}</span>`;
+        const [own,...rest]=[...said], others=rest.sort((a,b)=>b[1]-a[1]);
+        bars=[own,...others.slice(0,6)].map(([pick,n])=>({name:MNGLive.pickText(pick),n,right:pick===q.ans}));
+        const more=others.slice(6).reduce((sum,[,n])=>sum+n,0);
+        if (more) bars.push({name:'อื่นๆ',n:more});
+      } else if (q.type==='sort') {
+        const place=MNGLive.sortPlace(q.ans,q), sent=answers.map(a=>MNGLive.sortPlace(a.pick,q));
+        key='<span>จำนวนคนที่จัดการ์ดแต่ละใบถูก</span>';
+        bars=q.items.map((t,i)=>({name:`${t} → ${q.bins[place[i]].label}`,n:sent.filter(x=>x[i]===place[i]).length,right:true}));
+      } else {
+        key=guess?'<span>ข้อนี้ให้ลองเดา ไม่มีถูกผิด ไม่คิดคะแนน</span>':`<b>${letters[q.ans]}</b><span>${thai[q.ans]}. ${q.opts[q.ans]}</span>`;
+        bars=q.opts.map((o,i)=>({name:letters[i],n:answers.filter(a=>a.pick===i).length,right:i===q.ans}));
+      }
+      return head(guess?'ผลการคาดการณ์':'เฉลย')+`<div class="live-answer ${guess?'is-guess':''}"><div><p class="live-key">${key}</p>
+          <ul class="live-bars ${q.opts?'':'is-long'}">${bars.map(x=>`<li class="${x.right?'is-right':''}"><b>${x.name}</b><span><i style="width:${x.n/most*100}%"></i></span><em>${x.n} คน</em></li>`).join('')}</ul>
           <p class="live-why">${q.why}</p></div>
         <div class="live-class"><h3>ตอบถูก <b>${right.length}</b> คน</h3>${right.length?`<ol>${right.slice(0,10).map(([uid,r])=>`<li><b>${r.place}</b><span>${escape(nameOf(uid))}</span><em>+${r.points}</em></li>`).join('')}</ol>`:'<p class="live-empty">ข้อนี้ยังไม่มีคนตอบถูก</p>'}</div></div>
         <footer><button type="button" class="live-main" data-live="board">ดูตารางอันดับ</button></footer>`;
@@ -213,7 +231,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       const scores=live.scores||{};
       const list=Object.keys({...live.players,...scores}).map(uid=>({name:nameOf(uid),score:scores[uid]||0}))
         .sort((a,b)=>b.score-a.score || a.name.localeCompare(b.name,'th'));
-      return head('ตารางอันดับ',`<span>${count(live.results)} ข้อ</span>`)+places(list,'ยังไม่มีนักเรียนในห้อง');
+      return head('ตารางอันดับ',`<span>${scored(live.results)} ข้อ</span>`)+places(list,'ยังไม่มีนักเรียนในห้อง');
     }
   };
   function places(list,empty) {
