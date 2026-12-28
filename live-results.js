@@ -89,11 +89,26 @@ const MNGResults=(()=>{
             ${!q.guess && wrong.length?`<ul>${wrong.map(a=>`<li>${escape(a.name)} ตอบ ${escape(a.said)}</li>`).join('')}</ul>`:''}</li>`;}).join('')}</ol></details>`;}).join('')
       :'<p class="muted">ผลจะขึ้นที่นี่เองหลังกด “จบคาบนี้” ในหน้าสอนสด</p>'}</section>`;
   }
+  // The page behind “ดูผลของห้องนี้” (#reports/live): the same results, short enough to read at a glance with a full class.
+  function simple(code,name) {
+    const list=sessions(code);
+    if (!list.length) return `<section class="panel stack live-simple"><h2>ผลของ ${escape(name)}</h2><p class="muted">ห้องนี้ยังไม่มีผล ผลจะขึ้นที่นี่เองหลังกด “จบคาบนี้” ในหน้าสอนสด</p></section>`;
+    return `<section class="panel stack live-simple"><h2>ผลของ ${escape(name)}</h2>${list.map((one,i)=>{
+      const here=one.people.filter(p=>p.joined), away=one.people.filter(p=>!p.joined);
+      return `<details class="live-lesson"${i?'':' open'}><summary><strong>${escape(one.title.replace('สอนสด ',''))}</strong> <span>${new Date(one.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})} · เช็คอิน ${here.length} คน · ${one.questions} ข้อ</span></summary>
+        <div class="roster-scroll" tabindex="0" role="region" aria-label="คะแนนรายคน"><table class="idea-table"><thead><tr><th scope="col">นักเรียน</th><th scope="col">คะแนน</th><th scope="col">ตอบถูก</th><th scope="col">ส่งคำตอบ</th></tr></thead>
+        <tbody>${here.map(p=>`<tr><th scope="row">${escape(p.name)}</th><td>${p.score}</td><td>${p.right} / ${p.scored}</td><td>${p.sent} / ${p.questions}</td></tr>`).join('')}</tbody></table></div>
+        ${away.length?`<details><summary>ไม่ได้เช็คอิน ${away.length} คน</summary><p>${away.map(p=>escape(p.name)).join(', ')}</p></details>`:''}
+        <h3>รายข้อ</h3><ol>${questions(one).map(q=>{
+          const wrong=q.answers.filter(a=>!a.ok);
+          return `<li><strong>${escape(q.ask)}</strong><p>${q.guess?`ข้อลองคาดการณ์ ตอบ ${q.answers.length} คน`:`ตอบถูก ${q.answers.length-wrong.length} จาก ${q.answers.length} คน · เฉลย ${escape(q.ans)}`}</p>
+            ${!q.guess && wrong.length?`<details><summary>ดูคนที่ตอบผิด ${wrong.length} คน</summary><ul>${wrong.map(a=>`<li>${escape(a.name)} ตอบ ${escape(a.said)}</li>`).join('')}</ul></details>`:''}</li>`;}).join('')}</ol></details>`;}).join('')}</section>`;
+  }
   // Rows for the Excel, CSV and print reports.
   const inside=one=>(!reportChoice.from || one.at>=new Date(reportChoice.from+'T00:00').getTime()) && (!reportChoice.to || one.at<=new Date(reportChoice.to+'T23:59:59').getTime());
   const people=()=>[['คาบ','วันที่','ชื่อ','เช็คอิน','คะแนน','ข้อที่ถูก','ข้อที่มีเฉลย','ข้อที่ส่ง','ข้อทั้งหมด'],
     ...sessions(room).filter(inside).flatMap(one=>one.people.map(p=>[one.title,dayText(one.at),p.name,p.joined?'มา':'ไม่ได้เช็คอิน',p.score,p.right,p.scored,p.sent,p.questions]))];
   const answers=()=>[['คาบ','วันที่','คำถาม','เฉลย','ชื่อ','คำตอบ','ผล','คะแนน'],
     ...sessions(room).filter(inside).flatMap(one=>questions(one).flatMap(q=>q.answers.map(a=>[one.title,dayText(one.at),q.ask,q.ans,a.name,a.said,a.guess?'คาดการณ์':a.ok?'ถูก':'ยังไม่ถูก',a.points])))];
-  return {ready,panel,people,answers,documents};
+  return {ready,panel,simple,people,answers,documents};
 })();

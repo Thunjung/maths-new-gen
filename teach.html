@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>สอนสด · Maths New Gen</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="live.css?v=20261228220835">
+<link rel="stylesheet" href="live.css?v=20261228222221">
 </head>
 <body class="phone teach">
 <main><h1>กำลังเปิด…</h1></main>
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
-<script src="firebase.js?v=20261228220835"></script>
-<script src="live-core.js?v=20261228220835"></script>
+<script src="firebase.js?v=20261228222221"></script>
+<script src="live-core.js?v=20261228222221"></script>
 <script>
 'use strict';
 // หน้าเลือกสไลด์ของครู ชื่อหน่วยตรงกับ LESSONS ในไฟล์บทเรียน เพิ่มหน่วยอื่นเมื่อหน่วยนั้นใช้ตอบคำถามสดได้แล้ว
@@ -29,7 +29,7 @@ authReady.catch(()=>null).then(user=>{
   document.querySelector('main').innerHTML=user?.email==='thunchanok.t.09@gmail.com'
     ?`<a class="teach-back" href="index.html#home">← กลับหน้าครู</a><h1>สอนสด</h1><p>เลือกห้องเรียนและหน่วยที่จะสอน แล้วกด “เปิดห้องเช็คอิน” ที่แถบล่างของสไลด์</p>
       <div class="teach-class"><label for="teach-class">ห้องเรียน</label><select id="teach-class" aria-describedby="teach-note" disabled><option value="">กำลังโหลดห้อง…</option></select>
-        <a href="index.html#reports" hidden>ดูผลของห้องนี้</a><p id="teach-note" role="status"></p></div>
+        <a href="index.html#reports/live" hidden>ดูผลของห้องนี้</a><p id="teach-note" role="status"></p></div>
       <h2>บทที่ 1 สมการเชิงเส้นตัวแปรเดียว</h2><ol>${units.map(([id,name,about],i)=>`<li><a href="lessons/${id}.html#s1"><b>${i+1}</b><span>${name}<small>${about}</small><i class="teach-tag" hidden></i></span><em>เปิดสไลด์</em></a></li>`).join('')}</ol>`
     :'<h1>หน้านี้สำหรับคุณครู</h1><a class="phone-link" href="index.html#teacher">เข้าสู่ระบบครู</a>';
   if (document.querySelector('#teach-class')) pickClass();

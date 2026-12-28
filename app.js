@@ -797,6 +797,13 @@ function studentRecords(data) {
           ${run.ended ? `<div class="actions">${link('ดูสรุปคาบ', 'summary/'+run.id, 'secondary')}</div>` : ''}</section>`;
     }).join('') || emptyCard('ยังไม่มีประวัติการเข้าเรียน')) + '</div>';
 }
+// Only the live lesson results of one room. teach.html links here; the whole report page also shows them.
+function liveReports(data) {
+  const liveRooms = Object.entries(data.rooms).map(([code, info]) => ({code, name:info.name})).sort((a,b) => classPicker.isClass(b.code) - classPicker.isClass(a.code) || a.code.localeCompare(b.code));
+  return title('ผลสอนสด', 'คะแนนและคำตอบจากคาบสอนสดของห้องที่เลือก') +
+    `<div class="stack"><label>ห้องเรียน<select id="room-select">${MNGLive.classOptions(liveRooms,room,'เลือกห้องเรียน')}</select></label>${data.rooms[room]?MNGResults.simple(room,data.rooms[room].name):''}
+      <div class="actions"><a class="button secondary" href="teach.html">กลับหน้าสอนสด</a></div></div>`;
+}
 function reports(data) {
   const reports = Object.values(data.runs).filter(run=>run.room===room && !isIdea(run)).sort((a,b)=>(b.ended||Infinity)-(a.ended||Infinity)||0);
   return title('รายงานผลการเรียน', 'คะแนน Pre-test และ Post-test ของนักเรียนในห้องที่เลือก') +
@@ -918,13 +925,15 @@ async function render() {
     ['#analytics', '▥', 'วิเคราะห์ผู้เรียน'], ['#resources', '▧', 'สื่อเพิ่มเติม'],
     ['#about', 'ⓘ', 'เกี่ยวกับ MNG.']
   ];
-  const activeRoute = '#' + (id && page === 'home' ? page + '/' + id : page);
+  // The live results page belongs to สอนสด in the menu, not to the whole report.
+  const liveOnly = teacher && page === 'reports' && id === 'live';
+  const activeRoute = liveOnly ? 'teach.html' : '#' + (id && page === 'home' ? page + '/' + id : page);
   const logout = button('ออกจากระบบ','logout','secondary');
   // Phones show one menu button instead of several rows of links.
-  const here = teacher ? navItems[page] : studentMenu.find(([href]) => href === activeRoute)?.[2];
+  const here = teacher ? (liveOnly ? 'สอนสด' : navItems[page]) : studentMenu.find(([href]) => href === activeRoute)?.[2];
   const menuToggle = `<button type="button" class="menu-toggle secondary" data-action="menu" aria-expanded="${nav.classList.contains('is-open')}"><span aria-hidden="true">☰</span> เมนู${here ? ' · ' + here : ''}</button>`;
   nav.innerHTML = teacher
-    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>${key==='teach'?'<a href="teach.html">สอนสด</a>':''}`).join('') +
+    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>${key==='teach'?`<a href="teach.html" ${liveOnly?'aria-current="page"':''}>สอนสด</a>`:''}`).join('') +
       logout
     : `<span class="student-menu-title">นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</span>
       <div class="student-menu-links">${menuToggle}${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>
@@ -933,7 +942,7 @@ async function render() {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
-  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
+  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>id==='live' ? liveReports(data) : reports(data)} :
     {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : id === 'work' ? studentWork(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:studentResources,

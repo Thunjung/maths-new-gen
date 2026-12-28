@@ -90,6 +90,14 @@
 .idea-table :is(th, td):first-child { white-space: nowrap; }
 .idea-table thead { background: #ebe1f8; color: #39215e; }
 .idea-table tbody th { font-weight: 600; }
+.live-simple summary { cursor: pointer; }
+.live-lesson { padding: .75rem 0; border-top: 1px solid var(--line); }
+.live-lesson > summary { padding: .35rem 0; }
+.live-lesson > summary strong { font-size: 1.15rem; }
+.live-lesson details { margin: .4rem 0; }
+.live-lesson h3 { margin: 1.25rem 0 .5rem; }
+.live-lesson ol { display: grid; gap: .9rem; margin: 0; padding-left: 1.6rem; }
+.live-lesson li p { margin: .1rem 0; }
 
 @media (max-width: 65rem) { .idea-host, .idea-columns { grid-template-columns: minmax(0, 1fr); } .idea-stage { min-height: 24rem; } }
 @media (max-width: 39rem) {
