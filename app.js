@@ -746,10 +746,10 @@ function practiceList(teacher=false) {
 const drawing = name => `<img src="lessons/result-${name}.svg" alt="" width="360" height="262">`;
 const artCard = name => `<div class="art-card" aria-hidden="true">${drawing(name)}</div>`;
 const emptyCard = text => `<section class="panel empty-card">${drawing('grow')}<p>${text}</p></section>`;
-// The team on the About page: nickname and full name.
+// The team on the About page: nickname, full name and student ID.
 const team = [
-  ['ครูฟู', 'นายภควัฒน์ ถิรตันติกุล'], ['ครูไนซ์', 'นางสาวกรภัทร์ จโนภาส'],
-  ['ครูกี้', 'นางสาวธัญชนก นาคสุวรรณ'], ['ครูนาวี', 'นายพัชรพล จิตต์ประไพย']
+  ['ครูฟู', 'นายภควัฒน์ ถิรตันติกุล', '66115775'], ['ครูไนซ์', 'นางสาวกรภัทร์ จโนภาส', '66125469'],
+  ['ครูกี้', 'นางสาวธัญชนก นาคสุวรรณ', '66104621'], ['ครูนาวี', 'นายพัชรพล จิตต์ประไพย', '66107731']
 ];
 function studentAbout() {
   const units = curriculum.reduce((sum, chapter) => sum + chapter.units.length, 0);
@@ -766,7 +766,7 @@ function studentAbout() {
       <h2>ผู้ริเริ่มและพัฒนา<span class="keep">นวัตกรรมการศึกษา</span></h2>
       <p>นักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์</p>
       <p><span class="keep">มหาวิทยาลัยวลัยลักษณ์</span> ปีการศึกษา 2569</p>
-      <ol>${team.map(([nickname, name], i) => `<li><span class="about-dot" aria-hidden="true">${i + 1}</span><span><strong>${nickname}</strong>${name}</span></li>`).join('')}</ol>
+      <ol>${team.map(([nickname, name, id], i) => `<li><span class="about-dot" aria-hidden="true">${i + 1}</span><span><strong>${nickname}</strong>${name}<small>รหัสนักศึกษา ${id}</small></span></li>`).join('')}</ol>
     </section>
     <section class="panel about-advisor">
       <div><h2>อาจารย์ที่ปรึกษา<span class="keep">นวัตกรรมการศึกษา</span></h2><p>ผู้ให้คำแนะนำด้านเนื้อหาและการพัฒนานวัตกรรม</p></div>

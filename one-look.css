@@ -139,6 +139,7 @@ body:not(.entrance) #app :is(input:not([type=radio], [type=checkbox], [type=rang
   background: var(--light);
 }
 .about-team strong, .about-person strong { display: block; color: var(--mng-accent); font-size: 1.2rem; line-height: 1.45; }
+.about-team small { display: block; color: var(--muted); font-size: .92rem; }
 .about-dot { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--mng-accent); font-weight: 700; }
 .about-page .about-advisor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 1.4rem; }
 .about-person .about-dot { width: 4rem; height: 4rem; font-size: 1.8rem; }
