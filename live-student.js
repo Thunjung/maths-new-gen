@@ -87,7 +87,7 @@
     page('phone-wait',`<h1>จบคาบแล้ว</h1><p class="phone-score">${score}<small>คะแนนของฉัน${rank?` · อันดับ ${rank} ของห้อง`:''}</small></p><a class="phone-link" href="index.html#home">กลับหน้าหลัก</a>`);
   }
   async function send(pick) {
-    if (sending || answer || q?.state!=='open') return;
+    if (sending || answer || q?.state!=='open' || timeUp()) return;
     const key=q.key;
     sending=true;problem='';answer={pick};draw();
     try {await room.child(`answers/${key}/${user.uid}`).set({pick,at:MNGLive.now()});}
@@ -95,15 +95,35 @@
     if (watched===key) {sending=false;draw();}
   }
   let before='';
+  const timeUp=()=>q?.state==='open' && !!q.time && MNGLive.left(q)<=0;
+  let wasUp=false;
+  function tick() {
+    const box=main.querySelector('.phone-time');
+    if (box && q?.time) {
+      const left=Math.max(0,MNGLive.left(q));
+      box.querySelector('b').textContent=Math.ceil(left);
+      box.querySelector('u').style.width=Math.min(100,left/q.time*100)+'%';
+      box.classList.toggle('is-short',left<=5);
+    }
+  }
+  setInterval(()=>{
+    if (!joined) return;
+    tick();
+    const up=timeUp();
+    if (up!==wasUp) {wasUp=up;draw();}
+  },250);
   function draw() {
     if (!joined) return;
+    // The phone stops taking answers when the time is up. The teacher's page then closes the question for everyone.
+    const late=timeUp(), open=q?.state==='open' && !late;
     // While a question is open the slide stays on it, even if the teacher looks at another page.
     const asked=q && q.state!=='shown' && /^(.+)_s(\d+)$/.exec(q.key);
     follow.show(asked?{unit:asked[1],slide:Number(asked[2])-1,step:q.step||99}:place);
-    follow.mark(q,answer?.pick);
+    follow.mark(q && {...q,state:open?'open':q.state==='open'?'closed':q.state},answer?.pick);
     const following=follow.ready();
     document.body.classList.toggle('is-following',following);
-    const top=`<header><b>${escape(name)}</b><span>${rank?`<b class="phone-rank">อันดับ ${rank} ของห้อง</b>`:''}${score} คะแนน</span></header>${linked?'':'<p class="phone-off" role="status">อินเทอร์เน็ตหลุด กำลังต่อใหม่ให้…</p>'}`;
+    const clock=open && q.time?'<p class="phone-time" role="timer" aria-label="เวลาที่เหลือ"><b></b><span>วินาที</span><i><u></u></i></p>':'';
+    const top=`<header><b>${escape(name)}</b><span>${rank?`<b class="phone-rank">อันดับ ${rank} ของห้อง</b>`:''}${score} คะแนน</span></header>${linked?'':'<p class="phone-off" role="status">อินเทอร์เน็ตหลุด กำลังต่อใหม่ให้…</p>'}${clock}`;
     let cls='phone-wait', html;
     const type=q?.type||'mc', full=q && follow.question(q.key), unitText=q?.unit?' '+escape(q.unit):'';
     const said=pick=>type==='num'?MNGLive.pickText(pick)+unitText:type==='sort'?'':`${letters[pick]} (${thai[pick]})`;
@@ -111,12 +131,12 @@
       :`<p class="phone-pick c${answer.pick}">${letters[answer.pick]}<small>${thai[answer.pick]}</small></p>`;
     if (following && (!q || (q.state==='shown' && place && q.key!==`${place.unit}_s${place.slide+1}`))) html='<p>ดูสไลด์ไปพร้อมคุณครู คำถามจะขึ้นตรงนี้เอง</p>';
     else if (!q) html='<div class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></div><h1>รอครูเริ่มคำถาม…</h1><p>เช็คอินแล้ว มองจอคุณครูได้เลย</p>';
-    else if (q.state==='open' && !answer && type==='num') {cls='phone-play phone-type';html=`<h1>พิมพ์คำตอบ</h1><form data-number>
+    else if (open && !answer && type==='num') {cls='phone-play phone-type';html=`<h1>พิมพ์คำตอบ</h1><form data-number>
       <button type="button" data-minus aria-label="ใส่หรือลบเครื่องหมายลบ">−</button><input name="number" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="คำตอบเป็นตัวเลข">${unitText?`<span>${unitText}</span>`:''}<button>ส่ง</button></form>${status()}`;}
-    else if (q.state==='open' && !answer && type==='sort') html=following?'<h1>จัดการ์ดในสไลด์ให้ครบ</h1><p>แตะการ์ด แล้วแตะชื่อกลุ่ม เสร็จแล้วกด “ส่งคำตอบ” ในสไลด์</p>':'<h1>กำลังเปิดสไลด์…</h1><p>ถ้ารอนาน ให้รีเฟรชหน้านี้</p>';
-    else if (q.state==='open' && !answer) {cls='phone-play';html=`<h1>เลือกคำตอบ</h1><div class="phone-buttons n${q.n}">${letters.slice(0,q.n).map((l,i)=>
+    else if (open && !answer && type==='sort') html=following?'<h1>จัดการ์ดในสไลด์ให้ครบ</h1><p>แตะการ์ด แล้วแตะชื่อกลุ่ม เสร็จแล้วกด “ส่งคำตอบ” ในสไลด์</p>':'<h1>กำลังเปิดสไลด์…</h1><p>ถ้ารอนาน ให้รีเฟรชหน้านี้</p>';
+    else if (open && !answer) {cls='phone-play';html=`<h1>เลือกคำตอบ</h1><div class="phone-buttons n${q.n}">${letters.slice(0,q.n).map((l,i)=>
       `<button type="button" class="c${i}" data-pick="${i}">${l}<small>${thai[i]}</small></button>`).join('')}</div>`;}
-    else if (q.state!=='shown') html=answer?`${mine}<h1>${sending?'กำลังส่ง…':'ได้รับคำตอบแล้ว'}</h1><p>${sending?'อย่าเพิ่งปิดหน้านี้':type==='guess'?'รอดูผลพร้อมเพื่อน':'รอคุณครูเฉลย'}</p>`:`<h1>ปิดรับคำตอบแล้ว</h1><p>${escape(problem)||'รอคุณครูเฉลย'}</p>`;
+    else if (q.state!=='shown') html=answer?`${mine}<h1>${sending?'กำลังส่ง…':'ได้รับคำตอบแล้ว'}</h1><p>${sending?'อย่าเพิ่งปิดหน้านี้':type==='guess'?'รอดูผลพร้อมเพื่อน':'รอคุณครูเฉลย'}</p>`:`<h1>${late||(q.time && q.state==='closed')?'หมดเวลาแล้ว':'ปิดรับคำตอบแล้ว'}</h1><p>${escape(problem)||'รอคุณครูเฉลย'}</p>`;
     else if (type==='guess') html=answer?`${mine}<h1>บันทึกการคาดการณ์แล้ว</h1><p>ข้อนี้ไม่มีถูกผิด เดี๋ยวมาดูกันว่าใครเดาใกล้</p>`:'<h1>ข้อนี้ไม่ได้ตอบ</h1>';
     else {
       let right=`<p>คำตอบที่ถูกคือ <b>${said(q.ans)}</b></p>`;
@@ -131,7 +151,7 @@
     // Redraw only what changed, so a button never moves under a finger.
     if (before===cls+top+html) return;
     const typing=document.activeElement?.name==='number';
-    before=cls+top+html;page(cls,top+html);
+    before=cls+top+html;page(cls,top+html);tick();
     const box=main.querySelector('[name=number]');
     if (box) {box.value=typed;if (typing) box.focus();}
   }

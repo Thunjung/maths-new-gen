@@ -7,7 +7,7 @@ window.MNGLive=(()=>{
   const letters=['A','B','C','D','E','F'], thai=['ก','ข','ค','ง','จ','ฉ'];
   const lifetime=12*60*60*1000; // a room nobody closed counts as finished after this
   const escape=text=>String(text??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  let opening;
+  let opening, ahead=0;
   // The database code is loaded only when the live game is used, so ordinary lessons stay as light as before.
   function open() {
     return opening||=(async()=>{
@@ -22,10 +22,14 @@ window.MNGLive=(()=>{
         function seen(s) {if (s.val()) {clearTimeout(late);link.off('value',seen);ok();}}
         link.on('value',seen);
       });
+      // How far this device's clock is from Firebase's, so every screen counts down to the same moment.
+      db.ref('.info/serverTimeOffset').on('value',s=>{ahead=Number(s.val())||0;});
       return db;
     })().catch(e=>{opening=null;throw e;});
   }
   const now=()=>firebase.database.ServerValue.TIMESTAMP;
+  // Seconds left for a question, or null when it has no time limit.
+  const left=q=>q?.time?(q.at+q.time*1000-Date.now()-ahead)/1000:null;
   const running=meta=>!!meta && !meta.ended && Date.now()-meta.at<lifetime;
   // Order comes from Firebase's own clock, never the phone's. Same millisecond = same place and same points.
   function rank(answers,right,top) {
@@ -80,5 +84,5 @@ window.MNGLive=(()=>{
     if (!q.opts || q.opts.length>letters.length) return null;
     return {...about,type:guess?'guess':'mc',n:q.opts.length,opts:q.opts,ans:guess?null:q.ans};
   }
-  return {questionAt,readNumber,numberPick,pickText,sortPick,sortPlace,open,now,running,rank,totals,letters,thai,escape};
+  return {left,questionAt,readNumber,numberPick,pickText,sortPick,sortPlace,open,now,running,rank,totals,letters,thai,escape};
 })();

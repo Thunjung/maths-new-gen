@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const slides=window.MNG, {letters,thai,escape,rank,totals}=MNGLive;
   if (!slides || location.hash==='#lab') return;
   const site='https://thunjung.github.io/maths-new-gen/'; // phones can only open the online site
-  const roomKey='mng-live-room', topKey='mng-live-top', autoKey='mng-live-auto';
+  const roomKey='mng-live-room', topKey='mng-live-top', autoKey='mng-live-auto', timeKey='mng-live-time', timesKey='mng-live-times';
   const unit=location.pathname.split('/').pop().replace('.html','');
   const user=await authReady.catch(()=>null);
   if (user?.email!=='thunchanok.t.09@gmail.com') return;
@@ -65,9 +65,31 @@ document.addEventListener('DOMContentLoaded',async()=>{
     }
     // Left the question before anyone answered: close it again without a result.
     clearTimeout(soonDrop);
-    const left=()=>auto() && live?.q?.state==='open' && byKey(live.q.key) && byKey(live.q.key).slide!==slides.S.cur && !count(live.answers?.[live.q.key]);
+    const left=()=>auto() && live?.q && live.q.state!=='shown' && byKey(live.q.key) && byKey(live.q.key).slide!==slides.S.cur && !count(live.answers?.[live.q.key]);
     if (left()) soonDrop=setTimeout(()=>{if (left()) room.child('q').remove().catch(e=>console.warn('MNGLive',e));},1000);
   }
+
+  /* ---------- time limit ---------- */
+  const limits=[5,10,15,20,30,45,60,90,120,180,300];
+  const timeName=n=>!n?'ไม่จำกัดเวลา':n<60?n+' วินาที':n%60?`${Math.floor(n/60)} นาที ${n%60} วินาที`:n/60+' นาที';
+  const everyTime=()=>limits.find(n=>n===Number(localStorage.getItem(timeKey)))||0;
+  // Only questions with a time of their own are kept here: {'1-1_s4': 30}. 0 = no limit for that question.
+  function ownTimes() {try {return JSON.parse(localStorage.getItem(timesKey))||{};} catch {return {};}}
+  const timeFor=key=>ownTimes()[key]??everyTime();
+  let shutting='', timeBack='lobby';
+  setInterval(()=>{
+    const q=live?.q, left=q?.state==='open'?MNGLive.left(q):null;
+    if (left===null) return;
+    const clock=strip.querySelector('.live-time');
+    if (clock) {clock.textContent=Math.max(0,Math.ceil(left));clock.classList.toggle('is-short',left<=5);}
+    // A little later than on the phones, so an answer sent at the last moment still arrives.
+    const now=q.key+q.at;
+    if (left<-1 && shutting!==now) {
+      shutting=now;
+      room.child('q').transaction(x=>x && x.key===q.key && x.at===q.at && x.state==='open'?{...x,state:'closed'}:undefined)
+        .catch(e=>{console.warn('MNGLive',e);setTimeout(()=>{shutting='';},2000);});
+    }
+  },250);
 
   /* ---------- the room ---------- */
   function follow(id) {
@@ -112,7 +134,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const q=here();
     if (!q) return;
     const others={...live.results};delete others[q.key];
-    await save({q:{key:q.key,n:q.n,type:q.type,unit:q.unit||null,step:slides.S.all?99:slides.S.step,top:top(),state:'open',at:MNGLive.now()},
+    await save({q:{key:q.key,n:q.n,type:q.type,unit:q.unit||null,step:slides.S.all?99:slides.S.step,top:top(),time:timeFor(q.key)||null,state:'open',at:MNGLive.now()},
       ['answers/'+q.key]:null,['results/'+q.key]:null},others);
   }
   async function reveal() {
@@ -156,19 +178,21 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const main=(name,label)=>`<button type="button" class="live-main" data-live="${name}" ${busy?'disabled':''}>${busy?'รอสักครู่…':label}</button>`;
     if (waiting) {
       text=mine?'':byKey(now.key)?'ยังเปิดรับข้อก่อนหน้าอยู่':'ยังเปิดรับข้อของหน่วยอื่นอยู่';
+      if (now.state==='open' && now.time) text+=` <b class="live-time" role="timer" aria-label="เวลาที่เหลือเป็นวินาที">${Math.max(0,Math.ceil(MNGLive.left(now)))}</b>`;
+      else if (now.state==='closed' && now.time) text+=' หมดเวลาแล้ว';
       text+=` <b class="live-sent">ส่งแล้ว ${sent} จาก ${ready()[1]} คน</b>`;
       buttons=main('reveal',byKey(now.key)?(now.type==='guess'?'ปิดรับ / ดูผล':'เฉลย / ปิดรับคำตอบ'):'ปิดข้อนั้น');
     } else if (done) {
       text=q.type==='guess'?'ปิดรับการคาดการณ์แล้ว':'เฉลยข้อนี้แล้ว';
       buttons=`<button type="button" data-live="answer">ดูผลข้อนี้</button><button type="button" data-live="redo" ${busy?'disabled':''}>เปิดรับใหม่</button>`;
-    } else if (q) {text=soonKey===q.key?'กำลังเปิดให้ตอบ…':'คำถามข้อนี้พร้อมแล้ว';buttons=main('open','เปิดรับคำตอบ');}
+    } else if (q) {text=soonKey===q.key?'กำลังเปิดให้ตอบ…':'คำถามข้อนี้พร้อมแล้ว';if (timeFor(q.key)) text+=` · ${timeName(timeFor(q.key))}`;buttons=main('open','เปิดรับคำตอบ');}
     else {
       const hidden=questionAt(slides.S.cur);
       text=hidden?'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถาม';
       if (!hidden && nextQuestion()>0) buttons='<button type="button" data-live="next">ไปคำถามถัดไป</button>';
     }
     strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>พร้อม ${ready()[0]} คน</span></button>
-      <p role="status">${text}</p>${buttons}<button type="button" data-live="board">ตารางอันดับ</button>`;
+      <p role="status">${text}</p>${buttons}${waiting?'':'<button type="button" data-live="time">ตั้งเวลา</button>'}<button type="button" data-live="board">ตารางอันดับ</button>`;
   }
   // A B C D on the slide, so that it matches the buttons on the phones.
   function mark() {
@@ -195,10 +219,21 @@ document.addEventListener('DOMContentLoaded',async()=>{
         <footer><div class="live-top"><span>คนตอบถูกคนแรกได้</span>
           <button type="button" data-top="-1" aria-label="ลดคะแนน">−</button><output>${t}</output><button type="button" data-top="1" aria-label="เพิ่มคะแนน">+</button>
           <span>คะแนน คนถัดไปได้ ${[1,2,3].map(n=>Math.max(1,t-n)).join(', ')}${t>4?' … 1':''}</span></div>
+          <button type="button" data-live="time">ตั้งเวลาตอบ: ${timeName(everyTime())}</button>
           <button type="button" data-live="auto" aria-pressed="${auto()}">คำถามเปิดเองเมื่อเลื่อนถึง: ${auto()?'ใช้':'ไม่ใช้'}</button>
           <button type="button" data-live="past">คะแนนคาบก่อนๆ</button>
           <button type="button" data-live="end-ask">จบคาบนี้</button>
           <button type="button" class="live-main" data-live="close">เริ่มสอน</button></footer>`;
+    },
+    time() {
+      const all=everyTime(), own=ownTimes(), kinds={mc:'ตัวเลือก',num:'พิมพ์ตัวเลข',sort:'จัดการ์ด',guess:'ลองคาดการณ์'}, parts={act:'กิจกรรมท้ายคาบ',test:'แบบทดสอบ'};
+      const pick=(value,first)=>first+[0,...limits].map(n=>`<option value="${n}" ${value===n?'selected':''}>${timeName(n)}</option>`).join('');
+      const list=slides.SL.map((s,i)=>[s,questionAt(i)]).filter(([,q])=>q);
+      return head('ตั้งเวลาตอบ')+`<div class="live-times"><label class="is-all"><span><b>ทุกข้อ</b><small>ใช้กับทุกหน่วย ยกเว้นข้อที่ตั้งเวลาแยกไว้</small></span><select data-time="">${pick(all,'')}</select></label>
+        <h3>ตั้งแยกรายข้อ หน่วย ${unit}</h3>
+        ${list.map(([s,q])=>`<label><span><b>สไลด์ ${q.slide+1}</b><small>${parts[s.sec]?parts[s.sec]+' ':''}${s.title} · ${kinds[q.type]}</small></span>
+          <select data-time="${q.key}">${pick(own[q.key],`<option value="">เท่ากับทุกข้อ (${timeName(all)})</option>`)}</select></label>`).join('')}</div>
+        <footer><button type="button" data-live="time-same">ใช้เวลาเดียวกันทุกข้อ</button><button type="button" class="live-main" data-live="${timeBack}">เสร็จแล้ว</button></footer>`;
     },
     end() {
       return head('จบคาบนี้ไหม')+`<div class="live-ask"><p>มือถือนักเรียนจะออกจากห้อง คะแนนยังดูได้ที่ “คะแนนคาบก่อนๆ”</p>
@@ -263,7 +298,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
     } catch(e) {console.warn('MNGLive',e);box.querySelector('.live-empty').textContent='โหลดไม่สำเร็จ ลองเปิดใหม่อีกครั้ง';}
   }
   function drawBox() {
-    if (!panel || panel==='past' || !live) return;
+    // An open list of seconds must not close when a student checks in.
+    if (!panel || panel==='past' || !live || (panel==='time' && box.querySelector('.live-times'))) return;
     const focus=box.contains(document.activeElement)?document.activeElement.dataset:null;
     const scroll=box.querySelector('.live-scroll,ul,ol')?.scrollTop||0;
     box.innerHTML=pages[panel]();
@@ -273,7 +309,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   function show(name) {
     if (!live) return;
+    if (name==='time' && panel!=='time') timeBack=box.open?'lobby':'close';
     panel=name;
+    if (name==='time') box.replaceChildren();
     if (!box.open) box.showModal();
     name==='past'?past():drawBox();
   }
@@ -288,10 +326,27 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const name=b.dataset.live;
     if (name==='close') box.close();
     else if (name==='auto') {localStorage.setItem(autoKey,auto()?'off':'on');draw();}
+    else if (name==='time-same') {
+      const own=ownTimes();
+      for (const key of Object.keys(own)) if (key.startsWith(unit+'_s')) delete own[key];
+      localStorage.setItem(timesKey,JSON.stringify(own));show('time');
+    }
     else if (name==='end-ask') show('end');
     else if (name==='next') {const i=nextQuestion();if (i>0) slides.go(i,0);}
-    else if (['lobby','board','answer','past','redo'].includes(name)) show(name);
+    else if (['lobby','board','answer','past','redo','time'].includes(name)) show(name);
     else if (name) act(name);
+  });
+  box.addEventListener('change',e=>{
+    const key=e.target.dataset?.time;
+    if (key===undefined) return;
+    if (!key) {
+      localStorage.setItem(timeKey,e.target.value);
+      for (const o of box.querySelectorAll('option[value=""]')) o.textContent=`เท่ากับทุกข้อ (${timeName(everyTime())})`;
+      return;
+    }
+    const own=ownTimes();
+    if (e.target.value==='') delete own[key]; else own[key]=Number(e.target.value);
+    localStorage.setItem(timesKey,JSON.stringify(own));
   });
   new MutationObserver(draw).observe(document.querySelector('#frame'),{childList:true,subtree:true});
   new MutationObserver(draw).observe(document.querySelector('#counter'),{childList:true});
