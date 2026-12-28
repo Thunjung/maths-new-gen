@@ -399,3 +399,10 @@
 .consent .keep{white-space:nowrap}
 .login-card .consent-tick{display:flex;align-items:center;gap:.7rem;min-height:44px;margin-top:.7rem;padding:.5rem .7rem;border-radius:.7rem;background:#fff;font-weight:700;cursor:pointer}
 .login-card .consent-tick input:not([type=radio],[type=range]){flex:none;width:1.4rem;height:1.4rem;min-height:0;margin:0;padding:0;accent-color:#5426ad}
+
+/* ระดับชั้นและเลขห้อง สองช่องข้างกัน (class-picker.js) */
+.class-picker { display: grid; grid-template-columns: 1.4fr 1fr; gap: .7rem; }
+.class-picker:has(label[hidden]) { grid-template-columns: 1fr; }
+.class-picker label[hidden] { display: none; }
+.class-picker select { width: 100%; min-width: 0; padding: .24em .8em; border-radius: .45em; color: #080527; }
+.class-picker select:disabled { opacity: .6; }

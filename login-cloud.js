@@ -57,7 +57,7 @@ async function authenticate(form,values) {
     const typed=String(values.get(kind==='signup'?'password':'code')||'');
     if (!typed && kind!=='teacher') throw Error('กรอกรหัสผ่าน');
     const password=kind==='teacher' ? typed : studentPassword(typed);
-    let registration,user;
+    let registration,user,wish;
     if (kind==='teacher') {
       const email=name===teacherLoginName ? ownerEmail : name.toLowerCase();
       if (email!==ownerEmail) throw Error('กรุณากรอกอีเมลครูที่ลงทะเบียนไว้');
@@ -82,11 +82,12 @@ async function authenticate(form,values) {
       const id=String(values.get('studentId')||name).trim().toUpperCase();
       if (!/^[A-Z0-9][A-Z0-9._-]{0,23}$/.test(id)) throw Error('กรุณาตรวจรหัสนักเรียน');
       const email=studentEmail(id);
+      wish=classPicker.chosen(values);
       if (kind==='signup') {
         const fullName=name.replace(/\s+/g,' ');
-        const code=String(values.get('room'));
+        const code=classPicker.chosen(values);
         if (!fullName) throw Error('กรอกชื่อหรือชื่อเล่น');
-        if (!Object.hasOwn(read().rooms,code)) throw Error('เลือกห้องเรียน');
+        if (!Object.hasOwn(read().rooms,code)) throw Error('เลือกระดับชั้นและห้อง');
         registration={fullName,room:code};
         try {user=(await patiently(()=>mngAuth.createUserWithEmailAndPassword(email,password))).user;}
         catch(e) {if (e.code!=='auth/email-already-in-use') throw e;}
@@ -95,9 +96,10 @@ async function authenticate(form,values) {
       localStorage.setItem(lastStudentKey,id);
     }
     if (!form.isConnected) {await mngAuth.signOut();return;}
-    await patiently(()=>classroom.start(user,registration));
+    const note=await patiently(()=>classroom.start(user,registration,wish));
     if (registration) passwordDesk.signedUp(user,password,registration);
     go('home');
+    if (note) message(note);
   } catch(e) {
     if (!session) await mngAuth.signOut().catch(()=>{});
     const note=form.querySelector('[role=status]');

@@ -53,7 +53,7 @@ const classroom=(()=>{
     return true;
   }
   function stop() {
-    generation++;closingRun=null;facesChecked=false;tried={};seen=null;
+    generation++;ownRooms='';ownRoomsOff=null;closingRun=null;facesChecked=false;tried={};seen=null;
     waiting.clear();clearTimeout(drawTimer);drawTimer=0;drawSoon.kinds?.clear();
     MNGBackup.signedOut();
     stops.splice(0).forEach(fn=>fn());
@@ -108,7 +108,7 @@ const classroom=(()=>{
   }
   addEventListener('pointerdown',()=>{pressed=true;pressedAt=Date.now();},true);
   for (const name of ['pointerup','pointercancel']) addEventListener(name,()=>{setTimeout(()=>{pressed=false;},30);},true);
-  let closingRun;
+  let closingRun, classesAdded=false;
   function refresh(kind,before) {
     if (!session || saving) return;
     // Students' answers coming in must not redraw the page the teacher is showing.
@@ -158,6 +158,7 @@ const classroom=(()=>{
           cancel();roomStops.delete(key);
           for (const [id,r] of Object.entries(rows.runs||{})) if (r.room===key) delete rows.runs[id];
         }
+        watchOwnRooms(session.rooms);
         for (const key of session.rooms) if (!roomStops.has(key))
           watch('runs',mngDB.collection('runs').where('room','==',key),key);
       }
@@ -167,9 +168,13 @@ const classroom=(()=>{
       MNGResults.ready();
       MNGBackup.changed();
       if (!session && kind==='rooms') {
-        const select=app.querySelector('form[data-form="signup"] select');
-        if (select) select.innerHTML='<option value="">'+(snapshot.empty?'รอครูเปิดห้องเรียน':'เลือกห้องเรียน')+'</option>'+roomOptions(state,select.value);
+        classPicker.refill(state.rooms);
       } else refresh(kind,before);
+      // The class rooms (ม.1/1 to ม.3/10) are added by themselves the first time the teacher opens the site.
+      if (kind==='rooms' && session?.role==='teacher' && !classesAdded && !snapshot.metadata.fromCache && classPicker.missing(rows.rooms).length) {
+        classesAdded=true;
+        setTimeout(()=>{if (token===generation && session?.role==='teacher') save(db=>classPicker.missing(db.rooms).forEach(level=>classPicker.openLevel(db.rooms,level)),true);},0);
+      }
     },err=>{
       if (generation!==token) return;
       if (code) {
@@ -184,6 +189,15 @@ const classroom=(()=>{
     if (code) roomStops.set(code,off); else stops.push(off);
   }
   function directory(){watch('rooms',mngDB.collection('rooms'));}
+  // A signed-in student follows only their own rooms: reading all 31 on every page load would use up the free Firebase limit.
+  let ownRooms='', ownRoomsOff;
+  function watchOwnRooms(codes) {
+    const list=[...new Set(codes)].sort().slice(0,30);
+    if (!list.length || list.join()===ownRooms) return;
+    ownRooms=list.join();ownRoomsOff?.();
+    watch('rooms',mngDB.collection('rooms').where(firebase.firestore.FieldPath.documentId(),'in',list));
+    ownRoomsOff=stops.at(-1);
+  }
   async function join(code,user=mngAuth.currentUser) {
     const id=user.uid+'_'+code;
     const findMembership = async () => {
@@ -202,12 +216,14 @@ const classroom=(()=>{
       return concurrent.approved === true;
     }
   }
-  async function start(user,registration) {
+  // wish is the room picked on the sign-up page: '' after a normal login, undefined when coming back to an open session.
+  // Returns a sentence for the student when the pick could not be used.
+  async function start(user,registration,wish) {
     const id=decodeId(user.email);
     const teacher=!id && user.emailVerified && user.email==='thunchanok.t.09@gmail.com';
     if (!teacher && !id) throw Error('บัญชีนี้ไม่มีสิทธิ์ครู');
     const account=ref('students',user.uid);
-    let s;
+    let s, home, note='', codes=[];
     if (teacher) {
       const base=ref('rooms','MNG1');
       await mngDB.runTransaction(async tx=>{
@@ -224,7 +240,19 @@ const classroom=(()=>{
       }
       const mine=await mngDB.collection('members').where('uid','==',user.uid).get({source:'server'});
       if (!mine.docs.some(d=>d.data().room===s.room) && (await ref('rooms',s.room).get()).exists)
-        await join(s.room,user);
+        if (await join(s.room,user) && classPicker.isClass(s.room)) home=s.room;
+      home||=mine.docs.map(d=>d.data()).find(m=>m.approved===true && classPicker.isClass(m.room))?.room;
+      if (classPicker.isClass(wish) && wish!==home) {
+        // One class each. To move a student, the teacher suspends the old class and the student enters the new room code.
+        if (home) note=`บัญชีนี้อยู่ห้อง ${classPicker.label(home)} แล้ว ถ้าต้องการย้ายห้องให้แจ้งคุณครู`;
+        else {
+          note=`ยังเข้าห้อง ${classPicker.label(wish)} ไม่ได้ กรุณาแจ้งคุณครู`;
+          try {if (await join(wish,user)) {home=wish;note='';}}
+          catch(e) {if (passing(e)) throw e;}
+        }
+      }
+      codes=[...mine.docs.map(d=>d.data()).filter(m=>m.approved===true).map(m=>m.room),home].filter(Boolean);
+      if (home && (wish!==undefined || !sessionStorage.getItem('mng-room'))) selectRoom(home);
     }
     const p=(await ref('profiles',user.uid).get({source:'server'})).data();
     stop();profile=p||{};
@@ -233,13 +261,14 @@ const classroom=(()=>{
     if (s) rows.students={[user.uid]:s};
     // Coming back from a lesson page: stay in the view the teacher left from.
     if (teacher && sessionStorage.getItem(viewKey)) view(true);
-    MNGBackup.signedIn(user,session.name,s?.room||'');
-    directory();
+    MNGBackup.signedIn(user,session.name,home||s?.room||'');
+    if (teacher) directory(); else watchOwnRooms(codes);
     if (teacher) for (const k of ['students','plans','runs','keys','progress','care']) watch(k,mngDB.collection(k));
     for (const k of ['members','answers','checks','grades','practice','awards']) {
       const col=mngDB.collection(k);
       watch(k,teacher?col:col.where('uid','==',user.uid));
     }
+    return note;
   }
   async function membership(id) {
     const item=rows.members[id];

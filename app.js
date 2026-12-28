@@ -225,9 +225,7 @@ function signup() {
         <label>ชื่อนักเรียน
           <input name="name" autocomplete="name" placeholder="กรอกชื่อหรือชื่อเล่น" maxlength="100" required>
         </label>
-        <label>ห้องเรียน
-          <select name="room" required><option value="">${Object.keys(read().rooms).length?"เลือกห้องเรียน":"รอครูเปิดห้องเรียน"}</option>${roomOptions(read(), '')}</select>
-        </label>
+        ${classPicker.fields(read().rooms)}
         <label for="signup-password">รหัสผ่านเข้าสู่ระบบ</label>
         <div class="password-field">
           <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านกี่ตัวก็ได้" maxlength="128" required>
@@ -276,11 +274,11 @@ function teacherRoster(data) {
     return `<tr>
       <th scope="row">${rooms.length ? `<a href="#analytics/${encodeURIComponent(account.uid)}">${escape(name)}</a>` : escape(name)}</th>
       <td class="roster-id">${escape(id)}</td>
-      <td>${links.map(m=>escape(m.room)).join(' · ')||'—'}</td>
+      <td>${links.map(m=>escape(classPicker.label(m.room))).join(' · ')||'—'}</td>
       <td>${links.map(m=>m.approved?'เข้าห้องได้':'รออนุมัติ').join(' · ')||'ยังไม่ขอเข้าห้อง'}</td>
       <td>${percent === null ? '<span class="muted">ยังไม่มีกิจกรรม</span>' :
         `<div class="roster-progress"><progress max="100" value="${percent}" aria-label="ความคืบหน้าของ ${escape(name)}"></progress><strong>${percent}%</strong></div>`}</td>
-      <td>${links.filter(m=>!rosterRoom||m.room===rosterRoom).map(m=>button((m.approved?'ระงับ ':'อนุมัติ ')+escape(m.room),'membership/'+encodeURIComponent(account.uid+'_'+m.room),'secondary')).join(' ')} ${passwordDesk.button(id, account)}</td>
+      <td>${links.filter(m=>!rosterRoom||m.room===rosterRoom).map(m=>button((m.approved?'ระงับ ':'อนุมัติ ')+escape(classPicker.label(m.room)),'membership/'+encodeURIComponent(account.uid+'_'+m.room),'secondary')).join(' ')} ${passwordDesk.button(id, account)}</td>
     </tr>`;
   }).filter(Boolean);
 
@@ -1188,8 +1186,10 @@ app.addEventListener('submit',async event=>{
     return;
   }
   if (kind==='join' && session.role==='student') {
-    if (!Object.hasOwn(read().rooms,code)) {message('ไม่พบรหัสห้องเรียนนี้ ตรวจรหัสกับคุณครูอีกครั้ง');return;}
     try {
+      // A student's page only follows the student's own rooms, so a new code is looked up here.
+      const known=Object.hasOwn(read().rooms,code) || (!session.viewing && /^[A-Z0-9]{4,12}$/.test(code) && (await ref('rooms',code).get({source:'server'})).exists);
+      if (!known) {message('ไม่พบรหัสห้องเรียนนี้ ตรวจรหัสกับคุณครูอีกครั้ง');return;}
       const joined = await classroom.join(code);
       if (joined) selectRoom(code);
       message(joined?'เข้าห้อง '+code+' แล้ว':'ติดต่อครูเพื่อเปิดสิทธิ์ห้อง '+code);

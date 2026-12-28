@@ -11,7 +11,7 @@ const MNGResults=(()=>{
     const seats={};
     for (const m of members) if (m.approved && players[m.uid]) seats[m.room]=(seats[m.room]||0)+1;
     // Students may also still be in the trial room, so equal numbers go to the class (ม.1/3).
-    return Object.entries(seats).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+    return Object.entries(seats).sort((a,b)=>b[1]-a[1] || classPicker.isClass(b[0])-classPicker.isClass(a[0]))[0]?.[0]||'';
   }
   function documents(id,h,members) {
     const players=h.players||{}, items=h.items, room=homeRoom(players,members);
