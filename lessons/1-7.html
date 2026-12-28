@@ -220,6 +220,7 @@ select.sel{min-height:max(46px,2.3em);border-radius:.6em;border:2px solid var(--
 
 /* ----- bottom nav ----- */
 .nav{position:fixed;left:0;right:0;bottom:0;height:var(--nb);z-index:40;background:rgba(8,20,48,.97);border-top:1px solid rgba(127,227,255,.2);display:flex;align-items:center;gap:8px;padding:0 clamp(8px,2.5vw,28px) env(safe-area-inset-bottom)}
+#notesBtn[hidden]{display:none}
 .nb{min-height:48px;min-width:48px;padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .nb:hover:not(:disabled){background:rgba(255,255,255,.1)}
 .nb[aria-pressed="true"]{background:#f0c000;border-color:#f0c000;color:#2a2200}
@@ -407,7 +408,7 @@ body.lab-only{--nb:0px}body.lab-only :is(.nav,.prog){display:none}
 <nav class="nav" aria-label="ควบคุมสไลด์">
   <button class="nb" id="prevBtn" aria-label="ย้อนกลับ">‹ <span class="lbl">ย้อน</span></button>
   <button class="nb" id="tocBtn" aria-label="สารบัญ" aria-pressed="false">☰ <span class="lbl">สารบัญ</span></button>
-  <button class="nb" id="notesBtn" aria-label="บันทึกครู" aria-pressed="false" title="บันทึกครู (N)">📝 <span class="lbl">บันทึกครู</span></button>
+  <button class="nb" id="notesBtn" hidden aria-label="บันทึกครู" aria-pressed="false" title="บันทึกครู (N)">📝 <span class="lbl">บันทึกครู</span></button>
   <div class="counter" id="counter"></div>
   <button class="nb" id="allBtn" aria-label="แสดงทุกขั้น" aria-pressed="false" title="แสดงทุกขั้นในสไลด์ (A)">👁 <span class="lbl">ทุกขั้น</span></button>
   <button class="nb" id="fsBtn" aria-label="เต็มจอ" title="เต็มจอ (F)">⛶</button>
@@ -995,7 +996,7 @@ function noteOf(s){if(s.notes)return s.notes;if(s.kind==='cover')return '<ul><li
   if(s.kind==='end')return '<ul><li>ให้นักเรียนสรุปด้วยคำพูดของตัวเอง 1 ประโยคก่อนเปิดสรุป</li></ul>';return '';}
 function renderToc(){const d=$('#drawer');let h='',last='';SL.forEach((s,i)=>{if(s.sec!==last){h+=`<h4>${SECN[s.sec]}</h4>`;last=s.sec;}h+=`<button data-go="${i}" class="${i===S.cur?'on':''}">${i+1}. ${s.kind==='cover'?META.title:s.title}</button>`;});d.innerHTML=h;$$('[data-go]',d).forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.go,0);toggleToc(false);}));}
 function toggleToc(on){const d=$('#drawer');d.hidden=on==null?!d.hidden:!on;$('#tocBtn').setAttribute('aria-pressed',String(!d.hidden));if(!d.hidden){renderToc();const b=$('button.on',d);if(b)b.scrollIntoView({block:'center'});}}
-function toggleNotes(){const n=$('#notes');n.hidden=!n.hidden;document.body.classList.toggle('notes-on',!n.hidden);$('#notesBtn').setAttribute('aria-pressed',String(!n.hidden));updateChrome();fit();}
+function toggleNotes(){if($('#notesBtn').hidden)return;const n=$('#notes');n.hidden=!n.hidden;document.body.classList.toggle('notes-on',!n.hidden);$('#notesBtn').setAttribute('aria-pressed',String(!n.hidden));updateChrome();fit();}
 function toggleAll(){S.all=!S.all;$('#allBtn').setAttribute('aria-pressed',String(S.all));applySteps();updateChrome();}
 function toggleFs(){if(!document.fullscreenElement){const r=document.documentElement.requestFullscreen;if(r)r.call(document.documentElement).catch(()=>{});}else document.exitFullscreen();}
 $('#nextBtn').addEventListener('click',next);$('#prevBtn').addEventListener('click',prev);
@@ -1015,7 +1016,7 @@ window.MNG={S,SL,A,T,L,go,next,prev,CTX};
 <link rel="stylesheet" href="../live.css?v=20261228210814">
 <script defer src="../live-core.js?v=20261228210814"></script>
 <script defer src="../live-qr.js?v=20261228210814"></script>
-<script defer src="../live-teacher.js?v=20261228210814"></script>
+<script defer src="../live-teacher.js?v=20261228212850"></script>
 <script src="../math-type.js?v=20261228210814"></script>
 </body>
 </html>

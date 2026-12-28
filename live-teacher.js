@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   document.querySelector('#counter').before(start);
   // Back to teach.html, unless the teacher came from the student view: then the lesson's own link stays.
   if (!sessionStorage.getItem('mng-student-view')) {
+    document.querySelector('#notesBtn').hidden=false; // students never see the teacher's notes
     const back=document.querySelector('#hubLink');back.href='../teach.html';back.textContent='← เลือกหน่วย';
   }
   const strip=document.createElement('section');
