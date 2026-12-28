@@ -29,7 +29,7 @@
   }
   // The name comes from the student's own account.
   async function known() {
-    if (user.email===teacher) return page('phone-wait','<h1>หน้านี้สำหรับนักเรียน</h1><p>คุณครูเปิดห้องได้จากปุ่ม “เช็คอิน” ในสไลด์บทเรียน</p>');
+    if (user.email===teacher) return page('phone-wait','<h1>หน้านี้สำหรับนักเรียน</h1><p>คุณครูเปิดห้องได้จากเมนู “สอนสด” เลือกหน่วย แล้วกด “เปิดห้องเช็คอิน”</p><a class="phone-link" href="teach.html">ไปหน้าสอนสด</a>');
     const id=decodeId(user.email);
     if (!id) {await mngAuth.signOut();user=null;return login();}
     name=id;
@@ -45,7 +45,8 @@
   function door() {
     page('phone-form',`<p class="phone-hello">สวัสดี ${escape(name)}</p><h1>เช็คอินเข้าห้องเรียน</h1>
       <form><label>รหัสห้อง 6 ตัว<input class="phone-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${code}"></label>
-      <button>พร้อมเรียนแล้ว</button>${status()}</form>`);
+      <button>พร้อมเรียนแล้ว</button>${status()}</form><p>รหัสห้องอยู่บนจอคุณครู ถ้ายังไม่เห็น รอคุณครูเปิดห้องก่อน</p>
+      <a href="index.html#home">← กลับหน้าหลัก</a>`);
     main.querySelector('form').addEventListener('submit',e=>{e.preventDefault();code=e.target.elements.code.value;enter();});
   }
   async function enter() {
@@ -54,7 +55,7 @@
     problem='';
     try {
       db=await MNGLive.open();room=db.ref('live/'+code);
-      if (!MNGLive.running((await room.child('meta').get()).val())) {sessionStorage.removeItem(roomKey);problem='ไม่พบห้องนี้ ตรวจรหัสบนจอคุณครูอีกครั้ง';return door();}
+      if (!MNGLive.running((await room.child('meta').get()).val())) {sessionStorage.removeItem(roomKey);problem='ไม่พบห้องนี้ หรือห้องปิดแล้ว ตรวจรหัสบนจอคุณครูอีกครั้ง';return door();}
       const me=room.child('players/'+user.uid), old=(await me.get()).val();
       await me.set({name,at:old?.at||MNGLive.now(),on:true});
       sessionStorage.setItem(roomKey,code);joined=true;

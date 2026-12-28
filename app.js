@@ -413,6 +413,7 @@ function answerFields(item) {
 }
 function dashboardIcon(kind) {
   const paths = {
+    live: '<circle cx="12" cy="12" r="2.5"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9m9 0a6.4 6.4 0 0 1 0 9M4.5 19.5a10.6 10.6 0 0 1 0-15m15 0a10.6 10.6 0 0 1 0 15"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
     tasks: '<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="#ede4ff"/><path d="m9 14 2 2 4-4"/>',
     history: '<path d="M5 20v-6m7 6V9m7 11V4"/>',
@@ -619,6 +620,7 @@ function studentHome(data) {
         </div>
       </div>
     </section>
+    <a class="dash-shortcut dash-live" href="live.html">${dashboardIcon('live')}<span><strong>เข้าเรียนสด</strong><small>เช็คอินและตอบคำถามพร้อมเพื่อน ใช้รหัสห้อง 6 ตัวบนจอคุณครู</small></span></a>
     <div class="dash-shortcuts" aria-label="ทางลัดการเรียน">
       ${shortcut('calendar', 'เริ่มเรียน', 'ไปยังคาบที่คุณครูเปิด', 'dashboard-learn')}
       ${shortcut('tasks', 'ทำแบบฝึกทักษะ', 'ดูงานที่ต้องทำและงานแก้', 'dashboard-work')}
@@ -874,7 +876,7 @@ async function render() {
     ? `<a class="profile-link" href="#profile" ${page === 'profile' ? 'aria-current="page"' : ''}>${profileLabel}</a>`
     : profileMenu(profileLabel, nav.querySelector('.profile-menu')?.open);
   const studentMenu = [
-    ['#home', '⌂', 'หน้าหลัก'], ['#home/lessons', '▣', 'บทเรียน'],
+    ['#home', '⌂', 'หน้าหลัก'], ['live.html', '◉', 'เข้าเรียนสด'], ['#home/lessons', '▣', 'บทเรียน'],
     ['#home/work', '✎', 'แบบฝึกทักษะ'], ['#home/tests', '✓', 'แบบทดสอบ'],
     ['#games', '♧', 'เกมคณิตศาสตร์'],
     ['#analytics', '▥', 'วิเคราะห์ผู้เรียน'], ['#resources', '▧', 'สื่อเพิ่มเติม'],

@@ -149,6 +149,8 @@
 .dash-shortcut small { display: block; color: var(--muted); font-size: .87rem; font-weight: 500; }
 .dash-shortcut:nth-child(2) .dash-icon { color: #7e2c83; background: #f3e3fb; }
 .dash-shortcut:nth-child(3) .dash-icon { color: #346228; background: #eaf6d6; }
+.dash-live { display: flex; align-items: center; border: 2px solid #4b2caf; text-decoration: none; }
+.dash-shortcut.dash-live .dash-icon { color: #fff; background: #4b2caf; }
 .dash-card :is(ul, ol) { margin: 0; padding: 0; }
 .dash-recent ul { list-style: none; }
 .dash-card li { padding-block: .4rem; border-block-end: 1px solid var(--dash-line); font-size: .92rem; }

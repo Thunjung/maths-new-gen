@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
 
   let db, room, code='', live=null, busy=false, panel='';
   const start=document.createElement('button');
-  start.type='button';start.className='nb live-start';start.textContent='เช็คอิน';
+  start.type='button';start.className='nb live-start';start.textContent='เปิดห้องเช็คอิน';
   document.querySelector('#counter').before(start);
   // Back to teach.html, unless the teacher came from the student view: then the lesson's own link stays.
   if (!sessionStorage.getItem('mng-student-view')) {
@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     return {key:unit+'_s'+(i+1),slide:i,el,ask:q.q,opts:q.opts,ans:q.ans,why:q.exp||(Array.isArray(q.why)?q.why[q.ans]:q.why)||''};
   }
   const here=()=>{const q=questionAt(slides.S.cur);return q && !q.el.closest('.hide')?q:null;};
+  const nextQuestion=()=>slides.SL.findIndex((_,i)=>i>slides.S.cur && questionAt(i));
   const byKey=key=>key?.startsWith(unit+'_s')?questionAt(Number(key.slice(unit.length+2))-1):null;
   const count=o=>Object.keys(o||{}).length;
   const nameOf=uid=>live?.players?.[uid]?.name||'นักเรียน';
@@ -71,7 +72,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       if (!room) throw Error('busy');
       show('lobby');
     } catch(e) {console.warn('MNGLive',e);note('เปิดห้องไม่ได้ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง');}
-    finally {busy=false;start.disabled=false;start.textContent='เช็คอิน';}
+    finally {busy=false;start.disabled=false;start.textContent='เปิดห้องเช็คอิน';}
   }
   function record(results) {
     // Kept so that scores can be seen after class. Written with every reveal, so closing the laptop loses nothing.
@@ -139,7 +140,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
       text='เฉลยข้อนี้แล้ว';
       buttons=`<button type="button" data-live="answer">ดูผลข้อนี้</button><button type="button" data-live="redo" ${busy?'disabled':''}>เปิดรับใหม่</button>`;
     } else if (q) {text='คำถามข้อนี้พร้อมแล้ว';buttons=main('open','เปิดรับคำตอบ');}
-    else text='สไลด์นี้ไม่มีคำถามแบบตัวเลือก';
+    else {
+      const hidden=questionAt(slides.S.cur);
+      text=hidden?'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถามแบบตัวเลือก';
+      if (!hidden && nextQuestion()>0) buttons='<button type="button" data-live="next">ไปคำถามถัดไป</button>';
+    }
     strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>พร้อม ${ready()[0]} คน</span></button>
       <p role="status">${text}</p>${buttons}<button type="button" data-live="board">ตารางอันดับ</button>`;
   }
@@ -161,7 +166,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     lobby() {
       const list=Object.values(live.players||{}).sort((a,b)=>a.at-b.at), [on]=ready(), t=top();
       return head('เช็คอินก่อนเรียน')+`<div class="live-lobby">
-        <div class="live-door">${MNGQR(site+'live.html?r='+code)}<p>สแกน QR หรือกรอกรหัสห้อง</p><strong>${code.slice(0,3)} ${code.slice(3)}</strong></div>
+        <div class="live-door">${MNGQR(site+'live.html?r='+code)}<p>สแกน QR หรือกด “เข้าเรียนสด” ในเว็บ แล้วกรอกรหัสนี้</p><strong>${code.slice(0,3)} ${code.slice(3)}</strong></div>
         <div class="live-class"><h3>พร้อมเรียนแล้ว <b>${on}</b> คน</h3>
           ${list.length?`<ul>${list.map(p=>`<li class="${p.on?'':'away'}">${escape(p.name)}${p.on?'':'<small>หลุดจากห้อง</small>'}</li>`).join('')}</ul>`:'<p class="live-empty">รอนักเรียนเช็คอิน ชื่อจะขึ้นตรงนี้ทันที</p>'}
         </div></div>
@@ -243,6 +248,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const name=b.dataset.live;
     if (name==='close') box.close();
     else if (name==='end-ask') show('end');
+    else if (name==='next') {const i=nextQuestion();if (i>0) slides.go(i,0);}
     else if (['lobby','board','answer','past','redo'].includes(name)) show(name);
     else if (name) act(name);
   });
