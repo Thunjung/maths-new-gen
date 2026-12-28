@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const slides=window.MNG, {letters,thai,escape,rank,totals}=MNGLive;
   if (!slides || location.hash==='#lab') return;
   const site='https://thunjung.github.io/maths-new-gen/'; // phones can only open the online site
-  const roomKey='mng-live-room', topKey='mng-live-top';
+  const roomKey='mng-live-room', topKey='mng-live-top', autoKey='mng-live-auto';
   const unit=location.pathname.split('/').pop().replace('.html','');
   const user=await authReady.catch(()=>null);
   if (user?.email!=='thunchanok.t.09@gmail.com') return;
@@ -24,22 +24,10 @@ document.addEventListener('DOMContentLoaded',async()=>{
   document.body.append(strip,box);
   // Lessons listen for arrow keys and the space bar on the whole page.
   for (const el of [strip,box]) el.addEventListener('keydown',e=>{if (!/^(Page|Arrow)/.test(e.key) || el===box) e.stopPropagation();});
-  box.addEventListener('close',()=>{panel='';});
+  box.addEventListener('close',()=>{panel='';draw();});
 
   /* ---------- questions already in the lesson ---------- */
-  function questionAt(i) {
-    const s=slides.SL[i];
-    if (!s) return null;
-    let q, el=s.el;
-    if (s.kind==='act') q=slides.L.act[s.i];
-    else if (s.kind==='test') q=slides.L.test[s.i];
-    else for (const c of s.el.querySelectorAll('.check[data-check]')) {
-      const found=slides.L.checks?.[c.dataset.check];
-      if (found?.opts) {q=found;el=c;break;}
-    }
-    if (!q?.opts || q.opts.length>letters.length) return null;
-    return {key:unit+'_s'+(i+1),slide:i,el,ask:q.q,opts:q.opts,ans:q.ans,why:q.exp||(Array.isArray(q.why)?q.why[q.ans]:q.why)||''};
-  }
+  const questionAt=i=>MNGLive.questionAt(slides,unit,i);
   const here=()=>{const q=questionAt(slides.S.cur);return q && !q.el.closest('.hide')?q:null;};
   const nextQuestion=()=>slides.SL.findIndex((_,i)=>i>slides.S.cur && questionAt(i));
   const byKey=key=>key?.startsWith(unit+'_s')?questionAt(Number(key.slice(unit.length+2))-1):null;
@@ -47,13 +35,35 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const nameOf=uid=>live?.players?.[uid]?.name||'นักเรียน';
   const top=()=>Math.min(100,Math.max(1,Math.round(Number(localStorage.getItem(topKey)))||20));
 
+  /* ---------- students' screens follow this one ---------- */
+  const auto=()=>localStorage.getItem(autoKey)!=='off';
+  let told='', soonKey='', soonOpen, soonDrop;
+  function tellPage() {
+    const page={unit,slide:slides.S.cur,step:slides.S.all?99:slides.S.step}, text=JSON.stringify(page);
+    if (text===told) return;
+    told=text;room.child('meta/page').set(page).catch(e=>{console.warn('MNGLive',e);told='';});
+  }
+  // A question opens by itself after the teacher has stayed on it for a moment, so paging past it does nothing.
+  function autoOpen() {
+    const q=here(), now=live.q, waiting=now && now.state!=='shown';
+    const key=auto() && !busy && !box.open && q && !waiting && now?.key!==q.key && !live.results?.[q.key] && count(live.players)?q.key:'';
+    if (key!==soonKey) {
+      clearTimeout(soonOpen);soonKey=key;
+      if (key) soonOpen=setTimeout(()=>{soonKey='';if (live && here()?.key===key) act('open');},1500);
+    }
+    // Left the question before anyone answered: close it again without a result.
+    clearTimeout(soonDrop);
+    const left=()=>auto() && live?.q?.state==='open' && byKey(live.q.key) && byKey(live.q.key).slide!==slides.S.cur && !count(live.answers?.[live.q.key]);
+    if (left()) soonDrop=setTimeout(()=>{if (left()) room.child('q').remove().catch(e=>console.warn('MNGLive',e));},1000);
+  }
+
   /* ---------- the room ---------- */
   function follow(id) {
     code=id;room=db.ref('live/'+id);localStorage.setItem(roomKey,id);
     return new Promise(first=>room.on('value',s=>{first();live=s.val();if (!MNGLive.running(live?.meta)) return leave();draw();},()=>{first();note('ไม่มีสิทธิ์เปิดห้องนี้ ลองเข้าสู่ระบบครูอีกครั้ง');}));
   }
   function leave() {
-    room?.off();room=null;live=null;code='';localStorage.removeItem(roomKey);
+    room?.off();room=null;live=null;code='';told='';soonKey='';clearTimeout(soonOpen);clearTimeout(soonDrop);localStorage.removeItem(roomKey);
     if (box.open) box.close();
     draw();
   }
@@ -90,7 +100,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const q=here();
     if (!q) return;
     const others={...live.results};delete others[q.key];
-    await save({q:{key:q.key,n:q.opts.length,top:top(),state:'open',at:MNGLive.now()},
+    await save({q:{key:q.key,n:q.opts.length,step:slides.S.all?99:slides.S.step,top:top(),state:'open',at:MNGLive.now()},
       ['answers/'+q.key]:null,['results/'+q.key]:null},others);
   }
   async function reveal() {
@@ -139,7 +149,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     } else if (done) {
       text='เฉลยข้อนี้แล้ว';
       buttons=`<button type="button" data-live="answer">ดูผลข้อนี้</button><button type="button" data-live="redo" ${busy?'disabled':''}>เปิดรับใหม่</button>`;
-    } else if (q) {text='คำถามข้อนี้พร้อมแล้ว';buttons=main('open','เปิดรับคำตอบ');}
+    } else if (q) {text=soonKey===q.key?'กำลังเปิดให้ตอบ…':'คำถามข้อนี้พร้อมแล้ว';buttons=main('open','เปิดรับคำตอบ');}
     else {
       const hidden=questionAt(slides.S.cur);
       text=hidden?'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถามแบบตัวเลือก';
@@ -173,6 +183,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
         <footer><div class="live-top"><span>คนตอบถูกคนแรกได้</span>
           <button type="button" data-top="-1" aria-label="ลดคะแนน">−</button><output>${t}</output><button type="button" data-top="1" aria-label="เพิ่มคะแนน">+</button>
           <span>คะแนน คนถัดไปได้ ${[1,2,3].map(n=>Math.max(1,t-n)).join(', ')}${t>4?' … 1':''}</span></div>
+          <button type="button" data-live="auto" aria-pressed="${auto()}">คำถามเปิดเองเมื่อเลื่อนถึง: ${auto()?'ใช้':'ไม่ใช้'}</button>
           <button type="button" data-live="past">คะแนนคาบก่อนๆ</button>
           <button type="button" data-live="end-ask">จบคาบนี้</button>
           <button type="button" class="live-main" data-live="close">เริ่มสอน</button></footer>`;
@@ -238,7 +249,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     name==='past'?past():drawBox();
   }
   let soon;
-  function draw() {clearTimeout(soon);soon=setTimeout(()=>{drawStrip();mark();drawBox();},30);}
+  function draw() {clearTimeout(soon);soon=setTimeout(()=>{if (live) {tellPage();autoOpen();}drawStrip();mark();drawBox();},30);}
 
   start.addEventListener('click',checkIn);
   for (const el of [strip,box]) el.addEventListener('click',e=>{
@@ -247,6 +258,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (b.dataset.top) {localStorage.setItem(topKey,Math.min(100,Math.max(1,top()+Number(b.dataset.top))));return drawBox();}
     const name=b.dataset.live;
     if (name==='close') box.close();
+    else if (name==='auto') {localStorage.setItem(autoKey,auto()?'off':'on');draw();}
     else if (name==='end-ask') show('end');
     else if (name==='next') {const i=nextQuestion();if (i>0) slides.go(i,0);}
     else if (['lobby','board','answer','past','redo'].includes(name)) show(name);

@@ -9,6 +9,8 @@
   const asked=new URLSearchParams(location.search).get('r')||'';
   code=/^\d{6}$/.test(asked)?asked:'';
 
+  const follow=MNGFollow(pick=>send(pick));
+  let place=null;
   const page=(cls,html)=>{main.className=cls;main.innerHTML=html;};
   const status=()=>`<p class="phone-note" role="status">${escape(problem)}</p>`;
   function login() {
@@ -65,7 +67,7 @@
         linked=!!s.val();draw();
         if (linked && joined) me.child('on').onDisconnect().set(false).then(()=>joined && me.child('on').set(true)).catch(()=>{});
       });
-      room.child('meta').on('value',s=>{if (joined && !MNGLive.running(s.val())) finish();});
+      room.child('meta').on('value',s=>{if (!joined) return;if (!MNGLive.running(s.val())) return finish();place=s.val().page||null;draw();});
       room.child('scores/'+user.uid).on('value',s=>{score=s.val()||0;draw();});
       room.child('q').on('value',s=>{q=s.val();watch();draw();});
     } catch(e) {console.warn('MNGLive',e);joined=false;problem='เข้าห้องไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง';door();}
@@ -79,7 +81,7 @@
     room.child(`results/${watched}/${user.uid}`).on('value',s=>{result=s.val();draw();});
   }
   function finish() {
-    joined=false;room.child('meta').off();room.child('q').off();db.ref('.info/connected').off();
+    joined=false;follow.hide();document.body.classList.remove('is-following');room.child('meta').off();room.child('q').off();db.ref('.info/connected').off();
     sessionStorage.removeItem(roomKey);
     page('phone-wait',`<h1>จบคาบแล้ว</h1><p class="phone-score">${score}<small>คะแนนของฉัน</small></p><a class="phone-link" href="index.html#home">กลับหน้าหลัก</a>`);
   }
@@ -94,10 +96,17 @@
   let before='';
   function draw() {
     if (!joined) return;
+    // While a question is open the slide stays on it, even if the teacher looks at another page.
+    const asked=q && q.state!=='shown' && /^(.+)_s(\d+)$/.exec(q.key);
+    follow.show(asked?{unit:asked[1],slide:Number(asked[2])-1,step:q.step||99}:place);
+    follow.mark(q,answer?.pick);
+    const following=follow.ready();
+    document.body.classList.toggle('is-following',following);
     const top=`<header><b>${escape(name)}</b><span>${score} คะแนน</span></header>${linked?'':'<p class="phone-off" role="status">อินเทอร์เน็ตหลุด กำลังต่อใหม่ให้…</p>'}`;
     let cls='phone-wait', html;
     const mine=answer?`<p class="phone-pick c${answer.pick}">${letters[answer.pick]}<small>${thai[answer.pick]}</small></p>`:'';
-    if (!q) html='<div class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></div><h1>รอครูเริ่มคำถาม…</h1><p>เช็คอินแล้ว มองจอคุณครูได้เลย</p>';
+    if (following && (!q || (q.state==='shown' && place && q.key!==`${place.unit}_s${place.slide+1}`))) html='<p>ดูสไลด์ไปพร้อมคุณครู คำถามจะขึ้นตรงนี้เอง</p>';
+    else if (!q) html='<div class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></div><h1>รอครูเริ่มคำถาม…</h1><p>เช็คอินแล้ว มองจอคุณครูได้เลย</p>';
     else if (q.state==='open' && !answer) {cls='phone-play';html=`<h1>เลือกคำตอบ</h1><div class="phone-buttons n${q.n}">${letters.slice(0,q.n).map((l,i)=>
       `<button type="button" class="c${i}" data-pick="${i}">${l}<small>${thai[i]}</small></button>`).join('')}</div>`;}
     else if (q.state!=='shown') html=answer?`${mine}<h1>${sending?'กำลังส่ง…':'ได้รับคำตอบแล้ว'}</h1><p>${sending?'อย่าเพิ่งปิดหน้านี้':'รอคุณครูเฉลย'}</p>`:`<h1>ปิดรับคำตอบแล้ว</h1><p>${escape(problem)||'รอคุณครูเฉลย'}</p>`;
@@ -111,6 +120,7 @@
     if (before===cls+top+html) return;
     before=cls+top+html;page(cls,top+html);
   }
+  follow.onchange(draw);
   main.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if (b) send(Number(b.dataset.pick));});
 
   user=await authReady.catch(()=>null);

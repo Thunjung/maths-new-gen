@@ -44,5 +44,19 @@ window.MNGLive=(()=>{
     for (const one of Object.values(results||{})) for (const [uid,r] of Object.entries(one)) sum[uid]=(sum[uid]||0)+r.points;
     return sum;
   }
-  return {open,now,running,rank,totals,letters,thai,escape};
+  // A question with choices that is already in a lesson slide. Used by the teacher's strip and the students' copy.
+  function questionAt(slides,unit,i) {
+    const s=slides.SL[i];
+    if (!s) return null;
+    let q, el=s.el;
+    if (s.kind==='act') q=slides.L.act[s.i];
+    else if (s.kind==='test') q=slides.L.test[s.i];
+    else for (const c of s.el.querySelectorAll('.check[data-check]')) {
+      const found=slides.L.checks?.[c.dataset.check];
+      if (found?.opts) {q=found;el=c;break;}
+    }
+    if (!q?.opts || q.opts.length>letters.length) return null;
+    return {key:unit+'_s'+(i+1),slide:i,el,ask:q.q,opts:q.opts,ans:q.ans,why:q.exp||(Array.isArray(q.why)?q.why[q.ans]:q.why)||''};
+  }
+  return {questionAt,open,now,running,rank,totals,letters,thai,escape};
 })();

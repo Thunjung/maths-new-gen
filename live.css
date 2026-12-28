@@ -115,6 +115,21 @@ body.live-on .stage{bottom:calc(var(--nb) + var(--nh) + 68px)}
 .phone:has(.is-right){background:linear-gradient(180deg,#d3f5e1,#f3fff2)}.is-right h1,.is-right .phone-score{color:#14663f}
 .phone:has(.is-wrong){background:linear-gradient(180deg,#ffe3e8,#fff6f0)}.is-wrong h1{color:#a32036}
 
+/* ---------- student: the teacher's slide above the answer buttons ---------- */
+.phone-slide{position:fixed;inset:0;visibility:hidden}.phone-slide[hidden]{display:none}
+.phone-slide iframe{display:block;width:100%;height:100%;border:0}
+.is-following{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.is-following .phone-slide{position:static;flex:1;min-height:0;visibility:visible}
+.phone.is-following main{flex:none;width:100%;max-width:none;min-height:0;gap:8px;padding:8px 14px max(12px,env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--line)}
+.is-following header{position:static;padding:0;font-size:16px}
+.is-following h1{font-size:21px}.is-following .phone-play h1{display:none}
+.is-following .phone-buttons{width:100%;max-width:760px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:10px}
+.is-following .phone-buttons button{grid-column:auto!important;min-height:76px;border-radius:18px;font-size:34px}
+.is-following :is(.phone-buttons,.phone-pick) small{margin-top:4px;font-size:16px}
+.is-following .phone-pick{width:64px;padding:8px 0 6px;border-radius:16px;font-size:28px}
+.is-following .phone-score{font-size:40px}.is-following .phone-score small{display:inline;margin-left:10px;font-size:17px}
+.slide .opt.live-mine{border-color:#4b2caf;box-shadow:0 0 0 3px #4b2caf55}
+
 /* ---------- teacher: choose a unit (teach.html) ---------- */
 .teach main{max-width:1080px;gap:12px;justify-content:center}
 .teach h2{margin:14px 0 0;font-size:22px}
