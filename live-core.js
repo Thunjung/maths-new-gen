@@ -83,6 +83,7 @@ window.MNGLive=(()=>{
   // The question that is already in a lesson slide. Used by the teacher's strip and the students' copy.
   // type: mc = choices, num = typed number, sort = cards into groups, guess = a prediction without a right answer.
   function questionAt(slides,unit,i) {
+    if (slides.deck) return slides.questionAt(i); // chapters 2-4 (deck.js)
     const s=slides.SL[i];
     if (!s || s.sec==='lab') return null;
     let q, el=s.el, guess=false;

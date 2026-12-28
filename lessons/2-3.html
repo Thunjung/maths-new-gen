@@ -178,9 +178,9 @@ textarea{font:inherit;width:100%;min-height:84px;border:2px solid var(--ink);bor
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -282,7 +282,7 @@ function slots(host,{nums,ans,labs,hint,right,done}){
   $$('.card',host).forEach(b=>{const i=+b.dataset.n;b.disabled=end;const put=j=>{at[j]=i;say(m,'');draw()};drag(b,'.slot',t=>put(+t.dataset.s));b.onclick=()=>{if(b.dataset.moved)return;const j=at.indexOf(null);if(j<0)say(m,'ช่องเต็มแล้ว แตะช่องเพื่อหยิบออกก่อน','tip');else put(j)}});
   $$('.slot',host).forEach(b=>b.onclick=()=>{at[+b.dataset.s]=null;say(m,'');draw()});
   $('.chk',host).disabled=end||at.includes(null)};
- $('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
+ $('.chk',host).dataset.ok=ans;$('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
 
 /* ---------- steps ---------- */
 const steps=[
@@ -417,8 +417,9 @@ function realLab(el){
 /* ---------- activity ---------- */
 // double number line: 4 oranges for 10 baht
 const dline=()=>{const X=i=>44+i*62,T=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:500 21px Mitr,sans-serif;fill:${c}">${t}</text>`;return`<svg viewBox="0 0 400 176" role="img" aria-label="เส้นจำนวนคู่ ส้ม 0 4 8 12 ช่องว่าง และ x ผล ตรงกับราคา 0 10 20 30 40 และ 50 บาท"><text x="6" y="20" style="font-weight:700;fill:${HX[0]};font-size:18px">ส้ม (ผล)</text><text x="6" y="170" style="font-weight:700;fill:${HX[1]};font-size:18px">ราคา (บาท)</text><path d="M${X(0)} 66H376" stroke="${HX[0]}" stroke-width="5"/><path d="M${X(0)} 108H376" stroke="${HX[1]}" stroke-width="5"/>${[0,1,2,3,4,5].map(i=>`<path d="M${X(i)} 58V116" stroke="#0f2350" stroke-width="2.5" ${i>3?'stroke-dasharray="5 4"':''}/>${T(X(i),50,['0','4','8','12','','x'][i],HX[0])}${T(X(i),140,i*10,HX[1])}`).join('')}</svg>`};
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดประเภท',(b,d)=>{const it=[[2,3,8,12],[5,6,10,11],[4,10,6,15],[3,4,9,16],[7,2,21,6],[4,9,2,3]],yes=p=>p[0]*p[3]===p[1]*p[2];let at=it.map(()=>null),sel=null,tr=0,end=false;
   b.innerHTML=`<h2>คู่ใดเป็นสัดส่วนกัน</h2><p>ลากไปวางในกลุ่ม หรือแตะใบแล้วแตะชื่อกลุ่ม แตะใบที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b2"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;const m=$('.msg',b);
@@ -431,7 +432,7 @@ function act(el){
   $('.chk',b).onclick=()=>{tr++;const w=it.filter((p,k)=>at[k]!==(yes(p)?0:1));if(!w.length){end=true;draw();say(m,OK+'ตรวจด้วยการคูณไขว้<br>'+it.map(p=>`${p[0]} × ${p[3]} = ${p[0]*p[3]} กับ ${p[1]} × ${p[2]} = ${p[1]*p[2]}`).join('<br>'),'ok');d(tr)}else{it.forEach((p,k)=>{if(at[k]!==(yes(p)?0:1))at[k]=null});draw();say(m,NO+w.map(p=>`${rt(p[0],p[1])} กับ ${rt(p[2],p[3])}`).join(' และ ')+' ยังไม่ถูกกลุ่ม ลองคูณไขว้ดู','no')}}}],
  ['อ่านภาพ',(b,d)=>{let x=1,tr=0;b.innerHTML=`<div class="two"><div>${dline()}<p>เส้นบนและเส้นล่างแบ่งช่องเท่ากัน ค่าที่ตรงกันคือส้มและราคาที่คู่กัน</p></div><div><h2>เงิน 50 บาท ซื้อส้มได้ x ผล x มีค่าเท่าใด</h2><div class="A"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div></div></div>`;
   const A=ctl($('.A',b),{id:'a2x',label:'x',unit:'ผล',min:1,max:50,cls:'vx',get:()=>x,set:v=>{x=v}});
-  $('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===20){A.off(true);$('.chk',b).disabled=true;say(m,OK+`${pp(4,10,20,50)}<br>10 × 5 = 50 จึงได้ 4 × 5 = 20 ผล`,'ok');d(tr)}else say(m,NO+(x===16?'16 ตรงกับ 40 บาท ดูช่องถัดไป':x===44?'44 มาจากการบวก 40 ส้มเพิ่มช่องละ 4 ผลเท่านั้น':'ส้มเพิ่มช่องละกี่ผล และ 50 บาทอยู่ช่องที่เท่าไร'),'no')}}],
+  $('.chk',b).dataset.ok='20';$('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===20){A.off(true);$('.chk',b).disabled=true;say(m,OK+`${pp(4,10,20,50)}<br>10 × 5 = 50 จึงได้ 4 × 5 = 20 ผล`,'ok');d(tr)}else say(m,NO+(x===16?'16 ตรงกับ 40 บาท ดูช่องถัดไป':x===44?'44 มาจากการบวก 40 ส้มเพิ่มช่องละ 4 ผลเท่านั้น':'ส้มเพิ่มช่องละกี่ผล และ 50 บาทอยู่ช่องที่เท่าไร'),'no')}}],
  ['เขียนจากสถานการณ์',(b,d)=>{b.innerHTML='<div class="two"><p class="story" style="background:#eefaff;border-radius:16px;padding:.8rem 1rem">ห้องสมุดมีเครื่องพิมพ์ 3 เครื่อง เครื่องหนึ่งพิมพ์ได้ 6 หน้าในเวลา 4 นาที ถ้าเครื่องนี้พิมพ์นาน 15 นาที จะได้ x หน้า</p><div><h2>เขียนสัดส่วนของ จำนวนหน้า ต่อ เวลา</h2><div class="c"></div></div></div>';
   slots($('.c',b),{nums:[4,15,3,6,'x'],ans:[6,4,'x',15],labs:['หน้า','นาที','หน้า','นาที'],hint:v=>v.includes(3)?'3 คือจำนวนเครื่องพิมพ์ ไม่เกี่ยวกับคำถาม':'คู่ที่รู้คือ 6 หน้ากับ 4 นาที อยู่ข้างซ้าย คู่ที่ถามอยู่ข้างขวา จำนวนหน้าอยู่บนทั้งสองข้าง',right:'คูณไขว้ได้ 6 × 15 = 4x จึงได้ x = 90 ÷ 4 = 22.5 หน้า',done:d})}],
  ['เปรียบเทียบ',(b,d)=>{b.innerHTML=`<div class="two"><div><p class="story">ผสมสีขาว 3 กระป๋อง ต่อสีฟ้า 2 กระป๋อง ถ้าใช้สีขาว 12 กระป๋อง ต้องใช้สีฟ้า x กระป๋อง</p><div class="grid2" style="text-align:center"><div class="msg"><b>มะลิเขียน</b><br><span class="eq">${pp(3,2,12,'x')}</span></div><div class="msg"><b>ต้นกล้าเขียน</b><br><span class="eq">${pp(3,12,2,'x')}</span></div></div></div><div><h2>ใครเขียนสัดส่วนถูกต้อง</h2><div class="c"></div></div></div>`;
@@ -488,8 +489,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,PR,solve,Z,low};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

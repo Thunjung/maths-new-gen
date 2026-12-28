@@ -182,9 +182,9 @@ textarea{font:inherit;width:100%;min-height:84px;border:2px solid var(--ink);bor
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -286,7 +286,7 @@ function slots(host,{nums,ans,labs,hint,right,done}){
   $$('.card',host).forEach(b=>{const i=+b.dataset.n;b.disabled=end;const put=j=>{at[j]=i;say(m,'');draw()};drag(b,'.slot',t=>put(+t.dataset.s));b.onclick=()=>{if(b.dataset.moved)return;const j=at.indexOf(null);if(j<0)say(m,'ช่องเต็มแล้ว แตะช่องเพื่อหยิบออกก่อน','tip');else put(j)}});
   $$('.slot',host).forEach(b=>b.onclick=()=>{at[+b.dataset.s]=null;say(m,'');draw()});
   $('.chk',host).disabled=end||at.includes(null)};
- $('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
+ $('.chk',host).dataset.ok=ans;$('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
 
 /* ---------- pictures for direct proportion ---------- */
 const TX=(x,y,t,c='#0f2350',s=22,f='Mitr')=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:500 ${s}px ${f},sans-serif;fill:${c}">${t}</text>`;
@@ -422,8 +422,9 @@ function realLab(el){
  fill()}
 
 /* ---------- activity ---------- */
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดประเภท',(b,d)=>{const it=[['ทุน 90 บาท','ขาย 72 บาท',1],['ทุน 120 บาท','ขาย 150 บาท',0],['ทุน 200 บาท','ติดป้าย 250 ลด 20%',2],['ทุน 300 บาท','ติดป้าย 360 ลด 20%',1],['ซื้อ 5 ชิ้น 400 บาท','ขายชิ้นละ 80 บาท',2],['ทุน 100 บาท','ติดป้าย 140 ลด 25%',0]];let at=it.map(()=>null),sel=null,tr=0,end=false;
   b.innerHTML=`<h2>ขายแล้วกำไร ขาดทุน หรือเท่าทุน</h2><p>ลากไปวางในกลุ่ม หรือแตะใบแล้วแตะชื่อกลุ่ม แตะใบที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b3"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;const m=$('.msg',b);
@@ -436,7 +437,7 @@ function act(el){
   $('.chk',b).onclick=()=>{tr++;const w=it.map((p,k)=>k).filter(k=>at[k]!==it[k][2]);if(!w.length){end=true;draw();say(m,OK+'หาราคาขายจริงก่อนทุกครั้ง<br>250 ลด 20% เหลือ 200 เท่าทุน<br>360 ลด 20% เหลือ 288 ขาดทุน 12 บาท<br>140 ลด 25% เหลือ 105 กำไร 5 บาท<br>400 ÷ 5 = 80 ทุนชิ้นละ 80 บาท จึงเท่าทุน','ok');d(tr)}else{w.forEach(k=>at[k]=null);draw();say(m,NO+`ยังไม่ถูกกลุ่ม ${w.length} ใบ หาเงินที่ได้รับจริงต่อชิ้น แล้วเทียบกับทุนต่อชิ้น`,'no')}}}],
  ['อ่านภาพ',(b,d)=>{let x=1,tr=0;b.innerHTML=`<div class="two"><div>${tagp('600','เหลือเท่านี้',{old:'800'})}</div><div><h2>ป้ายนี้ลดราคากี่เปอร์เซ็นต์</h2><div class="A"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div></div></div>`;
   const A=ctl($('.A',b),{id:'a2x',label:'ลดราคา',unit:'%',min:1,max:100,cls:'vx',get:()=>x,set:v=>{x=v}});
-  $('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===25){A.off(true);$('.chk',b).disabled=true;say(m,OK+'ลดไป 800 − 600 = 200 บาท เทียบกับราคาเต็ม 200 × 100 ÷ 800 = 25%','ok');d(tr)}else say(m,NO+(x===75?'75% คือส่วนที่ต้องจ่าย คำถามถามส่วนที่ลด':x===33||x===34?'33% มาจากการเทียบกับ 600 แต่ส่วนลดต้องเทียบกับราคาเต็ม 800':x===20?'ลดไป 200 บาท ลองเทียบกับ 800 บาท':'หาก่อนว่าลดไปกี่บาท แล้วเทียบกับราคาเต็ม'),'no')}}],
+  $('.chk',b).dataset.ok='25';$('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===25){A.off(true);$('.chk',b).disabled=true;say(m,OK+'ลดไป 800 − 600 = 200 บาท เทียบกับราคาเต็ม 200 × 100 ÷ 800 = 25%','ok');d(tr)}else say(m,NO+(x===75?'75% คือส่วนที่ต้องจ่าย คำถามถามส่วนที่ลด':x===33||x===34?'33% มาจากการเทียบกับ 600 แต่ส่วนลดต้องเทียบกับราคาเต็ม 800':x===20?'ลดไป 200 บาท ลองเทียบกับ 800 บาท':'หาก่อนว่าลดไปกี่บาท แล้วเทียบกับราคาเต็ม'),'no')}}],
  ['เขียนจากสถานการณ์',(b,d)=>{b.innerHTML='<div class="two"><p class="story" style="background:#eefaff;border-radius:16px;padding:.8rem 1rem">ฟ้าอายุ 13 ปี ฝากเงินต้น 2500 บาท ธนาคารให้ดอกเบี้ย 3% ต่อปี เมื่อฝากครบ 1 ปี ได้ดอกเบี้ย x บาท</p><div><h2>เขียนสัดส่วนเพื่อหาดอกเบี้ย</h2><div class="c"></div></div></div>';
   slots($('.c',b),{nums:[2500,3,13,'x',100],ans:['x',2500,3,100],labs:['ดอกเบี้ย','เงินต้น','ร้อย⁠ละ','100'],hint:v=>v.includes(13)?'13 คืออายุของฟ้า ไม่เกี่ยวกับดอกเบี้ย':'ดอกเบี้ยคิดจากเงินต้น ข้างซ้ายเป็นดอกเบี้ยต่อเงินต้น ข้างขวาเป็นร้อย⁠ละต่อ 100',right:'100x = 3 × 2500 = 7500 จึงได้ดอกเบี้ย x = 75 บาท',done:d})}],
  ['เปรียบเทียบ',(b,d)=>{b.innerHTML=`<div class="two"><div><p class="story">อยากซื้อสมุด 3 เล่ม ราคาเต็มเล่มละ 100 บาท</p><table><tr><th>ร้าน ก</th><td>ซื้อ 2 แถม 1</td></tr><tr><th>ร้าน ข</th><td>ลด 30% ทุกเล่ม</td></tr></table></div><div><h2>ซื้อ 3 เล่มที่ร้านใดจ่ายน้อยกว่า</h2><div class="c"></div></div></div>`;
@@ -493,8 +494,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,shop,Z};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

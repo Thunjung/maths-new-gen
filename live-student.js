@@ -133,14 +133,14 @@
     else if (!q) html='<div class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></div><h1>รอครูเริ่มคำถาม…</h1><p>เช็คอินแล้ว มองจอคุณครูได้เลย</p>';
     else if (open && !answer && type==='num') {cls='phone-play phone-type';html=`<h1>พิมพ์คำตอบ</h1><form data-number>
       <button type="button" data-minus aria-label="ใส่หรือลบเครื่องหมายลบ">−</button><input name="number" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="คำตอบเป็นตัวเลข">${unitText?`<span>${unitText}</span>`:''}<button>ส่ง</button></form>${status()}`;}
-    else if (open && !answer && type==='sort') html=following?'<h1>จัดการ์ดในสไลด์ให้ครบ</h1><p>แตะการ์ด แล้วแตะชื่อกลุ่ม เสร็จแล้วกด “ส่งคำตอบ” ในสไลด์</p>':'<h1>กำลังเปิดสไลด์…</h1><p>ถ้ารอนาน ให้รีเฟรชหน้านี้</p>';
+    else if (open && !answer && type==='sort') html=following?full?.how?`<p>${full.how} ในสไลด์</p><button type="button" class="phone-send">ส่งคำตอบ</button>${status()}`:'<h1>จัดการ์ดในสไลด์ให้ครบ</h1><p>แตะการ์ด แล้วแตะชื่อกลุ่ม เสร็จแล้วกด “ส่งคำตอบ” ในสไลด์</p>':'<h1>กำลังเปิดสไลด์…</h1><p>ถ้ารอนาน ให้รีเฟรชหน้านี้</p>';
     else if (open && !answer) {cls='phone-play';html=`<h1>เลือกคำตอบ</h1><div class="phone-buttons n${q.n}">${letters.slice(0,q.n).map((l,i)=>
       `<button type="button" class="c${i}" data-pick="${i}">${l}<small>${thai[i]}</small></button>`).join('')}</div>`;}
     else if (q.state!=='shown') html=answer?`${mine}<h1>${sending?'กำลังส่ง…':'ได้รับคำตอบแล้ว'}</h1><p>${sending?'อย่าเพิ่งปิดหน้านี้':type==='guess'?'รอดูผลพร้อมเพื่อน':'รอคุณครูเฉลย'}</p>`:`<h1>${late||(q.time && q.state==='closed')?'หมดเวลาแล้ว':'ปิดรับคำตอบแล้ว'}</h1><p>${escape(problem)||'รอคุณครูเฉลย'}</p>`;
     else if (type==='guess') html=answer?`${mine}<h1>บันทึกการคาดการณ์แล้ว</h1><p>ข้อนี้ไม่มีถูกผิด เดี๋ยวมาดูกันว่าใครเดาใกล้</p>`:'<h1>ข้อนี้ไม่ได้ตอบ</h1>';
     else {
       let right=`<p>คำตอบที่ถูกคือ <b>${said(q.ans)}</b></p>`;
-      if (type==='sort' && full) {
+      if (type==='sort' && full?.items) {
         const key=MNGLive.sortPlace(q.ans,full), put=answer && MNGLive.sortPlace(answer.pick,full);
         right=`<ul class="phone-key">${full.items.map((t,i)=>`<li>${put?(put[i]===key[i]?'✓ ':'✗ '):''}${t} → <b>${full.bins[key[i]].label}</b></li>`).join('')}</ul>`;
       } else if (type==='sort') right='<p>ดูเฉลยบนจอคุณครู</p>';
@@ -169,6 +169,9 @@
     if (!e.target.closest('[data-minus]')) return;
     const box=main.querySelector('[name=number]');
     typed=/^[-−–]/.test(typed)?typed.slice(1):'-'+typed;box.value=typed;box.focus();
+  });
+  main.addEventListener('click',e=>{
+    if (e.target.closest('.phone-send') && !follow.submit()) main.querySelector('[role=status]').textContent='ใส่คำตอบให้ครบก่อนนะ';
   });
   // Keep the slide and the answer box above the on-screen keyboard.
   window.visualViewport?.addEventListener('resize',()=>{document.body.style.setProperty('--view',visualViewport.height+'px');scrollTo(0,0);});

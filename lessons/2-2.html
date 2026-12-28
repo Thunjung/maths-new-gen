@@ -177,9 +177,9 @@ textarea{font:inherit;width:100%;min-height:84px;border:2px solid var(--ink);bor
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -284,7 +284,7 @@ function slots(host,{nums,ans,labs,hint,right,done}){
   $$('.card',host).forEach(b=>{const i=+b.dataset.n;b.disabled=end;const put=j=>{at[j]=i;say(m,'');draw()};drag(b,'.slot',t=>put(+t.dataset.s));b.onclick=()=>{if(b.dataset.moved)return;const j=at.indexOf(null);if(j<0)say(m,'ช่องเต็มแล้ว แตะช่องเพื่อหยิบออกก่อน','tip');else put(j)}});
   $$('.slot',host).forEach(b=>b.onclick=()=>{at[+b.dataset.s]=null;say(m,'');draw()});
   $('.chk',host).disabled=end||at.includes(null)};
- $('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+([...v].sort().join()===[...ans].sort().join()?'เลือกจำนวนถูกครบแล้ว แต่ลำดับยังไม่ตรงกับคำถาม อ่านชื่อเหนือแต่ละช่องอีกครั้ง':hint),'no')};draw()}
+ $('.chk',host).dataset.ok=ans;$('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+([...v].sort().join()===[...ans].sort().join()?'เลือกจำนวนถูกครบแล้ว แต่ลำดับยังไม่ตรงกับคำถาม อ่านชื่อเหนือแต่ละช่องอีกครั้ง':hint),'no')};draw()}
 
 /* ---------- steps ---------- */
 const steps=[
@@ -429,8 +429,9 @@ function realLab(el){
 /* ---------- activity ---------- */
 const fruit={o:'<circle cx="0" cy="3" r="17" fill="#ff9a1f" stroke="#0f2350" stroke-width="3"/><path d="M0-14q8-10 15-4q-6 8-15 4" fill="#2fa84f"/>',a:'<path d="M0-9c-9-9-22-2-19 12c2 11 11 20 19 14c8 6 17-3 19-14c3-14-10-21-19-12z" fill="#e0243f" stroke="#0f2350" stroke-width="3"/><path d="M0-9q0-8 6-11" stroke="#0f2350" stroke-width="3" fill="none"/>',l:'<path d="M-22 3q6-15 22-15t22 15q-6 15-22 15t-22-15z" fill="#8fd63f" stroke="#0f2350" stroke-width="3"/>'};
 const SHELF='lolaloloalolaol'; // 7 limes, 5 oranges, 3 apples
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดประเภท',(b,d)=>{const it=[[2,5,5,3],[3,4,8,1],[7,6,6,5],[4,3,4,9],[1,9,9,2],[5,2,3,5]],yes=p=>p[1]===p[2];let at=it.map(()=>null),sel=null,tr=0,end=false;
   b.innerHTML=`<h2>คู่ใดต่อกันได้เลย คู่ใดต้องทำตัวร่วมให้เท่ากันก่อน</h2><p>ทุกใบมี ข เป็นตัวร่วม ลากไปวางในกลุ่ม หรือแตะใบแล้วแตะชื่อกลุ่ม แตะใบที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b2"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;const m=$('.msg',b);
@@ -444,7 +445,7 @@ function act(el){
   $('.chk',b).onclick=()=>{tr++;const w=it.filter((p,k)=>at[k]!==(yes(p)?0:1));if(!w.length){end=true;draw();say(m,OK+'ดูเฉพาะจำนวนของ ข ในทั้งสองอัตราส่วน<br>4 : 3 กับ 4 : 9 มี 4 เหมือนกัน แต่ 4 ตัวแรกเป็นของ ก ส่วน 5 : 2 กับ 3 : 5 ก็มี 5 เหมือนกัน แต่ไม่ใช่ของ ข ทั้งคู่','ok');d(tr)}else{it.forEach((p,k)=>{if(at[k]!==(yes(p)?0:1))at[k]=null});draw();say(m,NO+`ยังไม่ถูกกลุ่ม ${w.length} ใบ ดูว่า ข เป็นจำนวนที่สองของอัตราส่วนแรก และเป็นจำนวนแรกของอัตราส่วนที่สอง แล้วสองจำนวนนั้นเท่ากันไหม`,'no')}}}],
  ['อ่านภาพ',(b,d)=>{let v=[1,1,1],tr=0;const A=[7,5,3],F=['มะนาว','ส้ม','แอปเปิล'];b.innerHTML=`<div class="two"><div><svg viewBox="0 0 290 176" role="img" aria-label="ถาดผลไม้ มีมะนาว 7 ผล ส้ม 5 ผล แอปเปิล 3 ผล"><rect x="4" y="4" width="282" height="168" rx="16" fill="#ffe9b8" stroke="#0f2350" stroke-width="4"/>${[...SHELF].map((c,i)=>`<g transform="translate(${38+i%5*53} ${36+Math.floor(i/5)*52})">${fruit[c]}</g>`).join('')}</svg><p style="margin-top:.5rem">ส้มเป็นผลกลมสีส้ม แอปเปิลสีแดง มะนาวเป็นผลรีสีเขียว</p></div><div><h2>เขียนอัตราส่วนของ จำนวนมะนาว ต่อ ส้ม ต่อ แอปเปิล</h2><div class="big r" style="text-align:center"></div>${[0,1,2].map(j=>`<div class="c${j}"></div>`).join('')}<button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div></div></div>`;
   const dr=()=>$('.r',b).innerHTML=r3(...v),C=[0,1,2].map(j=>ctl($('.c'+j,b),{id:'a2'+j,label:'จำนวน'+['แรก','ที่สอง','ที่สาม'][j],min:1,max:15,cls:CL[j],get:()=>v[j],set:x=>{v[j]=x;dr()}}));dr();
-  $('.chk',b).onclick=()=>{tr++;const m=$('.msg',b),w=[0,1,2].filter(j=>v[j]!==A[j]);if(!w.length){C.forEach(c=>c.off(true));$('.chk',b).disabled=true;say(m,OK+'มะนาว 7 ผล ส้ม 5 ผล แอปเปิล 3 ผล เรียงตามที่ถามจึงเป็น 7 : 5 : 3','ok');d(tr)}else say(m,NO+([...v].sort().join()===[...A].sort().join()?'นับถูกครบแล้ว แต่ลำดับยังไม่ตรง คำถามเรียงมะนาว ส้ม แอปเปิล':`ยังไม่ตรงที่${w.map(j=>F[j]).join(' และ ')} ลองนับอีกครั้ง`),'no')}}],
+  $('.chk',b).dataset.ok='7,5,3';$('.chk',b).onclick=()=>{tr++;const m=$('.msg',b),w=[0,1,2].filter(j=>v[j]!==A[j]);if(!w.length){C.forEach(c=>c.off(true));$('.chk',b).disabled=true;say(m,OK+'มะนาว 7 ผล ส้ม 5 ผล แอปเปิล 3 ผล เรียงตามที่ถามจึงเป็น 7 : 5 : 3','ok');d(tr)}else say(m,NO+([...v].sort().join()===[...A].sort().join()?'นับถูกครบแล้ว แต่ลำดับยังไม่ตรง คำถามเรียงมะนาว ส้ม แอปเปิล':`ยังไม่ตรงที่${w.map(j=>F[j]).join(' และ ')} ลองนับอีกครั้ง`),'no')}}],
  ['เขียนจากสถานการณ์',(b,d)=>{b.innerHTML='<div class="two"><p class="story" style="background:#eefaff;border-radius:16px;padding:.8rem 1rem">ข้าวผัด 1 จาน ใช้ข้าวสวย 2 ถ้วย ไข่ 1 ฟอง และซีอิ๊ว 3 ช้อนชา ใช้เวลาผัด 10 นาที</p><div><h2>เขียนอัตราส่วนของ ไข่เป็นฟอง ต่อ ซีอิ๊วเป็นช้อนชา ต่อ ข้าวสวยเป็นถ้วย</h2><div class="c"></div></div></div>';
   slots($('.c',b),{nums:[2,1,3,10],ans:[1,3,2],labs:['ไข่ (ฟอง)','ซีอิ๊ว (ช้อนชา)','ข้าวสวย (ถ้วย)'],hint:'10 คือเวลาเป็นนาที ไม่ใช่ปริมาณของส่วนผสม',right:'ไข่ 1 ซีอิ๊ว 3 ข้าวสวย 2 เรียงตามที่ถามจึงเป็น 1 : 3 : 2 หน่วยต่างกันจึงต้องบอกหน่วยไว้ในชื่อ',done:d})}],
  ['เปรียบเทียบ',(b,d)=>{b.innerHTML=`<div class="two"><div><p class="story">ดินปลูกต้นไม้<br>ดิน ต่อ ปุ๋ย เป็น 5 : 2<br>ปุ๋ย ต่อ แกลบ เป็น 3 : 4</p>${names(['ดิน','ปุ๋ย','แกลบ'])}<div class="g">${chain(5,2,3,4,1,1)}</div></div><div><h2>ดินกับแกลบ อย่างไหนใช้มากกว่า เพราะเหตุใด</h2><div class="c"></div></div></div>`;
@@ -500,8 +501,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,PR,low3,Z,SHELF};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

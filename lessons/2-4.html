@@ -179,9 +179,9 @@ textarea{font:inherit;width:100%;min-height:84px;border:2px solid var(--ink);bor
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -283,7 +283,7 @@ function slots(host,{nums,ans,labs,hint,right,done}){
   $$('.card',host).forEach(b=>{const i=+b.dataset.n;b.disabled=end;const put=j=>{at[j]=i;say(m,'');draw()};drag(b,'.slot',t=>put(+t.dataset.s));b.onclick=()=>{if(b.dataset.moved)return;const j=at.indexOf(null);if(j<0)say(m,'ช่องเต็มแล้ว แตะช่องเพื่อหยิบออกก่อน','tip');else put(j)}});
   $$('.slot',host).forEach(b=>b.onclick=()=>{at[+b.dataset.s]=null;say(m,'');draw()});
   $('.chk',host).disabled=end||at.includes(null)};
- $('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
+ $('.chk',host).dataset.ok=ans;$('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
 
 /* ---------- pictures for direct proportion ---------- */
 const TX=(x,y,t,c='#0f2350',s=22,f='Mitr')=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:500 ${s}px ${f},sans-serif;fill:${c}">${t}</text>`;
@@ -421,8 +421,9 @@ function realLab(el){
  fill()}
 
 /* ---------- activity ---------- */
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดประเภท',(b,d)=>{const it=[['ไข่ฟองละเท่ากัน','จำนวนฟอง กับ ราคา',1],['พี่กับน้อง','อายุน้อง กับ อายุพี่',0],['รูปสี่เหลี่ยมจัตุรัส','ความยาวด้าน กับ ความยาวรอบรูป',1],['ทาสีห้องเดิม','จำนวนคน กับ เวลาที่ใช้',0],['ก๊อกไหลคงที่','เวลา กับ ปริมาณน้ำ',1],['แท็กซี่มีค่าเริ่มต้น','ระยะทาง กับ ค่าโดยสาร',0]];let at=it.map(()=>null),sel=null,tr=0,end=false;const no=k=>it[k][2]?0:1;
   b.innerHTML=`<h2>คู่ใดเป็นสัดส่วนตรง</h2><p>ลากไปวางในกลุ่ม หรือแตะใบแล้วแตะชื่อกลุ่ม แตะใบที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b2"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;const m=$('.msg',b);
@@ -435,7 +436,7 @@ function act(el){
   $('.chk',b).onclick=()=>{tr++;const w=it.map((p,k)=>k).filter(k=>at[k]!==no(k));if(!w.length){end=true;draw();say(m,OK+'อายุพี่กับน้องเพิ่มเท่ากันทุกปี แต่ไม่ได้เพิ่มเป็นจำนวนเท่าเดียวกัน<br>คนทาสีมากขึ้น เวลากลับลดลง<br>แท็กซี่มีค่าเริ่มต้นที่ไม่เปลี่ยนตามระยะทาง<br>ความยาวรอบรูปของรูปสี่เหลี่ยมจัตุรัสเป็น 4 เท่าของด้านเสมอ จึงเป็นสัดส่วนตรง','ok');d(tr)}else{w.forEach(k=>at[k]=null);draw();say(m,NO+w.map(k=>it[k][0]).join(' และ ')+' ยังไม่ถูกกลุ่ม ลองถามว่า ถ้าปริมาณแรกเป็น 2 เท่า อีกปริมาณเป็น 2 เท่าไหม','no')}}}],
  ['อ่านภาพ',(b,d)=>{let x=1,tr=0;b.innerHTML=`<div class="two"><div>${line2(['0','3','6','9','','x'],['0','24','48','72','96','120'],'เวลา (นาที)','น้ำ (ลิตร)','เส้นจำนวนคู่ เวลา 0 3 6 9 ช่องว่าง x นาที ตรงกับน้ำ 0 24 48 72 96 120 ลิตร')}<p>ค่าที่อยู่ตรงกันคือเวลาและปริมาณน้ำที่คู่กัน แต่ละช่องกว้างเท่ากัน</p></div><div><h2>ได้น้ำ 120 ลิตร ต้องเปิดก๊อก x นาที x มีค่าเท่าใด</h2><div class="A"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div></div></div>`;
   const A=ctl($('.A',b),{id:'a2x',label:'x',unit:'นาที',min:1,max:60,cls:'vx',get:()=>x,set:v=>{x=v}});
-  $('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===15){A.off(true);$('.chk',b).disabled=true;say(m,OK+`${pp(3,24,15,120)}<br>น้ำเป็น 5 เท่าของ 24 เวลาจึงเป็น 3 × 5 = 15 นาที`,'ok');d(tr)}else say(m,NO+(x===12?'12 นาที ตรงกับ 96 ลิตร ดูช่องถัดไป':x===10?'เวลาเพิ่มช่องละ 3 นาที ไม่ใช่ 1 นาที และมีช่องว่างคั่นอยู่':'เวลาเพิ่มช่องละกี่นาที และ 120 ลิตรอยู่ช่องที่เท่าไรนับจาก 0'),'no')}}],
+  $('.chk',b).dataset.ok='15';$('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===15){A.off(true);$('.chk',b).disabled=true;say(m,OK+`${pp(3,24,15,120)}<br>น้ำเป็น 5 เท่าของ 24 เวลาจึงเป็น 3 × 5 = 15 นาที`,'ok');d(tr)}else say(m,NO+(x===12?'12 นาที ตรงกับ 96 ลิตร ดูช่องถัดไป':x===10?'เวลาเพิ่มช่องละ 3 นาที ไม่ใช่ 1 นาที และมีช่องว่างคั่นอยู่':'เวลาเพิ่มช่องละกี่นาที และ 120 ลิตรอยู่ช่องที่เท่าไรนับจาก 0'),'no')}}],
  ['เขียนจากสถานการณ์',(b,d)=>{b.innerHTML='<div class="two"><p class="story" style="background:#eefaff;border-radius:16px;padding:.8rem 1rem">สวนมีเครื่องสูบน้ำ 2 เครื่อง วันนี้ใช้เครื่องเดียว สูบน้ำได้ 90 ลิตรในเวลา 4 นาที ถ้าสูบต่อเนื่อง 14 นาทีด้วยอัตราเดิม จะได้น้ำ x ลิตร</p><div><h2>เขียนสัดส่วนของ ปริมาณน้ำ ต่อ เวลา</h2><div class="c"></div></div></div>';
   slots($('.c',b),{nums:[4,'x',2,90,14],ans:[90,4,'x',14],labs:['ลิตร','นาที','ลิตร','นาที'],hint:v=>v.includes(2)?'2 คือจำนวนเครื่องที่สวนมี แต่วันนี้ใช้เครื่องเดียว':'คู่ที่รู้คือ 90 ลิตรกับ 4 นาที อยู่ข้างซ้าย คู่ที่ถามอยู่ข้างขวา ปริมาณน้ำอยู่บนทั้งสองข้าง',right:'เวลามากขึ้น น้ำก็มากขึ้นด้วยจำนวนเท่าเดียวกัน จึงเป็นสัดส่วนตรง คูณไขว้ได้ 4x = 90 × 14 = 1260 และ x = 315 ลิตร',done:d})}],
  ['เปรียบเทียบ',(b,d)=>{b.innerHTML=`<div class="two"><div><table><tr><td></td><th style="text-align:center">เวลา</th><th style="text-align:center">ระยะทาง</th></tr><tr><th>รถ ก</th><td>3 ชั่วโมง</td><td>195 กม.</td></tr><tr><th>รถ ข</th><td>5 ชั่วโมง</td><td>310 กม.</td></tr></table><p style="margin-top:.6rem">รถแต่ละคันวิ่งด้วยอัตราเร็วคงที่</p></div><div><h2>รถคันใดวิ่งเร็วกว่า เพราะเหตุใด</h2><div class="c"></div></div></div>`;
@@ -492,8 +493,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,PR,Z};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

@@ -182,9 +182,9 @@ textarea{font:inherit;width:100%;min-height:84px;border:2px solid var(--ink);bor
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -286,7 +286,7 @@ function slots(host,{nums,ans,labs,hint,right,done}){
   $$('.card',host).forEach(b=>{const i=+b.dataset.n;b.disabled=end;const put=j=>{at[j]=i;say(m,'');draw()};drag(b,'.slot',t=>put(+t.dataset.s));b.onclick=()=>{if(b.dataset.moved)return;const j=at.indexOf(null);if(j<0)say(m,'ช่องเต็มแล้ว แตะช่องเพื่อหยิบออกก่อน','tip');else put(j)}});
   $$('.slot',host).forEach(b=>b.onclick=()=>{at[+b.dataset.s]=null;say(m,'');draw()});
   $('.chk',host).disabled=end||at.includes(null)};
- $('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
+ $('.chk',host).dataset.ok=ans;$('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
 
 /* ---------- pictures for direct proportion ---------- */
 const TX=(x,y,t,c='#0f2350',s=22,f='Mitr')=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:500 ${s}px ${f},sans-serif;fill:${c}">${t}</text>`;
@@ -427,8 +427,9 @@ function realLab(el){
 
 /* ---------- activity ---------- */
 const patch=()=>`<svg viewBox="0 0 306 306" style="max-height:40vh" role="img" aria-label="ตาราง 100 ช่อง มีช่องสีชมพู 43 ช่อง ที่เหลือสีขาว">${rep(100,i=>`<rect x="${4+i%10*30}" y="${4+Math.floor(i/10)*30}" width="28" height="28" rx="4" class="${i<43?'pk':''}" fill="${i<43?'#f0307c':'#fff'}" stroke="#0f2350" stroke-width="1.6"/>`)}</svg>`;
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดประเภท',(b,d)=>{const it=[['ถูก 9 ข้อ จาก 12 ข้อ','คิดเป็นกี่เปอร์เซ็นต์',1],['20% ของ 150 คน','เป็นกี่คน',0],['อ่านแล้ว 24 หน้า คิดเป็น 40%','ทั้งเล่มกี่หน้า',2],['มาเรียน 38 คน จาก 40 คน','คิดเป็นร้อย⁠ละเท่าใด',1],['เก็บได้ 600 บาท คิดเป็น 75%','ของเป้าหมายกี่บาท',2],['ลูกบอล 80 ลูก สีแดง 35%','สีแดงกี่ลูก',0]];let at=it.map(()=>null),sel=null,tr=0,end=false;
   b.innerHTML=`<h2>โจทย์แต่ละข้อให้หาอะไร</h2><p>ลากไปวางในกลุ่ม หรือแตะใบแล้วแตะชื่อกลุ่ม แตะใบที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b3"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;const m=$('.msg',b);
@@ -441,7 +442,7 @@ function act(el){
   $('.chk',b).onclick=()=>{tr++;const w=it.map((p,k)=>k).filter(k=>at[k]!==it[k][2]);if(!w.length){end=true;draw();say(m,OK+'คำตอบของแต่ละข้อ<br>หาส่วน 30 คน และ 28 ลูก<br>หาร้อย⁠ละ 75% และ 95%<br>หาทั้งหมด 60 หน้า และ 800 บาท','ok');d(tr)}else{w.forEach(k=>at[k]=null);draw();say(m,NO+`ยังไม่ถูกกลุ่ม ${w.length} ใบ ดูว่าโจทย์ให้อะไรมาแล้วสองอย่าง ในส่วน ทั้งหมด และร้อย⁠ละ`,'no')}}}],
  ['อ่านภาพ',(b,d)=>{let x=1,tr=0;b.innerHTML=`<div class="two"><div>${patch()}</div><div><h2>ช่องสีขาว คิดเป็นร้อย⁠ละเท่าใด ของทั้งตาราง</h2><div class="A"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div></div></div>`;
   const A=ctl($('.A',b),{id:'a2x',label:'ช่องสีขาว',unit:'%',min:1,max:100,cls:'vx',get:()=>x,set:v=>{x=v}});
-  $('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===57){A.off(true);$('.chk',b).disabled=true;say(m,OK+'สีชมพูมี 4 แถวเต็มกับอีก 3 ช่อง รวม 43 ช่อง สีขาวจึงมี 100 − 43 = 57 ช่อง คือ 57%','ok');d(tr)}else say(m,NO+(x===43?'43% คือช่องสีชมพู คำถามถามช่องสีขาว':x===67||x===47?'นับแถวเต็มอีกครั้ง หนึ่งแถวมี 10 ช่อง':'หนึ่งแถวมี 10 ช่อง ลองนับสีชมพูก่อน แล้วหักออกจาก 100'),'no')}}],
+  $('.chk',b).dataset.ok='57';$('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===57){A.off(true);$('.chk',b).disabled=true;say(m,OK+'สีชมพูมี 4 แถวเต็มกับอีก 3 ช่อง รวม 43 ช่อง สีขาวจึงมี 100 − 43 = 57 ช่อง คือ 57%','ok');d(tr)}else say(m,NO+(x===43?'43% คือช่องสีชมพู คำถามถามช่องสีขาว':x===67||x===47?'นับแถวเต็มอีกครั้ง หนึ่งแถวมี 10 ช่อง':'หนึ่งแถวมี 10 ช่อง ลองนับสีชมพูก่อน แล้วหักออกจาก 100'),'no')}}],
  ['เขียนจากสถานการณ์',(b,d)=>{b.innerHTML='<div class="two"><p class="story" style="background:#eefaff;border-radius:16px;padding:.8rem 1rem">พิพิธภัณฑ์เปิดวันละ 7 ชั่วโมง วันนี้มีผู้เข้าชม 240 คน เป็นเด็ก 65% มีเด็ก x คน</p><div><h2>เขียนสัดส่วนเพื่อหาจำนวนเด็ก</h2><div class="c"></div></div></div>';
   slots($('.c',b),{nums:[65,240,7,'x',100],ans:['x',240,65,100],labs:['เด็ก','ทั้งหมด','ร้อย⁠ละ','100'],hint:v=>v.includes(7)?'7 คือชั่วโมงที่เปิด ไม่เกี่ยวกับจำนวนเด็ก':'ข้างซ้ายเป็นจำนวนคน เด็กอยู่บน ทั้งหมดอยู่ล่าง ข้างขวาเป็นร้อย⁠ละต่อ 100',right:'100x = 65 × 240 = 15600 จึงได้ x = 156 คน',done:d})}],
  ['เปรียบเทียบ',(b,d)=>{b.innerHTML=`<div class="two"><div><p class="story">แข่งแยกขยะรีไซเคิล นับชิ้นที่แยกถูก</p><table><tr><th>ห้อง ก</th><td>45 ชิ้น จาก 60 ชิ้น</td></tr><tr><th>ห้อง ข</th><td>56 ชิ้น จาก 80 ชิ้น</td></tr></table></div><div><h2>ห้องใดแยกถูกเป็นร้อย⁠ละที่มากกว่า</h2><div class="c"></div></div></div>`;
@@ -497,8 +498,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,PR,Z};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

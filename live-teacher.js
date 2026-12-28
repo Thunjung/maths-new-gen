@@ -1,11 +1,11 @@
 'use strict';
 // ตอบคำถามสด: แถบควบคุมของครูบนสไลด์บทเรียน (เห็นเฉพาะบัญชีครู)
 document.addEventListener('DOMContentLoaded',async()=>{
-  const slides=window.MNG, {letters,thai,escape,rank,totals}=MNGLive;
-  if (!slides || location.hash==='#lab') return;
+  const slides=window.MNGDeck||window.MNG, {letters,thai,escape,rank,totals}=MNGLive;
+  if (!slides?.SL || location.hash==='#lab') return;
   const site='https://thunjung.github.io/maths-new-gen/'; // phones can only open the online site
   const roomKey='mng-live-room', topKey='mng-live-top', autoKey='mng-live-auto', timeKey='mng-live-time', timesKey='mng-live-times';
-  const unit=location.pathname.split('/').pop().replace('.html','');
+  const unit=slides.unit||location.pathname.split('/').pop().replace('.html','');
   const user=await authReady.catch(()=>null);
   if (user?.email!=='thunchanok.t.09@gmail.com') return;
 
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   document.querySelector('#counter').before(start);
   // Back to teach.html, unless the teacher came from the student view: then the lesson's own link stays.
   if (!sessionStorage.getItem('mng-student-view')) {
-    document.querySelector('#notesBtn').hidden=false; // students never see the teacher's notes
+    const notes=document.querySelector('#notesBtn');if (notes) notes.hidden=false; // students never see the teacher's notes
     const back=document.querySelector('#hubLink');back.href='../teach.html';back.textContent='← เลือกหน่วย';
   }
   const strip=document.createElement('section');
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
 
   /* ---------- questions already in the lesson ---------- */
   const questionAt=i=>MNGLive.questionAt(slides,unit,i);
-  const here=()=>{const q=questionAt(slides.S.cur);return q && !q.el.closest('.hide')?q:null;};
+  const here=()=>{const q=questionAt(slides.S.cur);return q?.el && !q.el.closest('.hide')?q:null;};
   const nextQuestion=()=>slides.SL.findIndex((_,i)=>i>slides.S.cur && questionAt(i));
   const byKey=key=>key?.startsWith(unit+'_s')?questionAt(Number(key.slice(unit.length+2))-1):null;
   const scored=results=>Object.values(results||{}).filter(r=>!Object.values(r).some(x=>x.guess)).length;
@@ -208,14 +208,16 @@ document.addEventListener('DOMContentLoaded',async()=>{
   async function openQuestion() {
     const q=here();
     if (!q) return;
+    if (slides.deck && slides.S.step===99) slides.go(q.slide,1); // asked again: take the answer off the slide
     const others={...live.results};delete others[q.key];
     await save({q:{key:q.key,n:q.n,type:q.type,unit:q.unit||null,step:slides.S.all?99:slides.S.step,top:top(),time:timeFor(q.key)||null,state:'open',at:MNGLive.now()},
       ['answers/'+q.key]:null,['results/'+q.key]:null},others);
   }
   async function reveal() {
-    const {key}=live.q, q=byKey(key);
+    const {key}=live.q;
+    let q=byKey(key);
     if (!q) return room.child('q').remove(); // a question left open in another unit
-    if (slides.S.cur!==q.slide) slides.go(q.slide,99);
+    if (slides.deck || slides.S.cur!==q.slide) {slides.go(q.slide,99);q=byKey(key);}
     // Close first. Once Firebase accepts this no answer can come in, so the order below is final.
     const shut=await room.child('q/state').transaction(s=>s==='open' || s==='closed'?'closed':undefined);
     if (!shut.committed) return;
@@ -271,7 +273,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     } else if (q) {text=soonKey===q.key?'กำลังเปิดให้ตอบ…':'คำถามข้อนี้พร้อมแล้ว';if (timeFor(q.key)) text+=` · ${timeName(timeFor(q.key))}`;buttons=main('open','เปิดรับคำตอบ');}
     else {
       const hidden=questionAt(slides.S.cur);
-      text=hidden?'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถาม';
+      text=hidden?slides.deck?'กดปุ่มในสไลด์ก่อน แล้วคำถามจะขึ้น':'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถาม';
       if (!hidden && nextQuestion()>0) buttons='<button type="button" data-live="next">ไปคำถามถัดไป</button>';
     }
     strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>${className()?escape(className())+' · ':''}พร้อม ${ready()[0]} คน</span></button>
@@ -315,7 +317,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       const list=slides.SL.map((s,i)=>[s,questionAt(i)]).filter(([,q])=>q);
       return head('ตั้งเวลาตอบ')+`<div class="live-times"><label class="is-all"><span><b>ทุกข้อ</b><small>ใช้กับทุกหน่วย ยกเว้นข้อที่ตั้งเวลาแยกไว้</small></span><select data-time="">${pick(all,'')}</select></label>
         <h3>ตั้งแยกรายข้อ หน่วย ${unit}</h3>
-        ${list.map(([s,q])=>`<label><span><b>สไลด์ ${q.slide+1}</b><small>${parts[s.sec]?parts[s.sec]+' ':''}${s.title} · ${kinds[q.type]}</small></span>
+        ${list.map(([s,q])=>`<label><span><b>สไลด์ ${q.slide+1}</b><small>${parts[s.sec]?parts[s.sec]+' ':''}${s.title}${kinds[q.type]?' · '+kinds[q.type]:''}</small></span>
           <select data-time="${q.key}">${pick(own[q.key],`<option value="">เท่ากับทุกข้อ (${timeName(all)})</option>`)}</select></label>`).join('')}</div>
         <footer><button type="button" data-live="time-same">ใช้เวลาเดียวกันทุกข้อ</button><button type="button" class="live-main" data-live="${timeBack}">เสร็จแล้ว</button></footer>`;
     },
@@ -351,7 +353,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
         if (more) bars.push({name:'อื่นๆ',n:more});
       } else if (q.type==='sort') {
         const place=MNGLive.sortPlace(q.ans,q), sent=answers.map(a=>MNGLive.sortPlace(a.pick,q));
-        key='<span>จำนวนคนที่จัดการ์ดแต่ละใบถูก</span>';
+        key=`<span>${slides.deck && !q.cards?'จำนวนคนที่ตอบแต่ละช่องถูก':'จำนวนคนที่จัดการ์ดแต่ละใบถูก'}</span>`;
         bars=q.items.map((t,i)=>({name:`${t} → ${q.bins[place[i]].label}`,n:sent.filter(x=>x[i]===place[i]).length,right:true}));
       } else {
         key=guess?'<span>ข้อนี้ให้ลองเดา ไม่มีถูกผิด ไม่คิดคะแนน</span>':`<b>${letters[q.ans]}</b><span>${thai[q.ans]}. ${q.opts[q.ans]}</span>`;
@@ -409,7 +411,12 @@ document.addEventListener('DOMContentLoaded',async()=>{
     name==='past'?past():drawBox();
   }
   let soon;
-  function draw() {clearTimeout(soon);soon=setTimeout(()=>{if (live) {tellPage();tellPlaces();autoOpen();}drawStrip();mark();drawBox();},30);}
+  // Back on a question that was already answered: chapters 2-4 show their answer on the slide itself.
+  function showDone() {
+    const q=slides.deck && !busy && slides.S.step===1 && here();
+    if (q && q.type!=='guess' && live.results?.[q.key] && !(live.q?.key===q.key && live.q.state!=='shown')) slides.go(q.slide,99);
+  }
+  function draw() {clearTimeout(soon);soon=setTimeout(()=>{if (live) showDone();if (live) {tellPage();tellPlaces();autoOpen();}drawStrip();mark();drawBox();},30);}
 
   start.addEventListener('click',checkIn);
   for (const el of [strip,box]) el.addEventListener('click',e=>{
@@ -445,7 +452,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (e.target.value==='') delete own[key]; else own[key]=Number(e.target.value);
     localStorage.setItem(timesKey,JSON.stringify(own));
   });
-  new MutationObserver(draw).observe(document.querySelector('#frame'),{childList:true,subtree:true});
+  new MutationObserver(draw).observe(document.querySelector(slides.deck?'#main':'#frame'),{childList:true,subtree:true});
   new MutationObserver(draw).observe(document.querySelector('#counter'),{childList:true});
 
   MNGLive.classes().then(list=>{classes=list;draw();}).catch(e=>console.warn('MNGLive',e));

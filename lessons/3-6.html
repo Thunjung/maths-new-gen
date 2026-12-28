@@ -167,9 +167,9 @@ a{color:#004f9f}
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -225,14 +225,14 @@ function choose(host,{opts,kind='',done,keep}){
  host.innerHTML=`<div class="opts ${kind}"></div><div class="msg" role="status"></div>`;
  const box=$('.opts',host),m=$('.msg',host);let tries=0;
  const list=keep?opts.map((o,i)=>[o,i]):mix(opts.map((o,i)=>[o,i]));
- list.forEach(([o,i])=>{const b=document.createElement('button');b.type='button';b.innerHTML=o[0];b.dataset.k=i;b.onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:o[0],ok:!!o[1]});if(o[1]){$$('button',box).forEach(x=>x.disabled=true);b.classList.add('right');say(m,'<b>ถูกต้อง</b> '+o[2],'ok');done&&done(tries)}else{b.classList.add('wrong');b.disabled=true;say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+o[2],'no')}};box.append(b)})}
+ list.forEach(([o,i])=>{const b=document.createElement('button');b.type='button';b.innerHTML=o[0];b.dataset.k=i;b.dataset.ok=o[1];b.onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:o[0],ok:!!o[1]});if(o[1]){$$('button',box).forEach(x=>x.disabled=true);b.classList.add('right');say(m,'<b>ถูกต้อง</b> '+o[2],'ok');done&&done(tries)}else{b.classList.add('wrong');b.disabled=true;say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+o[2],'no')}};box.append(b)})}
 function plotTask(pic,side,{g,xr,yr,target,wrong,right,done,mk='',xn,yn,st=[1,1]}){
  let x=xr[0]<0?0:xr[0],y=yr[0]<0?0:yr[0],lock=false,tries=0;side.innerHTML='<div class="a"></div><div class="b"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div>';
  const mid=(xr[0]+xr[1])/2,draw=()=>{pic.innerHTML=g.svg(mk+(xr[0]<0?g.line([[0,0],[x,0]],'#c8105c',4)+g.line([[x,0],[x,y]],'#005fc0',4):guides(g,x,y))+g.dot(x,y,'#f0307c',10)+g.text(x,y,`(${N(x)}, ${N(y)})`,x>mid?-12:12,y>(yr[0]+yr[1])/2?24:-12,x>mid?'end':'start'),'tapme','แตะเพื่อวางจุด');
   $('svg',pic).onclick=e=>{if(lock)return;const p=g.inv(e,$('svg',pic));x=clamp(Math.round(p[0]/st[0])*st[0],...xr);y=clamp(Math.round(p[1]/st[1])*st[1],...yr);x=x||0;y=y||0;draw();A.sync();B.sync()}};
  const A=ctl($('.a',side),{id:'ptx',label:xn,min:xr[0],max:xr[1],step:st[0],get:()=>x,set:v=>{x=v;draw()},cls:'vx'}),B=ctl($('.b',side),{id:'pty',label:yn,min:yr[0],max:yr[1],step:st[1],get:()=>y,set:v=>{y=v;draw()},cls:'vy'});
  draw();
- $('.chk',side).onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(side.closest('.q')||side.closest('.wrap')||side).querySelector('h2,h3')?.textContent,answer:`(${N(x)}, ${N(y)})`,ok:x===target[0]&&y===target[1]});const m=$('.msg',side);if(x===target[0]&&y===target[1]){lock=true;A.off(true);B.off(true);$('.chk',side).disabled=true;say(m,'<b>ถูกต้อง</b> '+right,'ok');done(tries)}else say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+(x===target[1]&&y===target[0]&&x!==y?'ดูเหมือนจะสลับที่กัน ตัวแรกบอกค่าในแนวนอน ตัวที่สองบอกค่าในแนวตั้ง':wrong(x,y)),'no')}}
+ $('.chk',side).dataset.ok=target;$('.chk',side).onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(side.closest('.q')||side.closest('.wrap')||side).querySelector('h2,h3')?.textContent,answer:`(${N(x)}, ${N(y)})`,ok:x===target[0]&&y===target[1]});const m=$('.msg',side);if(x===target[0]&&y===target[1]){lock=true;A.off(true);B.off(true);$('.chk',side).disabled=true;say(m,'<b>ถูกต้อง</b> '+right,'ok');done(tries)}else say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+(x===target[1]&&y===target[0]&&x!==y?'ดูเหมือนจะสลับที่กัน ตัวแรกบอกค่าในแนวนอน ตัวที่สองบอกค่าในแนวตั้ง':wrong(x,y)),'no')}}
 // describe a position on the plane in words
 const words=(x,y)=>{const a=x?`อยู่ทาง${x>0?'ขวา':'ซ้าย'}ของแกน Y ${N(Math.abs(x))} หน่วย`:'อยู่บนแกน Y',b=y?`อยู่${y>0?'เหนือ':'ใต้'}แกน X ${N(Math.abs(y))} หน่วย`:'อยู่บนแกน X';return x||y?`${a} และ${b}`:'อยู่ที่จุดกำเนิด'};
 const quad=(x,y)=>x===0||y===0?0:x>0?(y>0?1:4):y>0?2:3;
@@ -389,12 +389,13 @@ function realLab(el){
  fill()}
 
 /* ---------- activity ---------- */
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['เติมตาราง',(b,d)=>{const X=[-2,0,3],Y=[-8,-4,2];let tr=0;
   b.innerHTML=`<h2>เติมค่า y ในตารางของ 2x − y = 4</h2><p>จัดรูปเป็น y = 2x − 4 ก่อน แล้วแทนค่า x พิมพ์เครื่องหมายลบได้ทั้ง - และ −</p><div class="scroll"><table><tr><th class="vx">x</th>${X.map(x=>`<td>${N(x)}</td>`).join('')}</tr><tr><th class="vy">y</th>${X.map((x,k)=>`<td><input id="ty${k}" inputmode="text" aria-label="y เมื่อ x = ${N(x)}" style="width:5rem"></td>`).join('')}</tr></table></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;
-  $('.chk',b).onclick=()=>{tr++;const v=X.map((_,k)=>{const s=$('#ty'+k,b).value.trim().replace('−','-');return s!==''&&isFinite(s)?+s:null}),w=v.map((x,k)=>x!==Y[k]);X.forEach((_,k)=>$('#ty'+k,b).classList.toggle('badin',w[k]));
+  $('.chk',b).dataset.ok='-8,-4,2';$('.chk',b).onclick=()=>{tr++;const v=X.map((_,k)=>{const s=$('#ty'+k,b).value.trim().replace('−','-');return s!==''&&isFinite(s)?+s:null}),w=v.map((x,k)=>x!==Y[k]);X.forEach((_,k)=>$('#ty'+k,b).classList.toggle('badin',w[k]));
    if(!w.includes(true)){$$('input',b).forEach(n=>n.disabled=true);$('.chk',b).disabled=true;say($('.msg',b),'<b>ถูกต้อง</b> y = 2(−2) − 4 = −8, y = 2(0) − 4 = −4 และ y = 2(3) − 4 = 2 ได้จุด (−2, −8), (0, −4), (3, 2)','ok');d(tr)}
    else{const k=w.indexOf(true);say($('.msg',b),`<b>ยังไม่ถูก ลองอีกครั้ง</b> ช่องที่ x = ${N(X[k])} ${v[k]===null?'ยังไม่ได้ใส่ตัวเลข':v[k]===-Y[k]?'เครื่องหมายผิด':`แทนค่า y = 2(${N(X[k])}) − 4`}`,'no')}}}],
  ['เขียนสมการ',(b,d)=>{b.innerHTML=`<h2>“ผลบวกของสี่เท่าของจำนวนเต็มจำนวนหนึ่งกับสองเท่าของจำนวนเต็มอีกจำนวนหนึ่งเท่ากับสิบ” ให้ x เป็นจำนวนแรก y เป็นจำนวนที่สอง ข้อใดคือสมการในรูป y = mx + b</h2><div class="c"></div>`;
@@ -453,8 +454,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,fm,clip,fit,LV6,E3,IC};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

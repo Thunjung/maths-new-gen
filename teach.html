@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>สอนสด · Maths New Gen</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="live.css?v=20261228222907">
+<link rel="stylesheet" href="live.css?v=20261228225321">
 </head>
 <body class="phone teach">
 <main><h1>กำลังเปิด…</h1></main>
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
-<script src="firebase.js?v=20261228222907"></script>
-<script src="live-core.js?v=20261228222907"></script>
+<script src="firebase.js?v=20261228225321"></script>
+<script src="live-core.js?v=20261228225321"></script>
 <script>
 'use strict';
-// หน้าเลือกสไลด์ของครู ชื่อหน่วยตรงกับ LESSONS ในไฟล์บทเรียน เพิ่มหน่วยอื่นเมื่อหน่วยนั้นใช้ตอบคำถามสดได้แล้ว
-const units=[
+// หน้าเลือกสไลด์ของครู ชื่อหน่วยตรงกับ LESSONS ในไฟล์บทเรียน (บทที่ 1) และ curriculum ใน app.js (บทที่ 2-4)
+const chapters=[['สมการเชิงเส้นตัวแปรเดียว',[
   ['1-1','เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 1','แบบรูปและความสัมพันธ์'],
   ['1-2','เตรียมความพร้อมก่อนรู้จักสมการ ตอนที่ 2','เขียนข้อความเป็นสัญลักษณ์และแทนค่าตัวแปร'],
   ['1-3','สมการและคำตอบของสมการ','สมการ คำตอบของสมการ และสมการเชิงเส้นตัวแปรเดียว'],
@@ -24,14 +24,48 @@ const units=[
   ['1-5','การแก้สมการเชิงเส้นตัวแปรเดียว ตอนที่ 2','ตัวแปรสองข้าง วงเล็บ และเศษส่วน'],
   ['1-6','โจทย์ปัญหาสมการเชิงเส้นตัวแปรเดียว ตอนที่ 1','ขั้นตอนการแก้โจทย์ปัญหา จำนวน อายุ และเงิน'],
   ['1-7','โจทย์ปัญหาสมการเชิงเส้นตัวแปรเดียว ตอนที่ 2','รูปเรขาคณิต มุม ระยะทาง และการซื้อขาย']
-];
+]],['อัตราส่วน สัดส่วน และร้อยละ',[
+  ['2-1','อัตราส่วน',''],
+  ['2-2','อัตราส่วนของจำนวนหลาย ๆ จำนวน',''],
+  ['2-3','สัดส่วน',''],
+  ['2-4','สัดส่วนตรง',''],
+  ['2-5','สัดส่วนผกผัน',''],
+  ['2-6','โจทย์ปัญหาเกี่ยวกับสัดส่วน',''],
+  ['2-7','ร้อยละ',''],
+  ['2-8','โจทย์ปัญหาร้อยละ','']
+]],['กราฟและความสัมพันธ์เชิงเส้น',[
+  ['3-1','กราฟ ตอนที่ 1','กราฟและความสัมพันธ์เชิงเส้น'],
+  ['3-2','กราฟ ตอนที่ 2','แผนที่ค่ายกับกราฟน้ำฝน'],
+  ['3-3','กราฟ ตอนที่ 3','ระบบพิกัดฉากบนจอสัมผัส'],
+  ['3-4','กราฟ ตอนที่ 4','ทริปเรือไปเกาะกับการอ่านกราฟ'],
+  ['3-5','กราฟ ตอนที่ 5','ซุ้มน้ำงานกีฬาสีกับแนวโน้มของกราฟ'],
+  ['3-6','กราฟ ตอนที่ 6','กระปุกออมสินกับเส้นตรงยิงดาว'],
+  ['3-7','กราฟ ตอนที่ 7','โรงหนังชุมชนกับสรุปทั้งบท']
+]],['สถิติ (1)',[
+  ['4-1','ข้อมูลและประเภทของข้อมูล',''],
+  ['4-2','คำถามทางสถิติ',''],
+  ['4-3','การเก็บรวบรวมข้อมูล',''],
+  ['4-4','แผนภูมิรูปภาพ ตอนที่ 1','การนำเสนอและแปลความหมายข้อมูล'],
+  ['4-5','แผนภูมิรูปภาพ ตอนที่ 2','การนำเสนอและแปลความหมายข้อมูล'],
+  ['4-6','แผนภูมิแท่ง ตอนที่ 1','การนำเสนอและแปลความหมายข้อมูล'],
+  ['4-7','แผนภูมิแท่ง ตอนที่ 2','การนำเสนอและแปลความหมายข้อมูล'],
+  ['4-8','กราฟเส้น ตอนที่ 1','การนำเสนอและแปลความหมายข้อมูล'],
+  ['4-9','แผนภูมิรูปวงกลม ตอนที่ 1','การนำเสนอและแปลความหมายข้อมูล'],
+  ['4-10','แผนภูมิรูปวงกลม ตอนที่ 2','การนำเสนอและแปลความหมายข้อมูล'],
+  ['4-11','สรุปบทเรียน','']
+]]];
+// บทที่ 1 เป็นสไลด์อยู่แล้ว บทที่ 2-4 เปิดด้วย #live เพื่อให้ deck.js แบ่งเป็นสไลด์ บทที่ 4 ทุกหน่วยอยู่ในไฟล์เดียว
+const address=id=>id[0]==='1'?`lessons/${id}.html#s1`:`lessons/${id[0]==='4'?'4-statistics':id}.html#live=${id}`;
+const openKey='mng-live-chapter', lastOpen=Number(sessionStorage.getItem(openKey)??-1);
 authReady.catch(()=>null).then(user=>{
   document.querySelector('main').innerHTML=user?.email==='thunchanok.t.09@gmail.com'
     ?`<a class="teach-back" href="index.html#home">← กลับหน้าครู</a><h1>สอนสด</h1><p>เลือกห้องเรียนและหน่วยที่จะสอน แล้วกด “เปิดห้องเช็คอิน” ที่แถบล่างของสไลด์</p>
       <div class="teach-class"><label for="teach-class">ห้องเรียน</label><select id="teach-class" aria-describedby="teach-note" disabled><option value="">กำลังโหลดห้อง…</option></select>
         <a href="index.html#reports/live" hidden>ดูผลของห้องนี้</a><p id="teach-note" role="status"></p></div>
-      <h2>บทที่ 1 สมการเชิงเส้นตัวแปรเดียว</h2><ol>${units.map(([id,name,about],i)=>`<li><a href="lessons/${id}.html#s1"><b>${i+1}</b><span>${name}<small>${about}</small><i class="teach-tag" hidden></i></span><em>เปิดสไลด์</em></a></li>`).join('')}</ol>`
+      ${chapters.map(([title,units],c)=>`<details name="chapter" ${c===lastOpen?'open':''}><summary>บทที่ ${c+1} ${title}<small>${units.length} หน่วย</small></summary><ol>${units.map(([id,name,about],i)=>`<li><a href="${address(id)}"><b>${i+1}</b><span>${name}${about?`<small>${about}</small>`:''}<i class="teach-tag" hidden></i></span><em>เปิดสไลด์</em></a></li>`).join('')}</ol></details>`).join('')}`
     :'<h1>หน้านี้สำหรับคุณครู</h1><a class="phone-link" href="index.html#teacher">เข้าสู่ระบบครู</a>';
+  // กลับมาหน้านี้แล้วบทที่เปิดไว้ล่าสุดยังเปิดอยู่
+  document.querySelectorAll('details').forEach((d,c)=>d.addEventListener('toggle',()=>{if (d.open) sessionStorage.setItem(openKey,c);}));
   if (document.querySelector('#teach-class')) pickClass();
 });
 // เลือกว่าคาบนี้สอนห้องไหน ค่าที่เลือกไปกับแท็บนี้ (live-core.js) แล้วติดไปกับห้องสอนสดและผลของคาบ
@@ -54,8 +88,8 @@ async function pickClass() {
   select.addEventListener('change',()=>{MNGLive.chooseClass(list.find(c=>c.code===select.value));note.textContent='';draw();});
   // หน้ารายงานจำห้องที่ดูอยู่ใน mng-room (app.js)
   results.addEventListener('click',()=>sessionStorage.setItem('mng-room',select.value));
-  document.querySelector('.teach ol').addEventListener('click',e=>{
-    if (!e.target.closest('a') || select.value) return;
+  document.querySelector('main').addEventListener('click',e=>{
+    if (!e.target.closest('ol a') || select.value) return;
     e.preventDefault();note.textContent='เลือกห้องเรียนก่อน แล้วค่อยเปิดสไลด์';select.focus();
   });
 }

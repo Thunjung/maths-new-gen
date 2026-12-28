@@ -136,9 +136,9 @@ a{color:#004f9f}
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -209,7 +209,7 @@ function choose(host,{opts,kind='',done,keep}){
  host.innerHTML=`<div class="opts ${kind}"></div><div class="msg" role="status"></div>`;
  const box=$('.opts',host),m=$('.msg',host);let tries=0;
  const list=keep?opts.map((o,i)=>[o,i]):mix(opts.map((o,i)=>[o,i]));
- list.forEach(([o,i])=>{const b=document.createElement('button');b.type='button';b.innerHTML=o[0];b.dataset.k=i;b.onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:o[0],ok:!!o[1]});if(o[1]){$$('button',box).forEach(x=>x.disabled=true);b.classList.add('right');say(m,'<b>ถูกต้อง</b> '+o[2],'ok');done&&done(tries)}else{b.classList.add('wrong');b.disabled=true;say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+o[2],'no')}};box.append(b)})}
+ list.forEach(([o,i])=>{const b=document.createElement('button');b.type='button';b.innerHTML=o[0];b.dataset.k=i;b.dataset.ok=o[1];b.onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:o[0],ok:!!o[1]});if(o[1]){$$('button',box).forEach(x=>x.disabled=true);b.classList.add('right');say(m,'<b>ถูกต้อง</b> '+o[2],'ok');done&&done(tries)}else{b.classList.add('wrong');b.disabled=true;say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+o[2],'no')}};box.append(b)})}
 // tap a point on a graph, with buttons as the other way
 function plotTask(pic,side,{g,xr,yr,target,wrong,right,done,mk,xn,yn}){
  let x=xr[0],y=yr[0],lock=false,tries=0;side.innerHTML='<div class="a"></div><div class="b"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div>';
@@ -217,7 +217,7 @@ function plotTask(pic,side,{g,xr,yr,target,wrong,right,done,mk,xn,yn}){
   $('svg',pic).onclick=e=>{if(lock)return;const p=g.inv(e,$('svg',pic));x=clamp(Math.round(p[0]),...xr);y=clamp(Math.round(p[1]),...yr);draw();A.sync();B.sync()}};
  const A=ctl($('.a',side),{id:'ptx',label:xn,min:xr[0],max:xr[1],get:()=>x,set:v=>{x=v;draw()},cls:'vx'}),B=ctl($('.b',side),{id:'pty',label:yn,min:yr[0],max:yr[1],get:()=>y,set:v=>{y=v;draw()},cls:'vy'});
  draw();
- $('.chk',side).onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(side.closest('.q')||side.closest('.wrap')||side).querySelector('h2,h3')?.textContent,answer:`(${N(x)}, ${N(y)})`,ok:x===target[0]&&y===target[1]});const m=$('.msg',side);if(x===target[0]&&y===target[1]){lock=true;A.off(true);B.off(true);$('.chk',side).disabled=true;say(m,'<b>ถูกต้อง</b> '+right,'ok');done(tries)}else say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+(x===target[1]&&y===target[0]?'ดูเหมือนจะสลับที่กัน ตัวแรกบอกค่าในแนวนอน ตัวที่สองบอกค่าในแนวตั้ง':wrong(x,y)),'no')}}
+ $('.chk',side).dataset.ok=target;$('.chk',side).onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(side.closest('.q')||side.closest('.wrap')||side).querySelector('h2,h3')?.textContent,answer:`(${N(x)}, ${N(y)})`,ok:x===target[0]&&y===target[1]});const m=$('.msg',side);if(x===target[0]&&y===target[1]){lock=true;A.off(true);B.off(true);$('.chk',side).disabled=true;say(m,'<b>ถูกต้อง</b> '+right,'ok');done(tries)}else say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+(x===target[1]&&y===target[0]?'ดูเหมือนจะสลับที่กัน ตัวแรกบอกค่าในแนวนอน ตัวที่สองบอกค่าในแนวตั้ง':wrong(x,y)),'no')}}
 
 /* ---------- saved progress ---------- */
 const KEY='mng-m1-linear';let sv={ok:{},best:{}};try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.ok&&t.best)sv=t}catch(e){}
@@ -417,8 +417,9 @@ function realLab(el){
  fill()}
 
 /* ---------- activity: 5 tasks, retry, first-try score ---------- */
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดกลุ่ม',(b,d)=>{const it=[[2,-3,4],[-4,-1,3],[-2,5,2],[0,4,0],[3,1,1],[-5,0,0]],nm=['อยู่บนแกน','จตุภาคที่ 1','จตุภาคที่ 2','จตุภาคที่ 3','จตุภาคที่ 4'];let sel=null,tr=0,end=false;const at=it.map(()=>null);
   b.innerHTML=`<h2>จัดจุดเหล่านี้ให้อยู่ถูกที่</h2><p>แตะคู่อันดับ แล้วแตะชื่อกลุ่ม แตะคู่ที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;
@@ -486,8 +487,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,judge};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

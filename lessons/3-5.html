@@ -163,9 +163,9 @@ a{color:#004f9f}
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -221,14 +221,14 @@ function choose(host,{opts,kind='',done,keep}){
  host.innerHTML=`<div class="opts ${kind}"></div><div class="msg" role="status"></div>`;
  const box=$('.opts',host),m=$('.msg',host);let tries=0;
  const list=keep?opts.map((o,i)=>[o,i]):mix(opts.map((o,i)=>[o,i]));
- list.forEach(([o,i])=>{const b=document.createElement('button');b.type='button';b.innerHTML=o[0];b.dataset.k=i;b.onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:o[0],ok:!!o[1]});if(o[1]){$$('button',box).forEach(x=>x.disabled=true);b.classList.add('right');say(m,'<b>ถูกต้อง</b> '+o[2],'ok');done&&done(tries)}else{b.classList.add('wrong');b.disabled=true;say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+o[2],'no')}};box.append(b)})}
+ list.forEach(([o,i])=>{const b=document.createElement('button');b.type='button';b.innerHTML=o[0];b.dataset.k=i;b.dataset.ok=o[1];b.onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:o[0],ok:!!o[1]});if(o[1]){$$('button',box).forEach(x=>x.disabled=true);b.classList.add('right');say(m,'<b>ถูกต้อง</b> '+o[2],'ok');done&&done(tries)}else{b.classList.add('wrong');b.disabled=true;say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+o[2],'no')}};box.append(b)})}
 function plotTask(pic,side,{g,xr,yr,target,wrong,right,done,mk='',xn,yn,st=[1,1]}){
  let x=xr[0]<0?0:xr[0],y=yr[0]<0?0:yr[0],lock=false,tries=0;side.innerHTML='<div class="a"></div><div class="b"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div>';
  const mid=(xr[0]+xr[1])/2,draw=()=>{pic.innerHTML=g.svg(mk+(xr[0]<0?g.line([[0,0],[x,0]],'#c8105c',4)+g.line([[x,0],[x,y]],'#005fc0',4):guides(g,x,y))+g.dot(x,y,'#f0307c',10)+g.text(x,y,`(${N(x)}, ${N(y)})`,x>mid?-12:12,y>(yr[0]+yr[1])/2?24:-12,x>mid?'end':'start'),'tapme','แตะเพื่อวางจุด');
   $('svg',pic).onclick=e=>{if(lock)return;const p=g.inv(e,$('svg',pic));x=clamp(Math.round(p[0]/st[0])*st[0],...xr);y=clamp(Math.round(p[1]/st[1])*st[1],...yr);x=x||0;y=y||0;draw();A.sync();B.sync()}};
  const A=ctl($('.a',side),{id:'ptx',label:xn,min:xr[0],max:xr[1],step:st[0],get:()=>x,set:v=>{x=v;draw()},cls:'vx'}),B=ctl($('.b',side),{id:'pty',label:yn,min:yr[0],max:yr[1],step:st[1],get:()=>y,set:v=>{y=v;draw()},cls:'vy'});
  draw();
- $('.chk',side).onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(side.closest('.q')||side.closest('.wrap')||side).querySelector('h2,h3')?.textContent,answer:`(${N(x)}, ${N(y)})`,ok:x===target[0]&&y===target[1]});const m=$('.msg',side);if(x===target[0]&&y===target[1]){lock=true;A.off(true);B.off(true);$('.chk',side).disabled=true;say(m,'<b>ถูกต้อง</b> '+right,'ok');done(tries)}else say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+(x===target[1]&&y===target[0]&&x!==y?'ดูเหมือนจะสลับที่กัน ตัวแรกบอกค่าในแนวนอน ตัวที่สองบอกค่าในแนวตั้ง':wrong(x,y)),'no')}}
+ $('.chk',side).dataset.ok=target;$('.chk',side).onclick=()=>{tries++;window.MNGBackup?.answer({part:steps[cur]?.name,item:(side.closest('.q')||side.closest('.wrap')||side).querySelector('h2,h3')?.textContent,answer:`(${N(x)}, ${N(y)})`,ok:x===target[0]&&y===target[1]});const m=$('.msg',side);if(x===target[0]&&y===target[1]){lock=true;A.off(true);B.off(true);$('.chk',side).disabled=true;say(m,'<b>ถูกต้อง</b> '+right,'ok');done(tries)}else say(m,'<b>ยังไม่ใช่ ลองอีกครั้ง</b> '+(x===target[1]&&y===target[0]&&x!==y?'ดูเหมือนจะสลับที่กัน ตัวแรกบอกค่าในแนวนอน ตัวที่สองบอกค่าในแนวตั้ง':wrong(x,y)),'no')}}
 // describe a position on the plane in words
 const words=(x,y)=>{const a=x?`อยู่ทาง${x>0?'ขวา':'ซ้าย'}ของแกน Y ${N(Math.abs(x))} หน่วย`:'อยู่บนแกน Y',b=y?`อยู่${y>0?'เหนือ':'ใต้'}แกน X ${N(Math.abs(y))} หน่วย`:'อยู่บนแกน X';return x||y?`${a} และ${b}`:'อยู่ที่จุดกำเนิด'};
 const quad=(x,y)=>x===0||y===0?0:x>0?(y>0?1:4):y>0?2:3;
@@ -413,8 +413,9 @@ function realLab(el){
  fill()}
 
 /* ---------- activity ---------- */
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จับคู่',(b,d)=>{const it=[['ทรงกระบอก','cyl'],['ขวดคอแคบ','flask'],['ขวดเอวคอด','hour']],gs=['hour','cyl','flask'];let sel=null,tr2=0,end=false;const at=it.map(()=>null);
   b.innerHTML=`<h2>จับคู่ภาชนะกับกราฟระดับน้ำ</h2><p>แตะภาชนะ แล้วแตะกราฟที่ตรงกัน แตะภาชนะที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b3"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;
@@ -432,7 +433,7 @@ function act(el){
   const draw=()=>{const P=[[0,0]];s.forEach((v,k)=>{if(v===null)return;const y=P.at(-1)[1];P.push([k+1,clamp(y+[1.5,0,-1.5][v],0,3)])});$('.gr',b).innerHTML=g.svg(g.line(P,'#12a0d4',6)+P.map(p=>g.dot(p[0],p[1],'#f0307c',7)).join(''),'','กราฟที่สร้าง');
    $('#sx',b).innerHTML=['เดินไปซุ้ม','ยืนต่อคิว','เดินกลับ'].map((n,k)=>`<div class="lay"><b>ช่วงที่ ${k+1} ${n}</b><div class="row">${S.map((q,j)=>`<button type="button" data-s="${k},${j}" class="${s[k]===j?'sel':''}" ${k&&s[k-1]===null?'disabled':''}>เส้น${q}</button>`).join('')}</div></div>`).join('');
    $$('[data-s]',b).forEach(u=>u.onclick=()=>{const[k,j]=u.dataset.s.split(',').map(Number);s[k]=j;for(let q=k+1;q<3;q++)if(s[q-1]===null)s[q]=null;draw()});$('.chk',b).disabled=s.includes(null)};draw();
-  $('.chk',b).onclick=()=>{tr2++;const w=s.findIndex((v,k)=>v!==want[k]);const m=$('.msg',b);if(w<0){$('.chk',b).disabled=true;$$('[data-s]',b).forEach(u=>u.disabled=true);say(m,'<b>ถูกต้อง</b> เดินไปซุ้มระยะห่างเพิ่ม เส้นขึ้น ยืนต่อคิวระยะห่างคงเดิม เส้นราบ เดินกลับระยะห่างลดลง เส้นลง','ok');d(tr2)}else say(m,`<b>ยังไม่ใช่ ลองอีกครั้ง</b> ช่วงที่ ${w+1} ${['ตอนเดินไปซุ้ม ระยะห่างจากที่นั่งเพิ่มขึ้นหรือลดลง','ตอนยืนต่อคิว ระยะห่างจากที่นั่งเปลี่ยนไหม','ตอนเดินกลับ ระยะห่างจากที่นั่งเพิ่มขึ้นหรือลดลง'][w]}`,'no')}}],
+  $('.chk',b).dataset.ok='0,1,2';$('.chk',b).onclick=()=>{tr2++;const w=s.findIndex((v,k)=>v!==want[k]);const m=$('.msg',b);if(w<0){$('.chk',b).disabled=true;$$('[data-s]',b).forEach(u=>u.disabled=true);say(m,'<b>ถูกต้อง</b> เดินไปซุ้มระยะห่างเพิ่ม เส้นขึ้น ยืนต่อคิวระยะห่างคงเดิม เส้นราบ เดินกลับระยะห่างลดลง เส้นลง','ok');d(tr2)}else say(m,`<b>ยังไม่ใช่ ลองอีกครั้ง</b> ช่วงที่ ${w+1} ${['ตอนเดินไปซุ้ม ระยะห่างจากที่นั่งเพิ่มขึ้นหรือลดลง','ตอนยืนต่อคิว ระยะห่างจากที่นั่งเปลี่ยนไหม','ตอนเดินกลับ ระยะห่างจากที่นั่งเพิ่มขึ้นหรือลดลง'][w]}`,'no')}}],
  ['อ่านตาราง',(b,d)=>{b.innerHTML=`<h2>ยอดขายสะสมของซุ้ม ชั่วโมงใดขายได้มากที่สุด</h2><div class="scroll"><table><tr><th class="vx">ชั่วโมงที่</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th class="vy">ยอดขายสะสม (ขวด)</th><td>0</td><td>30</td><td>50</td><td>60</td><td>65</td></tr></table></div><div class="c"></div>`;
   choose($('.c',b),{keep:1,kind:'n',opts:[['ชั่วโมงที่ 1',1,'แต่ละชั่วโมงขายได้ 30, 20, 10 และ 5 ขวด ชั่วโมงแรกขายได้มากที่สุด ยอดขายสะสมจึงเพิ่มช้าลง'],['ชั่วโมงที่ 2',0,'ชั่วโมงที่ 2 ขายได้ 50 − 30 = 20 ขวด'],['ชั่วโมงที่ 3',0,'ชั่วโมงที่ 3 ขายได้ 60 − 50 = 10 ขวด'],['ชั่วโมงที่ 4',0,'65 คือยอดสะสม ชั่วโมงที่ 4 ขายได้แค่ 65 − 60 = 5 ขวด']],done:d})}],
  ['อธิบายเหตุผล',(b,d)=>{b.innerHTML=`<h2>เพื่อนดูกราฟอัตราเร็วของนักวิ่ง เห็นเส้นลงแล้วบอกว่า “นักวิ่งกำลังวิ่งกลับ” เห็นด้วยไหม</h2><div class="c"></div>`;
@@ -484,8 +485,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,lv,levelAt,trend,qn};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

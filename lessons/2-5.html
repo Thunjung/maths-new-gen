@@ -180,9 +180,9 @@ textarea{font:inherit;width:100%;min-height:84px;border:2px solid var(--ink);bor
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -284,7 +284,7 @@ function slots(host,{nums,ans,labs,hint,right,done}){
   $$('.card',host).forEach(b=>{const i=+b.dataset.n;b.disabled=end;const put=j=>{at[j]=i;say(m,'');draw()};drag(b,'.slot',t=>put(+t.dataset.s));b.onclick=()=>{if(b.dataset.moved)return;const j=at.indexOf(null);if(j<0)say(m,'ช่องเต็มแล้ว แตะช่องเพื่อหยิบออกก่อน','tip');else put(j)}});
   $$('.slot',host).forEach(b=>b.onclick=()=>{at[+b.dataset.s]=null;say(m,'');draw()});
   $('.chk',host).disabled=end||at.includes(null)};
- $('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
+ $('.chk',host).dataset.ok=ans;$('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
 
 /* ---------- pictures for direct proportion ---------- */
 const TX=(x,y,t,c='#0f2350',s=22,f='Mitr')=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:500 ${s}px ${f},sans-serif;fill:${c}">${t}</text>`;
@@ -432,8 +432,9 @@ function realLab(el){
 
 
 /* ---------- activity ---------- */
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดประเภท',(b,d)=>{const it=[['ระยะทางเท่าเดิม','อัตราเร็ว กับ เวลา',1],['ตั๋วใบละเท่ากัน','จำนวนตั๋ว กับ ราคารวม',0],['พี่กับน้อง','อายุน้อง กับ อายุพี่',2],['ขนมถุงเดิมแบ่งเท่ากัน','จำนวนคน กับ ขนมต่อคน',1],['จุดเทียน','เวลา กับ ความสูงที่เหลือ',2],['ใช้น้ำมันคงที่ทุกกิโลเมตร','ระยะทาง กับ น้ำมันที่ใช้',0]];let at=it.map(()=>null),sel=null,tr=0,end=false;
   b.innerHTML=`<h2>แต่ละคู่เป็นสัดส่วนแบบใด</h2><p>ลากไปวางในกลุ่ม หรือแตะใบแล้วแตะชื่อกลุ่ม แตะใบที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b3"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;const m=$('.msg',b);
@@ -446,7 +447,7 @@ function act(el){
   $('.chk',b).onclick=()=>{tr++;const w=it.map((p,k)=>k).filter(k=>at[k]!==it[k][2]);if(!w.length){end=true;draw();say(m,OK+'ตั๋วและน้ำมัน ผลหารคงที่ จึงเป็นสัดส่วนตรง<br>อัตราเร็วกับเวลา และการแบ่งขนม ผลคูณคงที่ จึงเป็นสัดส่วนผกผัน<br>อายุพี่น้องต่างกันเท่าเดิม และเทียนสั้นลงครั้งละเท่าเดิม ไม่ใช่ทั้งสองแบบ','ok');d(tr)}else{w.forEach(k=>at[k]=null);draw();say(m,NO+w.map(k=>it[k][0]).join(' และ ')+' ยังไม่ถูกกลุ่ม ลองคิดว่าถ้าปริมาณแรกเป็น 2 เท่า อีกปริมาณจะเป็นอย่างไร','no')}}}],
  ['อ่านภาพ',(b,d)=>{let x=1,tr=0;const P=o=>`${grid(4,9,{lab:'แบบเดิม 4 แถว แถวละ 9 แผ่น',mh:28})}${o?grid(6,6,{col:'#a9f0c6',lab:'แบบใหม่ 6 แถว แถวละ 6 แผ่น',mh:30}):grid(6,6,{hid:true,lab:'แบบใหม่ 6 แถว แถวละ x แผ่น',mh:30})}`;b.innerHTML=`<div class="two"><div class="pc">${P(0)}</div><div><h2>ใช้กระเบื้องชุดเดิมทั้งหมด ปูใหม่ 6 แถว ได้แถวละ x แผ่น x มีค่าเท่าใด</h2><div class="A"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div></div></div>`;
   const A=ctl($('.A',b),{id:'a2x',label:'x',unit:'แผ่น',min:1,max:20,cls:'vx',get:()=>x,set:v=>{x=v}});
-  $('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===6){A.off(true);$('.chk',b).disabled=true;$('.pc',b).innerHTML=P(1);say(m,OK+'กระเบื้องมี 4 × 9 = 36 แผ่นเท่าเดิม 6x = 36 จึงได้ x = 6','ok');d(tr)}else say(m,NO+(x===7?'7 มาจาก 9 − 2 แถวเพิ่ม 2 แถว ไม่ได้ทำให้แต่ละแถวลดแค่ 2 แผ่น':x>9?'แถวมากขึ้น แต่ละแถวต้องมีกระเบื้องน้อยลง':'นับกระเบื้องทั้งหมดจากภาพบน แล้วแบ่งเป็น 6 แถวเท่า ๆ กัน'),'no')}}],
+  $('.chk',b).dataset.ok='6';$('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===6){A.off(true);$('.chk',b).disabled=true;$('.pc',b).innerHTML=P(1);say(m,OK+'กระเบื้องมี 4 × 9 = 36 แผ่นเท่าเดิม 6x = 36 จึงได้ x = 6','ok');d(tr)}else say(m,NO+(x===7?'7 มาจาก 9 − 2 แถวเพิ่ม 2 แถว ไม่ได้ทำให้แต่ละแถวลดแค่ 2 แผ่น':x>9?'แถวมากขึ้น แต่ละแถวต้องมีกระเบื้องน้อยลง':'นับกระเบื้องทั้งหมดจากภาพบน แล้วแบ่งเป็น 6 แถวเท่า ๆ กัน'),'no')}}],
  ['เขียนจากสถานการณ์',(b,d)=>{b.innerHTML='<div class="two"><p class="story" style="background:#eefaff;border-radius:16px;padding:.8rem 1rem">ช่างทาสี 8 คน ทาอาคารเรียนเสร็จใน 15 วัน ค่าแรงคนละ 500 บาทต่อวัน ถ้ามีช่าง 12 คนที่ทำงานเร็วเท่ากัน จะเสร็จใน x วัน</p><div><h2>เขียนสัดส่วน โดยให้ข้างซ้ายเป็นจำนวนคน ข้างขวาเป็นจำนวนวัน</h2><div class="c"></div></div></div>';
   slots($('.c',b),{nums:[15,8,500,'x',12],ans:[8,12,'x',15],labs:['คน ครั้งแรก','คน ครั้งหลัง','วัน ครั้งหลัง','วัน ครั้งแรก'],hint:v=>v.includes(500)?'500 คือค่าแรง ไม่เกี่ยวกับเวลาที่ใช้':'อ่านชื่อช่องให้ครบ ข้างขวาเรียงครั้งหลังไว้บน ครั้งแรกไว้ล่าง สลับกับข้างซ้าย',right:'คูณไขว้ได้ 8 × 15 = 12x จึงได้ x = 120 ÷ 12 = 10 วัน คนมากขึ้น วันน้อยลง',done:d})}],
  ['เปรียบเทียบ',(b,d)=>{b.innerHTML=`<div class="two"><div><p class="story">สองทีมทำงานชิ้นเดียวกันจนเสร็จ</p><table><tr><td></td><th style="text-align:center">คน</th><th style="text-align:center">เวลา</th></tr><tr><th>ทีม ก</th><td>4 คน</td><td>6 ชั่วโมง</td></tr><tr><th>ทีม ข</th><td>5 คน</td><td>5 ชั่วโมง</td></tr></table></div><div><h2>ถ้าคนเท่ากัน ทีมใดจะทำงานนี้เสร็จเร็วกว่า</h2><div class="c"></div></div></div>`;
@@ -503,8 +504,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,PR,Z};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>

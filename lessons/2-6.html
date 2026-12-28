@@ -181,9 +181,9 @@ textarea{font:inherit;width:100%;min-height:84px;border:2px solid var(--ink);bor
 </style>
 <script defer src="../vendor/firebase-app-compat.js"></script>
 <script defer src="../vendor/firebase-auth-compat.js"></script>
-<script defer src="../firebase.js"></script>
-<script defer src="../backup.js"></script>
-<script src="../finish.js"></script>
+<script defer src="../firebase.js?v=20261228225321"></script>
+<script defer src="../backup.js?v=20261228225321"></script>
+<script src="../finish.js?v=20261228225321"></script>
 </head>
 <body>
 <header id="top" hidden><button id="home">หน้าหลัก</button><div class="prog"><span id="where"></span><div role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div></div></header>
@@ -305,7 +305,7 @@ function slots(host,{nums,ans,labs,hint,right,done}){
   $$('.card',host).forEach(b=>{const i=+b.dataset.n;b.disabled=end;const put=j=>{at[j]=i;say(m,'');draw()};drag(b,'.slot',t=>put(+t.dataset.s));b.onclick=()=>{if(b.dataset.moved)return;const j=at.indexOf(null);if(j<0)say(m,'ช่องเต็มแล้ว แตะช่องเพื่อหยิบออกก่อน','tip');else put(j)}});
   $$('.slot',host).forEach(b=>b.onclick=()=>{at[+b.dataset.s]=null;say(m,'');draw()});
   $('.chk',host).disabled=end||at.includes(null)};
- $('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
+ $('.chk',host).dataset.ok=ans;$('.chk',host).onclick=()=>{tries++;const v=at.map(i=>nums[i]);window.MNGBackup?.answer({part:steps[cur]?.name,item:(host.closest('.q')||host.closest('.wrap')||host).querySelector('h2,h3')?.textContent,answer:v.join(' : '),ok:v.every((x,j)=>x===ans[j])});if(v.every((x,j)=>x===ans[j])){end=true;draw();say(m,OK+right,'ok');done(tries)}else say(m,NO+hint(v),'no')};draw()}
 
 /* ---------- pictures for direct proportion ---------- */
 const TX=(x,y,t,c='#4a3b7c',s=22,f='Mitr')=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:500 ${s}px ${f},sans-serif;fill:${c}">${t}</text>`;
@@ -454,8 +454,9 @@ const blank=()=>({an:'ความยาวจริง',bn:'ความยา�
 
 
 /* ---------- activity ---------- */
+let actFrom=0; // สอนสด (deck.js) เริ่มกิจกรรมที่ข้ออื่นได้
 function act(el){
- let i=0;const first=[];
+ let i=actFrom;const first=[];
  const T=[
  ['จัดประเภท',(b,d)=>{const it=[['น้ำยา 3 ขวด ถูพื้นได้ 8 ห้อง','ถู 20 ห้องใช้กี่ขวด',0],['เครื่องจักร 4 เครื่อง ทำงานเสร็จ 9 วัน','6 เครื่อง งานเดิมใช้กี่วัน',1],['เงิน 600 บาท แบ่งสองคนเป็น 1 : 2','แต่ละคนได้เท่าไร',2],['ปั่น 12 กม./ชม. ถึงใน 2 ชั่วโมง','ปั่น 16 กม./ชม. ถึงในกี่ชั่วโมง',1],['ปูนผสม 35 ถัง ทรายต่อปูนเป็น 5 : 2','ใช้ทรายกี่ถัง',2],['ภาพกว้าง 6 ซม. สูง 4 ซม.','ขยายให้กว้าง 21 ซม. จะสูงเท่าไร',0]];let at=it.map(()=>null),sel=null,tr=0,end=false;
   b.innerHTML=`<h2>แต่ละโจทย์ใช้วิธีใด</h2><p>ลากไปวางในกลุ่ม หรือแตะใบแล้วแตะชื่อกลุ่ม แตะใบที่วางแล้วเพื่อหยิบกลับ</p><div class="cards"></div><div class="bins b3"></div><div class="row"><button type="button" class="go chk">ตรวจคำตอบ</button></div><div class="msg" role="status"></div>`;const m=$('.msg',b);
@@ -468,7 +469,7 @@ function act(el){
   $('.chk',b).onclick=()=>{tr++;const w=it.map((p,k)=>k).filter(k=>at[k]!==it[k][2]);if(!w.length){end=true;draw();say(m,OK+'คำตอบของแต่ละข้อ<br>น้ำยา 7.5 ขวด ภาพสูง 14 ซม. ใช้สัดส่วนตรง<br>เครื่องจักร 6 วัน ปั่นจักรยาน 1.5 ชั่วโมง ใช้สัดส่วนผกผัน<br>เงิน 200 กับ 400 บาท ทราย 25 ถัง แบ่งจากทั้งหมด','ok');d(tr)}else{w.forEach(k=>at[k]=null);draw();say(m,NO+`ยังไม่ถูกกลุ่ม ${w.length} ใบ ถามตัวเองว่า โจทย์บอกจำนวนรวมให้แบ่งหรือไม่ ถ้าไม่ใช่ ปริมาณเปลี่ยนทางเดียวกันหรือกลับกัน`,'no')}}}],
  ['อ่านภาพ',(b,d)=>{let x=1,tr=0;b.innerHTML=`<div class="two"><div><svg viewBox="0 0 480 190" role="img" aria-label="แผนที่ จุด ก อยู่ที่ขีด 1 จุด ข อยู่ที่ขีด 9 ของไม้บรรทัด มาตราส่วน 2 เซนติเมตรแทน 5 กิโลเมตร">${ruler(1,9,11,{y:64,names:['ก','ข']})}${TX(240,174,'2 ซม. แทน 5 กม.',HX[1],24)}</svg></div><div><h2>จาก ก ถึง ข ระยะจริงกี่กิโลเมตร</h2><div class="A"></div><button type="button" class="go chk">ตรวจคำตอบ</button><div class="msg" role="status"></div></div></div>`;
   const A=ctl($('.A',b),{id:'a2x',label:'ระยะจริง',unit:'กม.',min:1,max:60,cls:'vy',get:()=>x,set:v=>{x=v}});
-  $('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===20){A.off(true);$('.chk',b).disabled=true;say(m,OK+`ก อยู่ที่ขีด 1 ข อยู่ที่ขีด 9 ห่างกัน 9 − 1 = 8 เซนติเมตร<br>${pp(2,5,8,'x')} จึงได้ x = 20`,'ok');d(tr)}else say(m,NO+(x===22||x===23||x===45?'จุด ก ไม่ได้เริ่มที่ขีด 0 ลองหาความยาวจริง ๆ บนไม้บรรทัด':x===40?'5 กิโลเมตรเป็นของ 2 เซนติเมตร ไม่ใช่ 1 เซนติเมตร':'อ่านขีดของ ก และ ข ก่อน แล้วหาว่าห่างกันกี่เซนติเมตร'),'no')}}],
+  $('.chk',b).dataset.ok='20';$('.chk',b).onclick=()=>{tr++;const m=$('.msg',b);if(x===20){A.off(true);$('.chk',b).disabled=true;say(m,OK+`ก อยู่ที่ขีด 1 ข อยู่ที่ขีด 9 ห่างกัน 9 − 1 = 8 เซนติเมตร<br>${pp(2,5,8,'x')} จึงได้ x = 20`,'ok');d(tr)}else say(m,NO+(x===22||x===23||x===45?'จุด ก ไม่ได้เริ่มที่ขีด 0 ลองหาความยาวจริง ๆ บนไม้บรรทัด':x===40?'5 กิโลเมตรเป็นของ 2 เซนติเมตร ไม่ใช่ 1 เซนติเมตร':'อ่านขีดของ ก และ ข ก่อน แล้วหาว่าห่างกันกี่เซนติเมตร'),'no')}}],
  ['เขียนจากสถานการณ์',(b,d)=>{b.innerHTML='<div class="two"><p class="story" style="background:#f8f4ff;border-radius:16px;padding:.8rem 1rem">นมผง 45 กรัม ผสมน้ำ 300 มิลลิลิตร ฟ้ามีขวดขนาด 800 มิลลิลิตร แต่ใส่น้ำแค่ 500 มิลลิลิตร ถ้าให้เข้มข้นเท่าเดิม ต้องใช้นมผง x กรัม</p><div><h2>เขียนสัดส่วนของ นมผง ต่อ น้ำ</h2><div class="c"></div></div></div>';
   slots($('.c',b),{nums:[300,800,'x',45,500],ans:[45,300,'x',500],labs:['กรัม','มล.','กรัม','มล.'],hint:v=>v.includes(800)?'800 คือขนาดขวด แต่ใส่น้ำจริงแค่ 500 มิลลิลิตร':'คู่ที่รู้คือ 45 กรัมกับ 300 มิลลิลิตร อยู่ข้างซ้าย คู่ที่ถามอยู่ข้างขวา นมผงอยู่บนทั้งสองข้าง',right:'คูณไขว้ได้ 300x = 45 × 500 = 22500 จึงได้ x = 75 กรัม',done:d})}],
  ['เปรียบเทียบ',(b,d)=>{b.innerHTML=`<div class="two"><div><p class="story">ถนนเส้นเดียวกันยาว 30 กิโลเมตร อยู่ในแผนที่สองแผ่น</p><table><tr><th>แผนที่ ก</th><td>1 ซม. แทน 2 กม.</td></tr><tr><th>แผนที่ ข</th><td>1 ซม. แทน 5 กม.</td></tr></table></div><div><h2>แผนที่ใดวาดถนนเส้นนี้ยาวกว่า</h2><div class="c"></div></div></div>`;
@@ -525,8 +526,14 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,PR,calc,Z};
+window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
 }
 </script>
-<script src="../math-type.js"></script>
+<link rel="stylesheet" href="../live.css?v=20261228225321">
+<script src="../deck.js?v=20261228225321"></script>
+<script defer src="../live-core.js?v=20261228225321"></script>
+<script defer src="../live-qr.js?v=20261228225321"></script>
+<script defer src="../live-teacher.js?v=20261228225321"></script>
+<script src="../math-type.js?v=20261228225321"></script>
 </body>
 </html>
