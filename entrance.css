@@ -63,13 +63,13 @@
 .welcome strong {
   display: block;
   width: fit-content;
-  font-size: 1.38em;
+  font-size: 1.16em;
   color: #5122d2;
   font-weight: 850;
   position: relative;
 }
 .welcome .pencil-line, .welcome .rays { position: absolute; pointer-events: none; }
-.welcome .pencil-line { width: 92%; bottom: -.12em; left: 3%; }
+.welcome .pencil-line { width: 92%; bottom: -.3em; left: 3%; }
 .welcome .rays { width: .61em; left: 101%; top: .03em; }
 .welcome-link {
   display: inline-flex;

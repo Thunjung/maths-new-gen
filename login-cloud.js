@@ -4,13 +4,13 @@ const teacherLoginName='123';
 function teacherLogin() {
   return accountScene("เข้าสู่ระบบครู", `
     <form data-form="teacher">
-      <label>ชื่อเข้าระบบครู<input type="text" name="name" required autocomplete="username" autocapitalize="none" placeholder="123 หรืออีเมลครู"></label>
+      <label>ชื่อเข้าระบบครู<input type="text" name="name" required autocomplete="username" autocapitalize="none" placeholder="อีเมลครู"></label>
       <label for="teacher-password">รหัสผ่าน MNG</label>
       <div class="password-field"><input id="teacher-password" name="code" required type="password" autocomplete="current-password" placeholder="รหัสผ่านสำหรับเว็บนี้">${passwordEye}</div>
       <button class="login-submit">เข้าสู่ระบบครู</button>
       <button class="secondary" name="action" value="reset" formnovalidate>ตั้งรหัสผ่านครั้งแรก / ลืมรหัสผ่าน</button>
       <button class="secondary" name="action" value="verify">ส่งอีเมลยืนยันบัญชี</button>
-      <small role="status">ครั้งแรก กรอก 123 หรืออีเมลครู แล้วกดตั้งรหัสผ่าน เปิดลิงก์ในกล่องจดหมายเพื่อตั้งรหัสผ่าน MNG</small>
+      <small role="status">ครั้งแรก กรอกอีเมลครู แล้วกดตั้งรหัสผ่าน เปิดลิงก์ในกล่องจดหมายเพื่อตั้งรหัสผ่าน MNG</small>
     </form><a class="login-help" href="#login">กลับไปหน้านักเรียน</a>
   `);
 }
@@ -40,6 +40,10 @@ async function patiently(action) {
   }
   return action();
 }
+// Firebase refuses passwords under 6 characters, so a short student password gets this fixed ending.
+// Longer ones stay as typed. passwords.gs uses the same ending: never change it, or short passwords stop working.
+const shortEnding='-MNG-';
+const studentPassword=typed=>typed.length<6 ? typed+shortEnding : typed;
 async function authenticate(form,values) {
   if (form.dataset.busy || session) return;
   form.dataset.busy='true';
@@ -50,11 +54,13 @@ async function authenticate(form,values) {
     await authReady;
     const action=values.get('action');
     const name=String(values.get('name')||'').trim();
-    const password=String(values.get(kind==='signup'?'password':'code')||'');
+    const typed=String(values.get(kind==='signup'?'password':'code')||'');
+    if (!typed && kind!=='teacher') throw Error('กรอกรหัสผ่าน');
+    const password=kind==='teacher' ? typed : studentPassword(typed);
     let registration,user;
     if (kind==='teacher') {
       const email=name===teacherLoginName ? ownerEmail : name.toLowerCase();
-      if (email!==ownerEmail) throw Error('กรุณากรอก 123 หรืออีเมลครูที่ลงทะเบียนไว้');
+      if (email!==ownerEmail) throw Error('กรุณากรอกอีเมลครูที่ลงทะเบียนไว้');
       if (action==='reset') {
         // Only the mailbox owner can set a usable initial password.
         const secret=Array.from(crypto.getRandomValues(new Uint8Array(32))).join('-');
@@ -81,7 +87,6 @@ async function authenticate(form,values) {
         const code=String(values.get('room'));
         if (!fullName) throw Error('กรอกชื่อหรือชื่อเล่น');
         if (!Object.hasOwn(read().rooms,code)) throw Error('เลือกห้องเรียน');
-        if (password.length < 6) throw Error('ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร');
         registration={fullName,room:code};
         try {user=(await patiently(()=>mngAuth.createUserWithEmailAndPassword(email,password))).user;}
         catch(e) {if (e.code!=='auth/email-already-in-use') throw e;}
@@ -103,8 +108,26 @@ async function authenticate(form,values) {
     buttons.forEach(b=>b.disabled=false);
   }
 }
+// The waiting screen is already in index.html. Keep a copy for later waits. Its look is in waiting.css.
+const waitPage=document.querySelector('.wait').cloneNode(true);
+const waitArt=waitPage.querySelector('.wait-art').outerHTML;
+function waitScreen(text) {
+  waitPage.querySelector('.wait-title').textContent=text;
+  return waitPage.outerHTML;
+}
+// Drawn here, not in a file, because it is shown when files cannot be loaded.
+const offlineArt=`<svg class="wait-art" viewBox="0 0 320 190" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="160" cy="180" rx="92" ry="7" fill="#51328a" opacity=".14"/>
+  <g class="offline-cloud"><path d="M92 150a38 38 0 0 1-3-76 52 52 0 0 1 98-22 40 40 0 0 1 58 34 33 33 0 0 1-6 64z" fill="#e3d5ff" stroke="#2f1d5c" stroke-width="4"/>
+    <g fill="none" stroke="#2f1d5c" stroke-width="4"><path d="M130 98q7 7 14 0M176 98q7 7 14 0M152 121q8-7 16 0"/></g>
+    <g fill="#ff7fa8" opacity=".6"><circle cx="122" cy="112" r="7"/><circle cx="198" cy="112" r="7"/></g></g>
+  <g fill="none" stroke="#2f1d5c" stroke-width="4"><path d="M8 158q26 14 44-4"/><path d="M312 158q-24 14-42-4"/></g>
+  <g stroke="#2f1d5c" stroke-width="3.5"><rect x="50" y="140" width="24" height="22" rx="6" fill="#ffe07a"/><path d="M75 146h9M75 156h9"/><rect x="246" y="140" width="24" height="22" rx="6" fill="#a5e6d0"/></g>
+  <g fill="#b9a0f5" font-weight="700"><text x="248" y="44" font-size="22">z</text><text x="266" y="26" font-size="16">z</text></g></svg>`;
 // The next student on the same computer must not find this student's copy.
 let keptCopy=false;
+// Safari, and every browser on an iPhone or iPad: the second page that opens the saved copy waits for it 10 seconds or more.
+// Seen in Safari's engine with Firebase 12.6.0. These browsers read from Firebase each time instead, which takes about a second.
 async function forgetCopy() {
   if (!keptCopy) return false;
   try {await mngDB.terminate();await mngDB.clearPersistence();} catch(e) {console.warn('cache',e.code);}
@@ -117,16 +140,19 @@ async function begin() {
     if (user) {
       // Coming back from a lesson reads the saved copy first and asks Firebase only for what changed.
       // Students only: the teacher's data (answer keys, care notes) is never kept on a computer.
-      if (decodeId(user.email)) {
+      if (appleBrowser) {
+        // Remove a copy that an earlier version of the site left here. Nothing waits for this.
+        try {indexedDB.deleteDatabase('firestore/[DEFAULT]/'+firebase.app().options.projectId+'/main');} catch {}
+      } else if (decodeId(user.email)) {
         await mngDB.enablePersistence({synchronizeTabs:true}).then(()=>{keptCopy=true;}).catch(e=>console.warn('cache',e.code));
       }
-      app.innerHTML='<p class="muted" role="status">กำลังเชื่อมต่อ…</p>';
+      if (!app.querySelector('.wait')) app.innerHTML=waitScreen('กำลังเชื่อมต่อ…');
       await patiently(()=>classroom.start(user)); if (['teacher','signup','login'].includes(route()[0])) history.replaceState(null,'','#home');}
     else classroom.directory();
   } catch(e) {
     if (passing(e) || e.code==='resource-exhausted') {
       // Still signed in: a weak connection must not send the student back to the login page.
-      app.innerHTML=`<section class="panel stack"><h1>ยังเชื่อมต่อไม่ได้</h1><p>${escape(authMessage(e))}</p><div class="actions"><button type="button" onclick="location.reload()">ลองอีกครั้ง</button></div></section>`;
+      app.innerHTML=`<section class="wait offline">${offlineArt}<h1 class="wait-title">ยังเชื่อมต่อไม่ได้</h1><p>${escape(authMessage(e))}</p><div class="actions"><button type="button" onclick="location.reload()">ลองอีกครั้ง</button></div></section>`;
       return;
     }
     await mngAuth.signOut().catch(()=>{});

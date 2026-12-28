@@ -295,7 +295,7 @@ const ideaLive = (() => {
     const team = run.live.teams?.[session.cloudUid];
     ideaSlot(app, 'clock', mine === undefined ? clock(run) : '');
     if (!run.live.begun) {
-      ideaSlot(app, 'slide', '<div class="idea-wait"><h2>เข้าร่วมแล้ว</h2><p>รอคุณครูเริ่มกิจกรรมนะ</p></div>'); ideaSlot(app, 'answer', '');
+      ideaSlot(app, 'slide', `<div class="idea-wait">${waitArt}<h2>เข้าร่วมแล้ว</h2><p>รอคุณครูเริ่มกิจกรรมนะ</p></div>`); ideaSlot(app, 'answer', '');
     } else if (run.live.board) {
       ideaSlot(app, 'slide', ideaBoard(run.live.board, run.live.board.mode === 'team' ? team : session.cloudUid)); ideaSlot(app, 'answer', '');
     } else {
@@ -347,6 +347,10 @@ const ideaLive = (() => {
     value = value.trim();
     if (!value) return message('กรุณากรอกคำตอบ');
     if (current(run).kind === 'number' && Number.isNaN(answerNumber(value))) return message('ข้อนี้ตอบเป็นตัวเลข เช่น 12 หรือ 3/4');
+    if (session.viewing) {
+      studentSave(db => {(db.runs[run.id].answers[index] ||= {})[session.name] = [{value, at: Date.now()}];});
+      return paint();
+    }
     // While the phone is offline Firestore keeps the answer and sends it when the connection returns.
     try {
       await ref('answers', `${session.cloudUid}_${run.id}_${index}`).set({uid: session.cloudUid, run: run.id, index,
@@ -639,7 +643,7 @@ async function joinIdea(pin) {
     session.rooms.includes(record.room) && read().rooms[record.room]?.active === record.id);
   if (!run) return false;
   selectRoom(run.room);
-  if (await mutate(db => {db.runs[run.id].attendance[session.name] ||= {at: Date.now()};})) go('live');
+  if (await studentSave(db => {db.runs[run.id].attendance[session.name] ||= {at: Date.now()};})) go('live');
   return true;
 }
 async function ideaListCommand(name, key) {

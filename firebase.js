@@ -7,6 +7,10 @@ firebase.initializeApp({
 const mngAuth=firebase.auth();
 // Lesson pages sign in only to send results (MNGBackup), so they do not load Firestore.
 const mngDB=firebase.firestore?.();
+// Safari, and every browser on an iPhone or iPad. With Firebase 12.6.0 the usual connection to Firestore sometimes stops
+// answering there (13 of 70 test visits waited over 8 seconds); long polling did not (0 of 70). login-cloud.js uses this too.
+const appleBrowser=/^Apple/.test(navigator.vendor);
+if (appleBrowser) mngDB?.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true});
 const authReady=mngAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
   .then(()=>new Promise(resolve=>{
     const stop=mngAuth.onAuthStateChanged(user=>{stop();resolve(user);});

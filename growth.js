@@ -185,7 +185,7 @@ document.addEventListener('submit', async event => {
 // The teacher cannot open private profiles, so the student's page copies only the finished units.
 let progressSent = '';
 function sendProgress() {
-  const finished = session?.role === 'student' && classroom.profile().finished, key = finished && session.cloudUid + JSON.stringify(finished);
+  const finished = session?.role === 'student' && !session.viewing && classroom.profile().finished, key = finished && session.cloudUid + JSON.stringify(finished);
   if (!key || key === progressSent) return;
   progressSent = key;
   ref('progress', session.cloudUid).set({uid: session.cloudUid, finished: Object.fromEntries(termUnits().filter(unit => finished[unit]).map(unit => [unit, finished[unit]])), at: serverTime()})

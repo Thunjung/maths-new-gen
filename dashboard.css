@@ -74,6 +74,9 @@
   align-items: stretch;
 }
 .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block-end: 1.25rem; }
+.dash-personal { grid-column: 1 / -1; }
+.dash-meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 2.5rem; }
+.dash-meters > div { display: grid; align-content: space-between; gap: .35rem; }
 .dash-card {
   display: flex;
   flex-direction: column;
@@ -117,25 +120,7 @@
 .dash-state.is-live { background: #eff9cf; color: #324215; }
 .dash-state.is-live::before { background: #547025; }
 
-.dash-disclosures { border: 1px solid var(--dash-line); border-radius: .75rem; background: var(--t-hover, #fbf8ff); }
-.dash-disclosures details + details { border-top: 1px solid var(--dash-line); }
-.student-dashboard summary { cursor: pointer; list-style: none; }
-.student-dashboard summary::-webkit-details-marker { display: none; }
-.student-dashboard summary:focus-visible, .dash-card h2:focus-visible { outline: 3px solid var(--t-ring, #7454ce); outline-offset: 3px; border-radius: .45rem; }
-.dash-disclosures summary { display: flex; align-items: center; gap: .65rem; padding: .65rem .85rem; font-weight: 750; }
-.dash-disclosures summary strong { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
-.student-dashboard summary::after {
-  content: "";
-  inline-size: .45rem;
-  block-size: .45rem;
-  margin-inline: .2rem;
-  flex: none;
-  border-inline-end: 2px solid currentColor;
-  border-block-end: 2px solid currentColor;
-  transform: rotate(-45deg);
-}
-.student-dashboard details[open] > summary::after { transform: rotate(45deg); }
-.dash-detail { display: grid; gap: .55rem; padding: .45rem .85rem .85rem; }
+.dash-card h2:focus-visible { outline: 3px solid var(--t-ring, #7454ce); outline-offset: 3px; border-radius: .45rem; }
 .dash-recent ul { max-height: 10.25rem; overflow-y: auto; }
 .room-panel form { grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; align-items: end; }
 .room-panel :is(input, select) { min-height: 2.75rem; border-color: var(--t-field, #b9a5d6); }
@@ -144,7 +129,6 @@
   #app[data-view-enter] .dash-greeting { animation: mng-arrive 410ms var(--motion-ease) both; }
   #app[data-view-enter] .dash-spark { animation: dash-twinkle 1.25s var(--motion-ease) 2; }
   #app[data-view-enter] .dash-spark-end { animation-delay: .2s; }
-  .student-dashboard summary::after { transition: transform .2s var(--motion-ease); }
 }
 @keyframes dash-twinkle {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -187,7 +171,7 @@
   .dash-shortcut { align-items: start; }
 }
 @media (max-width: 39rem) {
-  .dash-grid, .dash-shortcuts { grid-template-columns: minmax(0, 1fr); }
+  .dash-grid, .dash-shortcuts, .dash-meters { grid-template-columns: minmax(0, 1fr); }
   .dash-hero-inner { min-height: 0; padding-block: 1.3rem clamp(9.5rem, 39vw, 14rem); }
   .dash-greeting { width: 100%; }
   .dash-greeting h1 { text-wrap: wrap; }
@@ -464,7 +448,6 @@
 .menu-toggle { display: none; }
 .unit-next { background: var(--t-accent, #4b2caf); color: #fff; }
 .curriculum-chapter { scroll-margin-top: 9rem; }
-.dash-personal .dash-progress + .muted { margin-top: .9rem; }
 @media (max-width: 39rem) {
   .student-menu-links .menu-toggle { display: block; width: 100%; min-height: 2.9rem; text-align: start; background: #fff; color: var(--t-accent, #4a22a8); border: 0; }
   .student-layout nav:not(.is-open) .student-menu-links a { display: none; }

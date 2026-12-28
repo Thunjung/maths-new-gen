@@ -114,6 +114,8 @@ function message(text) {
   timer = setTimeout(() => { status.textContent = ''; }, Math.max(3500, text.length * 90));
 }
 const mutate=classroom.save;
+// Check-in and answers. In the teacher's student view they stay on this page and are not saved.
+const studentSave=change=>session.viewing ? classroom.tryOut(change) : mutate(change);
 function selectRoom(value) {
   room = value;
   sessionStorage.setItem('mng-room', room);
@@ -126,6 +128,11 @@ function go(hash) {
 let asking = '';
 const button = (text, action, style = '') => `<button type="button" class="${style}" data-action="${action}">${text}</button>`;
 const link = (text, hash, style = '') => `<a class="button ${style}" href="#${hash}">${text}</a>`;
+// Always on screen while the teacher looks at the site as a student.
+const viewBar = document.createElement('aside');
+viewBar.className = 'view-bar'; viewBar.hidden = true; viewBar.setAttribute('aria-label', 'มุมมองนักเรียน');
+viewBar.innerHTML = `<span>มุมมองนักเรียน</span>${button('← กลับฝั่งครู', 'view', 'secondary')}`;
+document.body.append(viewBar);
 const passwordEye = `<button type="button" class="password-toggle" aria-label="แสดงรหัสผ่าน" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
           </button>`;
@@ -166,7 +173,7 @@ function welcome() {
   <path fill="#ffd9f2" d="M20 10Q11 5 3 7v23q9-2 17 3 8-5 17-3V7q-8-2-17 3Z"/>
   <path d="M20 10v23M8 17h7m-3.5-3.5v7M25 16h7m-7 5h7"/>
 </svg>ห้องเรียนคณิตศาสตร์</p>
-<h1>เปิดประตูสู่โลกแห่ง<strong>คณิตศาสตร์<svg class="pencil-line" aria-hidden="true" viewBox="0 0 300 22" fill="none">
+<h1>เปิดประตูสู่ห้องเรียน<strong>คณิตศาสตร์ยุคใหม่<svg class="pencil-line" aria-hidden="true" viewBox="0 0 300 22" fill="none">
   <path d="M3 16Q98 -3 294 7Q300 8 293 11Q148 8 6 21Q0 21 3 16Z" fill="#ff84cf"/>
   <path d="M163 16Q216 11 274 17" stroke="#ae64ff" stroke-width="2.5" stroke-linecap="round"/>
 </svg><svg class="rays" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-width="5">
@@ -223,7 +230,7 @@ function signup() {
         </label>
         <label for="signup-password">รหัสผ่านเข้าสู่ระบบ</label>
         <div class="password-field">
-          <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" minlength="6" maxlength="128" required>
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="ตั้งรหัสผ่านกี่ตัวก็ได้" maxlength="128" required>
           ${passwordEye}
         </div>
         ${passwordDesk.notice()}
@@ -404,13 +411,6 @@ function answerFields(item) {
   return isTest(item) ? `<div class="choices">${item.options.map((option,i)=>`<label><input type="radio" name="answer" value="${i}" required>${labelling(i)}. ${escape(option)}</label>`).join('')}</div>` :
     '<label>คำตอบหรือวิธีคิด<textarea name="answer" required maxlength="1000"></textarea></label>';
 }
-function submissions(data, name) {
-  return Object.entries(data.runs).filter(([,run])=>run.room===room).flatMap(([id,run])=>
-    run.plan.slides.flatMap((item,i)=>{
-      const review = run.reviews[i]?.[name];
-      return review?.status === 'revise' ? [{ id, i, item, review }] : [];
-    }));
-}
 function dashboardIcon(kind) {
   const paths = {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
@@ -479,7 +479,7 @@ function studentCurriculum() {
 
 // The teacher's browser saves this list on a finished lesson; students cannot read classmates' answers.
 function topThree(data) {
-  const latest = session.rooms.includes(room) ? Object.values(data.runs)
+  const latest = session.rooms.includes(room) ? Object.values(session.viewing ? classroom.raw().runs || {} : data.runs)
     .filter(run => run.room === room && run.ended && run.top)
     .sort((a, b) => b.ended - a.ended)[0] : null;
   if (!latest?.top.length) return '<p class="muted">อันดับจะแสดงเมื่อคุณครูจบคาบและมีเพื่อนส่งกิจกรรมแล้ว</p>';
@@ -494,20 +494,23 @@ function studentRoom(data) {
   const classrooms = Object.fromEntries(session.rooms.filter(code => Object.hasOwn(data.rooms, code))
     .map(code => [code, data.rooms[code]]));
   const run = Object.hasOwn(classrooms, room) ? currentRun(data) : null;
-  return title('ห้องเรียน', 'เลือกห้องที่เข้าร่วม หรือกรอกรหัสห้องใหม่จากครู') + `<section class="panel stack room-panel">
+  return title('ห้องเรียน', 'เลือกห้องที่เข้าร่วม หรือกรอกรหัสห้องใหม่จากครู') + `<div class="with-art"><section class="panel stack room-panel">
     <div class="dash-lesson-status"><span class="dash-state ${run ? 'is-live' : ''}">${run ? 'เปิดคาบแล้ว' : 'ยังไม่เปิดคาบ'}</span>
       ${run ? `<strong>${planName(run.plan)}</strong>` : ''}</div>
     ${Object.keys(classrooms).length ? `<label>ห้องที่เข้าร่วม<select id="room-select">${roomOptions({rooms: classrooms}, room)}</select></label>` : ''}
     ${classroom.links(session.cloudUid).filter(m=>!m.approved).map(m=>`<p class="pill">ติดต่อครูเพื่อเปิดสิทธิ์ · ${escape(m.room)}</p>`).join('')}
     <form data-form="join"><label>รหัสห้องเรียน หรือรหัส Idea Live 6 หลัก<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
-    ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>`;
+    ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>${artCard('good')}</div>`;
 }
 
 // Exercises and quizzes that students can do any time. Progress stays in this browser, one record per student.
+// Same number as quizEdition in lessons/*-practice.html: answers to an older set of questions are not shown as this one's.
+const quizEdition = 2;
 const practiceChapters = () => curriculum.flatMap((chapter, index) => {
   if (!chapter.practice) return [];
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(`${chapter.practice.saved}-${session.cloudUid}`)) || {}; } catch {}
+  if (saved.quizEdition !== quizEdition) saved = {...saved, answers: {}, submitted: false, score: undefined};
   return [{...chapter, ...chapter.practice, index, saved}];
 });
 const practiceStyles = ['game-equations', 'game-ratios', 'game-graphs', 'game-stats'];
@@ -533,10 +536,13 @@ function chapterQuizzes() {
   const rows = practiceChapters().map(({title: name, page, quiz, index, saved}) => {
     const answered = Object.keys(saved.answers || {}).length;
     const note = saved.submitted ? `ได้ ${saved.score} / ${quiz} คะแนน` : answered ? `ตอบแล้ว ${answered} / ${quiz} ข้อ` : `${quiz} ข้อ`;
-    return `<div class="row"><div><h3>บทที่ ${index + 1} ${escape(name)}</h3><p class="muted">${note}</p></div>
-      <a class="button" href="lessons/${page}.html#quiz">${saved.submitted ? 'ดูคะแนนและเฉลย' : answered ? 'ทำต่อ' : 'เริ่มทำแบบทดสอบ'}</a></div>`;
+    return `<li class="quiz-card ${practiceStyles[index]}">
+      <div class="quiz-art"><span class="curriculum-number" aria-hidden="true">${index + 1}</span><img src="chapter-art-${index + 1}.svg" alt="" width="220" height="120"></div>
+      <h3>บทที่ ${index + 1} <span>${escape(name)}</span></h3>
+      <div class="quiz-state"><p>${note}</p><progress max="${quiz}" value="${saved.submitted ? saved.score : answered}" aria-label="${note}"></progress></div>
+      <a class="button" href="lessons/${page}.html#quiz">${saved.submitted ? 'ดูคะแนนและเฉลย' : answered ? 'ทำต่อ' : 'เริ่มทำแบบทดสอบ'}</a></li>`;
   });
-  return `<section class="panel stack"><h2>แบบทดสอบประจำบท</h2>${rows.join('')}</section>`;
+  return `<section class="quiz-section"><h2>แบบทดสอบประจำบท</h2><ul class="quiz-grid">${rows.join('')}</ul></section>`;
 }
 
 function studentTests(data) {
@@ -545,11 +551,12 @@ function studentTests(data) {
   const tests = joined ? Object.entries(data.runs).filter(([, record]) => record.room === room && record.ended &&
     Object.hasOwn(record.attendance, session.name) && record.plan.slides.some(isTest))
     .sort(([, a], [, b]) => b.ended - a.ended) : [];
-  return tabBanner('tests', 'แบบทดสอบ', 'แบบทดสอบประจำบท ก่อนเรียน และหลังเรียน') + `<div class="stack">${chapterQuizzes()}<section class="panel stack"><h2>แบบทดสอบในคาบ</h2>
-    <p class="muted">${run && isTest(run.plan.slides[run.index]) ? 'แบบทดสอบอยู่ในคาบปัจจุบัน' : 'ทำแบบทดสอบได้เมื่อคุณครูเปิดในคาบ'}</p>
-    ${run && isTest(run.plan.slides[run.index]) ? Object.hasOwn(run.attendance, session.name) ? link('ไปทำแบบทดสอบ', 'live') : button('เข้าคาบและทำแบบทดสอบ', 'checkin') : ''}
-    ${tests.map(([id, record]) => `<div class="row"><p>${planName(record.plan)}</p>${link('ดูคะแนน', 'summary/'+id, 'secondary')}</div>`).join('')}
-    ${link('กลับหน้าหลัก', 'home', 'secondary')}</section></div>`;
+  return tabBanner('tests', 'แบบทดสอบ', 'แบบทดสอบประจำบท ก่อนเรียน และหลังเรียน') + `<div class="tests-page">${chapterQuizzes()}<section class="panel class-tests">
+    <div class="class-tests-top"><div><h2>แบบทดสอบในคาบ</h2>
+    <p class="muted">${run && isTest(run.plan.slides[run.index]) ? 'แบบทดสอบอยู่ในคาบปัจจุบัน' : 'ทำแบบทดสอบได้เมื่อคุณครูเปิดในคาบ'}</p></div>
+    <div class="actions">${run && isTest(run.plan.slides[run.index]) ? Object.hasOwn(run.attendance, session.name) ? link('ไปทำแบบทดสอบ', 'live') : button('เข้าคาบและทำแบบทดสอบ', 'checkin') : ''}
+    ${link('กลับหน้าหลัก', 'home', 'secondary')}</div></div>
+    ${tests.length ? `<ul class="class-tests-list">${tests.map(([id, record]) => `<li><p>${planName(record.plan)}</p>${link('ดูคะแนน', 'summary/'+id, 'secondary')}</li>`).join('')}</ul>` : ''}</section></div>`;
 }
 
 // Work to hand in, work sent back, and work waiting for the teacher, from every room the student is in.
@@ -584,11 +591,8 @@ function studentHome(data) {
   const joined = Object.hasOwn(classrooms, room);
   const run = joined ? currentRun(data) : null;
   const checkedIn = run && Object.hasOwn(run.attendance, session.name);
-  const reviews = joined ? submissions(data, session.name) : [];
   const past = joined ? Object.entries(data.runs).filter(([,record]) =>
     record.room === room && record.ended && Object.hasOwn(record.attendance, session.name)) : [];
-  const waiting = past.flatMap(([id, record]) =>
-    record.plan.slides.flatMap((item, i) => item.type === 'work' && !record.answers[i]?.[session.name] ? [{id,i,item}] : []));
   const name = readProfile().displayName || session.name.replace(/ \([A-Z0-9._-]+\)$/, '');
   const joinLesson = run ? (checkedIn ? link('เรียนต่อ', 'live', 'dash-cta') : button('เข้าคาบและเช็กชื่อ', 'checkin', 'dash-cta')) :
     link('เข้าห้องเรียน', 'home/room', 'dash-cta');
@@ -623,26 +627,13 @@ function studentHome(data) {
     <div class="dash-grid">
       <section class="dash-card dash-personal">
         <h2>${dashboardIcon('progress')}ความก้าวหน้าของฉัน</h2>
-        <p class="muted">${roomActivity.length ? `ส่งแล้ว ${submitted} จาก ${roomActivity.length} กิจกรรมในคาบที่จบแล้ว` :
+        <div class="dash-meters"><div><p class="muted">${roomActivity.length ? `ส่งแล้ว ${submitted} จาก ${roomActivity.length} กิจกรรมในคาบที่จบแล้ว` :
           'ความก้าวหน้าจะเริ่มแสดงเมื่อห้องมีคาบที่จบแล้วและมีกิจกรรมให้ส่ง'}</p>
-        <div class="dash-progress"><progress max="100" value="${percent}" aria-label="กิจกรรมที่ส่งแล้ว"></progress><strong>${percent}%</strong></div>
-        <p class="muted">ความก้าวหน้าทั้งเทอม เรียนจบ ${term.parts.lesson.join(' จาก ')} หน่วย</p>
-        <div class="dash-progress"><progress max="100" value="${term.percent}" aria-label="ความก้าวหน้าทั้งเทอม"></progress><strong>${term.percent}%</strong></div>
+        <div class="dash-progress"><progress max="100" value="${percent}" aria-label="กิจกรรมที่ส่งแล้ว"></progress><strong>${percent}%</strong></div></div>
+        <div><p class="muted">ความก้าวหน้าทั้งเทอม เรียนจบ ${term.parts.lesson.join(' จาก ')} หน่วย</p>
+        <div class="dash-progress"><progress max="100" value="${term.percent}" aria-label="ความก้าวหน้าทั้งเทอม"></progress><strong>${term.percent}%</strong></div></div></div>
         <p class="dash-tip">ลองฝึกวันละนิด แล้วกลับมาดูว่าคุณทำได้เพิ่มขึ้นเท่าไร</p>
         <div class="actions">${nextUnit ? `<a class="button" href="lessons/${topicInfo(nextUnit).file}">เรียนต่อหน่วย ${topicNumber(nextUnit)}</a>` : ''}${link('เส้นทางและเหรียญของฉัน', 'progress', 'secondary')}${link('ผลวิเคราะห์ของฉัน', 'analytics', 'secondary')}</div>
-      </section>
-      <section class="dash-card dash-work">
-        <h2>${dashboardIcon('tasks')}งานของฉัน</h2>
-        <div class="dash-disclosures">
-          <details id="dash-work-pending"><summary>งานที่ต้องทำ <strong>${waiting.length}</strong></summary>
-            <div class="dash-detail">${waiting.map(({id,i,item}) =>
-              `<div class="row"><p>${escape(item.title || 'งานส่ง')}</p>${link('ไปที่งาน', 'revise/'+id+'/'+i, 'secondary')}</div>`).join('') || '<p class="muted">ยังไม่มีงานที่ค้างส่ง</p>'}</div>
-          </details>
-          <details id="dash-work-revisions"><summary>งานที่ต้องแก้ <strong>${reviews.length}</strong></summary>
-            <div class="dash-detail">${reviews.map(({id,i,item,review}) =>
-              `<div class="row"><div><h3>${escape(item.title || 'งานส่ง')}</h3><p>${escape(review.feedback)}</p></div>${link('ไปแก้งาน', 'revise/'+id+'/'+i, 'secondary')}</div>`).join('') || '<p class="muted">ยังไม่มีงานที่ต้องแก้</p>'}</div>
-          </details>
-        </div>
       </section>
       <section class="dash-card dash-recent">
         <h2>${dashboardIcon('book')}บทเรียนล่าสุด</h2>
@@ -699,9 +690,9 @@ function summary(data,id) {
   const run = data.runs[id];
   if (!run?.ended || !Object.hasOwn(run.attendance,session.name)) return studentHome(data);
   const {scores,review} = scoreFor(run,session.name);
-  return title('สรุปผลคาบ',planName(run.plan)) + `<section class="panel stack"><div class="metrics"><div class="metric"><strong>${scores.pre[0]} / ${scores.pre[1]}</strong> ก่อนเรียน</div><div class="metric"><strong>${scores.post[0]} / ${scores.post[1]}</strong> หลังเรียน</div></div>
+  return title('สรุปผลคาบ',planName(run.plan)) + `<div class="with-art"><section class="panel stack"><div class="metrics"><div class="metric"><strong>${scores.pre[0]} / ${scores.pre[1]}</strong> ก่อนเรียน</div><div class="metric"><strong>${scores.post[0]} / ${scores.post[1]}</strong> หลังเรียน</div></div>
     <h2>หัวข้อที่ควรทบทวน</h2>${review.length ? `<ul>${review.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>` : '<p>ไม่มีหัวข้อที่พลาดในแบบทดสอบหลังเรียน</p>'}
-    <div class="actions">${link('ดูผลวิเคราะห์ของฉัน','analytics')}${link('ดูประวัติ EXP','exp','secondary')}${link('กลับหน้าหลัก','home','secondary')}</div></section>`;
+    <div class="actions">${link('ดูผลวิเคราะห์ของฉัน','analytics')}${link('ดูประวัติ EXP','exp','secondary')}${link('กลับหน้าหลัก','home','secondary')}</div></section>${artCard('good')}</div>`;
 }
 const gameTitle=game=>game==='walk'?'เดินสำรวจสถิติ':game==='stars'?'เก็บดาว':'บทที่ '+escape(game);
 const gameTotal=game=>['stars','walk'].includes(game)?6:3;
@@ -712,6 +703,28 @@ function practiceList(teacher=false) {
   if (!results.length) return '';
   return `<section class="panel stack"><h2>ผลฝึกเกม</h2><small>บันทึกจากเครื่องผู้เล่น แยกจากคะแนนสอบ</small>
     ${results.map(p=>`<div class="row"><span>${teacher?escape(classroom.nameFor(p.uid))+' · ':''}${gameTitle(p.game)} · ${p.at?.toDate().toLocaleString('th-TH')||'กำลังบันทึก'}</span><strong>${p.points} / ${gameTotal(p.game)}</strong></div>`).join('')||'<p>ยังไม่มีผลฝึก</p>'}</section>`;
+}
+// Drawings shared with the exercise pages. The look of these parts is in one-look.css.
+const drawing = name => `<img src="lessons/result-${name}.svg" alt="" width="360" height="262">`;
+const artCard = name => `<div class="art-card" aria-hidden="true">${drawing(name)}</div>`;
+const emptyCard = text => `<section class="panel empty-card">${drawing('grow')}<p>${text}</p></section>`;
+function studentAbout() {
+  const units = curriculum.reduce((sum, chapter) => sum + chapter.units.length, 0);
+  const tile = (style, icon, name, text, hash) => `<li><a class="lab-tile ${style}" href="#${hash}"><span class="lab-icon" aria-hidden="true">${icon}</span>
+    <span><strong>${name}</strong><small>${text}</small></span></a></li>`;
+  return title('เกี่ยวกับ MNG.', 'Maths New Gen') + `<div class="about-page">
+    <div class="about-main">
+      <section class="panel">${drawing('cheer')}<p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p></section>
+      <section class="panel">${drawing('good')}<p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ <span class="keep">มหาวิทยาลัยวลัยลักษณ์</span> ปีการศึกษา 2569</p></section>
+    </div>
+    <section class="panel about-more"><h2>ในเว็บนี้มีอะไรบ้าง</h2><ul>
+      ${tile('game-equations', '📖', 'บทเรียน', `${curriculum.length} บท ${units} หน่วย`, 'home/lessons')}
+      ${tile('game-ratios', '✏️', 'แบบฝึกทักษะ', 'ฝึกหน่วยละ 10 ข้อ', 'home/work')}
+      ${tile('game-stats', '✅', 'แบบทดสอบ', 'บทละ 20 ข้อ', 'home/tests')}
+      ${tile('game-graphs', '🎮', 'เกมคณิตศาสตร์', 'เกมและห้องทดลอง', 'games')}
+      ${tile('game-equations', '📊', 'วิเคราะห์ผู้เรียน', 'ดูจุดแข็งและเรื่องที่ควรฝึก', 'analytics')}
+      ${tile('game-ratios', '🎬', 'สื่อเพิ่มเติม', 'คลิปและเว็บความรู้', 'resources')}
+    </ul></section></div>`;
 }
 function studentGames() {
   return tabBanner('games', 'เกมคณิตศาสตร์', 'เลือกเกมหรือห้องทดลอง คาดการณ์ ปรับค่า แล้วดูว่าเกิดอะไรขึ้น') +
@@ -734,7 +747,7 @@ function studentRecords(data) {
     .filter(run => session.rooms.includes(run.room) && Object.hasOwn(run.attendance, session.name))
     .sort((a, b) => b.attendance[session.name].at - a.attendance[session.name].at);
   const scoreText = ([points, total]) => total ? points + ' / ' + total : 'ยังไม่มีคะแนน';
-  return title('งานของฉัน', 'งาน คะแนน และประวัติการเช็กชื่อ') + '<div class="stack">' +
+  return title('งานของฉัน', 'งาน คะแนน และประวัติการเช็กชื่อ') + '<div class="stack records">' +
     link('ดูงานที่ต้องส่ง', 'home/work', 'secondary') +
     (records.map(run => {
       const grades = run.ended ? run.grades?.[session.name] : null;
@@ -744,7 +757,7 @@ function studentRecords(data) {
       return `<section class="panel stack"><h2>${planName(run.plan)}</h2><p>เช็กชื่อ ${at.toLocaleString('th-TH')}</p>${work.length ? '<ul>'+work.join('')+'</ul>' : ''}
           ${grades ? `<p>ก่อนเรียน ${scoreText(grades.pre)} · หลังเรียน ${scoreText(grades.post)}</p>` : ''}
           ${run.ended ? `<div class="actions">${link('ดูสรุปคาบ', 'summary/'+run.id, 'secondary')}</div>` : ''}</section>`;
-    }).join('') || '<section class="panel">ยังไม่มีประวัติการเข้าเรียน</section>') + '</div>';
+    }).join('') || emptyCard('ยังไม่มีประวัติการเข้าเรียน')) + '</div>';
 }
 function reports(data) {
   const reports = Object.values(data.runs).filter(run=>run.room===room && !isIdea(run)).sort((a,b)=>(b.ended||Infinity)-(a.ended||Infinity)||0);
@@ -754,7 +767,7 @@ function reports(data) {
       ${Object.keys(run.attendance).map(name=>{
         const {scores}=scoreFor(run,name);
         return `<div class="row"><strong>${escape(name)}</strong><span>ก่อนเรียน ${scores.pre.join(' / ')} · หลังเรียน ${scores.post.join(' / ')}</span></div>`;
-      }).join('') || '<p>ยังไม่มีนักเรียนเช็กชื่อ</p>'}</section>`).join('') || '<section class="panel">ยังไม่มีรายงานในห้องนี้</section>'}</div>`;
+      }).join('') || '<p>ยังไม่มีนักเรียนเช็กชื่อ</p>'}</section>`).join('') || emptyCard('ยังไม่มีรายงานในห้องนี้')}</div>`;
 }
 function reviews(data) {
   const sessions = Object.entries(data.runs).filter(([,run])=>run.room===room).sort(([,a],[,b])=>(b.ended||Infinity)-(a.ended||Infinity)||0);
@@ -772,7 +785,7 @@ function reviews(data) {
         <form data-form="review" data-id="${id}" data-index="${index}" data-name="${escape(name)}"><label>ฟีดแบ็ก<textarea name="feedback" maxlength="1000">${escape(review?.feedback)}</textarea></label>
         <div class="actions"><button name="decision" value="revise" class="secondary">ส่งกลับให้แก้</button><button name="decision" value="pass">ให้ผ่าน</button></div></form></details>`;
     }).join('') || '<p>ยังไม่มีนักเรียนเช็กชื่อ</p>'}</section>`;
-  })).filter(Boolean).join('') || '<section class="panel">ยังไม่มีงานในห้องนี้</section>'}</div>`;
+  })).filter(Boolean).join('') || emptyCard('ยังไม่มีงานในห้องนี้')}</div>`;
 }
 function revise(data,id,index) {
   const run = data.runs[id];
@@ -796,7 +809,7 @@ function profileAvatar(profile, name) {
 
 function profileView(profile, name) {
   return title('โปรไฟล์ของฉัน', 'เปลี่ยนรูปและชื่อที่แสดงในเมนูของคุณ') +
-    `<form class="panel profile-editor" data-form="profile">
+    `<div class="with-art"><form class="panel profile-editor" data-form="profile">
       <div class="profile-portrait">${profileAvatar(profile, name)}<strong>${escape(name)}</strong></div>
       <label>ชื่อที่แสดง<input name="displayName" value="${escape(profile.displayName || '')}" placeholder="${escape(session.name)}" maxlength="60"></label>
       <label>รูปโปรไฟล์<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-photo-help"></label>
@@ -804,7 +817,7 @@ function profileView(profile, name) {
       <div class="actions"><button>บันทึกโปรไฟล์</button>
         ${profile.photo ? '<button class="secondary" name="removePhoto" value="yes">นำรูปออก</button>' : ''}
       </div>
-    </form>`;
+    </form>${artCard('cheer')}</div>`;
 }
 
 async function prepareProfilePhoto(file) {
@@ -843,6 +856,8 @@ async function render() {
   document.body.classList.toggle('entrance', !session);
   document.body.classList.toggle('teacher-layout', session?.role === 'teacher');
   document.body.classList.toggle('student-layout', session?.role === 'student');
+  document.body.classList.toggle('student-view', !!session?.viewing);
+  viewBar.hidden = !session?.viewing;
   applyTheme();
   if (!session) {
     nav.innerHTML = '';
@@ -861,7 +876,7 @@ async function render() {
   const studentMenu = [
     ['#home', '⌂', 'หน้าหลัก'], ['#home/lessons', '▣', 'บทเรียน'],
     ['#home/work', '✎', 'แบบฝึกทักษะ'], ['#home/tests', '✓', 'แบบทดสอบ'],
-    ['#tasks', '▤', 'งานของฉัน'], ['#games', '♧', 'เกมคณิตศาสตร์'],
+    ['#games', '♧', 'เกมคณิตศาสตร์'],
     ['#analytics', '▥', 'วิเคราะห์ผู้เรียน'], ['#resources', '▧', 'สื่อเพิ่มเติม'],
     ['#about', 'ⓘ', 'เกี่ยวกับ MNG.']
   ];
@@ -871,7 +886,7 @@ async function render() {
   const here = teacher ? navItems[page] : studentMenu.find(([href]) => href === activeRoute)?.[2];
   const menuToggle = `<button type="button" class="menu-toggle secondary" data-action="menu" aria-expanded="${nav.classList.contains('is-open')}"><span aria-hidden="true">☰</span> เมนู${here ? ' · ' + here : ''}</button>`;
   nav.innerHTML = teacher
-    ? profileLink + menuToggle + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
+    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>`).join('') +
       logout
     : `<span class="student-menu-title">นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</span>
       <div class="student-menu-links">${menuToggle}${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>
@@ -884,11 +899,10 @@ async function render() {
     {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : id === 'work' ? studentWork(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:studentResources,
-      about:()=>title('เกี่ยวกับ MNG.','Maths New Gen')+
-        '<section class="panel stack"><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><p>พัฒนาโดยนักศึกษาชั้นปีที่ 4 สาขาวิชาด้านการสอนคณิตศาสตร์ มหาวิทยาลัยวลัยลักษณ์ ปีการศึกษา 2569</p></section>',
-      exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<section class="panel stack">${expLog(data,ownRecord(data)).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}${link('กลับไปเส้นทางของฉัน','progress','secondary')}</section>${practiceList()}`};
+      about:studentAbout,
+      exp:()=>title('ประวัติ EXP','ดูว่าคะแนนกิจกรรมมาจากอะไร')+`<div class="with-art"><section class="panel stack">${expLog(data,ownRecord(data)).map(entry=>`<div class="row"><span>${escape(entry.title)}</span><strong>+${entry.points} EXP</strong></div>`).join('') || '<p>ยังไม่มี EXP</p>'}${link('กลับไปเส้นทางของฉัน','progress','secondary')}</section>${artCard('cheer')}</div>${practiceList()}`};
   if (teacher && page==='new') {
-    if (!data.rooms[room]) {app.innerHTML='<p>กำลังโหลดห้องเรียน…</p>';return;}
+    if (!data.rooms[room]) {app.innerHTML=waitScreen('กำลังโหลดห้องเรียน…');return;}
     const id=uid();
     if (await mutate(db=>{db.plans[id]={title:'',chapter:chapters[0],room,slides:[]};})) {
       // Take the place of #new, so the Back button does not make another empty lesson.
@@ -897,16 +911,11 @@ async function render() {
     else go('lessons');
     return;
   }
-  const openDashboardSections = app.hasAttribute('data-view-enter') ? [] :
-    Array.from(app.querySelectorAll('.student-dashboard details[open]'), details => details.id);
   // Coming back from an exercise (#home/work/2): show that chapter open.
   const backToWork = !teacher && page === 'home' && id === 'work' && curriculum[index - 1] && app.hasAttribute('data-view-enter');
   if (backToWork) sessionStorage.setItem(chapterKey, index - 1);
   app.innerHTML = (Object.hasOwn(views,page) ? views[page] : views.home)();
   ideaPages.fill(app);ideaLive.mount();ideaEditor.mount();sendProgress();
-  for (const id of openDashboardSections) {
-    document.getElementById(id)?.setAttribute('open', '');
-  }
   if (!teacher && page === 'home' && index === '1-2' && app.hasAttribute('data-view-enter') && Number(sessionStorage.getItem(chapterKey))) {
     app.querySelector('.curriculum-chapter[open]')?.scrollIntoView({block:'start'});
   }
@@ -1008,6 +1017,14 @@ document.addEventListener('click',async event=>{
     return;
   }
   if (action==='ask') {asking=id||'';render();return;}
+  if (action==='view' && (session.role==='teacher' || session.viewing)) {
+    saveDraft();
+    asking='';nav.classList.remove('is-open');window.scrollTo(0,0);
+    const showing=!session.viewing, back=classroom.view(showing,location.hash.slice(1));
+    go(showing?'home':back);
+    message(showing?'หน้านี้คือแบบที่นักเรียนเห็น สิ่งที่ลองทำจะไม่ไปรวมกับคะแนนนักเรียน':'กลับมาฝั่งครูแล้ว');
+    return;
+  }
   if (action==='room' && session.role==='teacher') {selectRoom(id);render();return;}
   if (action==='unplan' && session.role==='teacher') {
     asking='';
@@ -1032,7 +1049,7 @@ document.addEventListener('click',async event=>{
     return go(action === 'dashboard-test' ? 'home/tests' : 'home/work');
   }
   if (action==='logout') {
-    rosterRoom=''; classroom.stop(); session=null;
+    rosterRoom=''; classroom.stop(); session=null; sessionStorage.removeItem('mng-student-view');
     app.replaceChildren(); nav.replaceChildren();
     try {await mngAuth.signOut();} catch {message('ออกจากระบบไม่สำเร็จ กรุณาปิดแท็บนี้');return;}
     if (await forgetCopy()) {history.replaceState(null,'','#home');location.reload();return;}
@@ -1043,7 +1060,7 @@ document.addEventListener('click',async event=>{
     return;
   }
   if (action==='checkin' && session.role==='student') {
-    if (await mutate(db=>{
+    if (await studentSave(db=>{
       const run=currentRun(db);
       if (!run || !session.rooms.includes(room)) throw Error('ยังไม่มีคาบให้เข้าร่วม');
       run.attendance[session.name] ||= {at:Date.now()};
@@ -1145,7 +1162,7 @@ app.addEventListener('submit',async event=>{
     if (session.role!=='student') return;
     const result=String(values.get('answer')||'').trim();
     if (!result) {message('กรุณากรอกคำตอบ');return;}
-    if (await mutate(db=>{
+    if (await studentSave(db=>{
       const run=db.runs[form.dataset.id];
       const index=Number(form.dataset.index);
       const item=run?.plan.slides[index];

@@ -9,6 +9,8 @@
   --mng-action: linear-gradient(112deg, #ad127b, #6922cd 52%, #3051cf);
 }
 
+/* On a short page the background fills the window instead of starting again below the content. */
+html { min-height: 100%; }
 body:not(.entrance) {
   --ink: var(--mng-text);
   --purple: var(--mng-accent);

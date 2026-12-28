@@ -11,8 +11,49 @@ const classroom=(()=>{
   };
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const accounts=()=>Object.fromEntries(Object.entries(rows.students||{}).map(([id,s])=>[decodeId(s.email)||id,{...s,uid:id}]));
+  /* ---------- the teacher looking at the site as a student ---------- */
+  // session.role becomes 'student' and session.viewing is true. The Firebase account is still the teacher's, so what is
+  // tried here is kept in `tried` on this page only: it never goes to Firebase, the Google Sheet or any student's results.
+  const viewKey='mng-student-view';
+  let tried={}, seen=null;
+  // Returns the teacher's page to go back to.
+  function view(on,from='') {
+    const back=sessionStorage.getItem(viewKey)||'home';
+    session.viewing=on;session.role=on?'student':'teacher';
+    session.rooms=on?Object.keys(state.rooms):[];
+    tried={};seen=null;
+    if (on) {
+      sessionStorage.setItem(viewKey,from||back);
+      // Exercise pages keep their progress in this browser under this id, apart from every student's.
+      sessionStorage.setItem('mng-learner',JSON.stringify({uid:session.cloudUid,name:'',room:''}));
+    } else sessionStorage.removeItem(viewKey);
+    return back;
+  }
+  // What a student with no results yet would see: no classmates' work, no answer keys, no earlier lessons.
+  function studentState() {
+    const runs={};
+    for (const r of Object.values(state.runs)) {
+      if (r.ended && !tried[r.id]) continue;
+      runs[r.id]={...r,attendance:{},answers:{},reviews:{},grades:{},...tried[r.id]};
+      if (!r.ended) runs[r.id].plan={...r.plan,slides:r.plan.slides.map(({correct,...slide})=>slide)};
+    }
+    return {plans:{},rooms:state.rooms,runs};
+  }
+  function read() {
+    settle();
+    return session?.viewing ? seen||=studentState() : state;
+  }
+  // Check-in and answers in this view. Same steps as a student's, without saving.
+  function tryOut(change) {
+    const next=structuredClone(read());
+    try {change(next);} catch(e) {message(e.message);return false;}
+    for (const r of Object.values(next.runs)) if (Object.hasOwn(r.attendance,session.name))
+      tried[r.id]={attendance:r.attendance,answers:r.answers,reviews:r.reviews};
+    seen=null;
+    return true;
+  }
   function stop() {
-    generation++;closingRun=null;
+    generation++;closingRun=null;tried={};seen=null;
     waiting.clear();clearTimeout(drawTimer);drawTimer=0;drawSoon.kinds?.clear();
     MNGBackup.signedOut();
     stops.splice(0).forEach(fn=>fn());
@@ -40,6 +81,8 @@ const classroom=(()=>{
     }
     for (const g of all('grades')) if (runs[g.run]) runs[g.run].grades[nameFor(g.uid)]=g.scores;
     state={plans:rows.plans||{},rooms:rows.rooms||{},runs};
+    seen=null;
+    if (session?.viewing) session.rooms=Object.keys(state.rooms);
   }
   // A whole class sends almost at the same moment. The teacher's page collects the updates and draws once.
   const waiting=new Map();
@@ -68,6 +111,8 @@ const classroom=(()=>{
   let closingRun;
   function refresh(kind,before) {
     if (!session || saving) return;
+    // Students' answers coming in must not redraw the page the teacher is showing.
+    if (session.viewing && !['rooms','runs'].includes(kind)) return;
     const page=route()[0];
     if (ideaLive.refresh(page,before)) return;
     if (page==='new' && kind!=='rooms') return;
@@ -98,7 +143,7 @@ const classroom=(()=>{
     const off=query.onSnapshot(snapshot=>{
       if (token!==generation || (code && !roomStops.has(code))) return;
       const before=currentRun(state);
-      if (session?.role==='teacher' && rows[kind] && ['answers','checks','grades','progress','practice','awards','members','students'].includes(kind)) {
+      if ((session?.role==='teacher' || session?.viewing) && rows[kind] && ['answers','checks','grades','progress','practice','awards','members','students'].includes(kind)) {
         waiting.set(kind,snapshot.docs);drawSoon(kind,before);return;
       }
       settle();
@@ -106,7 +151,7 @@ const classroom=(()=>{
         for (const [id,r] of Object.entries(rows.runs||{})) if (r.room===code) delete rows.runs[id];
       } else rows[kind]={};
       for (const d of snapshot.docs) (rows[kind]||={})[d.id]=d.data();
-      if (kind==='members' && session.role==='student') {
+      if (kind==='members' && session.role==='student' && !session.viewing) {
         session.rooms=links(session.cloudUid).filter(m=>m.approved).map(m=>m.room);
         if (!session.rooms.includes(room)) selectRoom(session.rooms[0]||'MNG1');
         for (const [key,cancel] of roomStops) if (!session.rooms.includes(key)) {
@@ -116,7 +161,7 @@ const classroom=(()=>{
         for (const key of session.rooms) if (!roomStops.has(key))
           watch('runs',mngDB.collection('runs').where('room','==',key),key);
       }
-      if (kind==='rooms' && session?.role==='teacher' && rows.rooms.MNG1 && !rows.rooms[room]) selectRoom('MNG1');
+      if (kind==='rooms' && (session?.role==='teacher' || session?.viewing) && rows.rooms.MNG1 && !rows.rooms[room]) selectRoom('MNG1');
       rebuild();
       MNGBackup.changed();
       if (!session && kind==='rooms') {
@@ -184,6 +229,8 @@ const classroom=(()=>{
     session={cloudUid:user.uid,studentId:id,role:teacher?'teacher':'student',rooms:[],
       name:teacher?'ครูกี้':registeredName(s.fullName,id)};
     if (s) rows.students={[user.uid]:s};
+    // Coming back from a lesson page: stay in the view the teacher left from.
+    if (teacher && sessionStorage.getItem(viewKey)) view(true);
     MNGBackup.signedIn(user,session.name,s?.room||'');
     directory();
     if (teacher) for (const k of ['students','plans','runs','keys','progress','care']) watch(k,mngDB.collection(k));
@@ -310,5 +357,9 @@ const classroom=(()=>{
       return false;
     } finally {saving=false;}
   }
-  return {raw:()=>{settle();return rows;},read:()=>{settle();return state;},profile:()=>profile,all,links,accounts,nameFor,stop,start,directory,join,membership,save,saveProfile,publishScores};
+  return {raw:()=>{settle();return rows;},read,profile:()=>profile,accounts,stop,start,directory,membership,view,tryOut,
+    all:kind=>session?.viewing?[]:all(kind),
+    links:id=>!session?.viewing?links(id):id===session.cloudUid?session.rooms.map(code=>({uid:id,room:code,approved:true})):[],
+    nameFor:id=>session?.viewing && id===session.cloudUid?session.name:nameFor(id),
+    join:async(code,user)=>session?.viewing || join(code,user),save,saveProfile,publishScores};
 })();

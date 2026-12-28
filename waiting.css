@@ -1,0 +1,35 @@
+/* Waiting screens. The picture is in index.html, so it shows before anything has loaded;
+   waitScreen() in login-cloud.js reuses it. */
+.wait {
+  display: grid; grid-template-columns: minmax(0, 31rem); place-content: center; justify-items: center; gap: .35rem;
+  min-height: 58vh; text-align: center;
+  /* A quick connection goes straight to the page without a flash of this screen. */
+  animation: wait-show 300ms ease 250ms both;
+}
+.wait-art { display: block; width: min(100%, 31rem); height: auto; margin: 0 auto .6rem; overflow: visible; }
+.wait-title { font-size: clamp(1.35rem, 3.5vw, 1.8rem); font-weight: 700; line-height: 1.4; color: var(--mng-accent, #5223b7); }
+.wait-notes { display: grid; color: var(--muted); }
+.wait-notes > * { grid-area: 1 / 1; }
+.wait-notes > :first-child { animation: wait-hide 300ms ease 8s both; }
+.wait-notes > :last-child { animation: wait-show 300ms ease 8.3s both; }
+.idea-wait .wait-art { width: min(100%, 19rem); }
+
+@keyframes wait-show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@keyframes wait-hide { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wait-hop, .wait-shade, .wait-eyes, .wait-star { transform-box: fill-box; animation: 2s ease-in-out calc(var(--turn) * 180ms) infinite; }
+  .wait-hop { transform-origin: 50% 100%; animation-name: wait-hop; }
+  .wait-shade { transform-origin: center; animation-name: wait-shade; }
+  .wait-eyes { transform-origin: center; animation-name: wait-blink; animation-duration: 4s; }
+  .wait-star { transform-origin: center; animation-name: wait-twinkle; animation-duration: 2.6s; }
+}
+@keyframes wait-hop {
+  0%, 56%, 100% { transform: none; }
+  8% { transform: scale(1.07, .9); }
+  28% { transform: translateY(-30px) scale(.97, 1.04); }
+  46% { transform: scale(1.06, .92); }
+}
+@keyframes wait-shade { 0%, 8%, 46%, 100% { transform: none; } 28% { transform: scale(.62); } }
+@keyframes wait-blink { 0%, 90%, 96%, 100% { transform: none; } 93% { transform: scaleY(.12); } }
+@keyframes wait-twinkle { 0%, 100% { transform: none; } 50% { transform: scale(.55) rotate(30deg); } }
