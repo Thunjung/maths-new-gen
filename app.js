@@ -921,7 +921,8 @@ async function render() {
     return;
   }
   const teacher = session.role === 'teacher';
-  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
+  // คุมคาบ has no menu item: it opens by itself with a lesson, and คาบและห้องเรียน has the way back while one is open.
+  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
   const displayName = profile.displayName || (teacher ? session.name : session.name.replace(/ \([A-Z0-9._-]+\)$/, ''));
   const profileLabel = `${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span>`;
@@ -940,10 +941,10 @@ async function render() {
   const activeRoute = liveOnly ? 'teach.html' : '#' + (id && page === 'home' ? page + '/' + id : page);
   const logout = button('ออกจากระบบ','logout','secondary');
   // Phones show one menu button instead of several rows of links.
-  const here = teacher ? (liveOnly ? 'สอนสด' : navItems[page]) : studentMenu.find(([href]) => href === activeRoute)?.[2];
+  const here = teacher ? (liveOnly ? 'สอนสด' : page === 'teach' ? 'คุมคาบ' : navItems[page]) : studentMenu.find(([href]) => href === activeRoute)?.[2];
   const menuToggle = `<button type="button" class="menu-toggle secondary" data-action="menu" aria-expanded="${nav.classList.contains('is-open')}"><span aria-hidden="true">☰</span> เมนู${here ? ' · ' + here : ''}</button>`;
   nav.innerHTML = teacher
-    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>${key==='teach'?`<a href="teach.html" ${liveOnly?'aria-current="page"':''}>สอนสด</a>`:''}`).join('') +
+    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>${key==='lessons'?`<a href="teach.html" ${liveOnly?'aria-current="page"':''}>สอนสด</a>`:''}`).join('') +
       logout
     : `<span class="student-menu-title">นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</span>
       <div class="student-menu-links">${menuToggle}${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>
