@@ -155,14 +155,23 @@
 .dash-recent ul { list-style: none; }
 .dash-card li { padding-block: .4rem; border-block-end: 1px solid var(--dash-line); font-size: .92rem; }
 .dash-recent li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(1.75rem, 23%) auto; gap: .4rem; align-items: center; }
-.dash-recent a { font-weight: 750; }
-.dash-recent a:hover { text-decoration: underline; }
+.dash-recent li:has(> .unit-done), .dash-recent li:has(> a:only-child) { grid-template-columns: minmax(0, 1fr) auto; }
+.dash-recent li .unit-done { margin: 0; }
+.dash-recent h3 { font-size: .95rem; color: var(--muted); }
+.dash-latest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1.25rem; padding: 1rem; border-radius: .9rem; background: var(--t-tint, #ede4ff); }
+.dash-latest > div { flex: 1 1 13rem; min-width: 0; }
+.dash-latest strong { display: block; font-size: 1.15rem; line-height: 1.45; }
+.dash-recent li a { font-weight: 750; }
+.dash-recent li a:hover { text-decoration: underline; }
 .dash-card progress { display: block; width: 100%; height: .6rem; accent-color: var(--dash-purple); }
 .dash-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .85rem; align-items: center; }
 .dash-progress strong { font-size: 1.45rem; color: var(--dash-purple); font-variant-numeric: tabular-nums; }
 .top-list { list-style: none; }
-.dash-card .top-list li { display: flex; align-items: center; gap: .85rem; font-size: 1rem; font-weight: 650; }
-.top-list strong { margin-inline-start: auto; color: var(--dash-purple); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.dash-card .top-list li { display: flex; align-items: center; gap: .55rem; font-size: 1rem; font-weight: 650; }
+.top-list strong { flex: none; margin-inline-start: auto; color: var(--dash-purple); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.top-rank, .top-list .pill { flex: none; }
+.top-name { min-width: 0; overflow-wrap: anywhere; }
+.top-list .profile-avatar { width: 2.1rem; height: 2.1rem; }
 .top-face { width: 2.1rem; height: 2.1rem; flex: none; fill: #ffe58a; stroke: #4a2a6b; stroke-width: 2.2; stroke-linecap: round; }
 .top-list li:nth-child(2) .top-face { fill: #cfe3ff; }
 .top-list li:nth-child(3) .top-face { fill: #ffd0e6; }

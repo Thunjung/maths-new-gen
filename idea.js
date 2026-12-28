@@ -1,5 +1,7 @@
 'use strict';
-// Idea Live: slides with live questions. A set is a normal plan with live settings, and a session is a normal
+// Idea Live: the menu, set list and join code were removed on 28 Dec 2026 (live lessons now use teach.html).
+// This stays because old sessions still count in EXP, analysis, reports and the student's summary.
+// Slides with live questions. A set is a normal plan with live settings, and a session is a normal
 // run, so check-in, answers, EXP, analysis and the Sheet backup all work on it. Slide pictures are in "pages".
 const ideaKinds = {
   choice: 'เลือกตอบ', truefalse: 'ถูกหรือผิด', short: 'ตอบสั้น', number: 'ตอบเป็นตัวเลข', poll: 'โหวตความเห็น', open: 'ตอบอิสระ',
@@ -7,7 +9,6 @@ const ideaKinds = {
 const ideaModes = {solo: 'รายคน', team: 'แบบทีม', anon: 'ไม่แสดงชื่อและอันดับ'};
 const ideaLevels = {easy: 'ง่าย', medium: 'ปานกลาง', hard: 'ยาก'};
 const ideaLetters = ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ'];
-const ideaHelpBelow = 50; // ตอบถูกต่ำกว่ากี่ % จึงขึ้นรายชื่อที่ควรช่วย
 
 const isIdea = record => !!record?.plan?.live;
 const isQuiz = item => item.type === 'quiz';
@@ -389,7 +390,7 @@ const ideaLive = (() => {
         record.plan.slides.forEach((slide, n) => {if (isQuiz(slide) && !record.live.opened?.[n]) slide.type = 'explain';});
       })) {
         if (screen && !screen.closed) screen.close();
-        go('idea/result/' + run.id);
+        go('reports');
       }
     }
   }
@@ -561,28 +562,12 @@ const ideaEditor = (() => {
           <div class="actions"><button type="button" data-idea="question">เพิ่มคำถาม</button><button type="button" class="secondary" data-idea="text">เพิ่มสไลด์ข้อความ</button></div>
           <label>นำเข้า PDF<input type="file" data-idea-pdf accept="application/pdf,.pdf"><small>PowerPoint: เลือก ไฟล์ แล้วบันทึกหรือส่งออกเป็น PDF ก่อน หน้าตาจะเหมือนเดิม</small></label></section>
         <section class="panel stack" data-slot="slide"></section></div>
-      <div class="idea-finish"><span role="status" data-slot="state"></span>${link('กลับ', 'idea', 'secondary')}<button type="button" data-idea="start">เปิดกิจกรรมสด</button></div></div>`;
+      <div class="idea-finish"><span role="status" data-slot="state"></span>${link('กลับ', 'lessons', 'secondary')}<button type="button" data-idea="start">เปิดกิจกรรมสด</button></div></div>`;
   }
   return {view, command, change, upload, mount: () => {if (app.querySelector('.idea-editor')) draw();}};
 })();
 
-/* ---------- list, results and the student's own result ---------- */
-let ideaRemove = '';
-function ideaHome(data, page, id) {
-  if (page === 'result') return ideaReport(data, id);
-  const run = currentRun(data);
-  const sets = Object.entries(data.plans).filter(([, plan]) => plan.live);
-  const past = Object.values(data.runs).filter(record => isIdea(record) && record.ended && record.room === room).sort((a, b) => b.ended - a.ended);
-  return title('Idea Live', 'สอนด้วยสไลด์ แล้วให้นักเรียนตอบสดจากโทรศัพท์') + `<div class="stack">
-    <div class="actions"><button type="button" data-idea="new">สร้างกิจกรรมใหม่</button>${isIdea(run) ? link('กลับไปกิจกรรมที่เปิดอยู่', 'teach', 'secondary') : ''}</div>
-    <section class="panel stack"><h2>ชุดกิจกรรมของฉัน</h2>${sets.map(([key, plan]) => `<div class="row"><div><h3>${escape(plan.title || 'ยังไม่ได้ตั้งชื่อ')}</h3>
-      <p class="muted">${plan.slides.length} สไลด์ · ${plan.slides.filter(isQuiz).length} คำถาม · ห้อง ${escape(data.rooms[plan.room]?.name || plan.room)}</p></div>
-      <div class="actions">${ideaRemove === key ? `<span>ลบชุดนี้เลยไหม ผลที่เคยสอนยังอยู่</span><button type="button" data-idea="remove/${key}">ลบ</button><button type="button" class="secondary" data-idea="keep">ไม่ลบ</button>` :
-        `${link('เปิดชุดนี้', 'edit/' + key)}<button type="button" class="secondary" data-idea="duplicate/${key}">ทำสำเนา</button><button type="button" class="secondary" data-idea="ask/${key}">ลบ</button>`}</div></div>`).join('') ||
-      '<p class="muted">ยังไม่มีชุดกิจกรรม กดสร้างกิจกรรมใหม่ แล้วนำเข้า PDF ที่ใช้สอนได้เลย</p>'}</section>
-    <section class="panel stack"><h2>ผลที่ผ่านมา</h2><label>ห้องเรียน<select id="room-select">${roomOptions(data, room)}</select></label>
-      ${past.map(record => `<div class="row"><div><h3>${planName(record.plan)}</h3><p class="muted">${new Date(record.ended).toLocaleString('th-TH', {dateStyle: 'medium', timeStyle: 'short'})} · เข้าร่วม ${Object.keys(record.attendance).length} คน</p></div>${link('ดูผล', 'idea/result/' + record.id, 'secondary')}</div>`).join('') || '<p class="muted">ห้องนี้ยังไม่มีกิจกรรมที่จบแล้ว</p>'}</section></div>`;
-}
+/* ---------- the student's own result ---------- */
 function ideaTopics(questions, percentOf) {
   const topics = new Map();
   for (const question of questions) {
@@ -593,36 +578,6 @@ function ideaTopics(questions, percentOf) {
     topics.set(question.item.topic, entry);
   }
   return [...topics.values()].map(topic => ({...topic, percent: share([topic.right, topic.total])})).sort((a, b) => a.percent - b.percent);
-}
-function ideaReport(data, id) {
-  const run = data.runs[id];
-  if (!isIdea(run) || !run.ended) return ideaHome(data);
-  const {people, questions} = ideaResults(run), asked = questions.filter(question => question.opened);
-  const scored = asked.filter(question => question.percent !== null), known = people.filter(person => person.percent !== null);
-  const average = known.length ? Math.round(known.reduce((sum, person) => sum + person.percent, 0) / known.length) : null;
-  const times = people.map(person => person.time).filter(value => value !== null);
-  const hardest = [...scored].sort((a, b) => a.percent - b.percent)[0];
-  const perfect = known.filter(person => person.percent === 100), help = known.filter(person => person.percent < ideaHelpBelow);
-  const names = list => list.map(person => escape(shortName(person.name))).join(', ');
-  const topics = ideaTopics(asked, question => [question.right, question.sent]);
-  return `<div class="analysis-page idea-report">${analysisHeader(planName(run.plan), `ผล Idea Live · ${new Date(run.ended).toLocaleString('th-TH', {dateStyle: 'long', timeStyle: 'short'})}`, link('← กลับ', 'idea', 'secondary'))}
-    <section class="analysis-tiles">${analysisTile('เข้าร่วม', people.length + ' คน', escape(data.rooms[run.room]?.name || run.room))}
-      ${analysisTile('คำถามที่เปิดให้ตอบ', asked.length + ' ข้อ', `จากทั้งหมด ${run.live.questions ?? questions.length} ข้อ`)}
-      ${analysisTile('ตอบถูกเฉลี่ย', percentText(average), known.length ? `จาก ${known.length} คน` : 'ยังไม่มีข้อที่มีเฉลย')}
-      ${analysisTile('เวลาตอบเฉลี่ย', times.length ? secondsText(times.reduce((sum, value) => sum + value, 0) / times.length) : '–', 'นับจากตอนเปิดให้ตอบ')}</section>
-    <section class="panel stack"><h2>สรุปให้ครู</h2>
-      ${hardest && hardest.percent < 100 ? `<p>ข้อที่ตอบผิดมากที่สุดคือข้อ ${asked.indexOf(hardest) + 1} <strong>${escape(hardest.item.title)}</strong> ตอบถูก ${hardest.percent}%</p>` : ''}
-      <p>ตอบถูกทุกข้อ ${perfect.length} คน${perfect.length ? ' ได้แก่ ' + names(perfect) : ''}</p>
-      <p>ควรช่วยเพิ่ม ${help.length} คน${help.length ? ' ได้แก่ ' + names(help) : ''} <span class="muted">(ตอบถูกต่ำกว่า ${ideaHelpBelow}% ในครั้งนี้ ควรดูผลครั้งอื่นประกอบ)</span></p></section>
-    ${topics.length ? `<section class="panel stack"><h2>ทักษะที่เข้าใจและยังไม่เข้าใจ</h2><ul class="analysis-topics">${topics.map(topic => {
-      const level = topic.percent >= 80 ? 'strong' : topic.percent >= 60 ? 'growing' : 'practice';
-      return `<li class="is-${level}"><div><strong>${escape(topic.name)}</strong><span class="analysis-tag">${topicLevels[level].label}</span></div><div class="analysis-bar"><span style="width:${topic.percent}%"></span></div><small>ตอบถูก ${topic.right} จาก ${topic.total} คำตอบ (${topic.percent}%)</small></li>`;
-    }).join('')}</ul></section>` : ''}
-    <section class="panel stack"><h2>รายข้อ</h2>${asked.map((question, n) => `<article class="idea-question"><h3>${n + 1}. ${escape(question.item.title)}</h3>
-      <p class="muted">${ideaKinds[question.item.kind]} · ${ideaLevels[question.item.level]} · ตอบ ${question.sent} คน${question.percent === null ? '' : ` · ถูก ${question.right} คน (${question.percent}%)`} · เฉลี่ย ${secondsText(question.time)}</p>
-      ${question.counts ? ideaBars(question.item, question.counts, hasAnswer(question.item) ? question.item.correct : null) : `${ideaExplain(question.item, hasAnswer(question.item) ? {a: question.item.correct.a} : null)}<ul class="idea-texts">${question.texts.map(text => `<li>${escape(text)}</li>`).join('')}</ul>`}</article>`).join('') || '<p class="muted">ไม่ได้เปิดคำถามในครั้งนี้</p>'}</section>
-    <section class="panel stack"><h2>รายคน</h2><div class="roster-scroll" tabindex="0" role="region" aria-label="ผลรายคน"><table class="idea-table"><thead><tr><th scope="col">นักเรียน</th><th scope="col">คะแนน</th><th scope="col">ถูก</th><th scope="col">ส่ง</th><th scope="col">เวลาเฉลี่ย</th></tr></thead>
-      <tbody>${people.map(person => `<tr><th scope="row">${escape(person.name)}</th><td>${person.points}</td><td>${person.right} / ${person.scored}</td><td>${person.sent} / ${asked.length}</td><td>${secondsText(person.time)}</td></tr>`).join('')}</tbody></table></div></section></div>`;
 }
 function ideaSummary(data, id) {
   const run = data.runs[id];
@@ -637,35 +592,12 @@ function ideaSummary(data, id) {
       ${hasAnswer(item) ? `<div class="idea-why"><p><strong>คำตอบ</strong> ${escape(answerText(item, item.correct.a))}</p>${item.correct.why ? `<p class="prose">${escape(item.correct.why)}</p>` : ''}</div>` : ''}</article>`).join('')}</section>
     <div class="actions">${link('ดูผลวิเคราะห์ของฉัน', 'analytics')}${link('กลับหน้าหลัก', 'home', 'secondary')}</div></div></div>`;
 }
-// A PIN works for a session in one of the student's own rooms.
-async function joinIdea(pin) {
-  const run = Object.values(read().runs).find(record => isIdea(record) && !record.ended && record.live.pin === pin &&
-    session.rooms.includes(record.room) && read().rooms[record.room]?.active === record.id);
-  if (!run) return false;
-  selectRoom(run.room);
-  if (await studentSave(db => {db.runs[run.id].attendance[session.name] ||= {at: Date.now()};})) go('live');
-  return true;
-}
-async function ideaListCommand(name, key) {
-  if (name === 'ask' || name === 'keep') {ideaRemove = name === 'ask' ? key : ''; return render();}
-  if (name === 'remove') {
-    ideaRemove = '';
-    try {await ref('plans', key).delete(); message('ลบชุดกิจกรรมแล้ว');} catch {message('ลบไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง');}
-    return;
-  }
-  const next = uid();
-  if (await mutate(db => {
-    db.plans[next] = name === 'duplicate' ? {...structuredClone(db.plans[key]), title: (db.plans[key].title + ' (สำเนา)').slice(0, 120)} :
-      {title: '', chapter: 'Idea Live', room, live: {mode: 'solo', teams: 4}, slides: []};
-  })) go('edit/' + next);
-}
 document.addEventListener('click', event => {
   const control = event.target.closest('[data-idea]');
   if (!control || !session) return;
   const [name, value] = control.dataset.idea.split('/');
   if (control.closest('.idea-editor')) ideaEditor.command(name, value);
   else if (control.closest('.idea-host, .idea-student')) ideaLive.command(name, value);
-  else ideaListCommand(name, value);
 });
 for (const type of ['input', 'change']) document.addEventListener(type, event => {
   const input = event.target;

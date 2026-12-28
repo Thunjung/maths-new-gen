@@ -240,7 +240,7 @@ function signup() {
           <dl>
             <div><dt>ข้อมูลที่จัดเก็บ</dt><dd>รหัสนักเรียน ชื่อ ห้องเรียน <span class="keep">รหัสผ่าน</span> การเข้าเรียน <span class="keep">คำตอบ</span> คะแนน และ<span class="keep">เวลาเรียน</span></dd></div>
             <div><dt>วัตถุประสงค์</dt><dd>เพื่อทดสอบการใช้งานของระบบ และให้ครู<span class="keep">ติดตามการเรียน</span>ในเว็บไซต์ <span class="keep">ไม่ได้นำไปใช้ในงานวิจัย</span></dd></div>
-            <div><dt>ผู้ที่เข้าถึงข้อมูล</dt><dd>ครูผู้สอนและผู้ดูแลเว็บไซต์ ส่วนเพื่อนร่วมห้องจะเห็นชื่อและคะแนนเฉพาะเมื่อครูแสดงอันดับใน <span class="keep">Idea Live</span> ทั้งนี้ข้อมูลจัดเก็บใน<span class="keep">ระบบของ Google</span></dd></div>
+            <div><dt>ผู้ที่เข้าถึงข้อมูล</dt><dd>ครูผู้สอนและผู้ดูแลเว็บไซต์ ส่วนเพื่อนร่วมห้องจะเห็นชื่อและคะแนนเมื่อครูแสดงอันดับใน<span class="keep">สอนสด</span> และเห็นชื่อ <span class="keep">รูปโปรไฟล์</span> และสัดส่วนกิจกรรมที่ส่งของ <span class="keep">3 อันดับแรก</span>ใน <span class="keep">Top ห้อง</span> ทั้งนี้ข้อมูลจัดเก็บใน<span class="keep">ระบบของ Google</span></dd></div>
           </dl>
           <p>สามารถใช้ชื่อเล่นแทนชื่อจริงได้ และแจ้งครูผู้สอนเพื่อยกเลิกการใช้งานหรือขอลบข้อมูลได้ทุกเมื่อ</p>
           <label class="consent-tick"><input type="checkbox" name="consent" value="yes" required>
@@ -383,7 +383,7 @@ function teachWaiting(data) {
     <label>ห้องเรียน<select id="room-select">${roomOptions(data, room)}</select></label>
     <p>ห้องนี้ยังไม่มีคาบเปิดอยู่ เลือกคาบที่เตรียมไว้แล้วกด เปิดคาบ</p>
     ${open.map(([code, info]) => `<div class="row"><p>${escape(info.name)} กำลังเปิด <strong>${planName(data.runs[info.active].plan)}</strong></p>${button('ไปคุมคาบนี้', 'room/'+code)}</div>`).join('')}
-    <div class="actions">${link('เลือกคาบ', 'lessons')}${link('เลือกชุด Idea Live', 'idea', 'secondary')}</div></section>`;
+    <div class="actions">${link('เลือกคาบ', 'lessons')}</div></section>`;
 }
 function teach(data) {
   const run = currentRun(data);
@@ -480,14 +480,23 @@ function studentCurriculum() {
 
 // The teacher's browser saves this list on a finished lesson; students cannot read classmates' answers.
 function topThree(data) {
-  const latest = session.rooms.includes(room) ? Object.values(session.viewing ? classroom.raw().runs || {} : data.runs)
+  if (!session.rooms.includes(room)) return '<p class="muted">เข้าห้องเรียนก่อน แล้วอันดับของห้องจะขึ้นตรงนี้</p>';
+  const latest = Object.values(session.viewing ? classroom.raw().runs || {} : data.runs)
     .filter(run => run.room === room && run.ended && run.top)
-    .sort((a, b) => b.ended - a.ended)[0] : null;
+    .sort((a, b) => b.ended - a.ended)[0];
   if (!latest?.top.length) return '<p class="muted">อันดับจะแสดงเมื่อคุณครูจบคาบและมีเพื่อนส่งกิจกรรมแล้ว</p>';
-  return `<ol class="top-list">${latest.top.map(({uid, percent}, i) => `<li>
-    <span>อันดับ ${i + 1}</span>
-    <svg class="top-face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M14 16v2m12-2v2M12 24q8 8 16 0"/></svg>
-    ${uid === session.cloudUid ? '<span class="pill">คุณ</span>' : ''}<strong>${percent}%</strong></li>`).join('')}</ol>
+  const smile = '<svg class="top-face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M14 16v2m12-2v2M12 24q8 8 16 0"/></svg>';
+  return `<ol class="top-list">${latest.top.slice(0, 3).map(({uid, percent, name, photo}, i) => {
+    // Students see their own newest name and picture straight away; classmates' come with the saved ranking.
+    const own = !session.viewing && uid === session.cloudUid ? readProfile() : null;
+    const shown = own ? own.displayName || session.name.replace(/ \([A-Z0-9._-]+\)$/, '') : name;
+    const picture = own ? own.photo : photo;
+    return `<li>
+    <span class="top-rank">อันดับ ${i + 1}</span>
+    ${picture ? profileAvatar({photo: picture}, shown || '') : smile}
+    ${shown ? `<span class="top-name">${escape(shown)}</span>` : ''}
+    ${own ? '<span class="pill">คุณ</span>' : ''}<strong>${percent}%</strong></li>`;
+  }).join('')}</ol>
     <p class="muted">สัดส่วนกิจกรรมที่ส่ง นับถึงคาบล่าสุดที่จบ</p>`;
 }
 
@@ -500,7 +509,7 @@ function studentRoom(data) {
       ${run ? `<strong>${planName(run.plan)}</strong>` : ''}</div>
     ${Object.keys(classrooms).length ? `<label>ห้องที่เข้าร่วม<select id="room-select">${roomOptions({rooms: classrooms}, room)}</select></label>` : ''}
     ${classroom.links(session.cloudUid).filter(m=>!m.approved).map(m=>`<p class="pill">ติดต่อครูเพื่อเปิดสิทธิ์ · ${escape(m.room)}</p>`).join('')}
-    <form data-form="join"><label>รหัสห้องเรียน หรือรหัส Idea Live 6 หลัก<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
+    <form data-form="join"><label>รหัสห้องเรียน<input name="code" placeholder="กรอกรหัสจากครู" maxlength="12" required></label><button>เข้าห้อง</button></form>
     ${link('กลับหน้าหลัก', 'home', 'secondary')}</section>${artCard('good')}</div>`;
 }
 
@@ -586,6 +595,31 @@ function studentWork(data) {
     <div class="stack">${chapterExercises()}</div></div>`;
 }
 
+// Units opened from any page of the site, newest first. Kept in this browser apart for each account, like the exercise progress.
+const openedKey = () => 'mng-opened-' + session.cloudUid;
+function openedUnits() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(openedKey()));
+    return Array.isArray(saved) ? saved.filter(key => topicInfo(key)) : [];
+  } catch { return []; }
+}
+document.addEventListener('click', event => {
+  const href = session?.role === 'student' && event.target.closest?.('a[href^="lessons/"]')?.getAttribute('href');
+  const unit = href && termUnits().find(key => 'lessons/' + topicInfo(key).file === href);
+  if (!unit) return;
+  try { localStorage.setItem(openedKey(), JSON.stringify([unit, ...openedUnits().filter(key => key !== unit)].slice(0, 3))); } catch {}
+});
+function latestUnits() {
+  const [latest, ...before] = openedUnits();
+  if (!latest) return `<p class="muted">กดเรียนหน่วยไหน หน่วยนั้นจะขึ้นที่นี่</p><div class="actions">${link('เลือกบทเรียน', 'home/lessons/1-2')}</div>`;
+  const done = key => classroom.profile().finished?.[key] ? '<span class="unit-done">✓ เรียนจบแล้ว</span>' : '';
+  const info = topicInfo(latest);
+  return `<div class="dash-latest"><div><small>บทที่ ${info.chapter} ${escape(curriculum[info.chapter - 1].title)}</small>
+      <strong>${topicNumber(latest)} ${escape(info.name)}</strong>${done(latest)}</div>
+      <a class="button" href="lessons/${info.file}">${done(latest) ? 'ทบทวน' : 'เรียนต่อ'}</a></div>
+    ${before.length ? `<h3>เปิดก่อนหน้านี้</h3><ul>${before.map(key => `<li><a href="lessons/${topicInfo(key).file}">${topicNumber(key)} ${escape(topicInfo(key).name)}</a>${done(key)}</li>`).join('')}</ul>` : ''}`;
+}
+
 function studentHome(data) {
   const classrooms = Object.fromEntries(session.rooms.filter(code => Object.hasOwn(data.rooms, code))
     .map(code => [code, data.rooms[code]]));
@@ -639,14 +673,15 @@ function studentHome(data) {
       </section>
       <section class="dash-card dash-recent">
         <h2>${dashboardIcon('book')}บทเรียนล่าสุด</h2>
-        ${recent.length ? `<ul>${recent.map(([id, record]) => {
+        ${latestUnits()}
+        ${recent.length ? `<h3>คาบที่เรียนจบแล้ว</h3><ul>${recent.map(([id, record]) => {
           const indexes = record.plan.slides.flatMap((item, index) => canAnswer(item) ? [index] : []);
           const done = indexes.filter(index => Object.hasOwn(record.answers[index] || {}, session.name)).length;
           const value = indexes.length ? Math.round(100 * done / indexes.length) : 0;
           return `<li><a href="#summary/${id}">${planName(record.plan)}</a>${indexes.length ?
             `<progress max="100" value="${value}" aria-label="สัดส่วนกิจกรรมที่ส่ง"></progress><strong>${value}%</strong>` :
             '<small>ไม่มีกิจกรรมให้ส่ง</small>'}</li>`;
-        }).join('')}</ul>` : '<p class="muted">คาบที่เรียนจบจะแสดงที่นี่</p>'}
+        }).join('')}</ul>` : ''}
       </section>
       <section class="dash-card dash-top">
         <h2>${dashboardIcon('trophy')}Top ห้อง</h2>
@@ -868,7 +903,7 @@ async function render() {
     return;
   }
   const teacher = session.role === 'teacher';
-  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',idea:'Idea Live',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
+  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',teach:'คุมคาบ',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
   const displayName = profile.displayName || (teacher ? session.name : session.name.replace(/ \([A-Z0-9._-]+\)$/, ''));
   const profileLabel = `${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span>`;
@@ -897,7 +932,7 @@ async function render() {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
-  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),idea:()=>ideaHome(data,id,index),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
+  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>reports(data)} :
     {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : id === 'work' ? studentWork(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:studentResources,
@@ -1150,8 +1185,7 @@ app.addEventListener('submit',async event=>{
     return;
   }
   if (kind==='join' && session.role==='student') {
-    if (/^\d{6}$/.test(code) && await joinIdea(code)) return;
-    if (!Object.hasOwn(read().rooms,code)) {message(/^\d{6}$/.test(code)?'ไม่พบกิจกรรมนี้ ตรวจรหัสอีกครั้ง และดูว่าเข้าห้องเรียนของครูแล้วหรือยัง':'ไม่พบรหัสห้องเรียนนี้ ตรวจรหัสกับคุณครูอีกครั้ง');return;}
+    if (!Object.hasOwn(read().rooms,code)) {message('ไม่พบรหัสห้องเรียนนี้ ตรวจรหัสกับคุณครูอีกครั้ง');return;}
     try {
       const joined = await classroom.join(code);
       if (joined) selectRoom(code);

@@ -278,6 +278,25 @@ const classroom=(()=>{
     const {attendance,answers,reviews,grades,...lesson}=r;
     return structuredClone(lesson);
   }
+  // Classmates cannot open each other's records, so the ranking carries a name and a small copy of the picture.
+  async function smallPhoto(photo) {
+    if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo||'')) return '';
+    try {
+      const image=new Image();
+      image.src=photo;await image.decode();
+      const canvas=document.createElement('canvas');
+      canvas.width=canvas.height=64;
+      canvas.getContext('2d').drawImage(image,0,0,64,64);
+      const small=canvas.toDataURL('image/jpeg',.75);
+      return small.length<6000?small:'';
+    } catch {return '';}
+  }
+  async function topPerson({uid,count},total) {
+    // Where the database rules keep profiles closed to the teacher, the sign-up name is used without a picture.
+    const own=await ref('profiles',uid).get().then(doc=>doc.data()||{}).catch(()=>({}));
+    return {uid,percent:Math.round(100*count/total),
+      name:String(own.displayName||rows.students?.[uid]?.fullName||'').trim().slice(0,60),photo:await smallPhoto(own.photo)};
+  }
   // Save the room's top three on its newest finished lesson, where approved members may read it.
   async function publishTop(r,latestAnswers) {
     const lessons=[...Object.values(state.runs).filter(x=>x.room===r.room && x.ended && x.id!==r.id),r];
@@ -291,10 +310,19 @@ const classroom=(()=>{
       entry.count++;entry.last=Math.max(entry.last,a.history[0].at);
     }
     // Equal shares are ordered by who finished sending first.
-    const top=Object.values(sent).sort((a,b)=>b.count-a.count || a.last-b.last).slice(0,3)
-      .map(({uid,count})=>({uid,percent:Math.round(100*count/total)}));
+    const order=Object.values(sent).sort((a,b)=>b.count-a.count || a.last-b.last).slice(0,3);
+    const top=await Promise.all(order.map(entry=>topPerson(entry,total)));
     const newest=lessons.reduce((a,b)=>b.ended>a.ended?b:a);
-    await ref('runs',newest.id).update({top});
+    // One saved lesson holds 1 MB at most. When it is nearly full, pictures are left out from the last place up.
+    const bytes=value=>new Blob([JSON.stringify(value)]).size;
+    let spare=980000-bytes({...runFields(newest),top:top.map(entry=>({...entry,photo:''}))});
+    for (const entry of top) if ((spare-=entry.photo.length)<0) entry.photo='';
+    const batch=mngDB.batch();
+    batch.update(ref('runs',newest.id),{top});
+    // Only the newest ranking is shown, so names and pictures do not stay behind on earlier lessons.
+    for (const x of lessons) if (x.id!==newest.id && x.top?.some(entry=>entry.name || entry.photo))
+      batch.update(ref('runs',x.id),{top:x.top.map(({uid,percent})=>({uid,percent}))});
+    await batch.commit();
   }
   async function publishScores(r) {
     // Read again after the close commits to include answers arriving at the deadline.

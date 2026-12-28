@@ -32,6 +32,8 @@ service cloud.firestore {
     }
     match /profiles/{uid} {
       allow read, write: if self(uid) && (teacher() || student());
+      // The teacher's page copies the name and picture of the room's top three into the ranking.
+      allow get: if teacher();
     }
     match /rooms/{code} {
       allow read: if true;
