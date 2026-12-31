@@ -752,9 +752,6 @@ const team = [
   ['ครูกี้', 'นางสาวธัญชนก นาคสุวรรณ', '66104621'], ['ครูนาวี', 'นายพัชรพล จิตต์ประไพย', '66107731']
 ];
 function studentAbout() {
-  const units = curriculum.reduce((sum, chapter) => sum + chapter.units.length, 0);
-  const tile = (style, icon, name, text, hash) => `<li><a class="lab-tile ${style}" href="#${hash}"><span class="lab-icon" aria-hidden="true">${icon}</span>
-    <span><strong>${name}</strong><small>${text}</small></span></a></li>`;
   return `<div class="about-page">
     <header class="about-hero">
       <p class="about-eyebrow">ABOUT US</p>
@@ -771,15 +768,7 @@ function studentAbout() {
     <section class="panel about-advisor">
       <div><h2>อาจารย์ที่ปรึกษา<span class="keep">นวัตกรรมการศึกษา</span></h2><p>ผู้ให้คำแนะนำด้านเนื้อหาและการพัฒนานวัตกรรม</p></div>
       <div class="about-person"><span class="about-dot" aria-hidden="true">🎓</span><div><strong>อาจารย์ ดร.ณัฐ <span class="keep">ธนนิมิตร</span></strong><p>อาจารย์ที่ปรึกษานวัตกรรมการศึกษา</p><p>มหาวิทยาลัยวลัยลักษณ์</p></div></div>
-    </section>
-    <section class="panel about-more"><h2>ในเว็บนี้มีอะไรบ้าง</h2><p>นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</p><ul>
-      ${tile('game-equations', '📖', 'บทเรียน', `${curriculum.length} บท ${units} หน่วย`, 'home/lessons')}
-      ${tile('game-ratios', '✏️', 'แบบฝึกทักษะ', 'ฝึกหน่วยละ 10 ข้อ', 'home/work')}
-      ${tile('game-stats', '✅', 'แบบทดสอบ', 'บทละ 20 ข้อ', 'home/tests')}
-      ${tile('game-graphs', '🎮', 'เกมคณิตศาสตร์', 'เกมและห้องทดลอง', 'games')}
-      ${tile('game-equations', '📊', 'วิเคราะห์ผู้เรียน', 'ดูจุดแข็งและเรื่องที่ควรฝึก', 'analytics')}
-      ${tile('game-ratios', '🎬', 'สื่อเพิ่มเติม', 'คลิปและเว็บความรู้', 'resources')}
-    </ul></section></div>`;
+    </section></div>`;
 }
 function studentGames() {
   return tabBanner('games', 'เกมคณิตศาสตร์', 'เลือกเกมหรือห้องทดลอง คาดการณ์ ปรับค่า แล้วดูว่าเกิดอะไรขึ้น') +

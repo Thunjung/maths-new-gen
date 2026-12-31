@@ -144,7 +144,6 @@ body:not(.entrance) #app :is(input:not([type=radio], [type=checkbox], [type=rang
 .about-page .about-advisor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 1.4rem; }
 .about-person .about-dot { width: 4rem; height: 4rem; font-size: 1.8rem; }
 .about-person p + p { margin-top: 0; }
-.about-more ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0 0; padding: 0; list-style: none; }
 
 /* Idea Live on a computer uses the width; phones keep one column. */
 .idea-student { max-width: 72rem; }
@@ -165,7 +164,6 @@ body:not(.entrance) #app :is(input:not([type=radio], [type=checkbox], [type=rang
   .records > .panel:last-child:nth-child(n) { grid-column: auto; }
   .art-card { min-height: 0; }
   .art-card img { width: min(62%, 15rem); }
-  .about-more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 39rem) {
   body:not(.entrance) :is(.page-title, .analysis-banner) {
@@ -187,8 +185,6 @@ body:not(.entrance) #app :is(input:not([type=radio], [type=checkbox], [type=rang
   .about-team ol { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .about-person { padding: .9rem; }
   .about-person .about-dot { width: 3.2rem; height: 3.2rem; font-size: 1.5rem; }
-  .about-more ul { gap: .6rem; }
-  .about-more .lab-tile { flex-direction: column; align-items: flex-start; }
   .room-panel form { grid-template-columns: minmax(0, 1fr); }
   .room-panel form button { width: 100%; }
 }
