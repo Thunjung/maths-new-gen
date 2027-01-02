@@ -60,6 +60,7 @@ window.MNGFollow=pick=>{
     if (!view || !want) return;
     const now=want.slide+'/'+want.step;
     if (now!==placed) {placed=now;slides().go(want.slide,want.step);}
+    MNGCover.put(holder,want.unit,want.cover,view);
   }
   let changed=()=>{};
   function hide() {holder.hidden=true;holder.replaceChildren();view=null;unit='';placed='';}

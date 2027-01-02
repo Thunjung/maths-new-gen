@@ -129,7 +129,8 @@
     const said=pick=>type==='num'?MNGLive.pickText(pick)+unitText:type==='sort'?'':`${letters[pick]} (${thai[pick]})`;
     const mine=!answer || type==='sort'?'':type==='num'?`<p class="phone-said">${said(answer.pick)}</p>`
       :`<p class="phone-pick c${answer.pick}">${letters[answer.pick]}<small>${thai[answer.pick]}</small></p>`;
-    if (following && (!q || (q.state==='shown' && place && q.key!==`${place.unit}_s${place.slide+1}`))) html='<p>ดูสไลด์ไปพร้อมคุณครู คำถามจะขึ้นตรงนี้เอง</p>';
+    if (following && place?.cover==='end' && (!q || q.state==='shown')) html='<h1>จบบทเรียนแล้ว</h1><p>วันนี้เก่งมาก รอคุณครูจบคาบ</p>';
+    else if (following && (!q || (q.state==='shown' && place && (place.cover || q.key!==`${place.unit}_s${place.slide+1}`)))) html='<p>ดูสไลด์ไปพร้อมคุณครู คำถามจะขึ้นตรงนี้เอง</p>';
     else if (!q) html='<div class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></div><h1>รอครูเริ่มคำถาม…</h1><p>เช็คอินแล้ว มองจอคุณครูได้เลย</p>';
     else if (open && !answer && type==='num') {cls='phone-play phone-type';html=`<h1>พิมพ์คำตอบ</h1><form data-number>
       <button type="button" data-minus aria-label="ใส่หรือลบเครื่องหมายลบ">−</button><input name="number" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="คำตอบเป็นตัวเลข">${unitText?`<span>${unitText}</span>`:''}<button>ส่ง</button></form>${status()}`;}

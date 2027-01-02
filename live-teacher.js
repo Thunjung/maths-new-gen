@@ -29,8 +29,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
 
   /* ---------- questions already in the lesson ---------- */
   const questionAt=i=>MNGLive.questionAt(slides,unit,i);
-  const here=()=>{const q=questionAt(slides.S.cur);return q?.el && !q.el.closest('.hide')?q:null;};
-  const nextQuestion=()=>slides.SL.findIndex((_,i)=>i>slides.S.cur && questionAt(i));
+  // On the opening and closing page (live-cover.js) the slide underneath does not count.
+  const here=()=>{if (MNGCover.now) return null;const q=questionAt(slides.S.cur);return q?.el && !q.el.closest('.hide')?q:null;};
+  const nextQuestion=()=>slides.SL.findIndex((_,i)=>(i>slides.S.cur || (MNGCover.now==='open' && i===slides.S.cur)) && questionAt(i));
   const byKey=key=>key?.startsWith(unit+'_s')?questionAt(Number(key.slice(unit.length+2))-1):null;
   const scored=results=>Object.values(results||{}).filter(r=>!Object.values(r).some(x=>x.guess)).length;
   const count=o=>Object.keys(o||{}).length;
@@ -41,7 +42,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const auto=()=>localStorage.getItem(autoKey)!=='off';
   let told='', soonKey='', soonOpen, soonDrop;
   function tellPage() {
-    const page={unit,slide:slides.S.cur,step:slides.S.all?99:slides.S.step}, text=JSON.stringify(page);
+    const page={unit,slide:slides.S.cur,step:slides.S.all?99:slides.S.step,cover:MNGCover.now||null}, text=JSON.stringify(page);
     if (text===told) return;
     told=text;room.child('meta/page').set(page).catch(e=>{console.warn('MNGLive',e);told='';});
   }
@@ -67,7 +68,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     }
     // Left the question before anyone answered: close it again without a result.
     clearTimeout(soonDrop);
-    const left=()=>auto() && live?.q && live.q.state!=='shown' && byKey(live.q.key) && byKey(live.q.key).slide!==slides.S.cur && !count(live.answers?.[live.q.key]);
+    const left=()=>auto() && live?.q && live.q.state!=='shown' && byKey(live.q.key) && (MNGCover.now || byKey(live.q.key).slide!==slides.S.cur) && !count(live.answers?.[live.q.key]);
     if (left()) soonDrop=setTimeout(()=>{if (left()) room.child('q').remove().catch(e=>console.warn('MNGLive',e));},1000);
   }
 
@@ -115,7 +116,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       if (full!==!!fullAt) {fullAt=full?Date.now():0;drawStrip();}
     }
     // Wait while the teacher is on another slide or has a window open: showing the answer would pull them away.
-    if (!fullAt || Date.now()-fullAt<pause || busy || box.open || byKey(q.key)?.slide!==slides.S.cur) return;
+    if (!fullAt || Date.now()-fullAt<pause || busy || box.open || MNGCover.now || byKey(q.key)?.slide!==slides.S.cur) return;
     triedReveal=id; // once only: if it fails, the teacher has the button
     act('reveal');
   }
@@ -217,6 +218,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const {key}=live.q;
     let q=byKey(key);
     if (!q) return room.child('q').remove(); // a question left open in another unit
+    MNGCover.hide();
     if (slides.deck || slides.S.cur!==q.slide) {slides.go(q.slide,99);q=byKey(key);}
     // Close first. Once Firebase accepts this no answer can come in, so the order below is final.
     const shut=await room.child('q/state').transaction(s=>s==='open' || s==='closed'?'closed':undefined);
@@ -272,8 +274,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
       buttons=`<button type="button" data-live="answer">ดูผลข้อนี้</button><button type="button" data-live="redo" ${busy?'disabled':''}>เปิดรับใหม่</button>`;
     } else if (q) {text=soonKey===q.key?'กำลังเปิดให้ตอบ…':'คำถามข้อนี้พร้อมแล้ว';if (timeFor(q.key)) text+=` · ${timeName(timeFor(q.key))}`;buttons=main('open','เปิดรับคำตอบ');}
     else {
-      const hidden=questionAt(slides.S.cur);
-      text=hidden?slides.deck?'กดปุ่มในสไลด์ก่อน แล้วคำถามจะขึ้น':'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':'สไลด์นี้ไม่มีคำถาม';
+      const hidden=!MNGCover.now && questionAt(slides.S.cur);
+      text=hidden?slides.deck?'กดปุ่มในสไลด์ก่อน แล้วคำถามจะขึ้น':'กด “ไปต่อ” จนคำถามขึ้น แล้วจึงเปิดรับคำตอบได้':MNGCover.now==='open'?'หน้าเปิดบทเรียน พร้อมแล้วกด “ไปต่อ”':MNGCover.now==='end'?'จบบทเรียนแล้ว':'สไลด์นี้ไม่มีคำถาม';
+      if (MNGCover.now==='end') buttons='<button type="button" class="live-main" data-live="end-ask">จบคาบนี้</button>';
       if (!hidden && nextQuestion()>0) buttons='<button type="button" data-live="next">ไปคำถามถัดไป</button>';
     }
     strip.innerHTML=`<button type="button" class="live-code" data-live="lobby"><b>${code.slice(0,3)} ${code.slice(3)}</b><span>${className()?escape(className())+' · ':''}พร้อม ${ready()[0]} คน</span></button>
@@ -455,6 +458,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   new MutationObserver(draw).observe(document.querySelector(slides.deck?'#main':'#frame'),{childList:true,subtree:true});
   new MutationObserver(draw).observe(document.querySelector('#counter'),{childList:true});
 
+  // Not for the teacher's look at the student view (มุมมองนักเรียน).
+  if (!sessionStorage.getItem('mng-student-view')) MNGCover.teach(slides,unit);
   MNGLive.classes().then(list=>{classes=list;draw();}).catch(e=>console.warn('MNGLive',e));
   // Back from a refresh, or on to the next unit: the same room goes on.
   const kept=localStorage.getItem(roomKey);
@@ -462,6 +467,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     db=await MNGLive.open();
     if (MNGLive.running((await db.ref(`live/${kept}/meta`).get()).val())) {
       await follow(kept);
+      if (live?.q && live.q.state!=='shown' && byKey(live.q.key)?.slide===slides.S.cur) MNGCover.hide(); // refreshed in the middle of a question
       const next=MNGLive.chosenClass();
       if (next && live?.meta?.room && next.code!==live.meta.room) show('other');
     }
