@@ -115,6 +115,7 @@ const classroom=(()=>{
     if (session.viewing && !['rooms','runs'].includes(kind)) return;
     const page=route()[0];
     if (ideaLive.refresh(page,before)) return;
+    if (page==='draw' && nameDraw.refresh()) return;
     if (page==='new' && kind!=='rooms') return;
     if (['edit','preview'].includes(page) && kind!=='plans') return;
     if (page==='edit' && app.querySelector('[data-form="plan"]')) return;

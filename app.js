@@ -928,7 +928,7 @@ async function render() {
   }
   const teacher = session.role === 'teacher';
   // คุมคาบ has no menu item: it opens by itself with a lesson, and คาบและห้องเรียน has the way back while one is open.
-  const navItems = {home:'รายชื่อนักเรียน',overview:'ภาพรวมการเรียน',lessons:'คาบและห้องเรียน',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
+  const navItems = {home:'รายชื่อนักเรียน',overview:'ภาพรวมการเรียน',lessons:'คาบและห้องเรียน',draw:'สุ่มชื่อนักเรียน',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
   const displayName = profile.displayName || (teacher ? session.name : withoutCode(session.name));
   const profileLabel = `${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span>`;
@@ -950,7 +950,7 @@ async function render() {
   const here = teacher ? (liveOnly ? 'สอนสด' : page === 'teach' ? 'คุมคาบ' : navItems[page]) : studentMenu.find(([href]) => href === activeRoute)?.[2];
   const menuToggle = `<button type="button" class="menu-toggle secondary" data-action="menu" aria-expanded="${nav.classList.contains('is-open')}"><span aria-hidden="true">☰</span> เมนู${here ? ' · ' + here : ''}</button>`;
   nav.innerHTML = teacher
-    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${'#'+key===activeRoute?'aria-current="page"':''}>${label}</a>${key==='lessons'?`<a href="teach.html" ${liveOnly?'aria-current="page"':''}>สอนสด</a>`:''}`).join('') +
+    ? profileLink + menuToggle + button('มุมมองนักเรียน','view','secondary view-open') + Object.entries(navItems).map(([key,label])=>`<a href="#${key}" ${key==='draw'?'class="nd-nav" ':''}${'#'+key===activeRoute?'aria-current="page"':''}>${label}${key==='draw'?nameDraw.icon:''}</a>${key==='lessons'?`<a href="teach.html" ${liveOnly?'aria-current="page"':''}>สอนสด</a>`:''}`).join('') +
       logout
     : `<span class="student-menu-title">นวัตกรรมการเรียนรู้คณิตศาสตร์เชิงโต้ตอบสำหรับนักเรียนระดับมัธยมศึกษาตอนต้น</span>
       <div class="student-menu-links">${menuToggle}${studentMenu.map(([href, icon, label]) => `<a href="${href}" ${href===activeRoute?'aria-current="page"':''}><span aria-hidden="true">${icon}</span> ${label}</a>`).join('')}</div>
@@ -959,7 +959,7 @@ async function render() {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
-  const views = teacher ? {home:()=>teacherRoster(data),overview:()=>MNGOverview.page(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>id==='live' ? liveReports(data) : reports(data)} :
+  const views = teacher ? {home:()=>teacherRoster(data),overview:()=>MNGOverview.page(data),lessons:()=>teacherHome(data),draw:nameDraw.page,edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>id==='live' ? liveReports(data) : reports(data)} :
     {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : id === 'work' ? studentWork(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:studentResources,
@@ -979,7 +979,7 @@ async function render() {
   const backToWork = !teacher && page === 'home' && id === 'work' && curriculum[index - 1] && app.hasAttribute('data-view-enter');
   if (backToWork) sessionStorage.setItem(chapterKey, index - 1);
   app.innerHTML = (Object.hasOwn(views,page) ? views[page] : views.home)();
-  ideaPages.fill(app);ideaLive.mount();ideaEditor.mount();sendProgress();
+  ideaPages.fill(app);nameDraw.mount();ideaLive.mount();ideaEditor.mount();sendProgress();
   if (!teacher && page === 'home' && index === '1-2' && app.hasAttribute('data-view-enter') && Number(sessionStorage.getItem(chapterKey))) {
     app.querySelector('.curriculum-chapter[open]')?.scrollIntoView({block:'start'});
   }
