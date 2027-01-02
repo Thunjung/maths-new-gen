@@ -219,5 +219,13 @@ window.MNGBackup=(()=>{
   }
   if (inLesson) startLesson();
   else document.addEventListener('click',event=>{if (event.target.closest('[data-backup-now]')) copyAll(true);});
-  return {answer,result,screen,signedIn,signedOut,changed,panel};
+  // Reads a summary back from the sheet. The Apps Script answers the verified teacher account only.
+  async function ask(what) {
+    if (!address || user?.email!==teacherMail) throw Error('teacher only');
+    const reply=await fetch(address,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:await user.getIdToken(),ask:what})});
+    const result=await reply.json();
+    if (!result.ok) throw Error(result.error||'unknown');
+    return result;
+  }
+  return {answer,result,screen,signedIn,signedOut,changed,panel,ask};
 })();

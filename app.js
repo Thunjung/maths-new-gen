@@ -928,7 +928,7 @@ async function render() {
   }
   const teacher = session.role === 'teacher';
   // คุมคาบ has no menu item: it opens by itself with a lesson, and คาบและห้องเรียน has the way back while one is open.
-  const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
+  const navItems = {home:'รายชื่อนักเรียน',overview:'ภาพรวมการเรียน',lessons:'คาบและห้องเรียน',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
   const displayName = profile.displayName || (teacher ? session.name : withoutCode(session.name));
   const profileLabel = `${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span>`;
@@ -959,7 +959,7 @@ async function render() {
     app.innerHTML = profileView(profile, displayName);
     return;
   }
-  const views = teacher ? {home:()=>teacherRoster(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>id==='live' ? liveReports(data) : reports(data)} :
+  const views = teacher ? {home:()=>teacherRoster(data),overview:()=>MNGOverview.page(data),lessons:()=>teacherHome(data),edit:()=>ideaEditor.view(data,id)||editor(data,id),preview:()=>preview(data,id,Number(index)||0),care:()=>teacherCare(data),teach:()=>ideaLive.teach()||teach(data),review:()=>reviews(data),analytics:()=>teacherAnalysis(data,id),reports:()=>id==='live' ? liveReports(data) : reports(data)} :
     {home:()=>id === 'lessons' ? (index === '1-2' ? studentCurriculum() : studentGradePicker()) : id === 'room' ? studentRoom(data) : id === 'tests' ? studentTests(data) : id === 'work' ? studentWork(data) : studentHome(data),live:()=>ideaLive.student()||studentLive(data),summary:()=>ideaSummary(data,id)||summary(data,id),progress:()=>studentProgress(data),revise:()=>revise(data,id,Number(index)),
       games:studentGames, tasks:()=>studentRecords(data), analytics:()=>studentAnalysis(data),
       resources:studentResources,

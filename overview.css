@@ -1,0 +1,48 @@
+/* ภาพรวมการเรียน: numbers from the backup Google Sheet as pastel tiles and one card per student. */
+.over-page ul { margin: 0; padding: 0; list-style: none; }
+.over-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.over-tile { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.2rem; border-radius: 1.2rem; color: #2f1d5c; line-height: 1.35; }
+.over-tile > div { min-width: 0; }
+.over-tile span { display: block; font-weight: 700; }
+.over-tile strong { font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.over-tile.is-lilac { background: #eee5ff; } .over-tile.is-mint { background: #dcf7ec; }
+.over-tile.is-lemon { background: #fff3c4; } .over-tile.is-pink { background: #ffe5ef; }
+.over-friend { flex: none; width: 4.4rem; height: 4.4rem; }
+.over-tools { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.over-tools label { min-width: min(100%, 15rem); }
+.over-chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.over-chip { display: inline-flex; align-items: center; gap: .45rem; }
+.over-chip .over-face { width: 1.7rem; height: 1.7rem; }
+.over-chip[data-overview][aria-pressed="true"] { background: var(--mng-accent); color: #fff; }
+.over-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.over-card { --tone: #f3f1f6; --deep: #57477a; display: grid; align-content: start; gap: .75rem; padding: 1.1rem; border: 2px solid var(--tone); border-radius: 1.2rem; background: linear-gradient(var(--tone) 5.2rem, #fff 5.2rem); }
+.is-help { --tone: #ffedc2; --deep: #704a00; } .is-away { --tone: #ffe0ea; --deep: #8c1f4b; }
+.is-good { --tone: #d9f5e6; --deep: #14583a; }
+.over-who { display: flex; align-items: center; gap: .8rem; min-height: 3.6rem; }
+.over-who > div { min-width: 0; }
+.over-who h3 { display: -webkit-box; overflow: hidden; margin: 0; font-size: 1.15rem; line-height: 1.4; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.over-who h3 a { color: #2f1d5c; }
+.over-who h3 a:hover { text-decoration: underline; }
+.over-who p { overflow: hidden; margin: 0; color: #57477a; font-size: .9rem; text-overflow: ellipsis; white-space: nowrap; }
+.over-face { flex: none; width: 3.4rem; height: 3.4rem; fill: none; stroke-linecap: round; }
+.over-face > circle { fill: #fff; stroke: #2f1d5c; stroke-width: 3; }
+.over-face > path { stroke: #2f1d5c; stroke-width: 3; }
+.over-eyes { fill: #2f1d5c; } .over-cheeks { fill: #ff7fa8; opacity: .65; }
+.over-advice { justify-self: start; margin: .2rem 0 0; padding: .2rem .8rem; border-radius: 99rem; background: var(--tone); color: var(--deep); font-weight: 700; }
+.over-right { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .3rem; }
+.over-bar { grid-column: 1 / -1; height: .8rem; border-radius: 1rem; background: #eee9f6; overflow: hidden; }
+.over-bar i { display: block; height: 100%; border-radius: inherit; background: #8f6bdc; }
+.over-card dl { display: grid; gap: .25rem; margin: 0; font-size: .95rem; }
+.over-card dl div { display: flex; justify-content: space-between; gap: .8rem; }
+.over-card dt { color: #57477a; } .over-card dd { margin: 0; font-weight: 700; text-align: end; }
+.over-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
+.over-foot p { margin: 0; }
+.over-empty .actions { justify-content: center; }
+.over-empty .over-friend { width: 7rem; height: 7rem; }
+@media (max-width: 75rem) { .over-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 39rem) {
+  .over-tiles { gap: .7rem; }
+  .over-tile { display: grid; gap: .3rem; padding: .9rem; font-size: .95rem; }
+  .over-friend { width: 3.2rem; height: 3.2rem; }
+  .over-foot .actions > * { flex: 1 1 auto; text-align: center; }
+}
