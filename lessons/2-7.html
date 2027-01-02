@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ร้อยละ ม.1</title>
-<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 เรื่องร้อยละ ผู้เรียนระบายตาราง 100 ช่อง แปลงเศษส่วน ทศนิยม ร้อยละ ใช้แถบร้อยละหาส่วน ร้อยละ และทั้งหมด สำรวจห้องจริง ทำกิจกรรมและแบบทดสอบ Interactive Thai maths lesson on percentages with a 100-square grid.">
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 เรื่องร้อยละ ผู้เรียนระบายตาราง 100 ช่อง แปลงเศษส่วน ทศนิยม ร้อยละ ใช้แถบร้อยละหาส่วน ร้อยละ และทั้งหมด สำรวจห้องจริง ทำกิจกรรม Interactive Thai maths lesson on percentages with a 100-square grid.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#0f2350;--aqua:#12b5ea;--sky:#d9f4ff;--sun:#ffd028;--pink:#f0307c;--paper:#fff;--line:#b9d9ea;--ok:#0a7d4b;--okbg:#d8f8e6;--no:#b3261e;--nobg:#ffe5e0;
@@ -99,7 +99,7 @@ input:not([type=range]){font:inherit;width:100%;min-height:46px;border:2px solid
 .hero .go{font-size:1.35rem;min-height:64px;padding:.6rem 2rem;border-color:var(--ink);background:var(--ink)}
 .hero .go:hover:not(:disabled){background:#22408a}
 .tagm{display:inline-block;background:var(--sun);border-radius:10px;padding:.1rem .7rem;font-weight:700;margin-bottom:.5rem}
-.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
 .menu button{border:0;text-align:left;padding:.7rem .9rem;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
 .menu small{font-family:Sarabun,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;font-size:.86rem}
 .menu button:nth-child(1){background:var(--sun)}.menu button:nth-child(2){background:#7fe3ff}.menu button:nth-child(3){background:#ff9dc2}.menu button:nth-child(4){background:#a9f0c6}.menu button:nth-child(5){background:#d3c1ff}
@@ -109,7 +109,7 @@ a{color:#004f9f}
 @media(max-width:820px){
  .two,.two:has(.pair2),.hero{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:1rem;gap:.6rem}.hero .go{width:100%}
- .menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu button:first-child{grid-column:1/-1;min-height:70px}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pair2{grid-template-columns:118px minmax(0,1fr)}
  .pair2 .cy text{font-size:25px}
  .pair2:has(.gr){grid-template-columns:84px minmax(0,1fr);gap:.2rem}
@@ -363,10 +363,9 @@ const steps=[
  el.innerHTML=two(`<p class="story">ต้นกล้าอ่านแผ่นพับพิพิธภัณฑ์ไปแล้ว 18 หน้า คิดเป็น 30% ของทั้งเล่ม</p>${pbar(18,60,30,{hide:'b',u:'หน้า'})}`,'<h2>ทั้งเล่มมีกี่หน้า</h2><div id="c"></div>');
  choose($('#c',el),{kind:'g',opts:[['60 หน้า',1,'18 : x = 30 : 100 จึงได้ 30x = 1800 และ x = 60'],['5.4 หน้า',0,'5.4 คือ 30% ของ 18 แต่ 18 เป็นส่วนหนึ่ง ทั้งเล่มต้องมากกว่า 18'],['48 หน้า',0,'48 คือ 18 + 30 นำร้อย⁠ละมาบวกกับจำนวนหน้าไม่ได้'],['540 หน้า',0,'540 คือ 18 × 30 ลองเขียนสัดส่วนแล้วคูณไขว้']],done:pass})}},
 {sec:2,name:'ห้องทดลอง',init:lab},
-{sec:3,name:'กิจกรรมท้ายคาบ',init:act},
-{sec:4,name:'แบบทดสอบท้ายหน่วย',init:quiz}
+{sec:3,name:'กิจกรรมท้ายคาบ',init:act}
 ];
-const secs=[['ชวนคิด','18 จาก 25 กับ 32 จาก 50',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','แถบร้อย⁠ละ หรือสำรวจห้องจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12],['แบบทดสอบท้ายหน่วย','5 ข้อ แก้ได้ก่อนส่ง',13]];
+const secs=[['ชวนคิด','18 จาก 25 กับ 32 จาก 50',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','แถบร้อย⁠ละ หรือสำรวจห้องจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12]];
 
 /* ---------- lab ---------- */
 const PR=[{n:'หาส่วน',k:'a',u:'คน',c:[['ร้อย⁠ละของคนที่ชอบ','%',5,100,5],['คนทั้งหมด','คน',20,400,20]],d:[35,80],t:(p,b)=>`สำรวจนักเรียน ${b} คน ชอบสวนสัตว์ ${p}% คิดเป็นกี่คน`,v:(p,b)=>[p*b/100,b,p]},{n:'หาร้อย⁠ละ',k:'p',u:'%',c:[['ตอบถูก','ข้อ',1,80,1],['ข้อทั้งหมด','ข้อ',10,80,5]],d:[21,30],t:(a,b)=>`ตอบถูก ${a} ข้อ จาก ${b} ข้อ คิดเป็นร้อย⁠ละเท่าใด`,v:(a,b)=>[a,b,100*a/b]},{n:'หาทั้งหมด',k:'b',u:'หน้า',c:[['อ่านแล้ว','หน้า',5,200,5],['คิดเป็นร้อย⁠ละ','%',5,100,5]],d:[45,60],t:(a,p)=>`อ่านหนังสือไปแล้ว ${a} หน้า คิดเป็น ${p}% ของทั้งเล่ม ทั้งเล่มมีกี่หน้า`,v:(a,p)=>[a,100*a/p,p]}],KS=['a','p','b'];
@@ -456,30 +455,12 @@ function act(el){
 
 
 
-/* ---------- unit test ---------- */
-const Z=[
- {q:'ร้อย⁠ละ 45 เขียนเป็นอัตราส่วนได้ตรงกับข้อใด',o:['45 : 55','100 : 45','45 : 100','45 : 1'],a:2,w:'ร้อย⁠ละคือการเทียบกับ 100 จำนวนแรกจึงเป็น 45 และจำนวนหลังเป็น 100 ส่วน 45 : 55 เทียบกับส่วนที่เหลือ',s:1,n:'ความหมายของร้อย⁠ละ'},
- {q:'ยิงประตู 20 ครั้ง เข้า 14 ครั้ง ยิงเข้าคิดเป็นร้อย⁠ละเท่าใด',o:['70%','14%','34%','94%'],a:0,w:'14 : 20 = x : 100 จะได้ x = 14 × 100 ÷ 20 = 70 ส่วน 94 มาจากการบวก 80 ซึ่งใช้ไม่ได้',s:3,n:'เขียนอัตราส่วนเป็นร้อย⁠ละ'},
- {q:'ส่วนที่ระบายสีในภาพ เขียนเป็นทศนิยมได้เท่าใด',pic:()=>g100(6,{mh:38}),o:['0.6','6.0','0.006','0.06'],a:3,w:'ระบาย 6 ช่องจาก 100 ช่อง คือ 6% = 6 ÷ 100 = 0.06 ส่วน 0.6 คือ 60 ช่อง',s:5,n:'เศษส่วน ทศนิยม และร้อย⁠ละ'},
- {q:'35% ของ 140 เท่ากับเท่าใด',o:['35','49','4','105'],a:1,w:'35 × 140 ÷ 100 = 49 ตรวจได้ว่าน้อยกว่าครึ่งของ 140 คือ 70 ส่วน 105 มาจากการนำ 140 ลบ 35',s:7,n:'หาส่วนจากร้อย⁠ละ'},
- {q:'มีนักเรียนเดินมาโรงเรียน 27 คน คิดเป็น 45% ของนักเรียน ม.1 ทั้งหมด ม.1 มีนักเรียนกี่คน',o:['12.15 คน','60 คน','72 คน','39 คน'],a:1,w:'27 : x = 45 : 100 จะได้ 45x = 2700 จึงได้ x = 60 ทั้งหมดต้องมากกว่า 27 คน',s:9,n:'หาทั้งหมด และสามคำถาม'}];
-const newQ=()=>({i:0,a:Z.map(()=>null),sent:false});let qz=newQ();
-function quiz(el){
- if(qz.sent){const s=Z.filter((z,k)=>qz.a[k]===z.a).length,rv=[...new Map(Z.filter((z,k)=>qz.a[k]!==z.a).map(z=>[z.s,z])).values()];
-  el.innerHTML=`<div class="wrap"><div class="q"><h2>ผลแบบทดสอบท้ายหน่วย</h2><p class="big" id="score">${s} จาก 5 คะแนน</p>${rv.length?`<p>ควรกลับไปทบทวน</p><div class="row">${rv.map(z=>`<button type="button" data-s="${z.s}">${z.n}</button>`).join('')}</div>`:'<p>ตอบถูกทุกข้อ ลองกลับไปตั้งสูตรของตัวเองในห้องทดลองได้เลย</p>'}<div class="row"><button type="button" class="go" id="again">ทำใหม่</button></div></div>${Z.map((z,k)=>{const ok=qz.a[k]===z.a;return`<div class="msg ${ok?'ok':'no'}"><h3>ข้อ ${k+1} ${ok?'ถูก':'ยังไม่ถูก'}</h3>${z.pic?`<div style="width:190px">${z.pic()}</div>`:''}<p>${z.q}</p>${z.g?`<div style="display:flex;gap:1rem;flex-wrap:wrap"><div style="width:150px">คำตอบของเธอ${z.o[qz.a[k]]}</div>${ok?'':`<div style="width:150px">เฉลย${z.o[z.a]}</div>`}</div>`:`<p>คำตอบของเธอ <b>${z.o[qz.a[k]]}</b>${ok?'':`<br>เฉลย <b>${z.o[z.a]}</b>`}</p>`}<p style="margin:0">เหตุผล ${z.w}</p></div>`}).join('')}</div>`;
-  $('#again',el).onclick=()=>{qz=newQ();quiz(el);main.scrollTop=0};$$('[data-s]',el).forEach(b=>b.onclick=()=>go(+b.dataset.s));return}
- const z=Z[qz.i],left=qz.a.filter(v=>v===null).length;
- el.innerHTML=`<div class="wrap"><div class="q"><div class="dots">${Z.map((_,k)=>`<button type="button" class="${k===qz.i?'cur':qz.a[k]!==null?'done':''}" data-i="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`).join('')}</div><div class="${z.pic||z.g?'two':''}"><div>${z.pic?z.pic():`<h2>${z.q}</h2>`}</div><div>${z.pic?`<h2>${z.q}</h2>`:''}<div class="opts ${z.g?'g':''}">${z.o.map((o,k)=>`<button type="button" data-o="${k}" aria-pressed="${qz.a[qz.i]===k}" ${z.g?`aria-label="ถุงที่ ${k+1}"`:''} class="${qz.a[qz.i]===k?'sel':''}">${o}</button>`).join('')}</div></div></div>
- <div class="row"><button type="button" id="qb" ${qz.i?'':'disabled'}>ข้อก่อน</button>${qz.i<4?'<button type="button" id="qn">ข้อต่อไป</button>':''}<button type="button" class="go" id="send" ${left?'disabled':''}>ส่งคำตอบ</button><span role="status">${left?`เหลืออีก ${left} ข้อ`:'ตอบครบแล้ว ยังแก้ได้จนกว่าจะกดส่ง'}</span></div></div></div>`;
- $$('[data-i]',el).forEach(b=>b.onclick=()=>{qz.i=+b.dataset.i;quiz(el)});$$('[data-o]',el).forEach(b=>b.onclick=()=>{qz.a[qz.i]=+b.dataset.o;const y=main.scrollTop;quiz(el);main.scrollTop=y});
- $('#qb',el).onclick=()=>{qz.i--;quiz(el);main.scrollTop=0};if(qz.i<4)$('#qn',el).onclick=()=>{qz.i++;quiz(el);main.scrollTop=0};
- $('#send',el).onclick=()=>{qz.sent=true;const s=Z.filter((z,k)=>qz.a[k]===z.a).length;Z.forEach((z,k)=>window.MNGBackup?.answer({part:'แบบทดสอบท้ายหน่วย ข้อ '+(k+1),item:z.q,answer:z.g?'รูปที่ '+(qz.a[k]+1):z.o[qz.a[k]],ok:qz.a[k]===z.a}));window.MNGBackup?.result({part:'คะแนนแบบทดสอบท้ายหน่วย',score:s,total:Z.length});sv.best.quiz=Math.max(sv.best.quiz||0,s);sv.ok[4]=1;save();quiz(el);main.scrollTop=0}}
 
 /* ---------- home and moving between steps ---------- */
 let cur=-1;
 const hero=()=>`<svg viewBox="0 0 640 400" role="img" aria-label="ตาราง 100 ช่อง ระบาย 72 ช่อง คือ 72 เปอร์เซ็นต์"><rect x="0" y="8" width="640" height="384" rx="28" fill="#fff"/><g transform="translate(26 32) scale(1.1)">${g100(72).replace(/<\/?svg[^>]*>/g,'')}</g>${TX(496,170,'72%','#c8105c',92)}<rect x="396" y="206" width="200" height="56" rx="14" fill="#ffd028" stroke="#0f2350" stroke-width="4"/>${TX(496,245,'72 : 100','#0f2350',30)}<rect x="396" y="278" width="200" height="56" rx="14" fill="#7fe3ff" stroke="#0f2350" stroke-width="4"/>${TX(496,317,'0.72','#0f2350',30)}</svg>`;
 function home(){halt();cur=-1;$('#top').hidden=$('#bot').hidden=true;
- const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:k===4&&sv.best.quiz!=null?`ทำแล้ว ดีที่สุด ${sv.best.quiz}/5`:'เรียนแล้ว'):'';
+ const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:'เรียนแล้ว'):'';
  main.innerHTML=`<div class="home"><div class="hero"><div><span class="tagm">Maths New Gen (MNG) ม.1 เทอม 2</span><h1>ร้อย⁠ละ</h1><p style="margin:.2rem 0 0">บทที่ 2 อัตราส่วน สัดส่วน และร้อย⁠ละ</p><p style="margin-top:.6rem">ระบายตาราง 100 ช่อง แล้วใช้ร้อย⁠ละเทียบสิ่งที่จำนวนไม่เท่ากัน</p><button type="button" class="go" id="start">เริ่มเรียน</button></div><div>${hero()}</div></div><nav class="menu" aria-label="เลือกช่วงเรียน">${secs.map((s,k)=>`<button type="button" data-g="${s[2]}"><span>${s[0]}</span><small>${st(k)||s[1]}</small></button>`).join('')}</nav>
  <div style="background:#fff;padding:.3rem max(1rem,4vw) 1rem"><details><summary>สำหรับครูและที่มาของเนื้อหา</summary><p>ปุ่มเมนูเข้าได้ทุกช่วงโดยไม่ต้องเรียนตามลำดับ คะแนนเก็บไว้ในเครื่องนี้เท่านั้น ภาพในห้องทดลองเป็นแบบจำลองที่คำนวณจากตัวเลขที่กำหนด</p><p>หัวข้ออิงบทที่ 2 ตอน “ร้อย⁠ละ” ของ Project 14 สสวท. (คณิตศาสตร์ ม.1 เล่ม 2) เปิดได้เฉพาะหน้ารายการบทเรียน ไม่ได้ถอดเนื้อหาจากในคลิป นิยามของร้อย⁠ละและวิธีเขียนสัดส่วนเทียบกับเอกสาร DLTV ค21102 หน่วยที่ 2 สถานการณ์ โจทย์ และภาพแต่งขึ้นใหม่เพื่อบทเรียนนี้</p><p><a href="https://proj14.ipst.ac.th/m1/m1-math-book2/math-m1b2-015/">Project 14 ตอนร้อย⁠ละ</a> · <a href="https://youtu.be/W4oEx0crpw4">คลิปของตอนนี้</a> · <a href="https://dltv.ac.th/utils/files/download/206575">DLTV ร้อย⁠ละ</a></p><button type="button" id="wipe">ล้างคะแนนในเครื่องนี้</button></details></div></div>`;
  $('#start').onclick=()=>go(0);$$('[data-g]',main).forEach(b=>b.onclick=()=>go(+b.dataset.g));$('#wipe').onclick=()=>{sv={ok:{},best:{}};save();home()};main.scrollTop=0}
@@ -497,12 +478,12 @@ new MutationObserver(()=>$$('h2:not([data-w])',main).forEach(h=>{h.dataset.w=1;h
 if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#games';back.textContent='← กลับหน้าเกมคณิตศาสตร์';
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
-window.MNG={go,home,steps:steps.length,PR,Z};
-window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
+window.MNG={go,home,steps:steps.length,PR};
+window.MNGParts={steps,go,from(task){actFrom=task}}; // ใช้ใน deck.js
 }
 </script>
 <link rel="stylesheet" href="../live.css?v=20261228231237">
-<script src="../deck.js?v=20261228225321"></script>
+<script src="../deck.js?v=20270102215010"></script>
 <script defer src="../live-core.js?v=20261228225321"></script>
 <script defer src="../live-qr.js?v=20261228225321"></script>
 <script defer src="../live-teacher.js?v=20261228225321"></script>

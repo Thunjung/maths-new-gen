@@ -99,7 +99,7 @@ input:not([type=range]){font:inherit;width:100%;min-height:46px;border:2px solid
 .hero .go{font-size:1.35rem;min-height:64px;padding:.6rem 2rem;border-color:var(--ink);background:var(--ink)}
 .hero .go:hover:not(:disabled){background:#22408a}
 .tagm{display:inline-block;background:var(--sun);border-radius:10px;padding:.1rem .7rem;font-weight:700;margin-bottom:.5rem}
-.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
 .menu button{border:0;text-align:left;padding:.7rem .9rem;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
 .menu small{font-family:Sarabun,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;font-size:.86rem}
 .menu button:nth-child(1){background:var(--sun)}.menu button:nth-child(2){background:#7fe3ff}.menu button:nth-child(3){background:#ff9dc2}.menu button:nth-child(4){background:#a9f0c6}.menu button:nth-child(5){background:#d3c1ff}
@@ -120,7 +120,7 @@ a{color:#004f9f}
 @media(max-width:820px){
  .two,.two:has(.pair2),.hero{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:1rem;gap:.6rem}.hero .go{width:100%}
- .menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu button:first-child{grid-column:1/-1;min-height:70px}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pair2{grid-template-columns:118px minmax(0,1fr)}
  .pair2 .cy text{font-size:25px}
  .pair2:has(.gr){grid-template-columns:84px minmax(0,1fr);gap:.2rem}
@@ -326,10 +326,9 @@ const steps=[
  el.innerHTML=two(`<div style="max-width:380px;margin:auto">${phone()}</div>`,'<h2>จุดกำเนิดอยู่กลางจอ ถ้าแตะที่ (200, −300) จะได้ปุ่มใด</h2><div id="c"></div>');
  choose($('#c',el),{keep:1,kind:'n',opts:[['ปุ่ม #',1,'ขวา 200 พิกเซลอยู่คอลัมน์ขวา ลง 300 พิกเซลอยู่แถวล่างสุด จึงเป็นปุ่ม #'],['ปุ่ม 9',0,'ปุ่ม 9 อยู่ระหว่าง y = 0 ถึง −200 แต่ −300 ต่ำกว่านั้น'],['ปุ่ม *',0,'x เป็น 200 เป็นจำนวนบวก จึงต้องอยู่ทางขวา'],['ปุ่ม 3',0,'y เป็นจำนวนลบ จึงต้องอยู่ครึ่งล่างของจอ']].map(o=>[o[0],o[1],o[2]]),done:pass})}},
 {sec:2,name:'ห้องทดลอง',init:lab},
-{sec:3,name:'กิจกรรมท้ายคาบ',init:act},
-{sec:4,name:'แบบทดสอบท้ายหน่วย',init:quiz}
+{sec:3,name:'กิจกรรมท้ายคาบ',init:act}
 ];
-const secs=[['ชวนคิด','รหัสปลดล็อกที่เป็นพิกัด',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','ย้ายจุดกำเนิด หรือออกแบบภาพเอง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12],['แบบทดสอบท้ายหน่วย','5 ข้อ แก้ได้ก่อนส่ง',13]];
+const secs=[['ชวนคิด','รหัสปลดล็อกที่เป็นพิกัด',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','ย้ายจุดกำเนิด หรือออกแบบภาพเอง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12]];
 
 /* ---------- lab ---------- */
 const stages=n=>`<ol class="stages">${['คาดการณ์','ทดลอง','สังเกต','อธิบายผล'].map((s,i)=>`<li class="${i+1===n?'on':''}" ${i+1===n?'aria-current="step"':''}>${s}</li>`).join('')}</ol>`;
@@ -422,31 +421,13 @@ function act(el){
   el.innerHTML=`<div class="wrap"><div class="q"><p><b>ข้อ ${i+1} จาก 5 ${T[i][0]}</b></p><div class="bd"></div><div class="row"><button type="button" class="go" id="an" disabled>${i===4?'ดูผลกิจกรรม':'ข้อต่อไป'}</button></div></div></div>`;
   T[i][1]($('.bd',el),t=>{first[i]=t;$('#an',el).disabled=false});$('#an',el).onclick=()=>{i++;show();main.scrollTop=0}};show()}
 
-/* ---------- unit test ---------- */
-const Z=[
- {q:'ข้อใดกล่าวถึงระบบพิกัดฉากได้ถูกต้อง',o:['แกน X อยู่ในแนวตั้ง และแกน Y อยู่ในแนวนอน','แกน X และแกน Y ตั้งฉากกันที่จุดกำเนิด (0, 0)','จุดกำเนิดอยู่ในจตุภาคที่ 1','จตุภาคที่ 1 อยู่ทางซ้ายบน'],a:1,w:'แกน X แนวนอนกับแกน Y แนวตั้งตัดกันเป็นมุมฉากที่จุดกำเนิด (0, 0) ซึ่งไม่อยู่ในจตุภาคใด ส่วนจตุภาคที่ 1 อยู่ทางขวาบน',s:1,n:'ส่วนประกอบของระบบพิกัดฉาก'},
- {q:'จุด K ในภาพมีพิกัดใด',pic(){const g=P10({half:1});return g.svg(lab2(g,[-5,-2.5],'K'))},o:['(−2.5, −5)','(−5, −2.5)','(5, 2.5)','(−5, 2.5)'],a:1,w:'จาก O ไปทางซ้าย 5 หน่วย แล้วลง 2.5 หน่วย จึงเป็น K(−5, −2.5)',s:3,n:'ชื่อจุดและพิกัด'},
- {q:'จุดใดอยู่บนแกน Y',o:['(8, 0)','(−8, −8)','(0, 8)','(1, 8)'],a:2,w:'จุดบนแกน Y มี x เป็น 0 คือ (0, 8) ส่วน (8, 0) อยู่บนแกน X',s:5,n:'จุดบนแกน'},
- {q:'เริ่มที่ E(−3, 2) เดินไปทางขวา 5 หน่วย แล้วลง 4 หน่วย จะถึงจุดใด',o:['(2, −2)','(−8, −2)','(2, 6)','(1, 7)'],a:0,w:'ไปทางขวา 5 หน่วย x เป็น −3 + 5 = 2 ลง 4 หน่วย y เป็น 2 − 4 = −2 จึงได้ (2, −2)',s:7,n:'ต่อจุดเป็นภาพ'},
- {q:'จอ 600 × 800 พิกเซล มีจุดกำเนิดอยู่กลางจอ แตะที่ (−200, −300) จะได้ปุ่มใด',pic(){return`<div style="max-width:300px;margin:auto">${phone()}</div>`},o:['ปุ่ม *','ปุ่ม 7','ปุ่ม 0','ปุ่ม 1'],a:0,w:'ซ้าย 200 พิกเซลอยู่คอลัมน์ซ้าย ลง 300 พิกเซลอยู่แถวล่างสุด จึงเป็นปุ่ม *',s:9,n:'จอสัมผัส'}];
 const hero=()=>`<div style="max-width:360px;margin:auto">${phone({x:-200,y:100,lit:'4',big:1})}</div>`;
 const homeText=['ตอน ระบบพิกัดฉากบนจอสัมผัส','รู้จักส่วนประกอบของระบบพิกัดฉาก เขียนชื่อจุดคู่กับพิกัด ต่อจุดเป็นภาพ และใช้พิกัดบนจอสมาร์ตโฟน',`หัวข้ออิงคลิป “กราฟ ตอนที่ 3 (คณิตศาสตร์ ม.1 เล่ม 2 บทที่ 3)” ของ Project 14 สสวท. แต่ไม่ได้ถอดจากคำพูดในคลิป ตารางพิกัด −10 ถึง 10 อิงเอกสาร “ระบบพิกัดฉาก” ที่แนบกับคลิป ส่วนจุด P(1, 6), Q(−6, 1), U(7, 0), S(0, −4.5), R(−6.5, −6) จุด A ถึง Z และโจทย์จอสมาร์ตโฟน 600 × 800 พิกเซลมาจากแบบทดสอบ 3.1 ของบทเดียวกัน เรื่องชมรมแอป รหัสปลดล็อก การย้ายจุดกำเนิด และโจทย์อื่นแต่งขึ้นเพื่อบทเรียนนี้`,`<a href="https://www.youtube.com/watch?v=1HcYkJdp6rk">คลิปกราฟ ตอนที่ 3</a> · <a href="https://proj14.ipst.ac.th/m1/m1-math-book2/">Project 14 ม.1 เล่ม 2</a> · <a href="https://matheverything.com/g7_2ipst60_ex3_1/">แบบทดสอบ 3.1</a>`];
 
-let qz={i:0,a:[null,null,null,null,null],sent:false};
-function quiz(el){
- if(qz.sent){const s=Z.filter((z,k)=>qz.a[k]===z.a).length,rv=[...new Map(Z.filter((z,k)=>qz.a[k]!==z.a).map(z=>[z.s,z])).values()];
-  el.innerHTML=`<div class="wrap"><div class="q"><h2>ผลแบบทดสอบท้ายหน่วย</h2><p class="big" id="score">${s} จาก 5 คะแนน</p>${rv.length?`<p>ควรกลับไปทบทวน</p><div class="row">${rv.map(z=>`<button type="button" data-s="${z.s}">${z.n}</button>`).join('')}</div>`:'<p>ตอบถูกทุกข้อ ลองออกแบบภาพต่อจุดของตัวเองในห้องทดลองได้เลย</p>'}<div class="row"><button type="button" class="go" id="again">ทำใหม่</button></div></div>${Z.map((z,k)=>{const ok=qz.a[k]===z.a;return`<div class="msg ${ok?'ok':'no'}"><h3>ข้อ ${k+1} ${ok?'ถูก':'ยังไม่ถูก'}</h3><p>${z.q}</p>${z.g?`<div style="display:flex;gap:1rem;flex-wrap:wrap"><div style="width:190px">คำตอบของเธอ${z.o[qz.a[k]]}</div>${ok?'':`<div style="width:190px">เฉลย${z.o[z.a]}</div>`}</div>`:`<p>คำตอบของเธอ <b>${z.o[qz.a[k]]}</b>${ok?'':`<br>เฉลย <b>${z.o[z.a]}</b>`}</p>`}<p style="margin:0">เหตุผล ${z.w}</p></div>`}).join('')}</div>`;
-  $('#again',el).onclick=()=>{qz={i:0,a:[null,null,null,null,null],sent:false};quiz(el);main.scrollTop=0};$$('[data-s]',el).forEach(b=>b.onclick=()=>go(+b.dataset.s));return}
- const z=Z[qz.i],left=qz.a.filter(v=>v===null).length;
- el.innerHTML=`<div class="wrap"><div class="q"><div class="dots">${Z.map((_,k)=>`<button type="button" class="${k===qz.i?'cur':qz.a[k]!==null?'done':''}" data-i="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`).join('')}</div><div class="${z.pic?'two':''}"><div>${z.pic?z.pic():`<h2>${z.q}</h2>`}</div><div>${z.pic?`<h2>${z.q}</h2>`:''}<div class="opts ${z.g?'g':''}">${z.o.map((o,k)=>`<button type="button" data-o="${k}" aria-pressed="${qz.a[qz.i]===k}" ${z.g?`aria-label="กราฟแบบที่ ${k+1}"`:''} class="${qz.a[qz.i]===k?'sel':''}">${o}</button>`).join('')}</div></div></div>
- <div class="row"><button type="button" id="qb" ${qz.i?'':'disabled'}>ข้อก่อน</button>${qz.i<4?'<button type="button" id="qn">ข้อต่อไป</button>':''}<button type="button" class="go" id="send" ${left?'disabled':''}>ส่งคำตอบ</button><span role="status">${left?`เหลืออีก ${left} ข้อ`:'ตอบครบแล้ว ยังแก้ได้จนกว่าจะกดส่ง'}</span></div></div></div>`;
- $$('[data-i]',el).forEach(b=>b.onclick=()=>{qz.i=+b.dataset.i;quiz(el)});$$('[data-o]',el).forEach(b=>b.onclick=()=>{qz.a[qz.i]=+b.dataset.o;const y=main.scrollTop;quiz(el);main.scrollTop=y});
- $('#qb',el).onclick=()=>{qz.i--;quiz(el);main.scrollTop=0};if(qz.i<4)$('#qn',el).onclick=()=>{qz.i++;quiz(el);main.scrollTop=0};
- $('#send',el).onclick=()=>{qz.sent=true;const s=Z.filter((z,k)=>qz.a[k]===z.a).length;Z.forEach((z,k)=>window.MNGBackup?.answer({part:'แบบทดสอบท้ายหน่วย ข้อ '+(k+1),item:z.q,answer:z.g?'รูปที่ '+(qz.a[k]+1):z.o[qz.a[k]],ok:qz.a[k]===z.a}));window.MNGBackup?.result({part:'คะแนนแบบทดสอบท้ายหน่วย',score:s,total:Z.length});sv.best.quiz=Math.max(sv.best.quiz||0,s);sv.ok[4]=1;save();quiz(el);main.scrollTop=0}}
 
 let cur=-1;
 function home(){halt();cur=-1;$('#top').hidden=$('#bot').hidden=true;
- const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:k===4&&sv.best.quiz!=null?`ทำแล้ว ดีที่สุด ${sv.best.quiz}/5`:'เรียนแล้ว'):'';
+ const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:'เรียนแล้ว'):'';
  main.innerHTML=`<div class="home"><div class="hero"><div><span class="tagm">Maths New Gen (MNG) ม.1 เทอม 2</span><h1>กราฟและ<wbr><nobr>ความสัมพันธ์</nobr><wbr><nobr>เชิงเส้น</nobr></h1><p style="margin-top:.4rem;font-size:1.3rem">${homeText[0]}</p><p>${homeText[1]}</p><button type="button" class="go" id="start">เริ่มเรียน</button></div><div>${hero()}</div></div><nav class="menu" aria-label="เลือกช่วงเรียน">${secs.map((s,k)=>`<button type="button" data-g="${s[2]}"><span>${s[0]}</span><small>${st(k)||s[1]}</small></button>`).join('')}</nav>
  <div style="background:#fff;padding:.3rem max(1rem,4vw) 1rem"><details><summary>สำหรับครูและที่มาของเนื้อหา</summary><p>ปุ่มเมนูเข้าได้ทุกช่วงโดยไม่ต้องเรียนตามลำดับ คะแนนเก็บไว้ในเครื่องนี้เท่านั้น</p><p>${homeText[2]}</p><p>${homeText[3]}</p><button type="button" id="wipe">ล้างคะแนนในเครื่องนี้</button></details></div></div>`;
  $('#start').onclick=()=>go(0);$$('[data-g]',main).forEach(b=>b.onclick=()=>go(+b.dataset.g));$('#wipe').onclick=()=>{sv={ok:{},best:{}};save();home()};main.scrollTop=0}
@@ -464,11 +445,11 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,CH,keyAt,AZ};
-window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
+window.MNGParts={steps,go,from(task){actFrom=task}}; // ใช้ใน deck.js
 }
 </script>
 <link rel="stylesheet" href="../live.css?v=20261228231237">
-<script src="../deck.js?v=20261228225321"></script>
+<script src="../deck.js?v=20270102215010"></script>
 <script defer src="../live-core.js?v=20261228225321"></script>
 <script defer src="../live-qr.js?v=20261228225321"></script>
 <script defer src="../live-teacher.js?v=20261228225321"></script>

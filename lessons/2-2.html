@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>อัตราส่วนหลายจำนวน ม.1</title>
-<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 เรื่องอัตราส่วนของจำนวนหลาย ๆ จำนวน ผู้เรียนรวมสองสูตรน้ำแดงโซดาโดยปรับแถบให้ตัวร่วมเท่ากัน กรอกข้อมูลจริง ทำกิจกรรมและแบบทดสอบ Interactive Thai maths lesson on three-term ratios.">
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 เรื่องอัตราส่วนของจำนวนหลาย ๆ จำนวน ผู้เรียนรวมสองสูตรน้ำแดงโซดาโดยปรับแถบให้ตัวร่วมเท่ากัน กรอกข้อมูลจริง ทำกิจกรรม Interactive Thai maths lesson on three-term ratios.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#0f2350;--aqua:#12b5ea;--sky:#d9f4ff;--sun:#ffd028;--pink:#f0307c;--paper:#fff;--line:#b9d9ea;--ok:#0a7d4b;--okbg:#d8f8e6;--no:#b3261e;--nobg:#ffe5e0;
@@ -99,7 +99,7 @@ input:not([type=range]){font:inherit;width:100%;min-height:46px;border:2px solid
 .hero .go{font-size:1.35rem;min-height:64px;padding:.6rem 2rem;border-color:var(--ink);background:var(--ink)}
 .hero .go:hover:not(:disabled){background:#22408a}
 .tagm{display:inline-block;background:var(--sun);border-radius:10px;padding:.1rem .7rem;font-weight:700;margin-bottom:.5rem}
-.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
 .menu button{border:0;text-align:left;padding:.7rem .9rem;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
 .menu small{font-family:Sarabun,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;font-size:.86rem}
 .menu button:nth-child(1){background:var(--sun)}.menu button:nth-child(2){background:#7fe3ff}.menu button:nth-child(3){background:#ff9dc2}.menu button:nth-child(4){background:#a9f0c6}.menu button:nth-child(5){background:#d3c1ff}
@@ -109,7 +109,7 @@ a{color:#004f9f}
 @media(max-width:820px){
  .two,.two:has(.pair2),.hero{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:1rem;gap:.6rem}.hero .go{width:100%}
- .menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu button:first-child{grid-column:1/-1;min-height:70px}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pair2{grid-template-columns:118px minmax(0,1fr)}
  .pair2 .cy text{font-size:25px}
  .pair2:has(.gr){grid-template-columns:84px minmax(0,1fr);gap:.2rem}
@@ -354,10 +354,9 @@ const steps=[
  $('.g',el).innerHTML=chain(3,4,6,5,1,1);
  choose($('#c',el),{kind:'g',opts:[['9 : 12 : 10',1,'ค.ร.น. ของ 4 และ 6 คือ 12<br>3 : 4 = 9 : 12 และ 6 : 5 = 12 : 10 จึงได้ 9 : 12 : 10'],['3 : 10 : 5',0,'10 มาจาก 4 + 6 ต้องทำตัวร่วมให้เท่ากันด้วยการคูณ ไม่ใช่นำมาบวก'],['3 : 12 : 5',0,'ทำลูกโป่งฟ้าเป็น 12 ถูกแล้ว แต่ต้องคูณลูกโป่งแดงและเขียวด้วย'],['18 : 12 : 15',0,'ทำตัวร่วมเป็น 12 ถูกแล้ว ดูอีกครั้งว่า 4 คูณเท่าไรได้ 12 และ 6 คูณเท่าไรได้ 12']],done(){$('.g',el).innerHTML=chain(3,4,6,5,3,2);pass()}})}},
 {sec:2,name:'ห้องทดลอง',init:lab},
-{sec:3,name:'กิจกรรมท้ายคาบ',init:act},
-{sec:4,name:'แบบทดสอบท้ายหน่วย',init:quiz}
+{sec:3,name:'กิจกรรมท้ายคาบ',init:act}
 ];
-const secs=[['ชวนคิด','เหยือกใดถูกใจทั้งสองคน',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','ต่อสองสูตร หรือกรอกข้อมูลจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12],['แบบทดสอบท้ายหน่วย','5 ข้อ แก้ได้ก่อนส่ง',13]];
+const secs=[['ชวนคิด','เหยือกใดถูกใจทั้งสองคน',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','ต่อสองสูตร หรือกรอกข้อมูลจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12]];
 
 /* ---------- lab ---------- */
 const PR=[{r:[2,3,4,1],g:[4,7,9,12]},{r:[1,2,3,2],g:[3,5,6,8]},{r:[3,4,6,1],g:[6,10,12,24]},{r:[5,2,2,3],g:[2,4,6,8]}];
@@ -459,30 +458,12 @@ function act(el){
 
 
 
-/* ---------- unit test ---------- */
-const Z=[
- {q:'สลัดหนึ่งชามใช้แครอท 4 หัว แตงกวา 6 ลูก และมะเขือเทศ 9 ผล อัตราส่วนของ จำนวนมะเขือเทศ ต่อ แครอท ต่อ แตงกวา คือข้อใด',o:['4 : 6 : 9','9 : 6 : 4','9 : 4 : 6','6 : 4 : 9'],a:2,w:'เรียงตามที่ถาม มะเขือเทศ 9 แครอท 4 แตงกวา 6 จึงเป็น 9 : 4 : 6',s:1,n:'เขียนอัตราส่วนของหลายจำนวน'},
- {q:'จากภาพ อัตราส่วนของ ลูกแก้วสีเหลือง ต่อ ลูกแก้วสีฟ้า เป็นเท่าใด',pic:()=>bag(4,3,5),o:['4 : 3','3 : 5','5 : 3','3 : 12'],a:1,w:'สีชมพู ต่อ เหลือง ต่อ ฟ้า เป็น 4 : 3 : 5 เลือกเฉพาะคู่ที่ถาม คือเหลือง 3 ฟ้า 5 จึงเป็น 3 : 5',s:3,n:'แยกเป็นอัตราส่วนทีละคู่'},
- {q:'อัตราส่วน 12 : 18 : 30 ทำเป็นอัตราส่วนอย่างต่ำได้ตรงกับข้อใด',o:['2 : 3 : 5','6 : 9 : 15','3 : 4 : 5','2 : 3 : 30'],a:0,w:'หารทุกจำนวนด้วย 6 ได้ 12 ÷ 6 : 18 ÷ 6 : 30 ÷ 6 = 2 : 3 : 5 ส่วน 6 : 9 : 15 เท่ากันแต่ยังหารด้วย 3 ต่อได้',s:5,n:'อัตราส่วนที่เท่ากันของหลายจำนวน'},
- {q:'ลูกแก้วสีชมพู ต่อ สีเหลือง เป็น 2 : 3 และ สีเหลือง ต่อ สีฟ้า เป็น 3 : 1 ถุงใดตรงกับเงื่อนไขทั้งสองข้อ',g:1,o:[bag(2,6,1),bag(4,3,2),bag(4,6,1),bag(4,6,2)],a:3,w:'สีเหลืองเป็น 3 เท่ากัน จึงได้ 2 : 3 : 1 คูณทุกจำนวนด้วย 2 ได้ 4 : 6 : 2 ตรงกับถุงที่มีชมพู 4 เหลือง 6 ฟ้า 2',s:7,n:'ตัวร่วมเท่ากัน ต่อได้เลย'},
- {q:'แป้ง ต่อ น้ำตาล เป็น 4 : 3 และ น้ำตาล ต่อ เนย เป็น 2 : 1 (หน่วยเป็นถ้วย) อัตราส่วนของ แป้ง ต่อ น้ำตาล ต่อ เนย คือข้อใด',o:['4 : 3 : 1','4 : 5 : 1','8 : 6 : 3','8 : 6 : 1'],a:2,w:'น้ำตาลเป็นตัวร่วม ค.ร.น. ของ 3 และ 2 คือ 6 จะได้ 4 : 3 = 8 : 6 และ 2 : 1 = 6 : 3 จึงเป็น 8 : 6 : 3',s:9,n:'ตัวร่วมไม่เท่ากัน'}];
-const newQ=()=>({i:0,a:Z.map(()=>null),sent:false});let qz=newQ();
-function quiz(el){
- if(qz.sent){const s=Z.filter((z,k)=>qz.a[k]===z.a).length,rv=[...new Map(Z.filter((z,k)=>qz.a[k]!==z.a).map(z=>[z.s,z])).values()];
-  el.innerHTML=`<div class="wrap"><div class="q"><h2>ผลแบบทดสอบท้ายหน่วย</h2><p class="big" id="score">${s} จาก 5 คะแนน</p>${rv.length?`<p>ควรกลับไปทบทวน</p><div class="row">${rv.map(z=>`<button type="button" data-s="${z.s}">${z.n}</button>`).join('')}</div>`:'<p>ตอบถูกทุกข้อ ลองกลับไปตั้งสูตรของตัวเองในห้องทดลองได้เลย</p>'}<div class="row"><button type="button" class="go" id="again">ทำใหม่</button></div></div>${Z.map((z,k)=>{const ok=qz.a[k]===z.a;return`<div class="msg ${ok?'ok':'no'}"><h3>ข้อ ${k+1} ${ok?'ถูก':'ยังไม่ถูก'}</h3>${z.pic?`<div style="width:190px">${z.pic()}</div>`:''}<p>${z.q}</p>${z.g?`<div style="display:flex;gap:1rem;flex-wrap:wrap"><div style="width:150px">คำตอบของเธอ${z.o[qz.a[k]]}</div>${ok?'':`<div style="width:150px">เฉลย${z.o[z.a]}</div>`}</div>`:`<p>คำตอบของเธอ <b>${z.o[qz.a[k]]}</b>${ok?'':`<br>เฉลย <b>${z.o[z.a]}</b>`}</p>`}<p style="margin:0">เหตุผล ${z.w}</p></div>`}).join('')}</div>`;
-  $('#again',el).onclick=()=>{qz=newQ();quiz(el);main.scrollTop=0};$$('[data-s]',el).forEach(b=>b.onclick=()=>go(+b.dataset.s));return}
- const z=Z[qz.i],left=qz.a.filter(v=>v===null).length;
- el.innerHTML=`<div class="wrap"><div class="q"><div class="dots">${Z.map((_,k)=>`<button type="button" class="${k===qz.i?'cur':qz.a[k]!==null?'done':''}" data-i="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`).join('')}</div><div class="${z.pic||z.g?'two':''}"><div>${z.pic?z.pic():`<h2>${z.q}</h2>`}</div><div>${z.pic?`<h2>${z.q}</h2>`:''}<div class="opts ${z.g?'g':''}">${z.o.map((o,k)=>`<button type="button" data-o="${k}" aria-pressed="${qz.a[qz.i]===k}" ${z.g?`aria-label="ถุงที่ ${k+1}"`:''} class="${qz.a[qz.i]===k?'sel':''}">${o}</button>`).join('')}</div></div></div>
- <div class="row"><button type="button" id="qb" ${qz.i?'':'disabled'}>ข้อก่อน</button>${qz.i<4?'<button type="button" id="qn">ข้อต่อไป</button>':''}<button type="button" class="go" id="send" ${left?'disabled':''}>ส่งคำตอบ</button><span role="status">${left?`เหลืออีก ${left} ข้อ`:'ตอบครบแล้ว ยังแก้ได้จนกว่าจะกดส่ง'}</span></div></div></div>`;
- $$('[data-i]',el).forEach(b=>b.onclick=()=>{qz.i=+b.dataset.i;quiz(el)});$$('[data-o]',el).forEach(b=>b.onclick=()=>{qz.a[qz.i]=+b.dataset.o;const y=main.scrollTop;quiz(el);main.scrollTop=y});
- $('#qb',el).onclick=()=>{qz.i--;quiz(el);main.scrollTop=0};if(qz.i<4)$('#qn',el).onclick=()=>{qz.i++;quiz(el);main.scrollTop=0};
- $('#send',el).onclick=()=>{qz.sent=true;const s=Z.filter((z,k)=>qz.a[k]===z.a).length;Z.forEach((z,k)=>window.MNGBackup?.answer({part:'แบบทดสอบท้ายหน่วย ข้อ '+(k+1),item:z.q,answer:z.g?'รูปที่ '+(qz.a[k]+1):z.o[qz.a[k]],ok:qz.a[k]===z.a}));window.MNGBackup?.result({part:'คะแนนแบบทดสอบท้ายหน่วย',score:s,total:Z.length});sv.best.quiz=Math.max(sv.best.quiz||0,s);sv.ok[4]=1;save();quiz(el);main.scrollTop=0}}
 
 /* ---------- home and moving between steps ---------- */
 let cur=-1;
 const hero=()=>`<svg viewBox="0 0 640 400" role="img" aria-label="สูตร 2 ต่อ 3 และ 4 ต่อ 1 ต่อกันเป็น 8 ต่อ 12 ต่อ 3"><g transform="translate(-20 122) scale(1.12)">${jug(8,12,{max:25}).replace(/<\/?svg[^>]*>/g,'')}</g><rect x="222" y="100" width="414" height="252" rx="22" fill="#fff"/><svg x="236" y="116" width="386" height="220" viewBox="0 0 480 262">${chain(2,3,4,1,4,3,{lab:['สูตรของฟ้า 4 ชุด','สูตรของมะลิ 3 ชุด','น้ำแดง ต่อ โซดา ต่อ น้ำมะนาว']}).replace(/<\/?svg[^>]*>/g,'')}</svg></svg>`;
 function home(){halt();cur=-1;$('#top').hidden=$('#bot').hidden=true;
- const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:k===4&&sv.best.quiz!=null?`ทำแล้ว ดีที่สุด ${sv.best.quiz}/5`:'เรียนแล้ว'):'';
+ const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:'เรียนแล้ว'):'';
  main.innerHTML=`<div class="home"><div class="hero"><div><span class="tagm">Maths New Gen (MNG) ม.1 เทอม 2</span><h1 style="font-size:clamp(1.7rem,3.3vw,2.7rem)">อัตราส่วนของ<br><nobr>จำนวนหลาย ๆ จำนวน</nobr></h1><p style="margin:.2rem 0 0">บทที่ 2 อัตราส่วน สัดส่วน และร้อยละ</p><p style="margin-top:.6rem">รวมสูตรของฟ้ากับมะลิเป็นเหยือกเดียว ด้วยการทำตัวร่วมให้เท่ากัน</p><button type="button" class="go" id="start">เริ่มเรียน</button></div><div>${hero()}</div></div><nav class="menu" aria-label="เลือกช่วงเรียน">${secs.map((s,k)=>`<button type="button" data-g="${s[2]}"><span>${s[0]}</span><small>${st(k)||s[1]}</small></button>`).join('')}</nav>
  <div style="background:#fff;padding:.3rem max(1rem,4vw) 1rem"><details><summary>สำหรับครูและที่มาของเนื้อหา</summary><p>ปุ่มเมนูเข้าได้ทุกช่วงโดยไม่ต้องเรียนตามลำดับ คะแนนเก็บไว้ในเครื่องนี้เท่านั้น สีของน้ำและแถบเทียบสูตรเป็นแบบจำลองที่คำนวณจากอัตราส่วน</p><p>หัวข้ออิงบทที่ 2 ตอน “อัตราส่วนของจำนวนหลาย ๆ จำนวน” ของ Project 14 สสวท. (คณิตศาสตร์ ม.1 เล่ม 2) เปิดได้เฉพาะหน้ารายการบทเรียน ไม่ได้ถอดเนื้อหาจากในคลิป คำว่าตัวร่วมและวิธีทำตัวร่วมให้เท่ากัน เทียบกับเอกสาร DLTV ค21102 หน่วยที่ 2 สถานการณ์ โจทย์ และภาพแต่งขึ้นใหม่เพื่อบทเรียนนี้</p><p><a href="https://proj14.ipst.ac.th/m1/m1-math-book2/math-m1b2-006/">Project 14 ตอนอัตราส่วนของจำนวนหลาย ๆ จำนวน</a> · <a href="https://youtu.be/LA0Fu_AaWmg">คลิปของตอนนี้</a> · <a href="https://dltv.ac.th/utils/files/download/206026">DLTV อัตราส่วนของจำนวนหลาย ๆ จำนวน (1)</a></p><button type="button" id="wipe">ล้างคะแนนในเครื่องนี้</button></details></div></div>`;
  $('#start').onclick=()=>go(0);$$('[data-g]',main).forEach(b=>b.onclick=()=>go(+b.dataset.g));$('#wipe').onclick=()=>{sv={ok:{},best:{}};save();home()};main.scrollTop=0}
@@ -500,12 +481,12 @@ new MutationObserver(()=>$$('h2:not([data-w])',main).forEach(h=>{h.dataset.w=1;h
 if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#games';back.textContent='← กลับหน้าเกมคณิตศาสตร์';
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
-window.MNG={go,home,steps:steps.length,PR,low3,Z,SHELF};
-window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
+window.MNG={go,home,steps:steps.length,PR,low3,SHELF};
+window.MNGParts={steps,go,from(task){actFrom=task}}; // ใช้ใน deck.js
 }
 </script>
 <link rel="stylesheet" href="../live.css?v=20261228231237">
-<script src="../deck.js?v=20261228225321"></script>
+<script src="../deck.js?v=20270102215010"></script>
 <script defer src="../live-core.js?v=20261228225321"></script>
 <script defer src="../live-qr.js?v=20261228225321"></script>
 <script defer src="../live-teacher.js?v=20261228225321"></script>

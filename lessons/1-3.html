@@ -207,8 +207,9 @@ select.sel{min-height:max(46px,2.3em);border-radius:.6em;border:2px solid var(--
 .cover .sub{font:800 1.15em var(--b);background:linear-gradient(90deg,#a9c3ff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .goals{list-style:none;padding:0;margin:.6em 0;display:grid;gap:.2em;color:#d2dcf3;font-size:.9em}
 .goals li::before{content:"✦ ";color:var(--cyan)}
-.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em;margin-top:.8em}
-@container (max-width:760px){.menu{grid-template-columns:minmax(0,1fr)}}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6em;margin-top:.8em}
+.menu>*{grid-column:span 2}.menu>:nth-child(n+4){grid-column:span 3}
+@container (max-width:760px){.menu{grid-template-columns:minmax(0,1fr)}.menu>:nth-child(n){grid-column:auto}}
 .mcard{position:relative;text-align:left;border:1px solid rgba(127,227,255,.3);border-radius:.9em;padding:.6em .8em;background:rgba(255,255,255,.06);color:#fff;display:flex;flex-direction:column;gap:.1em;min-height:max(60px,3.6em)}
 .mcard:hover{border-color:var(--cyan);background:rgba(127,227,255,.1)}
 .mcard b{font-size:.95em}.mcard span{color:#bccbea;font-size:.72em}
@@ -837,13 +838,6 @@ act:[
  {type:'mc',kind:'อธิบายเหตุผล',q:`ฟ้าบอกว่า “สมการ ${X} + 2 = ${X} + 5 มีคำตอบคือ 3” ข้อใดอธิบายได้ถูกต้อง`,opts:['ฟ้าถูก เพราะ 5 − 2 = 3','ฟ้าผิด เพราะไม่ว่าแทน x ด้วยจำนวนใด ด้านขวาจะมากกว่าด้านซ้ายอยู่ 3 เสมอ จึงไม่มีคำตอบ','ฟ้าผิด เพราะทุกจำนวนเป็นคำตอบ','ฟ้าผิด เพราะคำตอบคือ 0'],ans:1,
   exp:'แทน x = 3: ซ้าย 5 ขวา 8 ไม่เท่ากัน ลองค่าอื่นก็เหมือนเดิม เพราะ x + 5 มากกว่า x + 2 อยู่ 3 เสมอ สมการนี้จึงไม่มีคำตอบ'}
 ],
-test:[
- {q:'ข้อใดเป็นสมการที่เป็นเท็จ',opts:['6 + 4 = 10','3 × 5 = 15','20 ÷ 4 = 4','9 − 9 = 0'],ans:2,cols:'four',why:'20 ÷ 4 = 5 ไม่ใช่ 4 สมการนี้จึงเป็นเท็จ ส่วนข้ออื่นเป็นจริงทั้งหมด'},
- {q:`คำตอบของสมการ 5${X} ${MINUS} 3 = 22 คือเท่าใด`,opts:['4','5','6','7'],ans:1,cols:'four',why:'แทน x = 5: 5 × 5 − 3 = 25 − 3 = 22 ✓ (x = 4 ได้ 17, x = 6 ได้ 27)'},
- {q:'สมการใดทุกจำนวนเป็นคำตอบ',opts:[`${X} + 3 = 3 + ${X}`,`${X} + 3 = 3`,`3${X} = ${X}`,`${X} ${MINUS} 3 = 3`],ans:0,cols:'four',why:'x + 3 = 3 + x เป็นจริงทุกจำนวน (การบวกสลับที่ได้) ส่วน x + 3 = 3 และ 3x = x เป็นจริงเฉพาะ x = 0 และ x − 3 = 3 เป็นจริงเฉพาะ x = 6'},
- {q:'ข้อใดเป็นสมการเชิงเส้นตัวแปรเดียว',opts:[`${X} + ${VV('y')} = 10`,`${VV('m')}² = 9`,`4${VV('p')} ${MINUS} 7 = 13`,'2 + 5 = 7'],ans:2,cols:'four',why:'4p − 7 = 13 มีตัวแปรเดียวคือ p และเลขชี้กำลังเป็น 1 · x + y = 10 มีสองตัวแปร · m² เลขชี้กำลังเป็น 2 · 2 + 5 = 7 ไม่มีตัวแปร'},
- {q:'“คิดจำนวนหนึ่ง คูณด้วย 3 แล้วบวก 4 ได้ 25” ข้อใดเป็นสมการและคำตอบที่ถูกต้อง',opts:[`3${X} + 4 = 25 และ ${X} = 7`,`3(${X} + 4) = 25 และ ${X} = 7`,`3${X} + 4 = 25 และ ${X} = 9`,`4${X} + 3 = 25 และ ${X} = 5`],ans:0,cols:'two',why:'คูณ 3 ก่อนแล้วบวก 4 จึงได้ 3x + 4 = 25 และแทน x = 7: 3 × 7 + 4 = 25 ✓ (x = 9 ได้ 31)'}
-],
 summary:['<b>สมการ</b> คือ ประโยคสัญลักษณ์ที่ใช้เครื่องหมาย = แสดงการเท่ากัน อาจเป็นจริง เป็นเท็จ หรือยังบอกไม่ได้ (เมื่อมีตัวแปร)','<b>คำตอบของสมการ</b> คือ จำนวนที่แทนตัวแปรแล้วทำให้สมการเป็นจริง ตรวจได้โดยแทนค่าแล้วเทียบสองข้าง','สมการมีคำตอบได้ 3 แบบ: มีคำตอบเดียว · ทุกจำนวนเป็นคำตอบ · ไม่มีคำตอบ','<b>สมการเชิงเส้นตัวแปรเดียว</b>: มีตัวแปรเดียว และเลขชี้กำลังของตัวแปรเป็นหนึ่ง'],
 next:'บทเรียนถัดไปจะเรียนวิธี “แก้สมการ” โดยใช้สมบัติของการเท่ากัน แทนการเดาและตรวจ'
 };
@@ -858,17 +852,15 @@ const href=p=>p===HUB?HUB:ROOT+p.split('/').map(encodeURIComponent).join('/');
 const idx=LESSONS.indexOf(META), PREV=LESSONS[idx-1], NEXT=LESSONS[idx+1];
 document.title=META.title+' · Maths New Gen';
 $('#hubLink').href=href(HUB);$('#brandT').textContent='Maths New Gen · บทที่ '+CH.no;$('#brandS').textContent='⌂ กลับหน้าบทเรียน';
-const SECN={cover:'หน้าแรก',hook:'ชวนคิด',content:'เนื้อหา',lab:'ห้องทดลอง',act:'กิจกรรมท้ายคาบ',test:'แบบทดสอบท้ายหน่วย',end:'สรุปบทเรียน'};
-const PARTS=['hook','content','lab','act','test'];
+const SECN={cover:'หน้าแรก',hook:'ชวนคิด',content:'เนื้อหา',lab:'ห้องทดลอง',act:'กิจกรรมท้ายคาบ',end:'สรุปบทเรียน'};
+const PARTS=['hook','content','lab','act'];
 const SL=[{sec:'cover',title:'หน้าแรกของบทเรียน',kind:'cover'}];
 L.slides.forEach(s=>SL.push(Object.assign({kind:'lesson'},s)));
 L.act.forEach((q,i)=>SL.push({sec:'act',title:`ข้อ ${i+1} · ${q.kind}`,kind:'act',i}));
 SL.push({sec:'act',title:'สรุปกิจกรรมท้ายคาบ',kind:'actsum'});
-L.test.forEach((q,i)=>SL.push({sec:'test',title:`ข้อ ${i+1}`,kind:'test',i}));
-SL.push({sec:'test',title:'ส่งคำตอบและดูคะแนน',kind:'testsum'});
 SL.push({sec:'end',title:'สรุปบทเรียน',kind:'end'});
 const S={cur:0,step:0,all:false,warned:-1,done:new Set(),solved:new Set()};
-const A={res:[],sort:{}}, T={sel:L.test.map(()=>null),submitted:false,score:0};
+const A={res:[],sort:{}};
 const frame=$('#frame');
 const firstOf=sec=>SL.findIndex(s=>s.sec===sec);
 const prog0=loadProg()[L.id]||{};
@@ -877,7 +869,7 @@ const prog0=loadProg()[L.id]||{};
 const NARROW=window.matchMedia('(max-width:820px),(max-aspect-ratio:4/5)');
 function dress(s){const el=s.el,i=SL.indexOf(s),svg=window.MNGART(idx+1,s.kind,i);el.dataset.sec=s.sec;
   const w=document.createElement('div'),h=document.createElement('div'),b=document.createElement('div');w.className='dress';h.className='d-head';b.className='d-body';
-  const qs=s.kind==='act'||s.kind==='test';
+  const qs=s.kind==='act';
   [...el.childNodes].forEach(n=>{const c=n.nodeType===1&&(n.matches('.kick,h1,h2,.sub')||(qs&&n.matches('.ck-q')));(c?h:b).appendChild(n);});
   w.appendChild(h);if(svg){const f=document.createElement('figure');f.className='d-art';f.setAttribute('aria-hidden','true');f.innerHTML='<svg viewBox="0 0 560 420">'+svg+'</svg>';w.appendChild(f);}
   w.appendChild(b);el.appendChild(w);}
@@ -903,25 +895,25 @@ SL.forEach((s,i)=>{if(s.kind!=='lesson')return;
   if(s.init)s.init(s.el);
 });
 SL.forEach(s=>{s.max=Math.max(0,...$$('[data-s]',s.el).map(e=>+e.dataset.s||0));});
-renderAllAct();renderAllTest();
+renderAllAct();
 
 function mountPredict(el,key){const cfg=L.preds[key];
   el.innerHTML=`<span class="ck-h">ลองคาดการณ์</span><p class="ck-q">${cfg.q}</p><div class="opts ${cfg.cols||'two'}">${cfg.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false"><span class="k">${KEYS[i]}</span><span>${o}</span></button>`).join('')}</div><div class="fb info" aria-live="polite" hidden></div>`;
   $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;CTX.pred[key]=i;window.MNGBackup?.answer({part:'ลองคาดการณ์',item:cfg.q,answer:cfg.opts[i]});$$('.opt',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const fb=$('.fb',el);fb.hidden=false;fb.innerHTML=`<b>บันทึกการคาดการณ์แล้ว: ${cfg.opts[i]}</b>${cfg.after||'เก็บคำตอบนี้ไว้ก่อน แล้วเราจะกลับมาตรวจกัน (เปลี่ยนคำตอบได้)'}`;markDone('hook');CTX.emit('pred',key);}));}
 function checkContent(){const keys=[];SL.forEach(s=>{if(s.sec==='content')$$('.check[data-check]',s.el).forEach(c=>keys.push(c.dataset.check));});if(keys.length&&keys.every(k=>S.solved.has(k)))markDone('content');updateChrome();}
-function markDone(p){S.done.add(p);const d={};if(p==='act')d.act=A.res.filter(r=>r&&r.ok).length;else if(p==='test')d.test=T.score;else d[p]=true;saveProg(L.id,d);updateChrome();renderCover();}
+function markDone(p){S.done.add(p);const d={};if(p==='act')d.act=A.res.filter(r=>r&&r.ok).length;else d[p]=true;saveProg(L.id,d);updateChrome();renderCover();}
 CTX.done=sec=>markDone(sec);
 CTX.toast=msg=>toast(msg);
 
 /* ----- cover / end ----- */
 function renderCover(){const s=SL[0],pg=loadProg()[L.id]||{};
-  const st=p=>{if(p==='act')return pg.act!=null?`✓ ${pg.act}/5`:'';if(p==='test')return pg.test!=null?`✓ ${pg.test}/5`:'';return (pg[p]||S.done.has(p))?'✓ เสร็จแล้ว':'';};
-  const desc={hook:'สถานการณ์ใกล้ตัว ลองคาดการณ์ก่อน',content:'อธิบายทีละขั้น พร้อมคำถามคั่น',lab:'ลงมือทดลอง ภาพ ตาราง กราฟเปลี่ยนทันที',act:'5 ข้อ หลายรูปแบบ มีคำอธิบาย',test:'5 ข้อ ส่งแล้วดูคะแนนและเฉลย',end:'ทบทวนหลักการสำคัญ'};
+  const st=p=>{if(p==='act')return pg.act!=null?`✓ ${pg.act}/5`:'';return (pg[p]||S.done.has(p))?'✓ เสร็จแล้ว':'';};
+  const desc={hook:'สถานการณ์ใกล้ตัว ลองคาดการณ์ก่อน',content:'อธิบายทีละขั้น พร้อมคำถามคั่น',lab:'ลงมือทดลอง ภาพ ตาราง กราฟเปลี่ยนทันที',act:'5 ข้อ หลายรูปแบบ มีคำอธิบาย',end:'ทบทวนหลักการสำคัญ'};
   s.el.innerHTML=`<div class="kick">${CHAPTER} · บทเรียนที่ ${idx+1} จาก ${LESSONS.length}</div>
    <h1 tabindex="-1">${META.title}</h1><div class="sub">${META.sub}</div>
    <ul class="goals">${L.goals.map(g=>`<li>${g}</li>`).join('')}</ul>
    <div class="row"><button class="btn btn-w" data-jump="hook">เริ่มเรียน ›</button></div>
-   <div class="menu">${['hook','content','lab','act','test','end'].map((p,i)=>{const t=st(p);return `<button class="mcard ${t?'done':''}" data-jump="${p}"><span class="st">${t||'ยังไม่เริ่ม'}</span><b>${String(i+1).padStart(2,'0')} ${SECN[p]}</b><span>${desc[p]}</span></button>`;}).join('')}</div>
+   <div class="menu">${['hook','content','lab','act','end'].map((p,i)=>{const t=st(p);return `<button class="mcard ${t?'done':''}" data-jump="${p}"><span class="st">${t||'ยังไม่เริ่ม'}</span><b>${String(i+1).padStart(2,'0')} ${SECN[p]}</b><span>${desc[p]}</span></button>`;}).join('')}</div>
    <div class="lnav"><a class="btn btn-o" href="${href(HUB)}">⌂ กลับหน้าบทเรียน</a>${PREV?`<a class="btn btn-o" href="${href(PREV.path)}">‹ ${PREV.title}</a>`:''}${NEXT?`<a class="btn btn-o" href="${href(NEXT.path)}">${NEXT.title} ›</a>`:''}</div>`;
   dress(s);$$('[data-jump]',s.el).forEach(b=>b.addEventListener('click',()=>go(firstOf(b.dataset.jump),0)));}
 function renderEnd(){const s=SL[SL.length-1];
@@ -964,27 +956,6 @@ function renderActSum(si){const s=SL[si];if(!s||s.kind!=='actsum')return;const e
   el.innerHTML=h;dress(s);$$('[data-q]',el).forEach(b=>b.addEventListener('click',()=>go(first+ +b.dataset.q,0)));
   const rd=$('.a-redo',el);if(rd)rd.addEventListener('click',()=>{A.res=[];A.sort={};S.done.delete('act');renderAllAct();go(first,0);updateChrome();});}
 
-/* ----- test ----- */
-function renderAllTest(){SL.forEach((s,i)=>{if(s.kind==='test')renderTest(i);if(s.kind==='testsum')renderTestSum(i);});}
-function renderTest(si){const s=SL[si],q=L.test[s.i],el=s.el,sel=T.sel[s.i];
-  let h=`<div class="kick">แบบทดสอบท้ายหน่วย · ข้อ ${s.i+1} จาก ${L.test.length}</div><p class="ck-q" style="font-size:1.12em">${q.q}</p>${figOf(q)}<div class="opts ${q.cols||'two'}">`;
-  q.opts.forEach((o,i)=>{let c='',tag='';if(T.submitted){if(i===q.ans){c='right';tag='<span class="tag">✓ เฉลย</span>';}else if(i===sel){c='wrong';tag='<span class="tag">คำตอบของคุณ</span>';}}
-    h+=`<button class="opt ${c}" data-i="${i}" aria-pressed="${sel===i}" ${T.submitted?'disabled':''}><span class="k">${KEYS[i]}</span><span>${o}</span>${tag}</button>`;});
-  h+='</div>';
-  if(T.submitted){const ok=sel===q.ans;h+=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'✓ ตอบถูก':'✗ ตอบผิด'}</b>${q.why}</div>`;}
-  else h+=`<p class="muted" style="margin-top:.6em;font-size:.85em">${sel==null?'เลือกคำตอบ 1 ข้อ':'เลือกแล้ว เปลี่ยนคำตอบได้จนกว่าจะกดส่งในสไลด์สุดท้ายของแบบทดสอบ'}</p>`;
-  el.innerHTML=h;dress(s);
-  if(!T.submitted)$$('.opt',el).forEach(b=>b.addEventListener('click',()=>{T.sel[s.i]=+b.dataset.i;renderTest(si);renderTestSum(SL.findIndex(x=>x.kind==='testsum'));const nb=$(`.opt[data-i="${b.dataset.i}"]`,s.el);if(nb)nb.focus({preventScroll:true});}));}
-function renderTestSum(si){const s=SL[si],el=s.el,n=L.test.length,ans=T.sel.filter(x=>x!==null).length,first=firstOf('test');
-  let h=`<div class="kick">แบบทดสอบท้ายหน่วย</div><h2 tabindex="-1">${T.submitted?'คะแนนและเฉลย':'ตรวจทานก่อนส่งคำตอบ'}</h2>`;
-  if(!T.submitted){h+=`<p>ตอบแล้ว ${ans} จาก ${n} ข้อ แตะหมายเลขข้อเพื่อกลับไปดูหรือเปลี่ยนคำตอบ</p><div class="qgrid">${T.sel.map((v,i)=>`<button data-q="${i}" class="${v!==null?'y':''}" aria-label="ข้อ ${i+1} ${v!==null?'ตอบแล้ว ('+KEYS[v]+')':'ยังไม่ตอบ'}">${i+1}${v!==null?' · '+KEYS[v]:''}</button>`).join('')}</div>
-    <div class="row" style="margin-top:.6em"><button class="btn btn-p t-go" ${ans===n?'':'disabled'}>ส่งคำตอบ</button>${ans<n?'<span class="muted">ตอบให้ครบทุกข้อก่อนจึงส่งได้</span>':''}</div>`;}
-  else{h+=`<div class="score"><div class="bigs">${T.score}/${n}</div><div><b>${T.score===n?'เยี่ยมมาก!':T.score>=3?'ผ่านแล้ว อ่านเหตุผลของข้อที่ผิดด้านล่าง':'ลองทบทวนเนื้อหาแล้วทำใหม่อีกครั้ง'}</b></div><span class="spacer"></span><button class="btn btn-s t-redo">↺ ทำแบบทดสอบใหม่</button></div>
-    <div class="opts" style="margin-top:.6em">${L.test.map((q,i)=>{const ok=T.sel[i]===q.ans;return `<div class="fb ${ok?'ok':'bad'}" style="margin:0"><b>ข้อ ${i+1} ${ok?'✓ ถูก':'✗ ผิด'} · เฉลย ${KEYS[q.ans]}. ${q.opts[q.ans]}</b>${q.why}</div>`;}).join('')}</div>`;}
-  el.innerHTML=h;dress(s);$$('[data-q]',el).forEach(b=>b.addEventListener('click',()=>go(first+ +b.dataset.q,0)));
-  const g=$('.t-go',el);if(g)g.addEventListener('click',()=>{T.submitted=true;T.score=L.test.filter((q,i)=>T.sel[i]===q.ans).length;markDone('test');L.test.forEach((q,i)=>window.MNGBackup?.answer({part:'แบบทดสอบท้ายหน่วย ข้อ '+(i+1),item:q.q,answer:KEYS[T.sel[i]]+'. '+q.opts[T.sel[i]],ok:T.sel[i]===q.ans}));window.MNGBackup?.result({part:'คะแนนแบบทดสอบท้ายหน่วย',score:T.score,total:L.test.length});renderAllTest();show();});
-  const rd=$('.t-redo',el);if(rd)rd.addEventListener('click',()=>{T.sel=L.test.map(()=>null);T.submitted=false;T.score=0;S.done.delete('test');renderAllTest();go(first,0);updateChrome();});}
-
 /* ----- navigation ----- */
 /* #lab = เปิดเฉพาะห้องทดลองจากหน้าเกมคณิตศาสตร์ */
 const LAB_ONLY=location.hash==='#lab';
@@ -1007,7 +978,6 @@ function updateChrome(){const s=SL[S.cur],n=PARTS.filter(p=>S.done.has(p)).lengt
   const notes=$('#notes');if(!notes.hidden){notes.innerHTML=`<h4>📝 บันทึกครู · สไลด์ ${S.cur+1}: ${s.title}</h4>${noteOf(s)}`;}}
 function noteOf(s){if(s.notes)return s.notes;if(s.kind==='cover')return '<ul><li>บอกจุดประสงค์ของคาบให้นักเรียนทราบ</li><li>ปุ่มควบคุม: → / PageDown / Space = ไปต่อหรือขั้นต่อไป · ← = ย้อน · N = บันทึกครู · A = แสดงทุกขั้น · F = เต็มจอ</li><li>รีโมตพรีเซนต์ (clicker) ใช้ได้ทันที เพราะส่งปุ่ม PageUp/PageDown</li></ul>';
   if(s.kind==='act'||s.kind==='actsum')return '<ul><li>ให้นักเรียนคิดเองหรือคุยกับเพื่อนข้าง ๆ 1–2 นาทีก่อนกดตอบ</li><li>เมื่อเฉลยแล้ว ให้ถามว่า “คนที่ตอบข้ออื่นคิดอย่างไร” เพื่อหาความเข้าใจคลาดเคลื่อน</li></ul>';
-  if(s.kind==='test'||s.kind==='testsum')return '<ul><li>ให้นักเรียนทำแบบทดสอบด้วยตนเองบนมือถือหรือแท็บเล็ต (เปิดไฟล์เดียวกัน)</li><li>คะแนนเก็บไว้ในเครื่องที่ทำ และแสดงที่หน้าหลักบทที่ 1</li></ul>';
   if(s.kind==='end')return '<ul><li>ให้นักเรียนสรุปด้วยคำพูดของตัวเอง 1 ประโยคก่อนเปิดสรุป</li></ul>';return '';}
 function renderToc(){const d=$('#drawer');let h='',last='';SL.forEach((s,i)=>{if(s.sec!==last){h+=`<h4>${SECN[s.sec]}</h4>`;last=s.sec;}h+=`<button data-go="${i}" class="${i===S.cur?'on':''}">${i+1}. ${s.kind==='cover'?META.title:s.title}</button>`;});d.innerHTML=h;$$('[data-go]',d).forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.go,0);toggleToc(false);}));}
 function toggleToc(on){const d=$('#drawer');d.hidden=on==null?!d.hidden:!on;$('#tocBtn').setAttribute('aria-pressed',String(!d.hidden));if(!d.hidden){renderToc();const b=$('button.on',d);if(b)b.scrollIntoView({block:'center'});}}
@@ -1022,10 +992,10 @@ document.addEventListener('keydown',e=>{if(LAB_ONLY)return;const t=e.target;if(t
 
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
 /* ----- start ----- */
-['hook','content','lab'].forEach(p=>{if(prog0[p])S.done.add(p);});if(prog0.act!=null)S.done.add('act');if(prog0.test!=null)S.done.add('test');
+['hook','content','lab'].forEach(p=>{if(prog0[p])S.done.add(p);});if(prog0.act!=null)S.done.add('act');
 if(LAB_ONLY){document.body.classList.add('lab-only');const back=$('#hubLink');back.href='../index.html#games';back.textContent='← หน้าเกม';go(firstOf('lab'),0);}
 else{const m=/^#s(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0,0);}
-window.MNG={S,SL,A,T,L,go,next,prev,CTX};
+window.MNG={S,SL,A,L,go,next,prev,CTX};
 })();
 </script>
 <link rel="stylesheet" href="../live.css?v=20261228231237">

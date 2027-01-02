@@ -1,7 +1,7 @@
 'use strict';
 // สอนสด บทที่ 2-4: แบ่งบทเรียนเป็นสไลด์ทีละหน้า ให้แถบครู (live-teacher.js) และจอนักเรียน (live-follow.js) ใช้ได้เหมือนบทที่ 1
 // ทำงานเฉพาะเมื่อเปิดด้วย #live=หน่วย (จาก teach.html) หรือในสำเนาบนจอนักเรียน เปิดบทเรียนตามปกติไม่มีอะไรเปลี่ยน
-// โจทย์และเฉลยอ่านจากหน้าบทเรียนเอง: data-ok ที่ตัวเลือกหรือปุ่มตรวจ และ Z (แบบทดสอบ) แก้โจทย์ในบทเรียนแล้วที่นี่ตามเอง
+// โจทย์และเฉลยอ่านจากหน้าบทเรียนเอง: data-ok ที่ตัวเลือกหรือปุ่มตรวจ แก้โจทย์ในบทเรียนแล้วที่นี่ตามเอง
 window.MNGDeck=(()=>{
   const parts=window.MNGParts, main=document.querySelector('#main'), stats=!!parts?.screens;
   if (!parts) return undefined;
@@ -13,9 +13,8 @@ window.MNGDeck=(()=>{
   /* ---------- slides ---------- */
   function lessonSlides() {
     return parts.steps.flatMap((s,at)=>{
-      const show=(task=0,test=0)=>()=>{parts.from(task,test);parts.go(at);};
-      if (s.sec===3) return parts.Z.map((_,k)=>({sec:'act',title:'ข้อ '+(k+1),show:show(k)}));
-      if (s.sec===4) return parts.Z.map((z,k)=>({sec:'test',title:'ข้อ '+(k+1),type:'mc',right:z.a,why:z.w,show:show(0,k)}));
+      const show=(task=0)=>()=>{parts.from(task);parts.go(at);};
+      if (s.sec===3) return Array.from({length:5},(_,k)=>({sec:'act',title:'ข้อ '+(k+1),show:show(k)}));
       if (s.sec===0) return {sec:'guess',title:s.name,type:'guess',show:show()};
       if (!s.gate) return {sec:'lab',title:s.name,show:show()};
       return {sec:'ask',title:s.name,type:/\bchoose\(/.test(s.init)?'mc':'sort',show:show()};
@@ -23,19 +22,13 @@ window.MNGDeck=(()=>{
   }
   function statsSlides(unit) {
     const n=Number(unit.split('-')[1]), ends=parts.unitEnds, from=n>1?ends[n-2]+1:0;
-    const names={hook:'ชวนคิด',check:'ตรวจความเข้าใจ',lessonPractice:'ฝึกคิดระหว่างเรียน',micro:'ลองทำระหว่างเรียน',lab:'ห้องทดลองรวม',practice:'กิจกรรมท้ายคาบ',exam:'แบบทดสอบท้ายบท'};
+    const names={hook:'ชวนคิด',check:'ตรวจความเข้าใจ',lessonPractice:'ฝึกคิดระหว่างเรียน',micro:'ลองทำระหว่างเรียน',lab:'ห้องทดลองรวม',practice:'กิจกรรมท้ายคาบ'};
     return parts.screens.slice(from,ends[n-1]+1).flatMap((s,i)=>{
-      const open=()=>{parts.responses.clear();parts.exams.fill(null);parts.go(from+i);};
-      if (s.type==='result') return [];
-      if (s.type==='lessonTest') return parts.chapters[s.index].test.map((item,k)=>{
-        const [,,right,why]=parts.rotateItem(item,s.index+k+1);
-        return {sec:'ask',title:'แบบทดสอบรายหัวข้อ ข้อ '+(k+1),type:'mc',right,why,
-          show() {parts.testStates.set(s.index,{at:k,answers:new Map(),first:new Map(),finished:false});open();}};
-      });
+      const open=()=>{parts.responses.clear();parts.go(from+i);};
       if (s.type==='hook') return {sec:'guess',title:names.hook,type:'guess',show:open};
       if (!s.item) return {sec:'lab',title:s.title||names[s.type],show:open};
-      const number=s.type==='practice' || s.type==='exam'?s.index:s.num;
-      return {sec:'ask',title:names[s.type]+(number===undefined?'':' ข้อ '+(number+1)),type:'mc',right:s.item[2],why:s.item[3],silent:s.type==='exam',show:open};
+      const number=s.type==='practice'?s.index:s.num;
+      return {sec:'ask',title:names[s.type]+(number===undefined?'':' ข้อ '+(number+1)),type:'mc',right:s.item[2],why:s.item[3],show:open};
     });
   }
 
@@ -99,7 +92,7 @@ window.MNGDeck=(()=>{
   // Card tasks keep their answers inside the lesson, so they are found by trying each group on a copy that is not on the page.
   function sortKey() {
     const copy=document.createElement('div'), k=deck.SL.slice(0,S.cur).filter(s=>s.sec==='act').length;
-    parts.from(k,0);parts.steps.find(s=>s.sec===3).init(copy);
+    parts.from(k);parts.steps.find(s=>s.sec===3).init(copy);
     const t=task(copy);
     for (let bin=0;bin<t.bins.length && t.read().includes(null);bin++) {
       t.fill(t.read().map(x=>x??bin));
@@ -138,14 +131,7 @@ window.MNGDeck=(()=>{
     if (!q.opts) {q.fill();main.querySelector('.chk').click();}
     else {
       const b=options()[q.ans];
-      if (s.sec==='test') {
-        b.classList.add('right');
-        const why=document.createElement('div');why.className='msg ok';why.innerHTML='<b>เฉลย</b> '+s.why;
-        main.querySelector('.opts').after(why);
-      } else if (s.silent) {
-        const why=main.querySelector('[role=status]');
-        b.classList.add('correct');why.className='feedback-box live success';why.textContent='เฉลย · '+s.why;
-      } else b.click();
+      b.click();
       stamp();
     }
     const said=main.querySelector('.msg.ok,.success');
@@ -179,7 +165,7 @@ window.MNGDeck=(()=>{
     waiting=setInterval(tap,150);tap();
   }
   function where() {
-    const n=deck.SL.length, at=S.cur+1, s=deck.SL[S.cur], part={act:'กิจกรรมท้ายคาบ ',test:'แบบทดสอบท้ายหน่วย '}[s.sec]||'';
+    const n=deck.SL.length, at=S.cur+1, s=deck.SL[S.cur], part=s.sec==='act'?'กิจกรรมท้ายคาบ ':'';
     document.querySelector('#where').textContent=`${part}${s.title} (${at}/${n})`;
     const bar=document.querySelector('#bar'), line=document.querySelector('#progress');
     if (bar) bar.style.width=at/n*100+'%';

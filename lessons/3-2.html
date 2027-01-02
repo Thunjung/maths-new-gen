@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>แผนที่ค่ายกับกราฟน้ำฝน ม.1</title>
-<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 บทกราฟและความสัมพันธ์เชิงเส้น ตอนที่ 2 ใช้แผนที่ค่ายลูกเสือบนระนาบพิกัด ผู้เรียนเปลี่ยนคำบอกทางเป็นคู่อันดับ ดูผลคูณ xy กับจตุภาค เขียนกราฟจากค่ารถและราคาไอศกรีม และปรับกราฟน้ำฝนเพื่อดูค่าสูงสุด ต่ำสุด และค่าเฉลี่ย มีกิจกรรมท้ายคาบและแบบทดสอบ Interactive Thai maths lesson on coordinates, quadrants and reading rainfall graphs.">
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 บทกราฟและความสัมพันธ์เชิงเส้น ตอนที่ 2 ใช้แผนที่ค่ายลูกเสือบนระนาบพิกัด ผู้เรียนเปลี่ยนคำบอกทางเป็นคู่อันดับ ดูผลคูณ xy กับจตุภาค เขียนกราฟจากค่ารถและราคาไอศกรีม และปรับกราฟน้ำฝนเพื่อดูค่าสูงสุด ต่ำสุด และค่าเฉลี่ย มีกิจกรรมท้ายคาบ Interactive Thai maths lesson on coordinates, quadrants and reading rainfall graphs.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#0f2350;--aqua:#12b5ea;--sky:#d9f4ff;--sun:#ffd028;--pink:#f0307c;--paper:#fff;--line:#b9d9ea;--ok:#0a7d4b;--okbg:#d8f8e6;--no:#b3261e;--nobg:#ffe5e0;
@@ -99,7 +99,7 @@ input:not([type=range]){font:inherit;width:100%;min-height:46px;border:2px solid
 .hero .go{font-size:1.35rem;min-height:64px;padding:.6rem 2rem;border-color:var(--ink);background:var(--ink)}
 .hero .go:hover:not(:disabled){background:#22408a}
 .tagm{display:inline-block;background:var(--sun);border-radius:10px;padding:.1rem .7rem;font-weight:700;margin-bottom:.5rem}
-.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
 .menu button{border:0;text-align:left;padding:.7rem .9rem;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
 .menu small{font-family:Sarabun,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;font-size:.86rem}
 .menu button:nth-child(1){background:var(--sun)}.menu button:nth-child(2){background:#7fe3ff}.menu button:nth-child(3){background:#ff9dc2}.menu button:nth-child(4){background:#a9f0c6}.menu button:nth-child(5){background:#d3c1ff}
@@ -118,7 +118,7 @@ a{color:#004f9f}
 @media(max-width:820px){
  .two,.two:has(.pair2),.hero{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:1rem;gap:.6rem}.hero .go{width:100%}
- .menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu button:first-child{grid-column:1/-1;min-height:70px}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pair2{grid-template-columns:118px minmax(0,1fr)}
  .pair2 .cy text{font-size:25px}
  .pair2:has(.gr){grid-template-columns:84px minmax(0,1fr);gap:.2rem}
@@ -326,10 +326,9 @@ const steps=[
  el.innerHTML=two(g.svg(s),'<h2>วันที่ 5 ฝนตกมากกว่าวันที่ 1 กี่มิลลิเมตร</h2><p>อ่านค่าของทั้งสองวันจากกราฟก่อน แล้วจึงลบกัน</p><div id="c"></div>');
  choose($('#c',el),{keep:1,kind:'n',opts:[['25 มม.',0,'25 มม. เป็นฝนของวันที่ 1'],['35 มม.',1,'วันที่ 5 ตก 60 มม. วันที่ 1 ตก 25 มม. ต่างกัน 60 − 25 = 35 มม.'],['60 มม.',0,'60 มม. เป็นฝนของวันที่ 5 โจทย์ถามว่ามากกว่ากี่มิลลิเมตร'],['85 มม.',0,'นี่คือผลบวก โจทย์ถามผลต่าง']],done:pass})}},
 {sec:2,name:'ห้องทดลอง',init:lab},
-{sec:3,name:'กิจกรรมท้ายคาบ',init:act},
-{sec:4,name:'แบบทดสอบท้ายหน่วย',init:quiz}
+{sec:3,name:'กิจกรรมท้ายคาบ',init:act}
 ];
-const secs=[['ชวนคิด','ไปค่ายช่วงไหนฝนน้อยที่สุด',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','ปรับฝน หรือกรอกข้อมูลจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12],['แบบทดสอบท้ายหน่วย','5 ข้อ แก้ได้ก่อนส่ง',13]];
+const secs=[['ชวนคิด','ไปค่ายช่วงไหนฝนน้อยที่สุด',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','ปรับฝน หรือกรอกข้อมูลจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12]];
 
 /* ---------- lab ---------- */
 const stages=n=>`<ol class="stages">${['คาดการณ์','ทดลอง','สังเกต','อธิบายผล'].map((s,i)=>`<li class="${i+1===n?'on':''}" ${i+1===n?'aria-current="step"':''}>${s}</li>`).join('')}</ol>`;
@@ -444,26 +443,8 @@ function act(el){
   el.innerHTML=`<div class="wrap"><div class="q"><p><b>ข้อ ${i+1} จาก 5 ${T[i][0]}</b></p><div class="bd"></div><div class="row"><button type="button" class="go" id="an" disabled>${i===4?'ดูผลกิจกรรม':'ข้อต่อไป'}</button></div></div></div>`;
   T[i][1]($('.bd',el),t=>{first[i]=t;$('#an',el).disabled=false});$('#an',el).onclick=()=>{i++;show();main.scrollTop=0}};show()}
 
-/* ---------- unit test ---------- */
 const mini=(p,ln)=>{const g=G({x:[0,8,1],y:[0,8,1],mini:1,H:230});return g.svg(ln?g.line(p,'#d91a66',6):p.map(q=>g.dot(q[0],q[1],'#d91a66',9)).join(''),'','กราฟตัวเลือก')};
 const R8=[1,2,3,4,5,6,7];
-const Z=[
- {q:'จุด K อยู่เหนือแกน X 0.5 หน่วย และอยู่ทางซ้ายของแกน Y 6 หน่วย จุด K คือข้อใด',o:['(0.5, −6)','(−6, 0.5)','(6, 0.5)','(−6, −0.5)'],a:1,w:'ทางซ้ายของแกน Y 6 หน่วยได้ x = −6 เหนือแกน X 0.5 หน่วยได้ y = 0.5 คู่อันดับต้องเขียน x ก่อน จึงเป็น (−6, 0.5)',s:1,n:'ตำแหน่งบนแผนที่'},
- {q:'ถ้าผลคูณ xy เป็นจำนวนบวก และ x เป็นจำนวนลบ จุด (x, y) อยู่ที่ใด',o:['จตุภาคที่ 1','จตุภาคที่ 2','จตุภาคที่ 3','จตุภาคที่ 4'],a:2,w:'x ลบและ xy บวก แสดงว่า y ต้องเป็นลบด้วย เครื่องหมาย (−, −) อยู่ในจตุภาคที่ 3',s:3,n:'จตุภาคกับผลคูณ xy'},
- {q:'ค่าเข้าชมพิพิธภัณฑ์คนละ 15 บาท ข้อใดเป็นคู่อันดับ (จำนวนคน, ค่าเข้าชม) ที่ถูกต้องทั้งหมด',o:['(15, 1), (30, 2), (45, 3)','(1, 15), (2, 30), (3, 40)','(1, 15), (2, 30), (3, 45)','(1, 15), (2, 16), (3, 17)'],a:2,w:'ค่าเข้าชม = 15 × จำนวนคน ได้ 15, 30, 45 บาท และต้องเขียนจำนวนคนก่อน',s:5,n:'จากสถานการณ์เป็นกราฟ'},
- {q:'จำนวนเต็มบวกสองจำนวนรวมกันได้ 8 ให้ x เป็นจำนวนแรก และ y เป็นจำนวนที่สอง กราฟใดถูกต้อง (แกนนอนและแกนตั้ง 0 ถึง 8)',g:1,o:[mini(R8.map(x=>[x,x])),mini(R8.map(x=>[x,8-x])),mini([[0,8],[8,0]],1),mini(R8.map(x=>[x,4]))],a:1,w:'คู่ที่ได้คือ (1, 7), (2, 6), … , (7, 1) เมื่อ x เพิ่ม 1 y ลด 1 และเป็นจำนวนเต็ม กราฟจึงเป็นจุดแยกกันที่เรียงลง ไม่ใช่เส้นต่อเนื่อง',s:7,n:'แบบรูปของกราฟ'},
- {q:'กราฟแสดงปริมาณน้ำฝน 5 วัน ค่าเฉลี่ยคือกี่มิลลิเมตร',pic(){const v=[30,50,20,40,60],g=G({x:[0,6,1],y:[0,70,10],xl:'วันที่',yl:'ปริมาณน้ำฝน (มม.)'});return g.svg(g.line(v.map((y,i)=>[i+1,y]))+v.map((y,i)=>g.dot(i+1,y)).join(''))},o:['20 มม.','40 มม.','60 มม.','200 มม.'],a:1,w:'อ่านได้ 30, 50, 20, 40, 60 รวม 200 มม. หารด้วย 5 วัน ได้ 40 มม. ส่วน 200 คือผลรวม และ 60 คือค่าสูงสุด',s:9,n:'อ่านค่าจากกราฟ'}];
-let qz={i:0,a:[null,null,null,null,null],sent:false};
-function quiz(el){
- if(qz.sent){const s=Z.filter((z,k)=>qz.a[k]===z.a).length,rv=[...new Map(Z.filter((z,k)=>qz.a[k]!==z.a).map(z=>[z.s,z])).values()];
-  el.innerHTML=`<div class="wrap"><div class="q"><h2>ผลแบบทดสอบท้ายหน่วย</h2><p class="big" id="score">${s} จาก 5 คะแนน</p>${rv.length?`<p>ควรกลับไปทบทวน</p><div class="row">${rv.map(z=>`<button type="button" data-s="${z.s}">${z.n}</button>`).join('')}</div>`:'<p>ตอบถูกทุกข้อ ลองเก็บข้อมูลของห้องแล้วใช้ห้องทดลองโหมดกรอกข้อมูลจริงได้เลย</p>'}<div class="row"><button type="button" class="go" id="again">ทำใหม่</button></div></div>${Z.map((z,k)=>{const ok=qz.a[k]===z.a;return`<div class="msg ${ok?'ok':'no'}"><h3>ข้อ ${k+1} ${ok?'ถูก':'ยังไม่ถูก'}</h3><p>${z.q}</p>${z.g?`<div style="display:flex;gap:1rem;flex-wrap:wrap"><div style="width:190px">คำตอบของเธอ${z.o[qz.a[k]]}</div>${ok?'':`<div style="width:190px">เฉลย${z.o[z.a]}</div>`}</div>`:`<p>คำตอบของเธอ <b>${z.o[qz.a[k]]}</b>${ok?'':`<br>เฉลย <b>${z.o[z.a]}</b>`}</p>`}<p style="margin:0">เหตุผล ${z.w}</p></div>`}).join('')}</div>`;
-  $('#again',el).onclick=()=>{qz={i:0,a:[null,null,null,null,null],sent:false};quiz(el);main.scrollTop=0};$$('[data-s]',el).forEach(b=>b.onclick=()=>go(+b.dataset.s));return}
- const z=Z[qz.i],left=qz.a.filter(v=>v===null).length;
- el.innerHTML=`<div class="wrap"><div class="q"><div class="dots">${Z.map((_,k)=>`<button type="button" class="${k===qz.i?'cur':qz.a[k]!==null?'done':''}" data-i="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`).join('')}</div><div class="${z.pic?'two':''}"><div>${z.pic?z.pic():`<h2>${z.q}</h2>`}</div><div>${z.pic?`<h2>${z.q}</h2>`:''}<div class="opts ${z.g?'g':''}">${z.o.map((o,k)=>`<button type="button" data-o="${k}" aria-pressed="${qz.a[qz.i]===k}" ${z.g?`aria-label="กราฟแบบที่ ${k+1}"`:''} class="${qz.a[qz.i]===k?'sel':''}">${o}</button>`).join('')}</div></div></div>
- <div class="row"><button type="button" id="qb" ${qz.i?'':'disabled'}>ข้อก่อน</button>${qz.i<4?'<button type="button" id="qn">ข้อต่อไป</button>':''}<button type="button" class="go" id="send" ${left?'disabled':''}>ส่งคำตอบ</button><span role="status">${left?`เหลืออีก ${left} ข้อ`:'ตอบครบแล้ว ยังแก้ได้จนกว่าจะกดส่ง'}</span></div></div></div>`;
- $$('[data-i]',el).forEach(b=>b.onclick=()=>{qz.i=+b.dataset.i;quiz(el)});$$('[data-o]',el).forEach(b=>b.onclick=()=>{qz.a[qz.i]=+b.dataset.o;const y=main.scrollTop;quiz(el);main.scrollTop=y});
- $('#qb',el).onclick=()=>{qz.i--;quiz(el);main.scrollTop=0};if(qz.i<4)$('#qn',el).onclick=()=>{qz.i++;quiz(el);main.scrollTop=0};
- $('#send',el).onclick=()=>{qz.sent=true;const s=Z.filter((z,k)=>qz.a[k]===z.a).length;Z.forEach((z,k)=>window.MNGBackup?.answer({part:'แบบทดสอบท้ายหน่วย ข้อ '+(k+1),item:z.q,answer:z.g?'รูปที่ '+(qz.a[k]+1):z.o[qz.a[k]],ok:qz.a[k]===z.a}));window.MNGBackup?.result({part:'คะแนนแบบทดสอบท้ายหน่วย',score:s,total:Z.length});sv.best.quiz=Math.max(sv.best.quiz||0,s);sv.ok[4]=1;save();quiz(el);main.scrollTop=0}}
 
 /* ---------- home and moving between steps ---------- */
 let cur=-1;
@@ -471,7 +452,7 @@ const hero=()=>{const g=G({x:[-6,6,1],y:[-6,6,1],H:400,half:1});let s=camp(g)+g.
  const cx=g.X(4.6),cy=g.Y(5.2);s+=`<path d="M${cx-34} ${cy+10}a14 14 0 0 1 10-22a18 18 0 0 1 32-4a13 13 0 0 1 20 14a10 10 0 0 1-6 12z" fill="#fff" stroke="#0f2350" stroke-width="2"/>`+[0,1,2].map(i=>`<path d="M${cx-18+i*15} ${cy+18}l-4 10" stroke="#12a0d4" stroke-width="4" stroke-linecap="round"/>`).join('');
  return`<div class="pic" style="max-width:560px;margin:auto">${g.svg(s,'','แผนที่ค่ายบนระนาบพิกัด เสาธงอยู่ที่จุดกำเนิด เต็นท์อยู่ที่ (−3, 4) โรงอาหารอยู่ที่ (2.5, −2.5)')}</div>`};
 function home(){halt();cur=-1;$('#top').hidden=$('#bot').hidden=true;
- const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:k===4&&sv.best.quiz!=null?`ทำแล้ว ดีที่สุด ${sv.best.quiz}/5`:'เรียนแล้ว'):'';
+ const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:'เรียนแล้ว'):'';
  main.innerHTML=`<div class="home"><div class="hero"><div><span class="tagm">Maths New Gen (MNG) ม.1 เทอม 2</span><h1>กราฟและ<wbr><nobr>ความสัมพันธ์</nobr><wbr><nobr>เชิงเส้น</nobr></h1><p style="margin-top:.4rem;font-size:1.3rem">ตอน แผนที่ค่ายกับกราฟน้ำฝน</p><p>อ่านตำแหน่งจากคำบอกทาง เปลี่ยนสถานการณ์เป็นกราฟ และอ่านค่าจากกราฟฝนของค่าย</p><button type="button" class="go" id="start">เริ่มเรียน</button></div><div>${hero()}</div></div><nav class="menu" aria-label="เลือกช่วงเรียน">${secs.map((s,k)=>`<button type="button" data-g="${s[2]}"><span>${s[0]}</span><small>${st(k)||s[1]}</small></button>`).join('')}</nav>
  <div style="background:#fff;padding:.3rem max(1rem,4vw) 1rem"><details><summary>สำหรับครูและที่มาของเนื้อหา</summary><p>ปุ่มเมนูเข้าได้ทุกช่วงโดยไม่ต้องเรียนตามลำดับ คะแนนเก็บไว้ในเครื่องนี้เท่านั้น</p><p>หัวข้ออิงคลิป “กราฟ ตอนที่ 2 (คณิตศาสตร์ ม.1 เล่ม 2 บทที่ 3)” ของ Project 14 สสวท. แต่ไม่ได้ถอดจากคำพูดในคลิป เนื้อหาและตัวเลขหลักมาจากแบบทดสอบ 3.1 และ 3.2 ก ของบทเดียวกัน ได้แก่ คำบอกตำแหน่ง พิกัดทศนิยม ผลคูณ xy ค่ารถคนละ 9 บาท ราคาไอศกรีม 7, 14, 20, 25, 30 บาท จำนวนสองจำนวนที่รวมกันได้ 10 และปริมาณน้ำฝน 10 วัน (สูงสุด 70 ต่ำสุด 25 เฉลี่ย 49 มม.) ส่วนเรื่องค่าย ชื่อสถานที่ และโจทย์อื่นแต่งขึ้นเพื่อบทเรียนนี้</p><p><a href="https://www.youtube.com/watch?v=Ny5aDnRfLy0">คลิปกราฟ ตอนที่ 2</a> · <a href="https://proj14.ipst.ac.th/m1/m1-math-book2/math-m1b2-028/">Project 14</a> · <a href="https://matheverything.com/g7_2ipst60_ex3_1/">แบบทดสอบ 3.1</a> · <a href="https://matheverything.com/g7_2ipst60_ex3_2a12/">แบบทดสอบ 3.2 ก</a></p><button type="button" id="wipe">ล้างคะแนนในเครื่องนี้</button></details></div></div>`;
  $('#start').onclick=()=>go(0);$$('[data-g]',main).forEach(b=>b.onclick=()=>go(+b.dataset.g));$('#wipe').onclick=()=>{sv={ok:{},best:{}};save();home()};main.scrollTop=0}
@@ -489,11 +470,11 @@ if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
 window.MNG={go,home,steps:steps.length,CH,stats,pat};
-window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
+window.MNGParts={steps,go,from(task){actFrom=task}}; // ใช้ใน deck.js
 }
 </script>
 <link rel="stylesheet" href="../live.css?v=20261228231237">
-<script src="../deck.js?v=20261228225321"></script>
+<script src="../deck.js?v=20270102215010"></script>
 <script defer src="../live-core.js?v=20261228225321"></script>
 <script defer src="../live-qr.js?v=20261228225321"></script>
 <script defer src="../live-teacher.js?v=20261228225321"></script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>โจทย์สัดส่วน ม.1</title>
-<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 เรื่องโจทย์ปัญหาเกี่ยวกับสัดส่วน ผู้เรียนแยกข้อมูล เลือกวิธี ใช้มาตราส่วน แบ่งตามอัตราส่วน สร้างโจทย์เอง วาดผังห้อง ทำกิจกรรมและแบบทดสอบ Interactive Thai maths lesson on proportion word problems.">
+<meta name="claude:search" content="บทเรียนคณิตศาสตร์เชิงโต้ตอบ ม.1 เทอม 2 เรื่องโจทย์ปัญหาเกี่ยวกับสัดส่วน ผู้เรียนแยกข้อมูล เลือกวิธี ใช้มาตราส่วน แบ่งตามอัตราส่วน สร้างโจทย์เอง วาดผังห้อง ทำกิจกรรม Interactive Thai maths lesson on proportion word problems.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#4a3b7c;--aqua:#a8dcf5;--sky:#f6f0ff;--sun:#ffe49a;--pink:#f08fb8;--paper:#fff;--line:#ded0f7;--ok:#2f7a59;--okbg:#d8f8e6;--no:#ad3f57;--nobg:#ffe5e0;
@@ -99,7 +99,7 @@ input:not([type=range]){font:inherit;width:100%;min-height:46px;border:2px solid
 .hero .go{font-size:1.35rem;min-height:64px;padding:.6rem 2rem;border-color:var(--ink);background:var(--ink)}
 .hero .go:hover:not(:disabled){background:#ecdfff}
 .tagm{display:inline-block;background:var(--sun);border-radius:10px;padding:.1rem .7rem;font-weight:700;margin-bottom:.5rem}
-.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.menu{background:var(--ink);padding:1rem max(1rem,4vw) 1.2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
 .menu button{border:0;text-align:left;padding:.7rem .9rem;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
 .menu small{font-family:Sarabun,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;font-size:.86rem}
 .menu button:nth-child(1){background:var(--sun)}.menu button:nth-child(2){background:#cbe9fb}.menu button:nth-child(3){background:#ffd0e2}.menu button:nth-child(4){background:#cdf2dc}.menu button:nth-child(5){background:#e2d6ff}
@@ -109,7 +109,7 @@ a{color:#5a3fb0}
 @media(max-width:820px){
  .two,.two:has(.pair2),.hero{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:1rem;gap:.6rem}.hero .go{width:100%}
- .menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu button:first-child{grid-column:1/-1;min-height:70px}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pair2{grid-template-columns:118px minmax(0,1fr)}
  .pair2 .cy text{font-size:25px}
  .pair2:has(.gr){grid-template-columns:84px minmax(0,1fr);gap:.2rem}
@@ -383,10 +383,9 @@ const steps=[
  el.innerHTML=two('<p class="story">ฟ้าเดินด้วยอัตราเร็วคงที่ ได้ระยะทาง 200 เมตร ในเวลา 3 นาที ถ้าเดิน 1 กิโลเมตร จะใช้เวลาเท่าใด</p>'+tab(['ระยะทาง','เวลา (นาที)'],['200 เมตร','1 กม.'],[3,'x']),'<h2>คำตอบใดผ่านทั้งสามด่าน</h2><div id="c"></div>');
  choose($('#c',el),{kind:'g',opts:[['15 นาที',1,'1 กิโลเมตร = 1000 เมตร เป็น 5 เท่าของ 200 เมตร จึงใช้ 3 × 5 = 15 นาที'],['0.015 นาที',0,'เดินไกลขึ้นแต่ใช้เวลาไม่ถึงนาที ลืมแปลงกิโลเมตรเป็นเมตรหรือไม่'],['803 นาที',0,'ระยะทางเพิ่ม 800 เมตร ไม่ได้แปลว่าเวลาเพิ่ม 800 นาที'],['15 ชั่วโมง',0,'จำนวนถูกแล้ว แต่หน่วยเวลาในโจทย์เป็นนาที']],done:pass})}},
 {sec:2,name:'ห้องทดลอง',init:lab},
-{sec:3,name:'กิจกรรมท้ายคาบ',init:act},
-{sec:4,name:'แบบทดสอบท้ายหน่วย',init:quiz}
+{sec:3,name:'กิจกรรมท้ายคาบ',init:act}
 ];
-const secs=[['ชวนคิด','แผนที่ 14 ซม. จริง ๆ ไกลเท่าไร',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','สร้างโจทย์เอง หรือวัดของจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12],['แบบทดสอบท้ายหน่วย','5 ข้อ แก้ได้ก่อนส่ง',13]];
+const secs=[['ชวนคิด','แผนที่ 14 ซม. จริง ๆ ไกลเท่าไร',0],['เนื้อหา','5 แนวคิด พร้อมคำถามคั่น',1],['ห้องทดลอง','สร้างโจทย์เอง หรือวัดของจริง',11],['กิจกรรมท้ายคาบ','5 ข้อ ลองใหม่ได้',12]];
 
 /* ---------- lab: build a problem, choose the method, watch the answer ---------- */
 const MD=['สัดส่วนตรง','สัดส่วนผกผัน','แบ่งจากทั้งหมด'];
@@ -483,31 +482,13 @@ function act(el){
 
 
 
-/* ---------- unit test ---------- */
 const tower=()=>`<svg viewBox="0 0 360 200" role="img" aria-label="แบบจำลองตึกสูง 12 เซนติเมตร มาตราส่วน 1 ต่อ 250" style="max-height:30vh"><rect x="60" y="30" width="64" height="140" fill="#a8dcf5" stroke="#4a3b7c" stroke-width="4"/>${rep(8,i=>`<rect x="${72+i%2*24}" y="${42+Math.floor(i/2)*31}" width="16" height="18" fill="#ffe49a" stroke="#4a3b7c" stroke-width="2"/>`)}<path d="M30 172H156M142 30h20M142 170h20M152 30V170" stroke="#4a3b7c" stroke-width="4" fill="none"/>${TX(210,108,'12 ซม.',HX[0],26)}${TX(262,164,'1 : 250',HX[1],26)}</svg>`;
-const Z=[
- {q:'“โรงอาหารมีโต๊ะ 40 ตัว ใช้ข้าวสาร 6 กิโลกรัมหุงให้นักเรียน 75 คน ถ้ามีนักเรียน 200 คน ต้องใช้ข้าวสารกี่กิโลกรัม” ข้อมูลใดไม่ต้องใช้',o:['โต๊ะ 40 ตัว','ข้าวสาร 6 กิโลกรัม','นักเรียน 75 คน','นักเรียน 200 คน'],a:0,w:'จำนวนโต๊ะไม่เกี่ยวกับข้าวสาร สัดส่วนคือ 6 : 75 = x : 200 จึงได้ x = 16 กิโลกรัม',s:1,n:'อ่านโจทย์ให้ออก'},
- {q:'9 คน ช่วยกันขนของเสร็จใน 8 ชั่วโมง ถ้าต้องการให้เสร็จใน 6 ชั่วโมง ต้องใช้กี่คน ทุกคนทำงานเร็วเท่ากัน',o:['11 คน','12 คน','7 คน','54 คน'],a:1,w:'งานเท่าเดิมเป็นสัดส่วนผกผัน 9 × 8 = 6x จึงได้ x = 12 เวลาน้อยลงต้องใช้คนมากขึ้น',s:3,n:'เลือกตรงหรือผกผัน'},
- {q:'จากภาพ แบบจำลองตึกใช้มาตราส่วน 1 : 250 ตึกจริงสูงเท่าใด',pic:tower,o:['3,000 เมตร','3 เมตร','48 เมตร','30 เมตร'],a:3,w:'12 × 250 = 3000 เซนติเมตร แล้วแปลงเป็นเมตร 3000 ÷ 100 = 30 เมตร',s:5,n:'มาตราส่วน'},
- {q:'ลูกปัดสีแดง ต่อ สีขาว เป็น 5 : 3 มีลูกปัดรวม 96 เม็ด มีสีแดงกี่เม็ด',o:['36 เม็ด','32 เม็ด','60 เม็ด','80 เม็ด'],a:2,w:'ทั้งหมด 5 + 3 = 8 ส่วน ส่วนละ 96 ÷ 8 = 12 เม็ด สีแดงจึงเป็น 5 × 12 = 60 ส่วน 36 คือสีขาว',s:7,n:'แบ่งตามอัตราส่วน'},
- {q:'มะลิอ่านหนังสือด้วยอัตราคงที่ 40 หน้า ใช้เวลา 1 ชั่วโมง 20 นาที ถ้าอ่าน 100 หน้า จะใช้เวลาเท่าใด',o:['3 ชั่วโมง','3 ชั่วโมง 20 นาที','2 ชั่วโมง 20 นาที','3 ชั่วโมง 33 นาที'],a:1,w:'1 ชั่วโมง 20 นาที = 80 นาที จะได้ 40 : 80 = 100 : x และ x = 200 นาที คือ 3 ชั่วโมง 20 นาที ส่วน 3 ชั่วโมงมาจากการคิดว่า 1 ชั่วโมง 20 นาที คือ 1.2 ชั่วโมง ซึ่งผิด',s:9,n:'ตรวจคำตอบ 3 ด่าน'}];
-const newQ=()=>({i:0,a:Z.map(()=>null),sent:false});let qz=newQ();
-function quiz(el){
- if(qz.sent){const s=Z.filter((z,k)=>qz.a[k]===z.a).length,rv=[...new Map(Z.filter((z,k)=>qz.a[k]!==z.a).map(z=>[z.s,z])).values()];
-  el.innerHTML=`<div class="wrap"><div class="q"><h2>ผลแบบทดสอบท้ายหน่วย</h2><p class="big" id="score">${s} จาก 5 คะแนน</p>${rv.length?`<p>ควรกลับไปทบทวน</p><div class="row">${rv.map(z=>`<button type="button" data-s="${z.s}">${z.n}</button>`).join('')}</div>`:'<p>ตอบถูกทุกข้อ ลองกลับไปตั้งสูตรของตัวเองในห้องทดลองได้เลย</p>'}<div class="row"><button type="button" class="go" id="again">ทำใหม่</button></div></div>${Z.map((z,k)=>{const ok=qz.a[k]===z.a;return`<div class="msg ${ok?'ok':'no'}"><h3>ข้อ ${k+1} ${ok?'ถูก':'ยังไม่ถูก'}</h3>${z.pic?`<div style="width:190px">${z.pic()}</div>`:''}<p>${z.q}</p>${z.g?`<div style="display:flex;gap:1rem;flex-wrap:wrap"><div style="width:150px">คำตอบของเธอ${z.o[qz.a[k]]}</div>${ok?'':`<div style="width:150px">เฉลย${z.o[z.a]}</div>`}</div>`:`<p>คำตอบของเธอ <b>${z.o[qz.a[k]]}</b>${ok?'':`<br>เฉลย <b>${z.o[z.a]}</b>`}</p>`}<p style="margin:0">เหตุผล ${z.w}</p></div>`}).join('')}</div>`;
-  $('#again',el).onclick=()=>{qz=newQ();quiz(el);main.scrollTop=0};$$('[data-s]',el).forEach(b=>b.onclick=()=>go(+b.dataset.s));return}
- const z=Z[qz.i],left=qz.a.filter(v=>v===null).length;
- el.innerHTML=`<div class="wrap"><div class="q"><div class="dots">${Z.map((_,k)=>`<button type="button" class="${k===qz.i?'cur':qz.a[k]!==null?'done':''}" data-i="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`).join('')}</div><div class="${z.pic||z.g?'two':''}"><div>${z.pic?z.pic():`<h2>${z.q}</h2>`}</div><div>${z.pic?`<h2>${z.q}</h2>`:''}<div class="opts ${z.g?'g':''}">${z.o.map((o,k)=>`<button type="button" data-o="${k}" aria-pressed="${qz.a[qz.i]===k}" ${z.g?`aria-label="ถุงที่ ${k+1}"`:''} class="${qz.a[qz.i]===k?'sel':''}">${o}</button>`).join('')}</div></div></div>
- <div class="row"><button type="button" id="qb" ${qz.i?'':'disabled'}>ข้อก่อน</button>${qz.i<4?'<button type="button" id="qn">ข้อต่อไป</button>':''}<button type="button" class="go" id="send" ${left?'disabled':''}>ส่งคำตอบ</button><span role="status">${left?`เหลืออีก ${left} ข้อ`:'ตอบครบแล้ว ยังแก้ได้จนกว่าจะกดส่ง'}</span></div></div></div>`;
- $$('[data-i]',el).forEach(b=>b.onclick=()=>{qz.i=+b.dataset.i;quiz(el)});$$('[data-o]',el).forEach(b=>b.onclick=()=>{qz.a[qz.i]=+b.dataset.o;const y=main.scrollTop;quiz(el);main.scrollTop=y});
- $('#qb',el).onclick=()=>{qz.i--;quiz(el);main.scrollTop=0};if(qz.i<4)$('#qn',el).onclick=()=>{qz.i++;quiz(el);main.scrollTop=0};
- $('#send',el).onclick=()=>{qz.sent=true;const s=Z.filter((z,k)=>qz.a[k]===z.a).length;Z.forEach((z,k)=>window.MNGBackup?.answer({part:'แบบทดสอบท้ายหน่วย ข้อ '+(k+1),item:z.q,answer:z.g?'รูปที่ '+(qz.a[k]+1):z.o[qz.a[k]],ok:qz.a[k]===z.a}));window.MNGBackup?.result({part:'คะแนนแบบทดสอบท้ายหน่วย',score:s,total:Z.length});sv.best.quiz=Math.max(sv.best.quiz||0,s);sv.ok[4]=1;save();quiz(el);main.scrollTop=0}}
 
 /* ---------- home and moving between steps ---------- */
 let cur=-1;
 const hero=()=>`<svg viewBox="0 0 640 400" role="img" aria-label="แผนที่เส้นทางจากโรงเรียนถึงพิพิธภัณฑ์ 14 เซนติเมตร แทน 35 กิโลเมตร"><rect x="0" y="8" width="640" height="384" rx="28" fill="#fff"/><path d="M20 250Q150 190 300 262T620 220V376H20z" fill="#cdf2dc"/><path d="M190 66q36-30 72 0t84-6" fill="none" stroke="#a8dcf5" stroke-width="16" stroke-linecap="round"/><path d="M84 250C190 90 300 330 410 200S520 150 552 150" fill="none" stroke="#f08fb8" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 24"/><path d="M44 254v-58l40-32 40 32v58z" fill="#ffe49a" stroke="#4a3b7c" stroke-width="5" stroke-linejoin="round"/><rect x="72" y="214" width="24" height="40" fill="#4a3b7c"/><path d="M506 148l46-36 46 36v10h-92zM512 158h80v52h-80z" fill="#a8dcf5" stroke="#4a3b7c" stroke-width="5" stroke-linejoin="round"/><path d="M530 164v40M552 164v40M574 164v40" stroke="#4a3b7c" stroke-width="5"/><path d="M262 214v-46h78l28 22v24z" fill="#ffe49a" stroke="#4a3b7c" stroke-width="5" stroke-linejoin="round"/><path d="M276 180h20v14h-20zM304 180h20v14h-20z" fill="#f6f0ff" stroke="#4a3b7c" stroke-width="3"/><circle cx="284" cy="216" r="12" fill="#4a3b7c"/><circle cx="344" cy="216" r="12" fill="#4a3b7c"/>${TX(84,150,'โรงเรียน','#4a3b7c',24)}${TX(552,100,'พิพิธภัณฑ์','#4a3b7c',24)}<rect x="150" y="296" width="340" height="66" rx="16" fill="#ffe49a" stroke="#4a3b7c" stroke-width="4"/>${TX(320,340,'4 : 10 = 14 : 35','#4a3b7c',34)}</svg>`;
 function home(){halt();cur=-1;$('#top').hidden=$('#bot').hidden=true;
- const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:k===4&&sv.best.quiz!=null?`ทำแล้ว ดีที่สุด ${sv.best.quiz}/5`:'เรียนแล้ว'):'';
+ const st=k=>sv.ok[k]?(k===3&&sv.best.act!=null?`ทำแล้ว ดีที่สุด ${sv.best.act}/5`:'เรียนแล้ว'):'';
  main.innerHTML=`<div class="home"><div class="hero"><div><span class="tagm">Maths New Gen (MNG) ม.1 เทอม 2</span><h1 style="font-size:clamp(1.7rem,3.5vw,2.8rem)">โจทย์ปัญหาเกี่ยวกับ<br>สัดส่วน</h1><p style="margin:.2rem 0 0">บทที่ 2 อัตราส่วน สัดส่วน และร้อยละ</p><p style="margin-top:.6rem">อ่านโจทย์ เลือกวิธี คำนวณ และตรวจคำตอบ ไปกับการเดินทางของห้องฟ้า</p><button type="button" class="go" id="start">เริ่มเรียน</button></div><div>${hero()}</div></div><nav class="menu" aria-label="เลือกช่วงเรียน">${secs.map((s,k)=>`<button type="button" data-g="${s[2]}"><span>${s[0]}</span><small>${st(k)||s[1]}</small></button>`).join('')}</nav>
  <div style="background:#fff;padding:.3rem max(1rem,4vw) 1rem"><details><summary>สำหรับครูและที่มาของเนื้อหา</summary><p>ปุ่มเมนูเข้าได้ทุกช่วงโดยไม่ต้องเรียนตามลำดับ คะแนนเก็บไว้ในเครื่องนี้เท่านั้น ภาพในห้องทดลองเป็นแบบจำลองที่คำนวณจากตัวเลขที่กำหนด</p><p>หัวข้ออิงบทที่ 2 ตอน “โจทย์ปัญหาเกี่ยวกับสัดส่วน” ของ Project 14 สสวท. (คณิตศาสตร์ ม.1 เล่ม 2) เปิดได้เฉพาะหน้ารายการบทเรียน ไม่ได้ถอดเนื้อหาจากในคลิป ความหมายของสัดส่วนตรงและผกผันอิงคลังศัพท์คณิตศาสตร์ สสวท. ส่วนการคูณไขว้เทียบกับเอกสาร DLTV ค21102 หน่วยที่ 2 สถานการณ์ โจทย์ และภาพแต่งขึ้นใหม่เพื่อบทเรียนนี้</p><p><a href="https://proj14.ipst.ac.th/m1/m1-math-book2/math-m1b2-010/">Project 14 ตอนโจทย์ปัญหาเกี่ยวกับสัดส่วน</a> · <a href="https://youtu.be/0w-x2wY4hX8">คลิปของตอนนี้</a> · <a href="https://dltv.ac.th/utils/files/download/206317">DLTV สัดส่วน</a> · <a href="https://www.scimath.org/escivocab-mathematics/item/17881-proportion">คลังศัพท์คณิตศาสตร์ สสวท.</a></p><button type="button" id="wipe">ล้างคะแนนในเครื่องนี้</button></details></div></div>`;
  $('#start').onclick=()=>go(0);$$('[data-g]',main).forEach(b=>b.onclick=()=>go(+b.dataset.g));$('#wipe').onclick=()=>{sv={ok:{},best:{}};save();home()};main.scrollTop=0}
@@ -525,12 +506,12 @@ new MutationObserver(()=>$$('h2:not([data-w])',main).forEach(h=>{h.dataset.w=1;h
 if(location.hash==='#lab'){const back=$('.mng-back a');back.href='../index.html#games';back.textContent='← กลับหน้าเกมคณิตศาสตร์';
  go(steps.findIndex(s=>s.init===lab));$('#top').hidden=$('#bot').hidden=true}
 else home();
-window.MNG={go,home,steps:steps.length,PR,calc,Z};
-window.MNGParts={steps,Z,go,from(task,question){actFrom=task;qz={i:question,a:Z.map(()=>null),sent:false}}}; // ใช้ใน deck.js
+window.MNG={go,home,steps:steps.length,PR,calc};
+window.MNGParts={steps,go,from(task){actFrom=task}}; // ใช้ใน deck.js
 }
 </script>
 <link rel="stylesheet" href="../live.css?v=20261228231237">
-<script src="../deck.js?v=20261228225321"></script>
+<script src="../deck.js?v=20270102215010"></script>
 <script defer src="../live-core.js?v=20261228225321"></script>
 <script defer src="../live-qr.js?v=20261228225321"></script>
 <script defer src="../live-teacher.js?v=20261228225321"></script>
