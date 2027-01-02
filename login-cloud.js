@@ -79,8 +79,9 @@ async function authenticate(form,values) {
         throw Error('กรุณากดส่งอีเมลยืนยันบัญชี แล้วเปิดลิงก์ก่อนเข้าสู่ระบบ');
       }
     } else {
-      const id=String(values.get('studentId')||name).trim().toUpperCase();
-      if (!/^[A-Z0-9][A-Z0-9._-]{0,23}$/.test(id)) throw Error('กรุณาตรวจรหัสนักเรียน');
+      const id=studentKey(values.get('studentId')||name);
+      if (!id) throw Error('กรอกรหัสนักเรียน');
+      if (!codeFits(id)) throw Error('รหัสนักเรียนยาวเกินไป ลองตั้งให้สั้นลง');
       const email=studentEmail(id);
       wish=classPicker.chosen(values);
       if (kind==='signup') {

@@ -15,7 +15,7 @@ const isQuiz = item => item.type === 'quiz';
 const hasOptions = item => ['choice', 'truefalse', 'poll'].includes(item.kind);
 const hasAnswer = item => isQuiz(item) && !['poll', 'open'].includes(item.kind);
 const ideaOptions = item => item.kind === 'truefalse' ? ['ถูก', 'ผิด'] : item.options || [];
-const shortName = name => name.replace(/ \([A-Z0-9._-]+\)$/, '');
+const shortName = withoutCode;
 
 /* ---------- marking ---------- */
 const plainAnswer = text => String(text ?? '').replace(/[๐-๙]/g, digit => digit.charCodeAt(0) - 0x0e50).replace(/\s+/g, '').toLowerCase();

@@ -19,7 +19,7 @@
       <a href="index.html#signup">ยังไม่มีบัญชี สมัครที่นี่</a>`);
     main.querySelector('form').addEventListener('submit',async e=>{
       e.preventDefault();
-      const form=e.target, id=form.elements.id.value.trim().toUpperCase(), button=form.querySelector('button');
+      const form=e.target, id=studentKey(form.elements.id.value), button=form.querySelector('button');
       button.disabled=true;problem='';
       try {user=(await mngAuth.signInWithEmailAndPassword(studentEmail(id),studentPassword(form.elements.password.value))).user;await known();}
       catch(error) {

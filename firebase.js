@@ -17,14 +17,26 @@ const authReady=mngAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
   }));
 const serverTime=()=>firebase.firestore.FieldValue.serverTimestamp();
 const ref=(collection,id)=>mngDB.collection(collection).doc(id);
+// A student may pick any code: Thai, spaces, signs, emoji. Typed again with other capitals or extra spaces it is still the same code.
+const studentKey=typed=>String(typed??'').normalize('NFC').replace(/\u0e4d\u0e32/g,'\u0e33').replace(/\s+/g,' ').replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu,'').trim().replace(/ \(/g,'(').toUpperCase();
+// The code is kept inside the account's address as 1 to 24 bytes, the most that firestore.rules and passwords.gs accept.
+// English and Thai take one byte a letter. Anything else is marked with 01 and written as UTF-8. Never change this, or students can't sign in.
+function codeBytes(id) {
+  const plain=Array.from(id,c=>{const n=c.codePointAt(0);return n>=0x20 && n<0x7f?n:n>0xe00 && n<0xe5c?n-0xd60:0;});
+  return plain.includes(0)?[1,...new TextEncoder().encode(id)]:plain;
+}
+const codeFits=id=>!!id && codeBytes(id).length<=24;
 function studentEmail(id) {
-  return 's'+Array.from(id,c=>c.charCodeAt(0).toString(16)).join('')+'@mng-maths-new-gen.invalid';
+  return 's'+codeBytes(id).map(n=>n.toString(16).padStart(2,'0')).join('')+'@mng-maths-new-gen.invalid';
 }
 function decodeId(email) {
   if (!/^s(?:[0-9a-f]{2}){1,24}@mng-maths-new-gen\.invalid$/.test(email||'')) return '';
-  const id=String.fromCharCode(...email.slice(1,email.indexOf('@')).match(/../g).map(c=>parseInt(c,16)));
-  return /^[A-Z0-9][A-Z0-9._-]{0,23}$/.test(id)?id:'';
+  const bytes=email.slice(1,email.indexOf('@')).match(/../g).map(c=>parseInt(c,16));
+  const id=bytes[0]===1?new TextDecoder().decode(new Uint8Array(bytes.slice(1))):String.fromCharCode(...bytes.map(n=>n>0xa0?n+0xd60:n));
+  return id && studentEmail(id)===email?id:'';
 }
+// "ชื่อ (รหัส)" without the code at the end. studentKey leaves no " (" inside a code.
+const withoutCode=name=>name.replace(/ \((?:(?! \()[^])*\)$/,'');
 async function recordPractice(game,points,element) {
   const note=document.createElement('p');
   note.setAttribute('role','status');

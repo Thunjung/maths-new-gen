@@ -220,7 +220,7 @@ function signup() {
   return accountScene("สมัครใช้งาน", `
       <form data-form="signup">
         <label>รหัสนักเรียน
-          <input name="studentId" autocomplete="username" placeholder="กรอกรหัสนักเรียน" maxlength="24" pattern="[A-Za-z0-9](?:[A-Za-z0-9._]|-)*" title="ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข จุด ขีดกลาง หรือขีดล่าง" required>
+          <input name="studentId" autocomplete="username" placeholder="กรอกรหัสนักเรียน" maxlength="24" required>
         </label>
         <label>ชื่อนักเรียน
           <input name="name" autocomplete="name" placeholder="กรอกชื่อหรือชื่อเล่น" maxlength="100" required>
@@ -487,7 +487,7 @@ function topThree(data) {
   return `<ol class="top-list">${latest.top.slice(0, 3).map(({uid, percent, name, photo}, i) => {
     // Students see their own newest name and picture straight away; classmates' come with the saved ranking.
     const own = !session.viewing && uid === session.cloudUid ? readProfile() : null;
-    const shown = own ? own.displayName || session.name.replace(/ \([A-Z0-9._-]+\)$/, '') : name;
+    const shown = own ? own.displayName || withoutCode(session.name) : name;
     const picture = own ? own.photo : photo;
     return `<li>
     <span class="top-rank">อันดับ ${i + 1}</span>
@@ -626,7 +626,7 @@ function studentHome(data) {
   const checkedIn = run && Object.hasOwn(run.attendance, session.name);
   const past = joined ? Object.entries(data.runs).filter(([,record]) =>
     record.room === room && record.ended && Object.hasOwn(record.attendance, session.name)) : [];
-  const name = readProfile().displayName || session.name.replace(/ \([A-Z0-9._-]+\)$/, '');
+  const name = readProfile().displayName || withoutCode(session.name);
   const joinLesson = run ? (checkedIn ? link('เรียนต่อ', 'live', 'dash-cta') : button('เข้าคาบและเช็กชื่อ', 'checkin', 'dash-cta')) :
     link('เข้าห้องเรียน', 'home/room', 'dash-cta');
   const recent = [...past].sort(([,a], [,b]) => b.ended - a.ended);
@@ -930,7 +930,7 @@ async function render() {
   // คุมคาบ has no menu item: it opens by itself with a lesson, and คาบและห้องเรียน has the way back while one is open.
   const navItems = {home:'รายชื่อนักเรียน',lessons:'คาบและห้องเรียน',review:'ตรวจงาน',analytics:'วิเคราะห์ผู้เรียน',care:'ดูแลผู้เรียน',reports:'รายงานผลการเรียน'};
   const profile = readProfile();
-  const displayName = profile.displayName || (teacher ? session.name : session.name.replace(/ \([A-Z0-9._-]+\)$/, ''));
+  const displayName = profile.displayName || (teacher ? session.name : withoutCode(session.name));
   const profileLabel = `${profileAvatar(profile, displayName)}<span>โปรไฟล์<strong>${escape(displayName)}</strong></span>`;
   const profileLink = teacher
     ? `<a class="profile-link" href="#profile" ${page === 'profile' ? 'aria-current="page"' : ''}>${profileLabel}</a>`
@@ -1265,7 +1265,7 @@ app.addEventListener('submit',async event=>{
     }
     if (kind==='attendance') {
       const run=currentRun(db);
-      const student=classroom.accounts()[name.toUpperCase()];
+      const student=classroom.accounts()[studentKey(name)];
       if (!student || !run || !classroom.links(student.uid).some(m=>m.room===run.room && m.approved))
         throw Error('กรอกรหัสนักเรียนที่ได้รับอนุมัติในห้องนี้');
       run.attendance[classroom.nameFor(student.uid)] ||= {at:Date.now(),manual:true};

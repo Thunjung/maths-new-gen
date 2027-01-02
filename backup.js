@@ -123,7 +123,7 @@ window.MNGBackup=(()=>{
   const signedIn=safely((account,name,room)=>{
     user=account;copied=new Map();last=null;problem='';
     if (user.email===teacherMail) return;
-    sessionStorage.setItem(learnerKey,JSON.stringify({uid:user.uid,name:name.replace(/ \([A-Z0-9._-]+\)$/,''),room}));
+    sessionStorage.setItem(learnerKey,JSON.stringify({uid:user.uid,name:withoutCode(name),room}));
     flush();
   });
   const signedOut=()=>{user=null;token='';clearTimeout(timer);clearTimeout(copyTimer);};
