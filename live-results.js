@@ -42,7 +42,8 @@ const MNGResults=(()=>{
         const made=documents(id,h,Object.values(rows.members));
         if (!made) continue;
         const batch=mngDB.batch();
-        for (const [name,value] of made.docs) batch.set(ref('awards',name),value);
+        // Someone whose account the teacher has deleted does not come back.
+        for (const [name,value] of made.docs) if (rows.students[value.uid]) batch.set(ref('awards',name),value);
         await batch.commit();
         touched.add(made.room);
       }

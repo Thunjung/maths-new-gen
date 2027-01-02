@@ -21,6 +21,8 @@ service cloud.firestore {
     match /students/{uid} {
       allow get: if self(uid) || teacher();
       allow list: if teacher();
+      // Deleting a student's account from the teacher's list removes everything saved under it.
+      allow delete: if teacher();
       allow create: if self(uid) && student()
         && request.resource.data.keys().hasOnly(['fullName','room','email'])
         && request.resource.data.email == request.auth.token.email
@@ -33,7 +35,7 @@ service cloud.firestore {
     match /profiles/{uid} {
       allow read, write: if self(uid) && (teacher() || student());
       // The teacher's page copies the name and picture of the room's top three into the ranking.
-      allow get: if teacher();
+      allow get, delete: if teacher();
     }
     match /rooms/{code} {
       allow read: if true;
@@ -107,6 +109,7 @@ service cloud.firestore {
     }
     match /progress/{uid} {
       allow read: if self(uid) || teacher();
+      allow delete: if teacher();
       allow create, update: if self(uid) && student()
         && request.resource.data.keys().hasOnly(['uid','finished','at'])
         && request.resource.data.uid == uid && request.resource.data.at == request.time
@@ -119,6 +122,7 @@ service cloud.firestore {
     match /care/{id} { allow read, write: if teacher(); }
     match /practice/{id} {
       allow read: if teacher() || mine();
+      allow delete: if teacher();
       allow create: if student() && self(request.resource.data.uid)
         && request.resource.data.keys().hasOnly(['uid','game','points','at'])
         && request.resource.data.at == request.time
