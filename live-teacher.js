@@ -1,5 +1,6 @@
 'use strict';
 // ตอบคำถามสด: แถบควบคุมของครูบนสไลด์บทเรียน (เห็นเฉพาะบัญชีครู)
+const liveTeacherFile=document.currentScript?.src||'../live-teacher.js';
 document.addEventListener('DOMContentLoaded',async()=>{
   const slides=window.MNGDeck||window.MNG, {letters,thai,escape,rank,totals}=MNGLive;
   if (!slides?.SL || location.hash==='#lab') return;
@@ -8,6 +9,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const unit=slides.unit||location.pathname.split('/').pop().replace('.html','');
   const user=await authReady.catch(()=>null);
   if (user?.email!=='thunchanok.t.09@gmail.com') return;
+
+  // The cartoons and the ranking show (live-podium.js, live-podium.css), with the same version number as this file. Without them everything still works, only plainer.
+  const extra=(tag,put)=>{const el=document.createElement(tag);put(el);document.head.append(el);};
+  extra('link',l=>{l.rel='stylesheet';l.href=liveTeacherFile.replace('live-teacher.js','live-podium.css');});
+  extra('script',s=>{s.src=liveTeacherFile.replace('live-teacher.js','live-podium.js');});
 
   let db, room, code='', live=null, given={}, busy=false, panel='';
   const start=document.createElement('button');
@@ -25,7 +31,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   document.body.append(strip,box);
   // Lessons listen for arrow keys and the space bar on the whole page.
   for (const el of [strip,box]) el.addEventListener('keydown',e=>{if (!/^(Page|Arrow)/.test(e.key) || el===box) e.stopPropagation();});
-  box.addEventListener('close',()=>{panel='';draw();});
+  box.addEventListener('close',()=>{if (box.open) return;window.MNGPodium?.stop();panel='';draw();});
 
   /* ---------- questions already in the lesson ---------- */
   const questionAt=i=>MNGLive.questionAt(slides,unit,i);
@@ -228,7 +234,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (count(result)) results[key]=result; else delete results[key];
     await save({'q/state':'shown','q/ans':q.ans,['results/'+key]:count(result)?result:null,['asked/'+key]:kept},
       results,{...live.answers,[key]:answers},{...live.asked,[key]:kept});
-    show('answer');
+    fresh=key;show('answer');
   }
   async function act(name) {
     if (busy) return;
@@ -244,6 +250,38 @@ document.addEventListener('DOMContentLoaded',async()=>{
       }
     } catch(e) {console.warn('MNGLive',e);note('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง');}
     finally {busy=false;draw();}
+  }
+
+  /* ---------- cartoons for each question ---------- */
+  const pal=(uid,crown,mood)=>window.MNGPodium?MNGPodium.character(MNGPodium.palOf(uid),crown,mood):'';
+  // A short banner when a question opens. It lets every tap through and is gone in under two seconds.
+  let asked, came=new Set();
+  function greet() {
+    const now=live?.q?.state==='open'?live.q.key:'', before=asked;
+    if (now===before) return;
+    asked=now;
+    if (!now) return;
+    came=new Set(before===undefined?Object.keys(live.answers?.[now]||{}):[]);
+    if (before===undefined || !window.MNGPodium) return; // the page was only refreshed
+    const some=Object.keys(live.players||{}).sort(()=>Math.random()-.5).slice(0,3), flag=document.createElement('div');
+    flag.className='wow-flag';flag.setAttribute('aria-hidden','true');
+    flag.innerHTML=`<div>${some.map(uid=>pal(uid)).join('')}</div><b>${live.q.type==='guess'?'ลองทายกันดู!':'คำถามมาแล้ว!'}</b>`;
+    document.body.append(flag);setTimeout(()=>flag.remove(),1900);
+  }
+  // Each student who has answered hops onto the strip. It shows who has sent, never what.
+  function crowd(key) {
+    const sent=Object.entries(live.answers?.[key]||{}).sort((a,b)=>a[1].at-b[1].at);
+    if (!sent.length || !window.MNGPodium) return '';
+    const html=`<span class="wow-crowd ${fullAt?'is-full':''}" aria-hidden="true">${sent.map(([uid])=>`<i class="${came.has(uid)?'':'is-new'}">${pal(uid)}</i>`).join('')}</span>`;
+    for (const [uid] of sent) came.add(uid);
+    return html;
+  }
+  let fresh='', freshUntil=0, answerHtml='';
+  function party() {
+    const view=box.querySelector('.live-answer');
+    if (!fresh || !view) return;
+    fresh='';freshUntil=Date.now()+2800;view.classList.add('is-fresh');
+    if (view.querySelector('.wow-first:not(.is-none)')) setTimeout(()=>{if (view.isConnected) window.MNGPodium?.rainOn(view,50);},700);
   }
 
   /* ---------- what the teacher sees ---------- */
@@ -268,6 +306,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       else if (now.state==='closed' && now.time) text+=' หมดเวลาแล้ว';
       text+=` <b class="live-sent">ส่งแล้ว ${sent} จาก ${ready()[1]} คน</b>`;
       if (mine && fullAt) text+=' ตอบครบแล้ว';
+      text+=crowd(now.key);
       buttons=main('reveal',byKey(now.key)?(now.type==='guess'?'ปิดรับ / ดูผล':'เฉลย / ปิดรับคำตอบ'):'ปิดข้อนั้น');
     } else if (done) {
       text=q.type==='guess'?'ปิดรับการคาดการณ์แล้ว':'เฉลยข้อนี้แล้ว';
@@ -340,7 +379,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     },
     answer() {
       const q=here()||byKey(live.q?.key);
-      if (!q) return pages.board();
+      if (!q) {panel='board';return pages.board();}
       const answers=Object.values(live.answers?.[q.key]||{}), result=live.results?.[q.key]||{};
       const right=Object.entries(result).filter(([,r])=>r.ok).sort((a,b)=>a[1].place-b[1].place);
       const most=Math.max(1,answers.length), guess=q.type==='guess';
@@ -362,19 +401,31 @@ document.addEventListener('DOMContentLoaded',async()=>{
         key=guess?'<span>ข้อนี้ให้ลองเดา ไม่มีถูกผิด ไม่คิดคะแนน</span>':`<b>${letters[q.ans]}</b><span>${thai[q.ans]}. ${q.opts[q.ans]}</span>`;
         bars=q.opts.map((o,i)=>({name:letters[i],n:answers.filter(a=>a.pick===i).length,right:i===q.ans}));
       }
+      const quickest=right.filter(([,r])=>r.place===1).slice(0,3);
+      const firsts=!window.MNGPodium || guess?'':quickest.length?`<div class="wow-first"><div>${quickest.map(([uid])=>pal(uid,true)).join('')}</div><p><small>ตอบถูกไวที่สุด</small>${quickest.map(([uid])=>escape(nameOf(uid))).join(' และ ')}</p></div>`
+        :`<div class="wow-first is-none"><div>${MNGPodium.character(2,false,'sad')}</div><p>ข้อหน้าเอาใหม่นะ</p></div>`;
       return head(guess?'ผลการคาดการณ์':'เฉลย')+`<div class="live-answer ${guess?'is-guess':''}"><div><p class="live-key">${key}</p>
           <ul class="live-bars ${q.opts?'':'is-long'}">${bars.map(x=>`<li class="${x.right?'is-right':''}"><b>${x.name}</b><span><i style="width:${x.n/most*100}%"></i></span><em>${x.n} คน</em></li>`).join('')}</ul>
           <p class="live-why">${q.why}</p></div>
-        <div class="live-class"><h3>ตอบถูก <b>${right.length}</b> คน</h3>${right.length?`<ol>${right.slice(0,10).map(([uid,r])=>`<li><b>${r.place}</b><span>${escape(nameOf(uid))}</span><em>+${r.points}</em></li>`).join('')}</ol>`:'<p class="live-empty">ข้อนี้ยังไม่มีคนตอบถูก</p>'}</div></div>
+        <div class="live-class">${firsts}<h3>ตอบถูก <b>${right.length}</b> คน</h3>${right.length?`<ol>${right.slice(0,10).map(([uid,r])=>`<li><b>${r.place}</b>${pal(uid)}<span>${escape(nameOf(uid))}</span><em>+${r.points}</em></li>`).join('')}</ol>`:'<p class="live-empty">ข้อนี้ยังไม่มีคนตอบถูก</p>'}</div></div>
         <footer><button type="button" class="live-main" data-live="board">ดูตารางอันดับ</button></footer>`;
     },
     board() {
-      const scores=live.scores||{};
-      const list=Object.keys({...live.players,...scores}).map(uid=>({name:nameOf(uid),score:scores[uid]||0}))
-        .sort((a,b)=>b.score-a.score || a.name.localeCompare(b.name,'th'));
-      return head('ตารางอันดับ',`<span>${scored(live.results)} ข้อ</span>`)+places(list,'ยังไม่มีนักเรียนในห้อง');
+      const show=window.MNGPodium && count({...live.players,...live.scores}), list=show?standing():plainList();
+      return head('ตารางอันดับ',`<span>${scored(live.results)} ข้อ</span>${show?'<button type="button" data-live="podium">ข้าม</button>':''}`)+(show?'<div class="podium"></div>':places(list,'ยังไม่มีนักเรียนในห้อง'));
     }
   };
+  // Everyone in the room, best first.
+  function standing() {
+    const scores=live.scores||{}, players=live.players||{};
+    return Object.keys({...players,...scores}).map(uid=>({uid,pal:MNGPodium.palOf(uid),name:nameOf(uid),score:scores[uid]||0})).sort((a,b)=>b.score-a.score || a.name.localeCompare(b.name,'th'));
+  }
+  const plainList=()=>Object.keys({...live.players,...live.scores}).map(uid=>({name:nameOf(uid),score:live.scores?.[uid]||0}))
+    .sort((a,b)=>b.score-a.score || a.name.localeCompare(b.name,'th'));
+  function podiumButton() {
+    const b=box.querySelector('[data-live="podium"]');
+    if (b) {b.textContent=MNGPodium.running()?'ข้าม':'ดูอีกครั้ง';b.hidden=MNGPodium.empty();}
+  }
   function places(list,empty) {
     if (!list.length) return `<p class="live-empty">${empty}</p>`;
     return `<div class="live-scroll"><ol class="live-board">${list.map(p=>{const place=1+list.filter(x=>x.score>p.score).length;
@@ -398,10 +449,20 @@ document.addEventListener('DOMContentLoaded',async()=>{
     // An open list of seconds must not close when a student checks in.
     // The same goes for an open list of rooms: it is drawn again when the teacher leaves it.
     if (!panel || panel==='past' || !live || (panel==='lobby' && document.activeElement?.matches('[data-class]')) || (panel==='time' && box.querySelector('.live-times'))) return;
+    // Drawn once: a student checking in must not start the show again.
+    if (panel==='board' && box.querySelector('.podium')) return MNGPodium.update(standing());
     const focus=box.contains(document.activeElement)?document.activeElement.dataset:null;
     const scroll=box.querySelector('.live-scroll,ul,ol')?.scrollTop||0;
-    box.innerHTML=pages[panel]();
-    const list=box.querySelector('.live-scroll,ul,ol');if (list) list.scrollTop=scroll;
+    const html=pages[panel]();
+    if (panel==='answer' && box.querySelector('.live-answer')) {
+      // The same answer page stays as it is, and a change waits until the cartoons have finished coming in.
+      if (html===answerHtml && !fresh) return;
+      if (!fresh && Date.now()<freshUntil) {setTimeout(draw,freshUntil-Date.now()+20);return;}
+    }
+    answerHtml=html;box.innerHTML=html;party();
+    const stage=box.querySelector('.podium');
+    if (stage) MNGPodium.mount(stage,standing(),podiumButton);
+    else {const list=box.querySelector('.live-scroll,ul,ol');if (list) list.scrollTop=scroll;}
     if (focus?.live) box.querySelector(`[data-live="${focus.live}"]`)?.focus();
     if (focus?.top) box.querySelector(`[data-top="${focus.top}"]`)?.focus();
   }
@@ -409,7 +470,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (!live) return;
     if (name==='time' && panel!=='time') timeBack=box.open?'lobby':'close';
     panel=name;
-    if (name==='time') box.replaceChildren();
+    if (name==='time' || name==='board') box.replaceChildren();
     if (!box.open) box.showModal();
     name==='past'?past():drawBox();
   }
@@ -419,7 +480,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const q=slides.deck && !busy && slides.S.step===1 && here();
     if (q && q.type!=='guess' && live.results?.[q.key] && !(live.q?.key===q.key && live.q.state!=='shown')) slides.go(q.slide,99);
   }
-  function draw() {clearTimeout(soon);soon=setTimeout(()=>{if (live) showDone();if (live) {tellPage();tellPlaces();autoOpen();}drawStrip();mark();drawBox();},30);}
+  function draw() {clearTimeout(soon);soon=setTimeout(()=>{if (live) showDone();if (live) {tellPage();tellPlaces();autoOpen();}greet();drawStrip();mark();drawBox();},30);}
 
   start.addEventListener('click',checkIn);
   for (const el of [strip,box]) el.addEventListener('click',e=>{
@@ -428,6 +489,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if (b.dataset.top) {localStorage.setItem(topKey,Math.min(100,Math.max(1,top()+Number(b.dataset.top))));return drawBox();}
     const name=b.dataset.live;
     if (name==='close') box.close();
+    else if (name==='podium') MNGPodium.press();
     else if (name==='auto') {localStorage.setItem(autoKey,auto()?'off':'on');draw();}
     else if (name==='time-same') {
       const own=ownTimes();
